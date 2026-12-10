@@ -1,0 +1,11 @@
+{
+  "feeds": {
+    "weapons-feed": {
+      "consecutive_failures": 0,
+      "issue_number": null,
+      "last_error": null,
+      "last_failure_at": null
+    }
+  },
+  "version": 1
+}

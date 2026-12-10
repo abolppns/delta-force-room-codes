@@ -5,8 +5,8 @@
     "weapons": 70
   },
   "new_weapons": [],
-  "source": "senseos.gg Delta Force weapon builds + weapons list",
-  "status": "verified",
+  "source": "senseos + dfbuilds",
+  "status": "paused",
   "top_builds": [
     {
       "code": "CI-19 Assault Rifle-Warfare-6HLOANO09MFFCME3G7LT2",
@@ -582,7 +582,7 @@
       "why": "3 votes at its source"
     }
   ],
-  "updated_at": "2026-12-10T01:42:14Z",
+  "updated_at": "2026-12-10T08:38:37.135100Z",
   "weapons": [
     {
       "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/ak-12/",
