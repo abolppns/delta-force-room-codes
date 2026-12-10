@@ -1,0 +1,72 @@
+name: Update room codes
+
+# v1 pipeline (Phase 3). Runs scripts/run.py --feed room-codes: the three
+# enabled door-code sources (deltaforcetools.gg, aimsector.com,
+# dfloadout.gg) are fetched with structure-based parsers, their codes are
+# voted 2-of-3, and the feed is written only when the content changed.
+# On any failure the previous data is kept and the run exits non-zero;
+# the feed is marked stale/conflict and the failure is counted in
+# data/failure-state.json. No secrets are needed: all sources are public
+# pages, no login, no API key.
+#
+# The runner also writes a v0-shaped mirror at the repo root
+# (room-codes.json) so the live v0 page keeps refreshing until Phase 7
+# replaces it. Both files are committed by this workflow.
+#
+# NOTE: the live repo also has .github/workflows/main.yml (created by
+# hand in the Actions tab), which runs the OLD script. Delete main.yml
+# when this file is uploaded, or BOTH workflows will run and fight over
+# room-codes.json.
+
+on:
+  schedule:
+    # Every 30 minutes. Codes rotate daily (exact reset time not
+    # officially published; observed around midnight UTC), so a fresh
+    # code is picked up within 30 minutes of the rotation — including
+    # the 23:30-01:30 UTC window. See docs/ARCHITECTURE.md section 7.
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: room-codes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the pipeline
+        run: python3 scripts/run.py --feed room-codes
+
+      - name: Validate all feeds
+        run: python3 tests/validate.py --all
+
+      # Runs even when the pipeline failed: the failure-state file and
+      # any status change (stale/conflict) must still be committed.
+      - name: Commit updated data
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/room-codes.json data/history/ data/failure-state.json room-codes.json
+          git diff --cached --quiet || git commit -m "Update room codes (v1) [skip ci]"
+          git push
+
+      # Runs on success AND failure: it closes the Issue when the feed
+      # recovered, and opens/updates one after 3 consecutive failures.
+      # It never fails the workflow by itself.
+      - name: Report failures
+        if: always()
+        run: python3 scripts/report_failure.py --feed room-codes

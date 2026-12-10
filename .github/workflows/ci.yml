@@ -1,0 +1,67 @@
+# Delta Force Tracker — CI.
+#
+# Runs the whole test suite on every push and pull request:
+#   - pipeline tests (adapters, voting, freshness, conflict, atomic
+#     writes, no-op-on-no-change, failure reporting)
+#   - design tests (contrast AA, i18n parity, icons, wireframes)
+#   - frontend tests (node --check, no innerHTML, CSP, PWA, RSS,
+#     deploy staging, and the real-browser smoke + render-state tests)
+#   - schema validation of all feeds
+#
+# The browser tests need Chrome for Testing: CI installs it with
+# @puppeteer/browsers and exports CHROME_PATH. Locally, the tests use
+# CHROME_PATH if set, otherwise the VM's Chrome for Testing, and skip
+# with a clear message when no Chrome is installed at all.
+#
+# Minimal permissions: read-only. CI never pushes, never deploys.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install browser-test dependencies
+        run: npm install --prefix tests
+
+      - name: Install Chrome for Testing
+        run: |
+          npx --yes @puppeteer/browsers install chrome@stable
+          echo "CHROME_PATH=$(find ~/.cache/puppeteer -name chrome -type f | head -1)" >> "$GITHUB_ENV"
+
+      - name: Run all tests
+        run: python3 -W error::ResourceWarning -m unittest tests.test_pipeline tests.test_design tests.test_frontend -v
+
+      - name: Validate all feeds
+        run: python3 tests/validate.py --all
+
+      - name: Regenerate RSS feeds (idempotency check)
+        run: |
+          python3 scripts/generate_feeds.py
+          git diff --exit-code -- feeds/ || (echo "generate_feeds.py is not idempotent" && exit 1)

@@ -1,0 +1,942 @@
+#!/usr/bin/env python3
+"""Delta Force Tracker — Phase 3 pipeline tests (stdlib unittest).
+
+Run from the repo root:
+
+  python3 -m unittest tests.test_pipeline -v
+
+Covers: registry parsing, every adapter against the saved fixtures,
+the void-tag depth bug (regression), voting + freshness, "page changed
+structure" mutated fixtures, the official-HQ urllib limit, the runner
+end to end with --fixtures (verified publish, no-op on no-change,
+conflict, staleness, failure, paused weapons feed, builds via each
+build source), atomic writes, history, the failure counter, the v0
+mirrors, and the failure reporter (without the gh CLI).
+
+No network is used: every test reads tests/fixtures/ or a temp copy of
+it. The real data/ files are never touched (each runner test gets its
+own temp data dir + temp repo root).
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from scripts import check_health  # noqa: E402
+from scripts.adapters import create_adapter  # noqa: E402
+from scripts.core import compat, failure, validate, vote  # noqa: E402
+from scripts.core import write as core_write  # noqa: E402
+from scripts.core.config import load_registry  # noqa: E402
+from scripts.core.html import TreeParser  # noqa: E402
+from scripts.core.http import FetchError  # noqa: E402
+
+FIXTURES = ROOT / "tests" / "fixtures"
+TODAY = "2026-12-10"
+DEC10_CODES = {
+    "Zero Dam": "0713",
+    "Layali Grove": "0402",
+    "Brakkesh": "0841",
+    "Space City": "0239",
+    "Tide Prison": "0535",
+    "AZ3": "0020",
+}
+
+
+class StubFetcher:
+    """Offline fetcher: exact URL match, else longest-prefix match."""
+
+    def __init__(self, mapping):
+        self.mapping = dict(mapping)
+
+    def fetch(self, url):
+        if url in self.mapping:
+            return self.mapping[url]
+        for prefix, data in sorted(self.mapping.items(),
+                                   key=lambda kv: -len(kv[0])):
+            if prefix.endswith("/") and url.startswith(prefix) \
+                    and url != prefix:
+                return data
+        raise FetchError(f"no fixture: {url}")
+
+
+def fixture(rel):
+    return (FIXTURES / rel).read_bytes()
+
+
+def registry():
+    return load_registry(ROOT / "config" / "sources.yml")
+
+
+def adapter(sid, fetcher):
+    return create_adapter(registry().get(sid), fetcher)
+
+
+def door_fetcher():
+    return StubFetcher({
+        registry().get("deltaforcetools").url:
+            fixture("deltaforcetools/home-2026-12-10.html"),
+        registry().get("aimsector").url:
+            fixture("aimsector/daily-door-codes-2026-12-10.html"),
+        registry().get("dfloadout").url:
+            fixture("dfloadout/daily-passwords-2026-12-10.html"),
+    })
+
+
+def door_results(fetcher=None, today=TODAY):
+    """Run all three door-code adapters; return vote-style results."""
+    fetcher = fetcher or door_fetcher()
+    results = []
+    for sid in ("deltaforcetools", "aimsector", "dfloadout"):
+        try:
+            items, meta = adapter(sid, fetcher).run()
+            results.append({
+                "source_id": sid, "ok": True,
+                "codes": {i["map"]: i["code"] for i in items},
+                "source_date": meta.get("source_date"),
+                "fetched_at": meta.get("fetched_at"),
+            })
+        except Exception as exc:  # noqa: BLE001 - test helper
+            results.append({"source_id": sid, "ok": False, "codes": None,
+                            "source_date": None, "error": str(exc)})
+    return results
+
+
+# ---------------------------------------------------------------- registry
+class TestRegistry(unittest.TestCase):
+    def test_seven_sources(self):
+        reg = registry()
+        self.assertEqual(len(reg.sources), 7)
+        self.assertEqual(reg.timeout, 20)
+        self.assertEqual(reg.retries, 2)
+        self.assertEqual(reg.delay, 2)
+        self.assertIn("DeltaForceTracker", reg.user_agent)
+
+    def test_door_code_voters(self):
+        reg = registry()
+        voters = [s.id for s in reg.enabled("door-codes") if s.voter]
+        # dfloadout terms confirmed in Phase 3: it is the third voter.
+        self.assertEqual(voters, ["deltaforcetools", "aimsector", "dfloadout"])
+
+    def test_deltaforcecodes_is_monitor(self):
+        # Phase 8 demo: enabled, but voter: false — it is fetched and
+        # logged, never counted. A monitor must never appear in voters.
+        reg = registry()
+        entry = reg.get("deltaforcecodes")
+        self.assertTrue(entry.enabled)
+        self.assertFalse(entry.voter)
+        self.assertEqual(entry.kind, "door-codes")
+        self.assertEqual([s.id for s in reg.enabled("door-codes")],
+                         ["deltaforcetools", "aimsector", "dfloadout",
+                          "deltaforcecodes"])
+
+    def test_build_sources_paused(self):
+        reg = registry()
+        self.assertEqual(reg.enabled("builds"), [])
+        by_id = {s.id: s for s in reg.sources}
+        self.assertFalse(by_id["senseos"].enabled)   # Terms §5 ban
+        self.assertFalse(by_id["dfbuilds"].enabled)  # permission pending
+
+    def test_steam_enabled(self):
+        reg = registry()
+        self.assertEqual([s.id for s in reg.enabled("news")], ["steam-news"])
+        url = reg.get("steam-news").url
+        self.assertIn("count=50", url)  # v0 fetched 50, kept 20 official
+
+
+# ------------------------------------------------------------- door parsers
+class TestDoorCodeParsers(unittest.TestCase):
+    def test_deltaforcetools(self):
+        items, meta = adapter("deltaforcetools", door_fetcher()).run()
+        self.assertEqual({i["map"]: i["code"] for i in items}, DEC10_CODES)
+        self.assertEqual(meta["source_date"], TODAY)
+
+    def test_aimsector(self):
+        items, meta = adapter("aimsector", door_fetcher()).run()
+        self.assertEqual({i["map"]: i["code"] for i in items}, DEC10_CODES)
+        self.assertEqual(meta["source_date"], TODAY)
+
+    def test_dfloadout(self):
+        items, meta = adapter("dfloadout", door_fetcher()).run()
+        self.assertEqual({i["map"]: i["code"] for i in items}, DEC10_CODES)
+        self.assertEqual(meta["source_date"], TODAY)
+        self.assertEqual(meta.get("warnings") or [], [])
+
+    def test_deltaforcecodes(self):
+        # Phase 8 demo adapter: aria-label + visible text must agree.
+        fetcher = StubFetcher({
+            registry().get("deltaforcecodes").url:
+                fixture("deltaforcecodes/home-2026-12-10.html")})
+        items, meta = adapter("deltaforcecodes", fetcher).run()
+        self.assertEqual({i["map"]: i["code"] for i in items}, DEC10_CODES)
+        self.assertEqual(meta["source_date"], TODAY)
+        self.assertEqual(meta.get("warnings") or [], [])
+
+    def test_deltaforcecodes_label_text_mismatch_is_skipped(self):
+        # aria-label says 0713, the div shows 9999: the item is skipped
+        # with a warning — a page change must fail loudly, never guess.
+        html = (b'<time datetime="2026-12-10T03:44:46.949Z"></time>'
+                b'<div class="code-digits" aria-label="Zero Dam door code: '
+                b'0713">9999</div>'
+                b'<div class="code-digits" aria-label="Layali Grove door '
+                b'code: 0402">0402</div>')
+        fetcher = StubFetcher({registry().get("deltaforcecodes").url: html})
+        items, meta = adapter("deltaforcecodes", fetcher).run()
+        self.assertEqual({i["map"]: i["code"] for i in items},
+                         {"Layali Grove": "0402"})
+        self.assertEqual(len(meta.get("warnings") or []), 1)
+
+
+# ------------------------------------------------------------------- steam
+class TestSteamParser(unittest.TestCase):
+    def test_twenty_official_items(self):
+        items, _ = adapter("steam-news", StubFetcher({
+            registry().get("steam-news").url:
+                fixture("steam/news-2026-12-10.json")})).run()
+        self.assertEqual(len(items), 20)
+        kinds = {k: sum(1 for i in items if i["kind"] == k)
+                 for k in ("news", "event", "update")}
+        self.assertEqual(kinds, {"news": 5, "event": 10, "update": 5})
+        self.assertEqual(items[0]["id"], "1851095567586660")
+        for item in items:
+            self.assertTrue(item["title"])
+            self.assertTrue(item["url"].startswith("https://"))
+            self.assertTrue(item["summary"])
+            self.assertRegex(item["date"], r"^\d{4}-\d{2}-\d{2}T")
+
+
+# ----------------------------------------------------------------- senseos
+class TestSenseosParser(unittest.TestCase):
+    def _run(self):
+        return adapter("senseos", StubFetcher({
+            "https://senseos.gg/wiki/delta-force/weapon-builds/":
+                fixture("senseos/weapon-builds-2026-12-10.html"),
+            "https://senseos.gg/wiki/delta-force/weapons/":
+                fixture("senseos/weapons-2026-12-10.html")})).run()
+
+    def test_weapons_and_builds(self):
+        data, _ = self._run()
+        self.assertEqual(len(data["weapons"]), 70)
+        self.assertEqual(len(data["top_builds"]), 39)
+
+    def test_first_build_matches_v0(self):
+        data, _ = self._run()
+        first = data["top_builds"][0]
+        self.assertEqual(first["weapon"], "CI-19 Assault Rifle")
+        self.assertEqual(first["mode"], "warfare")
+        self.assertEqual(first["code"],
+                         "CI-19 Assault Rifle-Warfare-6HLOANO09MFFCME3G7LT2")
+        self.assertEqual(len(first["parts"]), 5)
+        self.assertEqual(first["source"], "senseos")
+
+    def test_weapon_image_kept(self):
+        # The image URL is kept (no NEW hotlink), exactly as the v0 feed
+        # carried it; Phase 4 localizes all images.
+        data, _ = self._run()
+        first = data["weapons"][0]
+        self.assertEqual(first["slug"], "ak-12")
+        self.assertEqual(first["name"], "AK-12 Assault Rifle")
+        self.assertEqual(first["class"], "assault")
+        self.assertEqual(first["season"], "Genesis")
+        self.assertEqual(first["note"], "6 changes")
+        self.assertEqual(
+            first["image"],
+            "https://senseos.gg/art/games/delta-force/weapons/ak-12.webp")
+
+
+# ---------------------------------------------------------------- dfbuilds
+class TestDfBuildsParser(unittest.TestCase):
+    def _run(self):
+        return adapter("dfbuilds", StubFetcher({
+            "https://deltaforcebuilds.com/":
+                fixture("dfbuilds/home-2026-12-10.html"),
+            "https://deltaforcebuilds.com/gun/":
+                fixture("dfbuilds/gun-21-ak-12-2026-12-10.html")})).run()
+
+    def test_weapons_and_builds(self):
+        data, _ = self._run()
+        self.assertEqual(len(data["weapons"]), 69)
+        self.assertEqual(len(data["top_builds"]), 69)
+
+    def test_top_build_is_first_card(self):
+        data, _ = self._run()
+        first = data["top_builds"][0]
+        self.assertEqual(first["weapon"], "AK-12 Assault Rifle")
+        self.assertEqual(first["mode"], "warfare")
+        self.assertEqual(first["code"],
+                         "AK-12 Assault Rifle-Warfare-6IDLBK803CCHHIL0UAR5G")
+        self.assertIn("93 likes", first["why"])
+        self.assertEqual(first["parts"], [])  # parts need per-build pages
+
+    def test_caliber_note(self):
+        data, _ = self._run()
+        self.assertEqual(data["weapons"][0]["note"], "5.45×39mm")
+
+
+# ------------------------------------------------------- void-tag depth bug
+class _CardParser(TreeParser):
+    """Minimal card parser: records every div.card open/close + voids."""
+
+    def __init__(self):
+        super().__init__()
+        self.opened = 0
+        self.closed = 0
+        self.voids = []
+
+    def on_open(self, tag, attrs):
+        if tag == "div" and "card" in (attrs.get("class") or "").split():
+            self.opened += 1
+
+    def on_close(self, tag):
+        if tag == "div":
+            self.closed += 1
+
+    def on_void(self, tag, attrs):
+        self.voids.append(tag)
+
+
+class TestVoidTagDepthBug(unittest.TestCase):
+    # A page with NON-self-closed void tags (<img>, <br> without "/>").
+    # The v0 counter (every start tag +1, every end tag -1) drifts and
+    # never closes the cards; TreeParser must close both.
+    HTML = ('<div class="card"><img src="a.png"><br>'
+            '<span>hello</span></div>'
+            '<div class="card"><img src="b.png">'
+            '<span>world</span></div>')
+
+    def test_naive_counter_fails(self):
+        depth = 0
+        closes = 0
+        for token in re.finditer(r"</?([a-z0-9]+)[^>]*>", self.HTML):
+            if self.HTML[token.start() + 1] == "/":
+                depth -= 1
+            else:
+                depth += 1
+            if token.group(0).startswith("</div>"):
+                closes += 1
+        self.assertNotEqual(depth, 0)  # drifts: imgs/brs never close
+        self.assertEqual(closes, 2)    # the end tags exist...
+
+    def test_tree_parser_closes_both_cards(self):
+        parser = _CardParser()
+        parser.feed(self.HTML)
+        parser.close()
+        self.assertEqual(parser.opened, 2)
+        self.assertEqual(parser.closed, 2)
+        self.assertEqual(parser.depth, 0)
+        self.assertEqual(parser.voids, ["img", "br", "img"])
+
+    def test_void_tags_never_reach_on_open(self):
+        # Regression for the SenseOS image bug (2026-12-10): an
+        # `if tag == "img"` branch inside on_open silently never fires.
+        seen_open = []
+
+        class Probe(TreeParser):
+            def on_open(self, tag, attrs):
+                seen_open.append(tag)
+
+        probe = Probe()
+        probe.feed('<div><img src="x.png"><br></div>')
+        probe.close()
+        self.assertEqual(seen_open, ["div"])
+        self.assertNotIn("img", seen_open)
+
+
+# ------------------------------------------------------------- voting etc.
+class TestVote(unittest.TestCase):
+    def _result(self, sid, codes, date=TODAY, ok=True):
+        return {"source_id": sid, "ok": ok, "codes": codes,
+                "source_date": date}
+
+    def test_two_of_three_agree(self):
+        outcome, codes, _ = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES), self._result("b", DEC10_CODES),
+             self._result("c", DEC10_CODES)], TODAY)
+        self.assertEqual((outcome, codes), ("verified", DEC10_CODES))
+
+    def test_two_of_two_agree(self):
+        outcome, codes, _ = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES), self._result("b", DEC10_CODES)],
+            TODAY)
+        self.assertEqual((outcome, codes), ("verified", DEC10_CODES))
+
+    def test_single_source_unverified(self):
+        outcome, codes, _ = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES)], TODAY)
+        self.assertEqual((outcome, codes), ("unverified", DEC10_CODES))
+
+    def test_disagreement_is_conflict(self):
+        other = dict(DEC10_CODES, **{"Zero Dam": "9999"})
+        outcome, codes, detail = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES), self._result("b", DEC10_CODES),
+             self._result("c", other)], TODAY)
+        self.assertEqual(outcome, "conflict")
+        self.assertIsNone(codes)
+        self.assertIn("split", detail)
+
+    def test_stale_date_does_not_vote(self):
+        outcome, codes, detail = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES, date="2026-12-09"),
+             self._result("b", DEC10_CODES, date="2026-12-09"),
+             self._result("c", DEC10_CODES, date="2026-12-09")], TODAY)
+        self.assertEqual(outcome, "stale")
+        self.assertIsNone(codes)
+        self.assertEqual(len(detail["stale"]), 3)
+
+    def test_no_data(self):
+        outcome, codes, _ = vote.vote_door_codes([], TODAY)
+        self.assertEqual((outcome, codes), ("no-data", None))
+
+    def test_incomplete_set_does_not_vote(self):
+        # One complete voter + one incomplete: only one source can vote,
+        # so the publish is unverified, not verified.
+        partial = {"Zero Dam": "0713", "Brakkesh": "0841"}
+        outcome, codes, detail = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES), self._result("b", partial)],
+            TODAY)
+        self.assertEqual((outcome, codes), ("unverified", DEC10_CODES))
+        self.assertEqual(len(detail["incomplete"]), 1)
+
+    def test_failed_source_ignored(self):
+        outcome, codes, _ = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES), self._result("b", DEC10_CODES),
+             self._result("c", None, ok=False)], TODAY)
+        self.assertEqual((outcome, codes), ("verified", DEC10_CODES))
+
+
+# --------------------------------------------------- mutated page fixtures
+class TestMutatedFixtures(unittest.TestCase):
+    """A source that changed its page layout must fail loudly, not
+    silently publish garbage."""
+
+    def test_dft_without_card_markers(self):
+        raw = fixture("deltaforcetools/home-2026-12-10.html")
+        mutated = raw.replace(b'data-track-module="daily_codes"', b"")
+        items, meta = adapter("deltaforcetools",
+                              StubFetcher({registry().get("deltaforcetools").url: mutated})).run()
+        self.assertEqual(items, [])  # no cards found at all
+        self.assertIsNone(meta.get("source_date"))
+
+    def test_aimsector_without_sections(self):
+        raw = fixture("aimsector/daily-door-codes-2026-12-10.html")
+        mutated = raw.replace(b'id="door-', b'id="x-')
+        items, meta = adapter("aimsector",
+                              StubFetcher({registry().get("aimsector").url: mutated})).run()
+        self.assertEqual(items, [])
+
+    def test_dfloadout_without_container(self):
+        raw = fixture("dfloadout/daily-passwords-2026-12-10.html")
+        mutated = raw.replace(b"data-daily-passwords", b"data-nope")
+        items, meta = adapter("dfloadout",
+                              StubFetcher({registry().get("dfloadout").url: mutated})).run()
+        self.assertEqual(items, [])
+
+    def test_steam_all_unofficial(self):
+        raw = json.loads(fixture("steam/news-2026-12-10.json"))
+        for item in raw["appnews"]["newsitems"]:
+            item["feed_type"] = 0
+        items, _ = adapter("steam-news", StubFetcher({
+            registry().get("steam-news").url:
+                json.dumps(raw).encode()})).run()
+        self.assertEqual(items, [])
+
+
+# ------------------------------------------------------------- official HQ
+class TestOfficialHq(unittest.TestCase):
+    def test_plain_urllib_sees_no_codes(self):
+        # The HQ page is a JS shell; plain urllib cannot see the codes,
+        # so HQ stays a manual-verification link, never a fetcher source.
+        raw = fixture("hq/events-hq-2026-12-10.html")
+        self.assertLess(len(raw), 7000)
+        self.assertIsNone(re.search(rb"\d{4}", raw))
+
+
+# ------------------------------------------------- atomic write + history
+class TestCoreWrite(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_atomic_write_and_read(self):
+        path = self.tmp / "x.json"
+        core_write.atomic_write(path, b'{"a": 1}')
+        self.assertEqual(core_write.read_json(path), {"a": 1})
+        # No stray temp file left behind.
+        self.assertEqual(list(self.tmp.iterdir()), [path])
+
+    def test_content_changed(self):
+        path = self.tmp / "x.json"
+        self.assertTrue(core_write.content_changed(path, {"a": 1}))
+        core_write.atomic_write(path, core_write.canonical_json({"a": 1}))
+        self.assertFalse(core_write.content_changed(path, {"a": 1}))
+        self.assertTrue(core_write.content_changed(path, {"a": 2}))
+
+    def test_history_upsert_is_idempotent(self):
+        hist = self.tmp / "history"
+        path = core_write.update_history(hist, TODAY, "verified",
+                                         DEC10_CODES, ["a", "b", "c"])
+        self.assertIsNotNone(path)
+        self.assertEqual(core_write.read_json(path)["days"][0]["codes"],
+                         DEC10_CODES)
+        again = core_write.update_history(hist, TODAY, "verified",
+                                          DEC10_CODES, ["a", "b", "c"])
+        self.assertIsNone(again)  # already recorded identically
+
+    def test_history_index_written(self):
+        # Phase 8: update_history also writes data/history/index.json
+        # (the list of months, so the frontend can fetch them).
+        hist = self.tmp / "history"
+        core_write.update_history(hist, TODAY, "verified",
+                                  DEC10_CODES, ["a", "b", "c"])
+        index = core_write.read_json(hist / "index.json")
+        self.assertEqual(index, {"schema_version": 1,
+                                 "months": ["2026-12"]})
+        validate.validate_file(hist / "index.json",
+                               ROOT / "schemas" / "history-index.schema.json")
+        # A second month joins the list, sorted.
+        core_write.update_history(hist, "2027-01-05", "verified",
+                                  DEC10_CODES, ["a", "b", "c"])
+        index = core_write.read_json(hist / "index.json")
+        self.assertEqual(index["months"], ["2026-12", "2027-01"])
+        # Writing the index twice with the same months is a no-op.
+        self.assertIsNone(core_write.write_history_index(hist))
+
+
+# ------------------------------------------------------------- failure state
+class TestFailureState(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_counter_and_threshold(self):
+        path = self.tmp / "failure-state.json"
+        state = failure.load_state(path)
+        self.assertEqual(failure.THRESHOLD, 3)
+        self.assertFalse(failure.needs_issue(state, "room-codes"))
+        for _ in range(2):
+            failure.record_failure(state, "room-codes", "boom", "2026-12-10T00:00:00Z")
+        self.assertFalse(failure.needs_issue(state, "room-codes"))
+        failure.record_failure(state, "room-codes", "boom", "2026-12-10T00:00:00Z")
+        self.assertTrue(failure.needs_issue(state, "room-codes"))
+        failure.record_success(state, "room-codes")
+        self.assertFalse(failure.needs_issue(state, "room-codes"))
+        failure.save_state(path, state)
+        self.assertEqual(failure.load_state(path), state)
+
+
+# ------------------------------------------------------------- v0 compat
+class TestCompat(unittest.TestCase):
+    def test_room_codes_mirror_shape(self):
+        v1 = json.loads((ROOT / "data" / "room-codes.json").read_text())
+        mirror = compat.room_codes_v0(v1)
+        self.assertEqual(set(mirror), {"updated_at", "source", "status",
+                                       "rotation_note", "codes"})
+        self.assertEqual({c["map"]: c["code"] for c in mirror["codes"]},
+                         DEC10_CODES)
+        self.assertEqual(mirror["status"], "verified")
+
+    def test_news_mirror_shape(self):
+        v1 = json.loads((ROOT / "data" / "news-feed.json").read_text())
+        mirror = compat.news_feed_v0(v1)
+        self.assertEqual(len(mirror["items"]), 20)
+        self.assertEqual(mirror["counts"]["items"], 20)
+
+    def test_weapons_mirror_shape(self):
+        v1 = json.loads((ROOT / "data" / "weapons-feed.json").read_text())
+        mirror = compat.weapons_feed_v0(v1)
+        self.assertEqual(len(mirror["weapons"]), 70)
+        self.assertEqual(len(mirror["top_builds"]), 39)
+        self.assertEqual(mirror["new_weapons"], [])
+
+
+# ------------------------------------------------------------- runner e2e
+class RunnerCase(unittest.TestCase):
+    """Each test gets a fresh temp repo: temp data/ (copied v1 files) +
+    temp root (copied v0 files). The real files are never touched."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.data_dir = self.tmp / "data"
+        shutil.copytree(ROOT / "data", self.data_dir)
+        for name in ("room-codes.json", "news-feed.json", "weapons-feed.json"):
+            shutil.copy2(ROOT / name, self.tmp / name)
+        self.fx = self.tmp / "fixtures"
+        shutil.copytree(FIXTURES, self.fx)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_runner(self, *args, config=None):
+        cmd = [sys.executable, str(ROOT / "scripts" / "run.py"),
+               "--data-dir", str(self.data_dir),
+               "--root-dir", str(self.tmp),
+               "--fixtures", str(self.fx)]
+        if config:
+            cmd += ["--config", str(config)]
+        cmd += list(args)
+        return subprocess.run(cmd, capture_output=True, text=True,
+                              cwd=str(ROOT), timeout=120)
+
+    def read_v1(self, name):
+        return json.loads((self.data_dir / name).read_text())
+
+    def validate_all(self):
+        for name, schema in (
+                ("room-codes.json", "room-codes.schema.json"),
+                ("news-feed.json", "news-feed.schema.json"),
+                ("weapons-feed.json", "weapons-feed.schema.json")):
+            validate.validate_file(self.data_dir / name,
+                                   ROOT / "schemas" / schema)
+        for hist in (self.data_dir / "history").glob("*.json"):
+            if hist.name == "index.json":
+                validate.validate_file(
+                    hist, ROOT / "schemas" / "history-index.schema.json")
+            else:
+                validate.validate_file(hist, ROOT / "schemas" / "history.schema.json")
+
+    def config_with_enabled(self, source_id):
+        """A temp registry copy with one extra source enabled."""
+        text = (ROOT / "config" / "sources.yml").read_text()
+        start = text.index(f"- id: {source_id}")
+        end = text.index("- id:", start + 1) if "- id:" in text[start + 1:] \
+            else len(text)
+        block = text[start:end].replace("enabled: false", "enabled: true", 1)
+        path = self.tmp / f"sources-{source_id}.yml"
+        path.write_text(text[:start] + block + text[end:])
+        return path
+
+    # -- room codes -------------------------------------------------------
+    def test_room_codes_verified_publish(self):
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("room-codes.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertEqual({c["map"]: c["code"] for c in v1["codes"]},
+                         DEC10_CODES)
+        # dfloadout is now the third voter: the file gains it. The
+        # monitor (deltaforcecodes) is in provenance but never in the
+        # per-code sources list — only voters publish.
+        self.assertEqual(sorted(s["id"] for s in v1["sources"]),
+                         ["aimsector", "deltaforcecodes", "deltaforcetools",
+                          "dfloadout"])
+        self.assertEqual(v1["codes"][0]["sources"],
+                         ["deltaforcetools", "aimsector", "dfloadout"])
+        self.assertIn("[monitor] deltaforcecodes: agrees (6/6)", proc.stderr)
+        # v0 mirror updated for the live page.
+        mirror = json.loads((self.tmp / "room-codes.json").read_text())
+        self.assertEqual(mirror["status"], "verified")
+        self.assertEqual({c["map"]: c["code"] for c in mirror["codes"]},
+                         DEC10_CODES)
+        # History recorded for today.
+        history = json.loads(
+            (self.data_dir / "history" / "2026-12.json").read_text())
+        today_entry = [d for d in history["days"] if d["date"] == TODAY]
+        self.assertEqual(len(today_entry), 1)
+        self.assertEqual(today_entry[0]["codes"], DEC10_CODES)
+        self.validate_all()
+
+    def test_room_codes_noop_on_no_change(self):
+        self.run_runner("--feed", "room-codes", "--today", TODAY)
+        before = (self.data_dir / "room-codes.json").read_bytes()
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        after = (self.data_dir / "room-codes.json").read_bytes()
+        self.assertEqual(before, after)  # byte-identical: nothing written
+
+    def test_monitor_disagreement_does_not_block_publish(self):
+        # The monitor disagrees on Zero Dam while the three voters agree:
+        # still verified, exit 0 — a monitor can never cause a conflict.
+        mutated = (self.fx / "deltaforcecodes" / "home-2026-12-10.html"
+                   ).read_bytes().replace(
+                       b"door code: 0713\">0713",
+                       b"door code: 9999\">9999", 1)
+        (self.fx / "deltaforcecodes" / "home-2026-12-10.html"
+         ).write_bytes(mutated)
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("room-codes.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertEqual({c["map"]: c["code"] for c in v1["codes"]},
+                         DEC10_CODES)
+        self.assertEqual(v1["codes"][0]["sources"],
+                         ["deltaforcetools", "aimsector", "dfloadout"])
+        self.assertIn("[monitor] deltaforcecodes: DISAGREES on Zero Dam",
+                      proc.stderr)
+        self.validate_all()
+
+    def test_monitor_failure_does_not_block_publish(self):
+        # The monitor's fixture is gone (fetch fails): still verified.
+        (self.fx / "deltaforcecodes" / "home-2026-12-10.html").unlink()
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("room-codes.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertIn("[monitor] deltaforcecodes: failed", proc.stderr)
+        self.validate_all()
+
+    def test_room_codes_conflict_keeps_previous(self):
+        # dfloadout disagrees on Zero Dam -> conflict, exit 2.
+        mutated = (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+                   ).read_bytes().replace(b">0713<", b">9999<", 1)
+        (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+         ).write_bytes(mutated)
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 2, proc.stderr)
+        v1 = self.read_v1("room-codes.json")
+        self.assertEqual(v1["status"], "conflict")
+        self.assertEqual({c["map"]: c["code"] for c in v1["codes"]},
+                         DEC10_CODES)  # previous codes kept, never guessed
+        self.assertIn("conflict", proc.stderr)
+        self.validate_all()
+
+    def test_room_codes_stale_keeps_previous(self):
+        # Tomorrow: every source's own date is yesterday -> stale, exit 1.
+        proc = self.run_runner("--feed", "room-codes", "--today", "2026-12-11")
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        v1 = self.read_v1("room-codes.json")
+        self.assertEqual(v1["status"], "stale")
+        self.assertEqual({c["map"]: c["code"] for c in v1["codes"]},
+                         DEC10_CODES)
+        self.validate_all()
+
+    def test_room_codes_source_failure_keeps_previous(self):
+        # All fixtures missing -> every voter fails -> exit 1. The codes
+        # are kept, but the file is marked stale (status + generated_at
+        # change; last_success_at and the codes do not).
+        before = self.read_v1("room-codes.json")
+        shutil.rmtree(self.fx)
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        after = self.read_v1("room-codes.json")
+        self.assertEqual(after["status"], "stale")
+        self.assertEqual({c["map"]: c["code"] for c in after["codes"]},
+                         DEC10_CODES)
+        self.assertEqual(after["last_success_at"],
+                         before["last_success_at"])
+        self.assertNotEqual(after["generated_at"],
+                            before["generated_at"])
+        self.validate_all()
+
+    def test_room_codes_dry_run_writes_nothing(self):
+        before = {p.name: p.read_bytes()
+                  for p in self.data_dir.rglob("*") if p.is_file()}
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY,
+                               "--dry-run")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        after = {p.name: p.read_bytes()
+                 for p in self.data_dir.rglob("*") if p.is_file()}
+        self.assertEqual(before, after)
+
+    # -- news --------------------------------------------------------------
+    def test_news_publish(self):
+        proc = self.run_runner("--feed", "news-feed", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("news-feed.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertEqual(v1["counts"]["items"], 20)
+        self.assertEqual(v1["items"][0]["id"], "1851095567586660")
+        mirror = json.loads((self.tmp / "news-feed.json").read_text())
+        self.assertEqual(len(mirror["items"]), 20)
+        self.validate_all()
+
+    # -- builds ------------------------------------------------------------
+    def test_weapons_paused_keeps_previous(self):
+        # Both build sources disabled (SenseOS ToS pause + DF Builds
+        # permission pending): exit 0, content kept, status paused.
+        proc = self.run_runner("--feed", "weapons-feed", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("weapons-feed.json")
+        self.assertEqual(v1["status"], "paused")
+        self.assertEqual(v1["counts"], {"weapons": 70, "top_builds": 39,
+                                        "new_weapons": 0})
+        self.assertEqual(
+            sorted(s["id"] for s in v1["sources"]),
+            ["dfbuilds", "senseos"])
+        self.assertTrue(all(s["status"] == "disabled"
+                            for s in v1["sources"]))
+        self.validate_all()
+
+    def test_weapons_via_senseos_fixtures(self):
+        proc = self.run_runner("--feed", "weapons-feed", "--today", TODAY,
+                               config=self.config_with_enabled("senseos"))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("weapons-feed.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertEqual(v1["counts"]["weapons"], 70)
+        self.assertEqual(v1["counts"]["top_builds"], 39)
+        self.assertEqual(v1["top_builds"][0]["weapon"], "CI-19 Assault Rifle")
+        self.validate_all()
+
+    def test_weapons_via_dfbuilds_fixtures(self):
+        proc = self.run_runner("--feed", "weapons-feed", "--today", TODAY,
+                               config=self.config_with_enabled("dfbuilds"))
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("weapons-feed.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertEqual(v1["counts"]["weapons"], 69)
+        self.assertEqual(v1["counts"]["top_builds"], 69)
+        self.assertEqual(v1["top_builds"][0]["weapon"], "AK-12 Assault Rifle")
+        self.validate_all()
+
+    # -- failure state ------------------------------------------------------
+    def test_failure_state_records_runs(self):
+        self.run_runner("--feed", "room-codes", "--today", TODAY)
+        state = failure.load_state(self.data_dir / "failure-state.json")
+        self.assertEqual(
+            state["feeds"]["room-codes"]["consecutive_failures"], 0)
+        self.run_runner("--feed", "room-codes", "--today", "2026-12-11")
+        state = failure.load_state(self.data_dir / "failure-state.json")
+        self.assertEqual(
+            state["feeds"]["room-codes"]["consecutive_failures"], 1)
+        self.run_runner("--feed", "room-codes", "--today", TODAY)
+        state = failure.load_state(self.data_dir / "failure-state.json")
+        self.assertEqual(
+            state["feeds"]["room-codes"]["consecutive_failures"], 0)
+
+
+# --------------------------------------------------------- failure reporter
+class TestReportFailure(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _run_reporter(self, state_content, feed="room-codes"):
+        state_path = self.tmp / "failure-state.json"
+        state_path.write_text(json.dumps(state_content))
+        # A PATH without `gh`: reporting must never crash the workflow.
+        env = dict(os.environ)
+        env["PATH"] = str(self.tmp)  # empty dir, no gh binary
+        return subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "report_failure.py"),
+             "--feed", feed, "--state", str(state_path)],
+            capture_output=True, text=True, env=env, timeout=60)
+
+    def test_below_threshold_no_gh_needed(self):
+        state = {"version": 1, "feeds": {"room-codes": {
+            "consecutive_failures": 1, "last_failure_at": "2026-12-10T00:00:00Z",
+            "last_error": "boom", "issue_number": None}}}
+        proc = self._run_reporter(state)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_healthy_no_issue(self):
+        state = {"version": 1, "feeds": {"room-codes": {
+            "consecutive_failures": 0, "last_failure_at": None,
+            "last_error": None, "issue_number": None}}}
+        proc = self._run_reporter(state)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_above_threshold_without_gh_exits_zero(self):
+        state = {"version": 1, "feeds": {"room-codes": {
+            "consecutive_failures": 3, "last_failure_at": "2026-12-10T00:00:00Z",
+            "last_error": "boom", "issue_number": None}}}
+        proc = self._run_reporter(state)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("gh CLI unavailable", proc.stdout + proc.stderr)
+
+    def test_feed_all_reports_every_feed(self):
+        # Phase 8: --feed all (health-check workflow) reports each feed
+        # in turn, without gh, and still exits 0.
+        state = {"version": 1, "feeds": {
+            "room-codes": {"consecutive_failures": 3,
+                           "last_failure_at": "2026-12-10T00:00:00Z",
+                           "last_error": "boom", "issue_number": None},
+            "news-feed": {"consecutive_failures": 0,
+                          "last_failure_at": None, "last_error": None,
+                          "issue_number": None}}}
+        proc = self._run_reporter(state, feed="all")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = proc.stdout + proc.stderr
+        self.assertIn("room-codes", out)
+        self.assertIn("news-feed", out)
+
+
+# ------------------------------------------------------------ health check
+class TestHealthCheck(unittest.TestCase):
+    """Phase 8: scripts/check_health.py — staleness the data workflows
+    cannot see (a workflow that never ran, a feed ageing silently)."""
+
+    NOW = datetime(2026, 12, 10, 4, 0, 0, tzinfo=timezone.utc)
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.data_dir = self.tmp / "data"
+        shutil.copytree(ROOT / "data", self.data_dir)
+        self.state_path = self.tmp / "failure-state.json"
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _set_last_success(self, name, value):
+        path = self.data_dir / name
+        data = json.loads(path.read_text())
+        data["last_success_at"] = value
+        path.write_text(json.dumps(data))
+
+    def test_all_healthy(self):
+        # Real data: last success 2026-12-10 01:08 UTC, ~3 h before NOW.
+        results = check_health.check_feeds(self.data_dir, now=self.NOW)
+        self.assertEqual({f: ok for f, (ok, _) in results.items()},
+                         {"room-codes": True, "weapons-feed": True,
+                          "news-feed": True})
+
+    def test_stale_room_codes(self):
+        self._set_last_success("room-codes.json", "2026-12-08T01:08:33Z")
+        results = check_health.check_feeds(self.data_dir, now=self.NOW)
+        ok, reason = results["room-codes"]
+        self.assertFalse(ok)
+        self.assertIn("max 36h", reason)
+        self.assertTrue(results["news-feed"][0])
+        self.assertTrue(results["weapons-feed"][0])
+
+    def test_missing_file_is_unhealthy(self):
+        (self.data_dir / "news-feed.json").unlink()
+        ok, reason = check_health.check_feeds(
+            self.data_dir, now=self.NOW)["news-feed"]
+        self.assertFalse(ok)
+        self.assertIn("missing file", reason)
+
+    def test_conflict_status_is_unhealthy(self):
+        path = self.data_dir / "weapons-feed.json"
+        data = json.loads(path.read_text())
+        data["status"] = "conflict"
+        path.write_text(json.dumps(data))
+        ok, reason = check_health.check_feeds(
+            self.data_dir, now=self.NOW)["weapons-feed"]
+        self.assertFalse(ok)
+        self.assertIn("conflict", reason)
+
+    def test_main_records_failures_and_exits_one(self):
+        self._set_last_success("room-codes.json", "2026-12-08T01:08:33Z")
+        cmd = [sys.executable, str(ROOT / "scripts" / "check_health.py"),
+               "--data-dir", str(self.data_dir),
+               "--state-file", str(self.state_path)]
+        for expected in (1, 2):
+            proc = subprocess.run(cmd, capture_output=True, text=True,
+                                  timeout=60)
+            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+            state = failure.load_state(self.state_path)
+            self.assertEqual(
+                state["feeds"]["room-codes"]["consecutive_failures"],
+                expected)
+            # Healthy feeds stay at 0.
+            self.assertEqual(
+                state["feeds"]["news-feed"]["consecutive_failures"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

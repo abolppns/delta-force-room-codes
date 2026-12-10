@@ -1,0 +1,1305 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T01:55:02Z",
+  "last_success_at": "2026-12-10T01:55:02Z",
+  "status": "verified",
+  "sources": [
+    {
+      "id": "senseos",
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/",
+      "fetched_at": "2026-12-10T01:55:02Z",
+      "status": "ok"
+    }
+  ],
+  "counts": {
+    "new_weapons": 0,
+    "top_builds": 39,
+    "weapons": 70
+  },
+  "weapons": [
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/ak-12/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/ak-12.webp",
+      "name": "AK-12 Assault Rifle",
+      "note": "6 changes",
+      "season": "Genesis",
+      "slug": "ak-12"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/akm/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/akm.webp",
+      "name": "AKM Assault Rifle",
+      "note": "8 changes",
+      "season": "Genesis",
+      "slug": "akm"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/aks-74/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/aks-74.webp",
+      "name": "AKS-74 Assault Rifle",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "aks-74"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/an-94/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/an-94.webp",
+      "name": "AN-94 Assault Rifle",
+      "note": "No changes yet",
+      "season": "Aurora",
+      "slug": "an-94"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/ar57/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/ar57.webp",
+      "name": "AR57 Assault Rifle",
+      "note": "1 change",
+      "season": "Echo",
+      "slug": "ar57"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/as-val/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/as-val.webp",
+      "name": "AS Val Assault Rifle",
+      "note": "10 changes",
+      "season": "Genesis",
+      "slug": "as-val"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/ash-12/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/ash-12.webp",
+      "name": "ASh-12 Battle Rifle",
+      "note": "3 changes",
+      "season": "Genesis",
+      "slug": "ash-12"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/aug/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/aug.webp",
+      "name": "AUG Assault Rifle",
+      "note": "5 changes",
+      "season": "Genesis",
+      "slug": "aug"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/car-15/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/car-15.webp",
+      "name": "CAR-15 Assault Rifle",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "car-15"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/ci-19/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/ci-19.webp",
+      "name": "CI-19 Assault Rifle",
+      "note": "6 changes",
+      "season": "Genesis",
+      "slug": "ci-19"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/g3/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/g3.webp",
+      "name": "G3 Battle Rifle",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "g3"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/k416/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/k416.webp",
+      "name": "K416 Assault Rifle",
+      "note": "5 changes",
+      "season": "Genesis",
+      "slug": "k416"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/k437/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/k437.webp",
+      "name": "K437 Assault Rifle",
+      "note": "8 changes",
+      "season": "Eclipse Vigil",
+      "slug": "k437"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/kc-17/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/kc-17.webp",
+      "name": "KC-17 Assault Rifle",
+      "note": "5 changes",
+      "season": "Break",
+      "slug": "kc-17"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m4a1/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m4a1.webp",
+      "name": "M4A1 Assault Rifle",
+      "note": "4 changes",
+      "season": "Genesis",
+      "slug": "m4a1"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m7/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m7.webp",
+      "name": "M7 Battle Rifle",
+      "note": "11 changes",
+      "season": "Genesis",
+      "slug": "m7"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m16a4/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m16a4.webp",
+      "name": "M16A4 Assault Rifle",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "m16a4"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/mcx-lt/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mcx-lt.webp",
+      "name": "MCX LT Assault Rifle",
+      "note": "4 changes",
+      "season": "Morphosis",
+      "slug": "mcx-lt"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/mdr/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mdr-thompson.webp",
+      "name": "MDR Assault Rifle",
+      "note": "2 changes",
+      "season": "Reorientation",
+      "slug": "mdr"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/mk47/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mk47.webp",
+      "name": "MK47 Assault Rifle",
+      "note": "3 changes",
+      "season": "War Ablaze",
+      "slug": "mk47"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/ptr-32/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/ptr-32.webp",
+      "name": "PTR-32 Assault Rifle",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "ptr-32"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/qbz95-1/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/qbz95-1.webp",
+      "name": "QBZ95-1 Assault Rifle",
+      "note": "5 changes",
+      "season": "Genesis",
+      "slug": "qbz95-1"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/rm277/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/rm277.webp",
+      "name": "RM277 Assault Rifle",
+      "note": "No changes yet",
+      "season": "Meltdown",
+      "slug": "rm277"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/scar-h/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/scar-h.webp",
+      "name": "SCAR-H Battle Rifle",
+      "note": "4 changes",
+      "season": "Genesis",
+      "slug": "scar-h"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/sg552/",
+      "class": "assault",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/sg552.webp",
+      "name": "SG552 Assault Rifle",
+      "note": "4 changes",
+      "season": "Genesis",
+      "slug": "sg552"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/tenglong/",
+      "class": "assault",
+      "image": "",
+      "name": "Tenglong Assault Rifle",
+      "note": "No changes yet",
+      "season": "Not stated",
+      "slug": "tenglong"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/bizon/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/bizon.webp",
+      "name": "Bizon Submachine Gun",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "bizon"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/mk4/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mk4.webp",
+      "name": "MK4 Submachine Gun",
+      "note": "7 changes",
+      "season": "Ahsarah",
+      "slug": "mk4"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/mp5/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mp5.webp",
+      "name": "MP5 Submachine Gun",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "mp5"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/mp7/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mp7.webp",
+      "name": "MP7 Submachine Gun",
+      "note": "9 changes",
+      "season": "Genesis",
+      "slug": "mp7"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/p90/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/p90.webp",
+      "name": "P90 Submachine Gun",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "p90"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/qcq171/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/qcq171.webp",
+      "name": "QCQ171 Submachine Gun",
+      "note": "7 changes",
+      "season": "Starfall",
+      "slug": "qcq171"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/smg-45/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/smg-45.webp",
+      "name": "SMG-45 Submachine Gun",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "smg-45"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/sr-3m/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/sr-3m.webp",
+      "name": "SR-3M Compact Assault Rifle",
+      "note": "4 changes",
+      "season": "Genesis",
+      "slug": "sr-3m"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/thompson/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mdr-thompson.webp",
+      "name": "Thompson SMG",
+      "note": "3 changes",
+      "season": "Reorientation",
+      "slug": "thompson"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/uzi/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/uzi.webp",
+      "name": "UZI Submachine Gun",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "uzi"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/vector/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/vector.webp",
+      "name": "Vector Submachine Gun",
+      "note": "3 changes",
+      "season": "Genesis",
+      "slug": "vector"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/vityaz/",
+      "class": "smg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/vityaz.webp",
+      "name": "Vityaz Submachine Gun",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "vityaz"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m249/",
+      "class": "lmg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m249.webp",
+      "name": "M249 Light Machine Gun",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "m249"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m250/",
+      "class": "lmg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m250.webp",
+      "name": "M250 General Machine Gun",
+      "note": "9 changes",
+      "season": "Genesis",
+      "slug": "m250"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/pkm/",
+      "class": "lmg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/pkm.webp",
+      "name": "PKM General Machine Gun",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "pkm"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/qjb201/",
+      "class": "lmg",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/qjb201.webp",
+      "name": "QJB201 Light Machine Gun",
+      "note": "5 changes",
+      "season": "Starfall",
+      "slug": "qjb201"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/725/",
+      "class": "shotgun",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/725.webp",
+      "name": "725 Double-Barrel Shotgun",
+      "note": "4 changes",
+      "season": "Eclipse Vigil",
+      "slug": "725"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/fs-12/",
+      "class": "shotgun",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/fs-12.webp",
+      "name": "FS-12 Shotgun",
+      "note": "4 changes",
+      "season": "Morphosis",
+      "slug": "fs-12"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m870/",
+      "class": "shotgun",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m870.webp",
+      "name": "M870 Shotgun",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "m870"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m1014/",
+      "class": "shotgun",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m1014.webp",
+      "name": "M1014 Shotgun",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "m1014"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/s12k/",
+      "class": "shotgun",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/s12k.webp",
+      "name": "S12K Shotgun",
+      "note": "3 changes",
+      "season": "Genesis",
+      "slug": "s12k"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m14/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m14.webp",
+      "name": "M14 Marksman Rifle",
+      "note": "7 changes",
+      "season": "Genesis",
+      "slug": "m14"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/mini-14/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/mini-14.webp",
+      "name": "Mini-14 Marksman Rifle",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "mini-14"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/psg-1/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/psg-1.webp",
+      "name": "PSG-1 Marksman Rifle",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "psg-1"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/sks/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/sks.webp",
+      "name": "SKS Marksman Rifle",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "sks"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/sr-25/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/sr-25.webp",
+      "name": "SR-25 Marksman Rifle",
+      "note": "5 changes",
+      "season": "Genesis",
+      "slug": "sr-25"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/sr9/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/sr9.webp",
+      "name": "SR9 Marksman Rifle",
+      "note": "1 change",
+      "season": "Starfall",
+      "slug": "sr9"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/svch/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/svch.webp",
+      "name": "SVCH Marksman Rifle",
+      "note": "2 changes",
+      "season": "Meltdown",
+      "slug": "svch"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/svd/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/svd.webp",
+      "name": "SVD Sniper Rifle",
+      "note": "3 changes",
+      "season": "Genesis",
+      "slug": "svd"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/vss/",
+      "class": "marksman",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/vss.webp",
+      "name": "VSS Marksman Rifle",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "vss"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/awm/",
+      "class": "sniper",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/awm.webp",
+      "name": "AWM Sniper Rifle",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "awm"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m82/",
+      "class": "sniper",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m82.webp",
+      "name": "M82 Sniper Rifle",
+      "note": "3 changes",
+      "season": "Echo",
+      "slug": "m82"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m700/",
+      "class": "sniper",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m700.webp",
+      "name": "M700 Sniper Rifle",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "m700"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/r93/",
+      "class": "sniper",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/r93.webp",
+      "name": "R93 Sniper Rifle",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "r93"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/sv-98/",
+      "class": "sniper",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/sv-98.webp",
+      "name": "SV-98 Sniper Rifle",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "sv-98"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/357-revolver/",
+      "class": "pistol",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/357-revolver.webp",
+      "name": ".357 Revolver",
+      "note": "2 changes",
+      "season": "Genesis",
+      "slug": "357-revolver"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/93r/",
+      "class": "pistol",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/93r.webp",
+      "name": "93R Pistol",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "93r"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/desert-eagle/",
+      "class": "pistol",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/desert-eagle.webp",
+      "name": "Desert Eagle",
+      "note": "3 changes",
+      "season": "Genesis",
+      "slug": "desert-eagle"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/g17/",
+      "class": "pistol",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/g17.webp",
+      "name": "G17 Pistol",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "g17"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/g18/",
+      "class": "pistol",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/g18.webp",
+      "name": "G18 Pistol",
+      "note": "1 change",
+      "season": "Genesis",
+      "slug": "g18"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/m1911/",
+      "class": "pistol",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/m1911.webp",
+      "name": "M1911 Pistol",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "m1911"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/qsz-92g/",
+      "class": "pistol",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/qsz-92g.webp",
+      "name": "QSZ-92G Pistol",
+      "note": "No changes yet",
+      "season": "Genesis",
+      "slug": "qsz-92g"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/compound-bow/",
+      "class": "special",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/compound-bow.webp",
+      "name": "Compound Bow",
+      "note": "6 changes",
+      "season": "Break",
+      "slug": "compound-bow"
+    },
+    {
+      "builds_url": "https://senseos.gg/wiki/delta-force/weapon-builds/marlin/",
+      "class": "other",
+      "image": "https://senseos.gg/art/games/delta-force/weapons/marlin.webp",
+      "name": "Marlin Lever-action Rifle",
+      "note": "No changes yet",
+      "season": "War Ablaze",
+      "slug": "marlin"
+    }
+  ],
+  "top_builds": [
+    {
+      "weapon": "CI-19 Assault Rifle",
+      "slug": "ci-19",
+      "mode": "warfare",
+      "tag": "Long Range",
+      "label": "Warfare Long Range build",
+      "code": "CI-19 Assault Rifle-Warfare-6HLOANO09MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: Sandstorm Vertical Compensator",
+        "Barrel: New Leviathan Tactical Long Barrel",
+        "Right Rail: DBAL-X2 Purple Laser-Light Combo",
+        "Upper Patch: Ranger Handguard",
+        "Optic: Cobra Accuracy Sight"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ci-19/",
+      "why": "Ranked number 1 for Long Range in Warfare at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "CI-19 Assault Rifle",
+      "slug": "ci-19",
+      "mode": "warfare",
+      "tag": "All-Rounder",
+      "label": "Warfare All-Rounder build",
+      "code": "CI-19 Assault Rifle-Warfare-6HNEL2G0EIPHRNLI0J8JI",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ci-19/",
+      "why": "Copied 25,542 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AK-12 Assault Rifle",
+      "slug": "ak-12",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build by Revenant",
+      "code": "AK-12 Assault Rifle-Warfare-6IDLBK803CCHHIL0UAR5G",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ak-12/",
+      "why": "67 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AUG Assault Rifle",
+      "slug": "aug",
+      "mode": "warfare",
+      "tag": "Long Range",
+      "label": "Operations Long Range build",
+      "code": "AUG Assault Rifle-Warfare-6HLOB6009MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: Sandstorm Vertical Compensator",
+        "Barrel: AUG Elite Bipod Long Barrel",
+        "Right Rail: DBAL-X2 Purple Laser-Light Combo",
+        "Upper Patch: KC Hound Handguard Panel",
+        "Optic: Cobra Accuracy Sight"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/aug/",
+      "why": "Ranked number 1 for Long Range in Operations at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AUG Assault Rifle",
+      "slug": "aug",
+      "mode": "operations",
+      "tag": "",
+      "label": "Operations build",
+      "code": "AUG Assault Rifle-Operations-6I04C2G0FSH6GRF76DG60",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/aug/",
+      "why": "Copied 14,144 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "M16A4 Assault Rifle",
+      "slug": "m16a4",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Operations build by VALSAN",
+      "code": "M16A4 Assault Rifle-Warfare-6K5FI7G05VS836I7GOOM4",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/m16a4/",
+      "why": "16 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "PTR-32 Assault Rifle",
+      "slug": "ptr-32",
+      "mode": "detonation",
+      "tag": "Budget",
+      "label": "Detonation Budget build by Revenant",
+      "code": "PTR-32 Assault Rifle-Detonation-6LGNDK403CCHHIL0UAR5G",
+      "modes": [
+        "detonation"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ptr-32/",
+      "why": "9 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "SMG-45 Submachine Gun",
+      "slug": "smg-45",
+      "mode": "warfare",
+      "tag": "Close Range",
+      "label": "Warfare Close Range build",
+      "code": "SMG-45 Submachine Gun-Warfare-6HLOBLC09MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: SMG Echo Suppressor",
+        "Barrel: SMG-45 Fission Long Barrel",
+        "Right Rail: PEQ-2 Red Laser-Light Combo",
+        "Upper Patch: DD Python Handguard",
+        "Optic: OSIGHT Red Dot"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/smg-45/",
+      "why": "Ranked number 1 for Close Range in Warfare at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AKM Assault Rifle",
+      "slug": "akm",
+      "mode": "warfare",
+      "tag": "High Burst",
+      "label": "Warfare High Burst build",
+      "code": "AKM Assault Rifle-Warfare-6HE0B9808M3TET99CEP38",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/akm/",
+      "why": "Copied 12,514 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AS Val Assault Rifle",
+      "slug": "as-val",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build by Faze_ze_gamer",
+      "code": "AS Val Assault Rifle-Warfare-6KH6EIK02DM5Q0JV5H79D",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/as-val/",
+      "why": "31 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "M7 Battle Rifle",
+      "slug": "m7",
+      "mode": "operations",
+      "tag": "Best Value",
+      "label": "Operations Best Value build",
+      "code": "M7 Battle Rifle-Operations-6I03ITO0FSH6GRF76DG60",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/m7/",
+      "why": "Copied 5,869 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "RM277 Assault Rifle",
+      "slug": "rm277",
+      "mode": "operations",
+      "tag": "Semi Pro",
+      "label": "Operations Semi Pro build by VALSAN",
+      "code": "RM277-Operations-6KGSLLS05VS836I7GOOM4",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/rm277/",
+      "why": "12 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "MP5 Submachine Gun",
+      "slug": "mp5",
+      "mode": "detonation",
+      "tag": "Budget",
+      "label": "Detonation Budget build by ProKingPubg",
+      "code": "MP5 Submachine Gun-Detonation-6LI93HC05GFADOKABCVEI",
+      "modes": [
+        "detonation"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/mp5/",
+      "why": "5 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AWM Sniper Rifle",
+      "slug": "awm",
+      "mode": "warfare",
+      "tag": "Sniper",
+      "label": "Warfare Sniper build",
+      "code": "AWM Sniper Rifle-Warfare-6HLOCT009MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: Resonant Sniper Rifle Suppressor",
+        "Barrel: AWM Skyline Long Barrel",
+        "Right Rail: DBAL-X2 Purple Laser-Light Combo",
+        "Upper Patch: DD Python Handguard",
+        "Optic: ACOG Precision 6x Scope",
+        "Unique: AWM M-Lok Kit"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/awm/",
+      "why": "Ranked number 1 for Sniper in Warfare at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "K416 Assault Rifle",
+      "slug": "k416",
+      "mode": "warfare",
+      "tag": "Best Value",
+      "label": "Warfare Best Value build",
+      "code": "K416 Assault Rifle-Warfare-6HS36340FSH6GRF76DG60",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/k416/",
+      "why": "Copied 9,815 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "CI-19 Assault Rifle",
+      "slug": "ci-19",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build by Revenant",
+      "code": "CI-19 Assault Rifle-Warfare-6JEV60G03CCHHIL0UAR5G",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ci-19/",
+      "why": "28 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "M4A1 Assault Rifle",
+      "slug": "m4a1",
+      "mode": "operations",
+      "tag": "",
+      "label": "Operations build",
+      "code": "M4A1 Assault Rifle-Operations-6HLUDLK08M3TET99CEP38",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/m4a1/",
+      "why": "Copied 4,071 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "QJB201 Light Machine Gun",
+      "slug": "qjb201",
+      "mode": "operations",
+      "tag": "Semi Pro",
+      "label": "Operations Semi Pro build by LegendaryLynx",
+      "code": "QJB201 Light Machine Gun-Operations-6KOFFNS01NFLCIOJPMIHI",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/qjb201/",
+      "why": "10 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "PTR-32 Assault Rifle",
+      "slug": "ptr-32",
+      "mode": "detonation",
+      "tag": "Budget",
+      "label": "Detonation Budget build by Revenant",
+      "code": "PTR-32 Assault Rifle-Detonation-6LGREUS09I9U2SCQGVPM0",
+      "modes": [
+        "detonation"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ptr-32/",
+      "why": "5 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AWM Sniper Rifle",
+      "slug": "awm",
+      "mode": "warfare",
+      "tag": "Sniper",
+      "label": "Warfare Sniper build",
+      "code": "AWM Sniper Rifle-Warfare-6HLOCUK09MFFCME3G7LT2",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [
+        "Right Rail: PEQ-2 Red Laser-Light Combo",
+        "Upper Patch: DD Python Handguard Panel",
+        "Optic: XCOG Assault 3.5x Scope",
+        "Unique: AWM M-Lok Kit"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/awm/",
+      "why": "Ranked number 1 for Sniper in Warfare at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AS Val Assault Rifle",
+      "slug": "as-val",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build",
+      "code": "AS Val Assault Rifle-Warfare-6HLPMQ80EIPHRNLI0J8JI",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/as-val/",
+      "why": "Copied 7,923 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "M7 Battle Rifle",
+      "slug": "m7",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build by Revenant",
+      "code": "M7 Battle Rifle-Warfare-6JDK0GC03CCHHIL0UAR5G",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/m7/",
+      "why": "22 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "G18 Pistol",
+      "slug": "g18",
+      "mode": "warfare",
+      "tag": "Secondary",
+      "label": "Operations Secondary build",
+      "code": "G18-Warfare-6HLODFS09MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: Elite Pistol Muzzle Brake",
+        "Barrel: G18 Impact Long Barrel",
+        "Left Rail: OLIGHT Baldr Pro R Multi-Function Flashlight",
+        "Optic: Panoramic Red Dot Sight",
+        "Mag: G-Series Pistol 33-Round Mag",
+        "Rear Grip: XK Competition Rear Grip"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/g18/",
+      "why": "Ranked number 1 for Secondary in Operations at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "MP5 Submachine Gun",
+      "slug": "mp5",
+      "mode": "warfare",
+      "tag": "Meta Build",
+      "label": "Operations Meta build",
+      "code": "MP5 Submachine Gun-Warfare-6HSGMUO0FSH6GRF76DG60",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/mp5/",
+      "why": "Copied 3,960 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "G3 Battle Rifle",
+      "slug": "g3",
+      "mode": "operations",
+      "tag": "",
+      "label": "Operations build by VALSAN",
+      "code": "G3 Battle Rifle-Operations-6K5FG7K05VS836I7GOOM4",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/g3/",
+      "why": "10 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "RM277 Assault Rifle",
+      "slug": "rm277",
+      "mode": "detonation",
+      "tag": "Budget",
+      "label": "Detonation Budget build by ProKingPubg",
+      "code": "RM277-Detonation-6LHB6O405GFADOKABCVEI",
+      "modes": [
+        "detonation"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/rm277/",
+      "why": "4 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AK-12 Assault Rifle",
+      "slug": "ak-12",
+      "mode": "warfare",
+      "tag": "Meta Build",
+      "label": "Warfare Meta build",
+      "code": "AK-12 Assault Rifle-Warfare-6HSGLAG0FSH6GRF76DG60",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ak-12/",
+      "why": "Copied 7,295 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AK-12 Assault Rifle",
+      "slug": "ak-12",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build by Lucky",
+      "code": "AK-12 Assault Rifle-Warfare-6K6C25C0CO50BNN1VFRRG",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ak-12/",
+      "why": "21 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "SCAR-H Battle Rifle",
+      "slug": "scar-h",
+      "mode": "warfare",
+      "tag": "Long Range",
+      "label": "Operations Long Range build",
+      "code": "SCAR-H Battle Rifle-Warfare-6HLOB0K09MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: Sandstorm Vertical Compensator",
+        "Barrel: SCAR-H Beaver Long Barrel",
+        "Right Rail: DBAL-X2 Purple Laser-Light Combo",
+        "Upper Patch: DD Python Handguard Panel",
+        "Optic: Cobra Accuracy Sight"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/scar-h/",
+      "why": "Ranked number 2 for Long Range in Operations at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "CI-19 Assault Rifle",
+      "slug": "ci-19",
+      "mode": "operations",
+      "tag": "",
+      "label": "Operations build",
+      "code": "CI-19 Assault Rifle-Operations-6HEQHRS08M3TET99CEP38",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ci-19/",
+      "why": "Copied 3,474 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "CI-19 Assault Rifle",
+      "slug": "ci-19",
+      "mode": "operations",
+      "tag": "Budget",
+      "label": "Operations Budget build by RealLofti",
+      "code": "CI-19 Assault Rifle-Operations-6KHIH7S09KLVBAA1VJK4F",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/ci-19/",
+      "why": "9 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "QJB201 Light Machine Gun",
+      "slug": "qjb201",
+      "mode": "detonation",
+      "tag": "Pro",
+      "label": "Detonation Pro build by Faze_ze_gamer",
+      "code": "QJB201 Light Machine Gun-Detonation-6LGOAQ002DM5Q0JV5H79D",
+      "modes": [
+        "detonation"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/qjb201/",
+      "why": "4 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "M4A1 Assault Rifle",
+      "slug": "m4a1",
+      "mode": "warfare",
+      "tag": "Long Range",
+      "label": "Warfare Long Range build",
+      "code": "M4A1 Assault Rifle-Warfare-6HLOBES09MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: Sandstorm Vertical Compensator",
+        "Barrel: AR Gabriel Long Barrel Combo",
+        "Right Rail: DBAL-X2 Purple Laser-Light Combo",
+        "Upper Patch: KC Hound Handguard",
+        "Optic: Cobra Accuracy Sight"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/m4a1/",
+      "why": "Ranked number 2 for Long Range in Warfare at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "SMG-45 Submachine Gun",
+      "slug": "smg-45",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build",
+      "code": "SMG-45 Submachine Gun-Warfare-6EO15NC057RAU0E7AE9HI",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/smg-45/",
+      "why": "Copied 5,705 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "MCX LT Assault Rifle",
+      "slug": "mcx-lt",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Warfare build by x_SKAR_x",
+      "code": "MCX LT Assault Rifle-Warfare-6LIIAH00637L6FN3DT06F",
+      "modes": [
+        "warfare"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/mcx-lt/",
+      "why": "21 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "P90 Submachine Gun",
+      "slug": "p90",
+      "mode": "warfare",
+      "tag": "Close Range",
+      "label": "Operations Close Range build",
+      "code": "P90 Submachine Gun-Warfare-6HLOBSS09MFFCME3G7LT2",
+      "modes": [
+        "operations",
+        "warfare"
+      ],
+      "parts": [
+        "Muzzle: Sandstorm Vertical Compensator",
+        "Barrel: P90 Heavy Assault Long Barrel",
+        "Right Rail: PEQ-2 Red Laser-Light Combo",
+        "Upper Patch: Ranger Handguard Panel",
+        "Optic: Panoramic Red Dot Sight"
+      ],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/p90/",
+      "why": "Ranked number 2 for Close Range in Operations at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "SVCH Marksman Rifle",
+      "slug": "svch",
+      "mode": "operations",
+      "tag": "",
+      "label": "Operations build by LaBi",
+      "code": "SVCH Marksman Rifle-Operations-6KHEEB8073PI62OT9AFJ2",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/svch/",
+      "why": "Copied 3,158 times at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "AKS-74 Assault Rifle",
+      "slug": "aks-74",
+      "mode": "warfare",
+      "tag": "",
+      "label": "Operations build by Bravo_63290",
+      "code": "AKS-74 Assault Rifle-Warfare-6KGKMD003KJEDGAJ6NICI",
+      "modes": [
+        "operations"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/aks-74/",
+      "why": "9 votes at its source",
+      "source": "senseos"
+    },
+    {
+      "weapon": "MDR Assault Rifle",
+      "slug": "mdr",
+      "mode": "detonation",
+      "tag": "Semi Pro",
+      "label": "Detonation Semi Pro build by MaloyHU",
+      "code": "MDR Assault Rifle-Detonation-6LOJ5J8025F1P43R8SF9M",
+      "modes": [
+        "detonation"
+      ],
+      "parts": [],
+      "url": "https://senseos.gg/wiki/delta-force/weapon-builds/mdr/",
+      "why": "3 votes at its source",
+      "source": "senseos"
+    }
+  ],
+  "new_weapons": []
+}

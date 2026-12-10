@@ -1,0 +1,53 @@
+name: Wrong door code
+description: A door code on the site is wrong or out of date.
+title: "[wrong code] "
+labels: ["wrong-code"]
+body:
+  - type: dropdown
+    id: map
+    attributes:
+      label: Map
+      options:
+        - Zero Dam
+        - Layali Grove
+        - Brakkesh
+        - Space City
+        - Tide Prison
+        - AZ3
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: Code shown on the site
+      placeholder: "0713"
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: Correct code (if you know it)
+      description: From the official HQ Tool Station or another source — say which one.
+      placeholder: "1234"
+    validations:
+      required: false
+  - type: input
+    id: source
+    attributes:
+      label: Where did you check?
+      placeholder: "playdeltaforce.com/events/hq/"
+    validations:
+      required: false
+  - type: input
+    id: date
+    attributes:
+      label: Date (UTC)
+      placeholder: "2026-12-10"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+    validations:
+      required: false

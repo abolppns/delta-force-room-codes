@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta Force Tracker — Wireframes (Phase 4)</title>
+<style>
+  /* Low-fi wireframes. Colors are the real tokens (dark theme) so the
+     layout reads true; the shipped site uses web/assets/css/tokens.css.
+     Icon symbols below are copied from web/assets/icons/icons.svg so
+     this file renders on its own. */
+  :root {
+    --bg: #0f141a; --surface: #171e26; --surface-2: #1f2833;
+    --border: #2a3542; --border-strong: #5a6b7c;
+    --text: #e8edf2; --text-muted: #9aa8b5; --text-faint: #6e7d8c;
+    --accent: #f5a524; --on-accent: #1a1200;
+    --success: #34c77b; --success-bg: #0e2e1e;
+    --warning: #f5a524; --warning-bg: #33270a;
+    --danger: #f26d6d; --danger-bg: #3a1717;
+    --info: #5aa9e6; --info-bg: #12283a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0a0d11; color: var(--text);
+    font: 16px/1.5 system-ui, "Segoe UI", Tahoma, sans-serif; padding: 24px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; border-top: 1px solid var(--border-strong); padding-top: 24px; }
+  h3 { font-size: 16px; margin: 24px 0 8px; color: var(--text-muted); }
+  p.lead { color: var(--text-muted); max-width: 72ch; margin: 0 0 16px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .note { background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px; color: var(--text-muted);
+    max-width: 72ch; font-size: 14px; }
+  .note b { color: var(--text); }
+
+  /* --- Phone / desktop frames --- */
+  .frames { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .frames > div { min-width: 0; }  /* flex items must shrink below min-content */
+  .frame { background: var(--bg); border: 2px solid var(--border-strong);
+    border-radius: 20px; overflow: hidden; flex-shrink: 0; }
+  .frame.mobile { width: min(390px, 100%); }
+  .frame.desktop { width: 100%; max-width: 1060px; }
+  .frame-label { font-size: 13px; color: var(--text-muted); margin: 0 0 6px; }
+  .frame-label b { color: var(--text); }
+
+  /* --- Wireframe UI (inside frames) --- */
+  .wf { padding: 12px; }
+  .wf * { min-height: 0; }
+  .wf header { display: flex; align-items: center; gap: 8px; padding: 4px 0 12px;
+    border-bottom: 1px solid var(--border); }
+  .wf .logo { width: 32px; height: 32px; border-radius: 8px; background: var(--accent);
+    color: var(--on-accent); display: grid; place-items: center; font-weight: 800; font-size: 18px; flex-shrink: 0; }
+  .wf .appname { font-weight: 700; font-size: 17px; }
+  .wf .spacer { flex: 1; }
+  .wf .iconbtn { width: 44px; height: 44px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--surface); color: var(--text);
+    display: grid; place-items: center; flex-shrink: 0; }
+  .wf nav.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; }
+  .wf nav.tabs span { padding: 10px 14px; min-height: 44px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); white-space: nowrap;
+    display: inline-flex; align-items: center; font-size: 14px; }
+  .wf nav.tabs span.on { background: var(--accent); color: var(--on-accent);
+    border-color: var(--accent); font-weight: 700; }
+  .wf .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+    border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid transparent; }
+  .chip.ok { background: var(--success-bg); color: var(--success); }
+  .chip.warn { background: var(--warning-bg); color: var(--warning); }
+  .chip.bad { background: var(--danger-bg); color: var(--danger); }
+  .chip.info { background: var(--info-bg); color: var(--info); }
+  .chip.neutral { background: var(--surface-2); color: var(--text-muted); }
+  .wf .statusbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 0; font-size: 13px; color: var(--text-muted); }
+  .wf .banner { border-radius: 10px; padding: 12px; margin: 8px 0; font-size: 14px;
+    display: flex; gap: 8px; align-items: flex-start; }
+  .banner.warn { background: var(--warning-bg); color: var(--warning); }
+  .banner.bad { background: var(--danger-bg); color: var(--danger); }
+  .banner.info { background: var(--info-bg); color: var(--info); }
+  .wf .countdown { font-size: 13px; color: var(--text-muted); padding: 4px 0 12px; }
+  .wf .cards { display: grid; gap: 10px; }
+  .frame.mobile .cards { grid-template-columns: 1fr; }
+  .frame.desktop .cards { grid-template-columns: repeat(3, 1fr); }
+  .wf .card { background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; }
+  .wf .card h4 { margin: 0 0 4px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+  .wf .card h4 svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .wf .code { font: 700 30px/1.2 ui-monospace, monospace; letter-spacing: 2px; margin: 6px 0; }
+  .wf .copybtn { min-height: 44px; padding: 10px 16px; border-radius: 10px;
+    background: var(--accent); color: var(--on-accent); border: 0; font-weight: 700;
+    font-size: 15px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .wf .ghostbtn { min-height: 44px; padding: 10px 16px; border-radius: 10px;
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+    font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; }
+  .wf .meta { font-size: 13px; color: var(--text-muted); }
+  .wf .search { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-strong);
+    background: var(--surface); color: var(--text-muted); padding: 10px 12px; font-size: 15px; }
+  .wf .skel { border-radius: 8px; background: var(--surface-2); color: transparent !important; }
+  .wf .skel * { visibility: hidden; }
+  .wf .empty, .wf .errorbox { border: 1px dashed var(--border-strong); border-radius: 12px;
+    padding: 24px 16px; text-align: center; color: var(--text-muted); margin: 8px 0; }
+  .wf .errorbox { border-style: solid; border-color: var(--danger); color: var(--danger); }
+  .wf .buildcode { font: 600 13px/1.5 ui-monospace, monospace; background: var(--surface-2);
+    border-radius: 8px; padding: 8px 10px; word-break: break-all; margin: 8px 0; }
+  .wf .parts { font-size: 13px; color: var(--text-muted); margin: 4px 0; }
+  .wf .parts b { color: var(--text); }
+  .wf .newbadge { background: var(--accent); color: var(--on-accent); font-size: 12px;
+    font-weight: 800; border-radius: 999px; padding: 3px 8px; }
+  .wf .newsitem h4 { font-size: 16px; margin: 0 0 4px; }
+  .wf .newsitem p { font-size: 14px; color: var(--text-muted); margin: 0 0 8px; }
+  .wf table.status { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .wf table.status th, .wf table.status td { text-align: left; padding: 10px 8px;
+    border-bottom: 1px solid var(--border); }
+  .wf .section { font-size: 18px; font-weight: 700; margin: 16px 0 8px; }
+  .wf .bodycopy { font-size: 14px; color: var(--text-muted); margin: 0 0 12px; }
+  .wf .desktop-grid { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+  .wf .sidenav { border-right: 1px solid var(--border); padding-right: 16px; }
+  .wf .sidenav span { display: flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 10px 12px; border-radius: 10px; font-size: 15px; }
+  .wf .sidenav span.on { background: var(--surface-2); font-weight: 700; }
+  .icon { width: 20px; height: 20px; }
+  .icon.sm { width: 16px; height: 16px; }
+
+  /* On a phone the desktop frame collapses: sidenav on top, one card
+     column — the doc itself must never need horizontal scrolling. */
+  @media (max-width: 700px) {
+    body { padding: 16px 12px; }
+    .wf .desktop-grid { grid-template-columns: 1fr; }
+    .wf .sidenav { border-right: 0; border-bottom: 1px solid var(--border);
+      padding: 0 0 12px; margin-bottom: 4px; }
+    .frame.desktop .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon symbols (copied from web/assets/icons/icons.svg for self-containment) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="icon-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L22 20H2L12 3.5z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r="0.4" fill="currentColor"/></symbol>
+  <symbol id="icon-pause-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 9.5v5M14 9.5v5"/></symbol>
+  <symbol id="icon-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="icon-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.5 12L20 3.5M16.5 7l3 3M13.5 10l2 2"/></symbol>
+  <symbol id="icon-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 1 5.6-3.7l-3 3 1.2 2.4 2.4 1.2 3-3a4 4 0 0 1-5.2 5.3L8 20.5a2 2 0 0 1-2.8-2.8l8.8-10.5a4 4 0 0 1 .5-.7z"/></symbol>
+  <symbol id="icon-rifle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5h13l1.5-2.5h4.5"/><path d="M6 9.5V7M9.5 9.5l-1 3.5h3l1-3.5"/><path d="M15.5 9.5V13l3 1.5V9.5"/><path d="M2.5 9.5L4 13h2.5"/></symbol>
+  <symbol id="icon-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v15.5H5.5A1.5 1.5 0 0 0 4 21V5.5z"/><path d="M4 19.5V21h16"/><path d="M8.5 8.5H16M8.5 12H16M8.5 15.5h6"/></symbol>
+  <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 4 5.7 4 9s-1.2 6.4-4 9c-2.8-2.6-4-5.7-4-9s1.2-6.4 4-9z"/></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 0 1 10.5 4 8.5 8.5 0 1 0 20 13.5z"/></symbol>
+  <symbol id="map-zero-dam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v9h16V4"/><path d="M4 17c2-1.5 4-1.5 6 0s4 1.5 6 0M4 20.5c2-1.5 4-1.5 6 0s4 1.5 6 0"/><path d="M9 4v9M15 4v9"/></symbol>
+  <symbol id="map-layali" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5L18.5 11h-3.5l4 5.5H5l4-5.5H5.5L12 3.5z"/><path d="M12 16.5V21"/></symbol>
+  <symbol id="map-brakkesh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-8a8 8 0 0 1 16 0v8"/><path d="M9 21v-5a3 3 0 0 1 6 0v5"/><path d="M2.5 21h19"/></symbol>
+  <symbol id="map-space-city" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c2.5 2.5 3.5 6 3 9.5l-3 2.5-3-2.5c-.5-3.5.5-7 3-9.5z"/><circle cx="12" cy="8.5" r="1.6"/><path d="M9 12.5L7 16.5l2-.5M15 12.5l2 4-2-.5M12 14.5v3.5M10 20.5h4"/></symbol>
+  <symbol id="map-tide-prison" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5v17M10 3.5v17M14 3.5v17M18 3.5v17"/><path d="M3.5 7h17M3.5 17h17"/></symbol>
+  <symbol id="map-az3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M12 2.5v1.5M4.5 8h1.5M18 8h1.5M6.5 3.5l1 1M17.5 3.5l-1 1"/><path d="M3 17c3-2.5 6-2.5 9 0s6 2.5 9 0M3 20.5c3-2.5 6-2.5 9 0s6 2.5 9 0"/></symbol>
+</svg>
+
+<h1>Delta Force Tracker — Wireframes</h1>
+<p class="lead">Low-fi wireframes for every screen, mobile first (390px) then desktop. Grey boxes are placeholders for content; the shipped site fills them from the JSON feeds. Every screen shows its states: loading (skeleton), empty, error, stale, conflict, unverified, paused. Status is always text + icon + color, never color alone. All buttons and tabs are ≥ 44px.</p>
+
+<div class="note"><b>How to read:</b> each frame is one screen at one state. The <b>fresh / verified</b> state is the main frame; the smaller frames below it are the same screen in other states. Copy in the frames is English here; the Persian layout is a mirror image (RTL) with the same boxes — see <b>docs/DESIGN.md §8</b> for the RTL rules.</div>
+
+<div class="legend">
+  <span class="chip ok"><svg class="icon sm"><use href="#icon-check-circle"/></svg>Verified</span>
+  <span class="chip warn"><svg class="icon sm"><use href="#icon-clock"/></svg>Out of date</span>
+  <span class="chip warn"><svg class="icon sm"><use href="#icon-clock"/></svg>Unverified</span>
+  <span class="chip bad"><svg class="icon sm"><use href="#icon-alert-triangle"/></svg>Sources disagree</span>
+  <span class="chip neutral"><svg class="icon sm"><use href="#icon-pause-circle"/></svg>Paused</span>
+  <span class="chip bad"><svg class="icon sm"><use href="#icon-x-circle"/></svg>Could not load</span>
+</div>
+
+<!-- ================= HOME ================= -->
+<h2>1. Home — today's door codes</h2>
+<p class="lead">The first screen. One job: the six codes, big enough to read at a glance, one tap to copy. Status bar first, then the countdown line, then the cards.</p>
+<div class="frames">
+  <div>
+    <p class="frame-label"><b>Mobile · 390px</b> — fresh / verified</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <nav class="tabs"><span class="on">Door codes</span><span>Builds</span><span>Weapons</span><span>News</span><span>About</span></nav>
+      <div class="statusbar"><span class="chip ok"><svg class="icon sm"><use href="#icon-check-circle"/></svg>Verified</span><span>Last checked 5 min ago</span></div>
+      <div class="countdown">Next codes around midnight UTC · exact reset time not published</div>
+      <div class="cards">
+        <div class="card"><h4><svg><use href="#map-zero-dam"/></svg>Zero Dam</h4><div class="code">0713</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+        <div class="card"><h4><svg><use href="#map-layali"/></svg>Layali Grove</h4><div class="code">0402</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+        <div class="card"><h4><svg><use href="#map-brakkesh"/></svg>Brakkesh</h4><div class="code">0841</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+        <div class="card"><h4><svg><use href="#map-space-city"/></svg>Space City</h4><div class="code">0239</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+        <div class="card"><h4><svg><use href="#map-tide-prison"/></svg>Tide Prison</h4><div class="code">0535</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+        <div class="card"><h4><svg><use href="#map-az3"/></svg>AZ3</h4><div class="code">0020</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+      </div>
+      <p class="meta" style="margin-top:12px">Sources: deltaforcetools.gg · aimsector.com · dfloadout.gg — checked against the official HQ Tool Station.</p>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Desktop · 1060px</b> — fresh / verified</p>
+    <div class="frame desktop"><div class="wf">
+      <div class="desktop-grid">
+        <div class="sidenav">
+          <span class="on"><svg class="icon"><use href="#icon-key"/></svg>Door codes</span>
+          <span><svg class="icon"><use href="#icon-wrench"/></svg>Builds</span>
+          <span><svg class="icon"><use href="#icon-rifle"/></svg>Weapons</span>
+          <span><svg class="icon"><use href="#icon-news"/></svg>News</span>
+          <span><svg class="icon"><use href="#icon-shield"/></svg>About</span>
+        </div>
+        <div>
+          <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+          <div class="statusbar"><span class="chip ok"><svg class="icon sm"><use href="#icon-check-circle"/></svg>Verified</span><span>Last checked 5 min ago · Next codes around midnight UTC</span></div>
+          <div class="cards">
+            <div class="card"><h4><svg><use href="#map-zero-dam"/></svg>Zero Dam</h4><div class="code">0713</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+            <div class="card"><h4><svg><use href="#map-layali"/></svg>Layali Grove</h4><div class="code">0402</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+            <div class="card"><h4><svg><use href="#map-brakkesh"/></svg>Brakkesh</h4><div class="code">0841</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+            <div class="card"><h4><svg><use href="#map-space-city"/></svg>Space City</h4><div class="code">0239</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+            <div class="card"><h4><svg><use href="#map-tide-prison"/></svg>Tide Prison</h4><div class="code">0535</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+            <div class="card"><h4><svg><use href="#map-az3"/></svg>AZ3</h4><div class="code">0020</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<h3>Home — other states (mobile)</h3>
+<div class="frames">
+  <div>
+    <p class="frame-label"><b>Loading</b> — skeleton cards, no spinner alone</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="statusbar"><span class="chip neutral">Loading…</span></div>
+      <div class="cards">
+        <div class="card skel"><h4>Zero Dam</h4><div class="code">0000</div><button class="copybtn">Copy code</button></div>
+        <div class="card skel"><h4>Layali Grove</h4><div class="code">0000</div><button class="copybtn">Copy code</button></div>
+        <div class="card skel"><h4>Brakkesh</h4><div class="code">0000</div><button class="copybtn">Copy code</button></div>
+      </div>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Stale</b> — banner + old codes, clearly labelled</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="banner warn"><svg class="icon"><use href="#icon-clock"/></svg><span><b>These codes may be old.</b> The sources have not updated yet. Last checked 14 hours ago.</span></div>
+      <div class="statusbar"><span class="chip warn"><svg class="icon sm"><use href="#icon-clock"/></svg>Out of date</span><span>Last checked 14 hours ago</span></div>
+      <div class="cards">
+        <div class="card"><h4><svg><use href="#map-zero-dam"/></svg>Zero Dam</h4><div class="code">0713</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+      </div>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Conflict</b> — sources disagree, old codes kept</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="banner bad"><svg class="icon"><use href="#icon-alert-triangle"/></svg><span><b>The sources disagree right now.</b> Showing the last verified codes instead of guessing.</span></div>
+      <div class="statusbar"><span class="chip bad"><svg class="icon sm"><use href="#icon-alert-triangle"/></svg>Sources disagree</span><span>Last checked 5 min ago</span></div>
+      <div class="cards">
+        <div class="card"><h4><svg><use href="#map-zero-dam"/></svg>Zero Dam</h4><div class="code">0713</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy code</button></div>
+      </div>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Unverified</b> — one source only</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="banner warn"><svg class="icon"><use href="#icon-clock"/></svg><span><b>Not fully verified.</b> Only one source could be checked today — use with care.</span></div>
+      <div class="statusbar"><span class="chip warn"><svg class="icon sm"><use href="#icon-clock"/></svg>Unverified</span><span>Last checked 5 min ago</span></div>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Empty</b> — nothing published yet today</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="empty"><b>No codes yet</b><br>Nothing has been published for today yet.<br>Check back after the daily reset.<br><br><button class="ghostbtn">Try again</button></div>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Error</b> — no saved data at all</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="errorbox"><b>Codes could not be loaded</b><br>No saved codes are available yet. Check your connection and try again.<br><br><button class="ghostbtn">Try again</button></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================= BUILDS ================= -->
+<h2>2. Builds — top Gunsmith builds</h2>
+<p class="lead">Filter by class and mode, search by weapon, copy the code. Parts list where the source publishes one. The mode shown always comes from the code itself, never from a label (that was the AUG/M16A4 bug).</p>
+<div class="frames">
+  <div>
+    <p class="frame-label"><b>Mobile · 390px</b> — fresh, filtered to Assault / Warfare</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <nav class="tabs"><span>Door codes</span><span class="on">Builds</span><span>Weapons</span><span>News</span><span>About</span></nav>
+      <div style="padding:12px 0 4px"><input class="search" value="Search weapons…" readonly aria-label="Search weapons"></div>
+      <nav class="tabs"><span class="on">All classes</span><span>Assault rifle</span><span>SMG</span><span>LMG</span><span>Marksman</span><span>Sniper</span><span>Shotgun</span><span>Pistol</span></nav>
+      <nav class="tabs"><span class="on">All modes</span><span>Warfare</span><span>Operations</span><span>Detonation</span></nav>
+      <div class="cards">
+        <div class="card"><h4>CI-19 Assault Rifle</h4><span class="chip info">Warfare · Long Range</span><div class="buildcode">CI-19 Assault Rifle-Warfare-6HLOANO09MFFCME3G7LT2</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy build code</button><p class="parts"><b>Parts:</b> Muzzle: … · Barrel: … · Optic: …</p><p class="meta">Ranked number 1 for Long Range in Warfare at its source · Source: SenseOS</p></div>
+        <div class="card"><h4>AK-12 Assault Rifle</h4><span class="chip info">Warfare</span><div class="buildcode">AK-12 Assault Rifle-Warfare-6IDLBK803CCHHIL0UAR5G</div><button class="copybtn"><svg class="icon sm"><use href="#icon-copy"/></svg>Copy build code</button><p class="meta">Top build on DF Builds (93 likes) · Source: DF Builds</p></div>
+      </div>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Mobile</b> — no results / paused states</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="empty"><b>No builds match</b><br>Try a different class, mode, or search word.</div>
+      <div class="banner info"><svg class="icon"><use href="#icon-pause-circle"/></svg><span><b>Build updates are paused</b> while we wait for a source's permission. Showing the last saved builds.</span></div>
+      <div class="statusbar"><span class="chip neutral"><svg class="icon sm"><use href="#icon-pause-circle"/></svg>Paused</span><span>Last good update 2 days ago</span></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================= WEAPONS ================= -->
+<h2>3. Weapons — catalogue with new weapons</h2>
+<p class="lead">New weapons first (with a NEW badge), then the full list. Weapon images are class placeholders (own SVG) until licensed art exists — the feed's SenseOS image URLs are never hotlinked.</p>
+<div class="frames">
+  <div>
+    <p class="frame-label"><b>Mobile · 390px</b> — fresh</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <nav class="tabs"><span>Door codes</span><span>Builds</span><span class="on">Weapons</span><span>News</span><span>About</span></nav>
+      <div class="section">New weapons</div>
+      <div class="cards">
+        <div class="card"><h4><svg><use href="#icon-rifle"/></svg>AK-12 Assault Rifle <span class="newbadge">NEW</span></h4><p class="meta">Assault rifle · Season: Genesis · 83 builds</p><button class="ghostbtn">View top build</button></div>
+      </div>
+      <div class="section">All weapons</div>
+      <div class="cards">
+        <div class="card"><h4><svg><use href="#icon-rifle"/></svg>M4A1 Assault Rifle</h4><p class="meta">Assault rifle · Season: Genesis · 91 builds</p><button class="ghostbtn">View top build</button></div>
+        <div class="card"><h4><svg><use href="#icon-rifle"/></svg>AWM Sniper Rifle</h4><p class="meta">Sniper rifle · 64 builds</p><button class="ghostbtn">View top build</button></div>
+      </div>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Mobile</b> — loading / empty states</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="section">New weapons</div>
+      <div class="empty"><b>No new weapons</b><br>No new weapons since the last check.</div>
+      <div class="section">All weapons</div>
+      <div class="cards">
+        <div class="card skel"><h4>Loading…</h4><p class="meta">Loading…</p></div>
+        <div class="card skel"><h4>Loading…</h4><p class="meta">Loading…</p></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================= NEWS ================= -->
+<h2>4. News and events</h2>
+<p class="lead">Official announcements from Steam, newest first. Kind filter chips. Each card: kind badge, title, date, one-line summary, link to the full post on Steam.</p>
+<div class="frames">
+  <div>
+    <p class="frame-label"><b>Mobile · 390px</b> — fresh</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <nav class="tabs"><span>Door codes</span><span>Builds</span><span>Weapons</span><span class="on">News</span><span>About</span></nav>
+      <nav class="tabs"><span class="on">All</span><span>News</span><span>Event</span><span>Update</span></nav>
+      <div class="cards">
+        <div class="card newsitem"><span class="chip bad">Event</span><h4>G.T.I. Security — Notice of penalties for violations</h4><p>Dec 7, 2026 · Official announcement, summarized in one line.</p><button class="ghostbtn">Read the full post ↗</button></div>
+        <div class="card newsitem"><span class="chip info">Update</span><h4>Season 12 “Aurora” — patch notes</h4><p>Dec 5, 2026 · What's new in the season update.</p><button class="ghostbtn">Read the full post ↗</button></div>
+      </div>
+      <p class="meta" style="margin-top:12px">From the official Steam announcements. Full posts live on Steam.</p>
+    </div></div>
+  </div>
+  <div>
+    <p class="frame-label"><b>Mobile</b> — empty / error states</p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <div class="empty"><b>No news yet</b><br>Nothing new has been published.</div>
+      <div class="errorbox"><b>News could not be loaded</b><br>Check your connection and try again.<br><br><button class="ghostbtn">Try again</button></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<h2>5. About / Sources / Legal</h2>
+<p class="lead">Disclaimer first, then sources and credits, then the public feed-health table (the Phase 7 "Status" section), takedown contact, and license. No legal text is hidden behind a link — it is on this screen.</p>
+<div class="frames">
+  <div>
+    <p class="frame-label"><b>Mobile · 390px</b></p>
+    <div class="frame mobile"><div class="wf">
+      <header><span class="logo">D</span><span class="appname">Delta Force Tracker</span><span class="spacer"></span><span class="iconbtn"><svg class="icon"><use href="#icon-moon"/></svg></span><span class="iconbtn"><svg class="icon"><use href="#icon-globe"/></svg></span></header>
+      <nav class="tabs"><span>Door codes</span><span>Builds</span><span>Weapons</span><span>News</span><span class="on">About</span></nav>
+      <div class="section">Unofficial fan project</div>
+      <p class="bodycopy">Made by players, for players. Not affiliated with Team Jade, TiMi Studio, or Tencent. Delta Force and all game names belong to their owners.</p>
+      <div class="section">Data sources</div>
+      <p class="bodycopy">Door codes: deltaforcetools.gg · aimsector.com · dfloadout.gg — checked against the official HQ Tool Station. Builds: SenseOS · DF Builds. News: official Steam News API.</p>
+      <div class="section">Feed health</div>
+      <table class="status">
+        <tr><th>Feed</th><th>Last good update</th><th>State</th></tr>
+        <tr><td>Door codes</td><td>5 min ago</td><td><span class="chip ok">Verified</span></td></tr>
+        <tr><td>Builds</td><td>2 days ago</td><td><span class="chip neutral">Paused</span></td></tr>
+        <tr><td>News</td><td>3 hours ago</td><td><span class="chip ok">Verified</span></td></tr>
+      </table>
+      <div class="section">How it updates</div>
+      <p class="bodycopy">Door codes are published only when at least two sources agree. Everything runs on GitHub Actions — no server, no account, no tracking.</p>
+      <div class="section">Takedown and contact</div>
+      <p class="bodycopy">Own content shown here? Open an issue on GitHub — we answer within 7 days.</p>
+      <div class="section">License</div>
+      <p class="bodycopy">Code and docs: MIT. Game assets and third-party data are not covered by that license.</p>
+    </div></div>
+  </div>
+</div>
+
+<h2>6. Cross-screen rules</h2>
+<div class="note">
+<b>Offline:</b> after the first visit the service worker serves the last saved feeds; a slim bar under the header says “You're offline — showing the last saved data.”<br>
+<b>Toast:</b> copying a code shows a toast at the bottom (“Code copied — good luck in the raid.”) for 2.5 s, then it fades.<br>
+<b>Copy buttons:</b> 44px minimum, amber fill, dark text; after a copy the button briefly shows a check + “Copied!”.<br>
+<b>Countdown:</b> the Home screen shows “Next codes around midnight UTC” — never a fake exact time.<br>
+<b>RTL:</b> Persian mirrors the whole layout (nav, cards, icons flip); numbers and codes stay LTR inside their own boxes.<br>
+<b>Reduced motion:</b> with prefers-reduced-motion, the skeleton shimmer and toast fade are disabled.
+</div>
+
+<p class="lead" style="margin-top:24px">End of wireframes. The build spec is <b>docs/DESIGN.md</b>; tokens are <b>web/assets/css/tokens.css</b>; icons are <b>web/assets/icons/icons.svg</b>; copy is <b>web/i18n/fa.json</b> and <b>web/i18n/en.json</b>.</p>
+</body>
+</html>

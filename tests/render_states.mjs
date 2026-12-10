@@ -1,0 +1,345 @@
+#!/usr/bin/env node
+/* Delta Force Tracker — Phase 6 render-state tests.
+ *
+ * Serves a TEMPORARY COPY of the site (so the real data files are never
+ * touched) with doctored feed files, and checks every UI state from
+ * DESIGN.md section 5 in a real browser, plus keyboard access, small
+ * screens, and slow-network loading.
+ *
+ * Scenarios (home page unless noted):
+ *   stale       — status stale, last success 3 days ago -> amber banner
+ *   conflict    — status conflict -> red banner, old codes still shown
+ *   unverified  — status unverified -> amber banner
+ *   empty       — codes [] -> "No codes yet" empty state
+ *   error       — feed file missing + fresh profile -> error box + retry
+ *   builds-empty — top_builds [] -> "No builds match" empty state
+ *   360px       — home at 360px wide: no horizontal overflow
+ *   slow-3g     — Slow 3G emulation: skeletons first, 6 cards < 30 s
+ *   keyboard    — Tab reaches nav links and copy buttons; Enter on a
+ *                 copy button shows the toast
+ *   a11y-names  — every button has an accessible name; every svg icon
+ *                 is aria-hidden; no <img> without alt
+ *
+ * Usage: node tests/render_states.mjs [--root DIR] [--port N]
+ * Exits non-zero on any failure.
+ */
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import http from "node:http";
+import os from "node:os";
+import path from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+let puppeteer;
+try {
+  puppeteer = require("puppeteer-core");
+} catch {
+  // This VM: the visualize skill's node_modules.
+  puppeteer = require("/home/hatch/workspace/custom-skills/visualize/node_modules/puppeteer-core");
+}
+
+const args = process.argv.slice(2);
+const rootIdx = args.indexOf("--root");
+const ROOT = rootIdx >= 0 ? args[rootIdx + 1] : process.cwd();
+const portIdx = args.indexOf("--port");
+const PORT = portIdx >= 0 ? Number(args[portIdx + 1]) : 8131;
+const CHROME = process.env.CHROME_PATH ||
+  "/home/hatch/.agent-browser/browsers/chrome-158.0.8127.107/chrome";
+
+let failures = 0;
+function check(name, ok, extra = "") {
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${extra ? " — " + extra : ""}`);
+  if (!ok) failures++;
+}
+
+// Temporary copy of the site so doctored feeds never touch the real ones.
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "dft-states-"));
+fs.cpSync(ROOT, TMP, { recursive: true });
+const dataDir = path.join(TMP, "data");
+const roomCodesPath = path.join(dataDir, "room-codes.json");
+const weaponsPath = path.join(dataDir, "weapons-feed.json");
+const roomCodesOrig = fs.readFileSync(roomCodesPath, "utf-8");
+const weaponsOrig = fs.readFileSync(weaponsPath, "utf-8");
+
+function writeRoomCodes(mutator) {
+  const data = JSON.parse(roomCodesOrig);
+  mutator(data);
+  fs.writeFileSync(roomCodesPath, JSON.stringify(data));
+}
+function restoreAll() {
+  fs.writeFileSync(roomCodesPath, roomCodesOrig);
+  fs.writeFileSync(weaponsPath, weaponsOrig);
+}
+
+const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], {
+  cwd: TMP, stdio: "ignore",
+});
+const waitForServer = () => new Promise((resolve) => {
+  const tick = () => http.get(`http://127.0.0.1:${PORT}/web/index.html`, (res) => {
+    res.resume(); resolve();
+  }).on("error", () => setTimeout(tick, 200));
+  tick();
+});
+
+const base = `http://127.0.0.1:${PORT}/web/`;
+let browser;
+try {
+  await waitForServer();
+  browser = await puppeteer.launch({
+    executablePath: CHROME, headless: true,
+    args: ["--no-sandbox", "--disable-gpu"],
+  });
+
+  async function freshPage(width = 390) {
+    const ctx = await browser.createBrowserContext();
+    const page = await ctx.newPage();
+    await page.setViewport({ width, height: 844 });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+    return { page, ctx, errors };
+  }
+
+  // --- stale ---
+  {
+    writeRoomCodes((d) => {
+      d.status = "stale";
+      d.last_success_at = "2026-12-07T01:08:33Z";
+      d.generated_at = "2026-12-07T01:08:33Z";
+    });
+    const { page, ctx, errors } = await freshPage();
+    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    const r = await page.evaluate(() => ({
+      chip: document.querySelector("#statusbar .chip").textContent,
+      banner: document.querySelector("#banner-slot .banner")?.textContent || "",
+      codes: document.querySelectorAll(".code-value").length,
+    }));
+    check("stale: chip says Out of date", r.chip.includes("Out of date") || /قدیمی/.test(r.chip), r.chip);
+    check("stale: banner shown", r.banner.length > 0, r.banner.slice(0, 60));
+    check("stale: old codes still visible", r.codes === 6);
+    check("stale: no page errors", errors.length === 0, errors.slice(0, 2).join(" | "));
+    await ctx.close();
+  }
+
+  // --- conflict ---
+  {
+    writeRoomCodes((d) => { d.status = "conflict"; });
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    const r = await page.evaluate(() => ({
+      chip: document.querySelector("#statusbar .chip").textContent,
+      bannerClass: document.querySelector("#banner-slot .banner")?.className || "",
+      banner: document.querySelector("#banner-slot .banner")?.textContent || "",
+    }));
+    check("conflict: chip says Sources disagree", /disagree|فرق/.test(r.chip), r.chip);
+    check("conflict: red banner", r.bannerClass.includes("banner-danger"), r.bannerClass);
+    check("conflict: banner explains no guessing", r.banner.length > 0);
+    await ctx.close();
+  }
+
+  // --- unverified ---
+  {
+    writeRoomCodes((d) => { d.status = "unverified"; });
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    const r = await page.evaluate(() => ({
+      chip: document.querySelector("#statusbar .chip").textContent,
+      banner: document.querySelector("#banner-slot .banner")?.textContent || "",
+    }));
+    check("unverified: chip says Unverified", /Unverified|تأیید نشده/.test(r.chip), r.chip);
+    check("unverified: banner shown", r.banner.length > 0);
+    await ctx.close();
+  }
+
+  // --- empty ---
+  {
+    writeRoomCodes((d) => { d.codes = []; });
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelector("#codes .state-box") !== null, { timeout: 10000 });
+    const title = await page.evaluate(() => document.querySelector("#codes .state-box h2").textContent);
+    check("empty: 'No codes yet' state shown", /No codes yet|هنوز کدی/.test(title), title);
+    await ctx.close();
+  }
+
+  // --- error (feed missing, fresh profile so no cache can rescue it) ---
+  {
+    fs.unlinkSync(roomCodesPath);
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelector("#codes .state-box") !== null, { timeout: 10000 });
+    const r = await page.evaluate(() => ({
+      cls: document.querySelector("#codes .state-box").className,
+      retry: !!document.querySelector("#codes .state-box .btn"),
+    }));
+    check("error: error box shown when feed is missing", r.cls.includes("state-error"), r.cls);
+    check("error: retry button present", r.retry);
+    await ctx.close();
+    restoreAll();
+  }
+
+  // --- builds empty ---
+  {
+    const data = JSON.parse(weaponsOrig);
+    data.top_builds = [];
+    fs.writeFileSync(weaponsPath, JSON.stringify(data));
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "builds.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelector("#builds .state-box") !== null, { timeout: 10000 });
+    const title = await page.evaluate(() => document.querySelector("#builds .state-box h2").textContent);
+    check("builds empty: 'No builds match' shown", /No builds match|بیلد/.test(title), title);
+    await ctx.close();
+    restoreAll();
+  }
+
+  // --- xss: tampered feed with a javascript: URL must not become a link ---
+  // (The schema validator already rejects it at generation time; this
+  // proves the frontend is safe even if a feed file is ever tampered
+  // with after validation.)
+  {
+    const newsPath = path.join(dataDir, "news-feed.json");
+    const newsOrig = fs.readFileSync(newsPath, "utf-8");
+    const data = JSON.parse(newsOrig);
+    data.items[0].url = "javascript:alert(1)";
+    fs.writeFileSync(newsPath, JSON.stringify(data));
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "news.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#news .card").length > 0, { timeout: 10000 });
+    const r = await page.evaluate(() => ({
+      jsLinks: [...document.querySelectorAll("#news a")].filter((a) =>
+        (a.getAttribute("href") || "").startsWith("javascript:")).length,
+      // Scope to the FIRST card: "#news .card a" would match the second
+      // card's link when the first card has none.
+      firstCardLink: document.querySelector("#news .card").querySelector("a") === null,
+    }));
+    check("xss: javascript: URL never becomes a link href", r.jsLinks === 0, `${r.jsLinks} bad links`);
+    check("xss: tampered item renders as plain text (no link)", r.firstCardLink);
+    await ctx.close();
+    fs.writeFileSync(newsPath, newsOrig);
+  }
+
+  // --- 360px small screen ---
+  {
+    const { page, ctx } = await freshPage(360);
+    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    const r = await page.evaluate(() => ({
+      scrollW: document.documentElement.scrollWidth,
+      innerW: window.innerWidth,
+    }));
+    check("360px: no horizontal overflow", r.scrollW === r.innerW, `scrollW=${r.scrollW}`);
+    await ctx.close();
+  }
+
+  // --- slow 3G ---
+  {
+    const { page, ctx } = await freshPage();
+    const cdp = await page.createCDPSession();
+    await cdp.send("Network.enable");
+    await cdp.send("Network.emulateNetworkConditions", {
+      offline: false, latency: 400, downloadThroughput: 50 * 1024, uploadThroughput: 20 * 1024,
+    });
+    const start = Date.now();
+    await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 30000 });
+    const elapsed = Date.now() - start;
+    check("slow 3G: 6 cards within 30 s", elapsed < 30000, `${(elapsed / 1000).toFixed(1)} s`);
+    await ctx.close();
+  }
+
+  // --- loading skeleton: deterministic check ---
+  // Delay the feed response by 2.5 s with request interception; the
+  // skeleton cards must be visible during the wait (not a race).
+  {
+    const { page, ctx } = await freshPage();
+    await page.setRequestInterception(true);
+    let released = false;
+    page.on("request", (req) => {
+      if (req.url().includes("room-codes.json") && !released) {
+        setTimeout(() => { released = true; req.continue(); }, 2500);
+      } else {
+        req.continue();
+      }
+    });
+    await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+    const sawSkeleton = await page.waitForFunction(
+      () => document.querySelectorAll("#codes .skeleton").length === 6,
+      { timeout: 8000 }).then(() => true).catch(() => false);
+    check("loading: 6 skeleton cards while the feed is delayed", sawSkeleton);
+    await page.waitForFunction(
+      () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    await ctx.close();
+  }
+
+  // --- keyboard + a11y names ---
+  {
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    // Tab through the page: collect the focused elements' tags/labels.
+    const focused = [];
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press("Tab");
+      const f = await page.evaluate(() => {
+        const a = document.activeElement;
+        if (!a || a === document.body) return null;
+        return (a.tagName + ":" + (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 30));
+      });
+      if (f) focused.push(f);
+    }
+    const reachedCopy = focused.some((f) => f.includes("Copy code") || f.includes("کپی"));
+    const reachedNav = focused.some((f) => f.includes("Builds") || f.includes("بیلد"));
+    check("keyboard: Tab reaches nav links", reachedNav, focused.slice(0, 6).join(" | "));
+    check("keyboard: Tab reaches copy buttons", reachedCopy, focused.slice(0, 8).join(" | "));
+    // Focus ring: a keyboard-focused element must show an outline.
+    const outline = await page.evaluate(() => {
+      const a = document.activeElement;
+      const cs = getComputedStyle(a);
+      return cs.outlineWidth + " " + cs.outlineStyle;
+    });
+    check("keyboard: visible focus outline", !outline.startsWith("0px"), outline);
+    // Enter on the focused copy button triggers the toast.
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(
+      () => document.getElementById("toast").classList.contains("show"),
+      { timeout: 5000 }).catch(() => {});
+    const toastShown = await page.evaluate(() =>
+      document.getElementById("toast").classList.contains("show"));
+    check("keyboard: Enter on copy button shows toast", toastShown);
+    // Accessible names: every button has text or an aria-label.
+    const unnamed = await page.evaluate(() =>
+      [...document.querySelectorAll("button")].filter((b) =>
+        !(b.textContent || "").trim() && !(b.getAttribute("aria-label") || "").trim()
+      ).length);
+    check("a11y: every button has an accessible name", unnamed === 0, `${unnamed} unnamed`);
+    const badImg = await page.evaluate(() =>
+      [...document.querySelectorAll("img")].filter((i) => !i.hasAttribute("alt")).length);
+    const badSvg = await page.evaluate(() =>
+      [...document.querySelectorAll("svg")].filter((s) => !s.hasAttribute("aria-hidden")).length);
+    check("a11y: no <img> without alt", badImg === 0, `${badImg}`);
+    check("a11y: all decorative svg are aria-hidden", badSvg === 0, `${badSvg}`);
+    await ctx.close();
+  }
+} finally {
+  if (browser) await browser.close();
+  server.kill();
+  restoreAll();
+  fs.rmSync(TMP, { recursive: true, force: true });
+}
+
+console.log(failures === 0 ? "\nALL STATE CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
+process.exit(failures === 0 ? 0 : 1);

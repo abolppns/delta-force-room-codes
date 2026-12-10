@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en" class="lang_en lang-en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="keywords" data-content="meta-keywords" content="Delta Force tool, Delta Force gun build, Delta Force loadout, Delta Force daily password, Delta Force stats, Delta Force data, Delta Force map">
+  <meta name="Description" data-content="meta-description" content="Delta Force HQ Tool Station provides tools including loadout builds, daily codes, match history, data statistics, and map guides.">
+  <!-- facebook分享图 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" data-content="meta-title" content="Delta Force HQ Tool Station | Loadout Builds, History, Maps">
+  <meta property="og:title" data-content="meta-title" content="Delta Force HQ Tool Station | Loadout Builds, History, Maps">
+  <meta property="og:description" data-content="meta-description" content="Delta Force HQ Tool Station provides tools including loadout builds, daily codes, match history, data statistics, and map guides.">
+  <meta property="og:url" content="https://www.playdeltaforce.com/events/hq/en/">
+  <meta property="og:image" content="https://www.playdeltaforce.com/events/hq/images/share/en.jpg">
+  <!-- twitter分享图 -->
+  <meta property="twitter:site" content="">
+  <meta property="twitter:title" data-content="meta-title" content="Delta Force HQ Tool Station | Loadout Builds, History, Maps">
+  <meta property="twitter:description" data-content="description" content="Delta Force HQ Tool Station provides tools including loadout builds, daily codes, match history, data statistics, and map guides.">
+  <meta property="twitter:url" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.playdeltaforce.com/events/hq/images/share/en.jpg">
+  <link rel="icon" href="https://www.playdeltaforce.com/favicon.png">
+  <title data-lang="meta-title">Delta Force HQ Tool Station | Loadout Builds, History, Maps</title>
+    <style>
+      *{margin: 0;padding: 0;}
+      body{
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+    </style>
+</head>
+<body>
+    <script>
+      // Define the language configuration
+      const CMS_LANGUAGE_CONFIG = {
+        en: true,
+        "zh-tw": true,
+        ja: true,
+        ko: true,
+        es: true,
+        fr: true,
+        de: true,
+        pt: true,
+        ru: true,
+        ar: true,
+        tr: true,
+        vi: true,
+        id: true,
+        th: true,
+      };
+      const isInIntlBrowser = /intlbrowser/i.test(navigator.userAgent);
+      const langArray = ["en", "zh-tw", "ja", "ko", "fr", "de", "es", "pt", "ru", "ar", "tr", "vi", "id", "th"];
+
+      let ingameLocale = "";
+
+      // 获取浏览器语言
+      function getNavigatorLang() {
+        let lang = window.navigator.language;
+        lang = lang.substring(0, 2);
+        if (lang === "zh") return "zh-tw";
+        if (!langArray.includes(lang)) return "en";
+        return lang;
+      }
+
+      if (isInIntlBrowser) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const ingameLang = urlParams.get("laugue") || "";
+        // const ingameLangForce = urlParams.get("force") || "";
+        const ingameSwitchLang = window.sessionStorage.getItem("ingameSwitchLang");
+        if (ingameLang && !ingameSwitchLang) {
+          const INGAME_LANGUAGE_CONFIG = {
+            "zh-Hant": "zh-tw",
+          };
+          if (INGAME_LANGUAGE_CONFIG[ingameLang]) {
+            ingameLocale = INGAME_LANGUAGE_CONFIG[ingameLang];
+          } else {
+            if (langArray.includes(ingameLang)) {
+              ingameLocale = ingameLang;
+            } else {
+              ingameLocale = "en";
+            }
+          }
+        } else {
+          ingameLocale = ingameSwitchLang || "";
+        }
+      }
+
+      function getLanguage(pathLocale) {
+        // console.log("设置语言的优先级===", pathLocale, window.localStorage.getItem("lang"), getNavigatorLang(), "en");
+        const lang = (ingameLocale || pathLocale || window.localStorage.getItem("lang") || getNavigatorLang() || "en").toLowerCase();
+        // 判断语言是否存在
+        return CMS_LANGUAGE_CONFIG[lang] ? lang : "en";
+      }
+
+      function switchToLangPath() {
+        const locale = getLanguage();
+        // 根据当前语言去替换链接
+        // const langPattern = /^[a-z]{2,5}(-[a-zA-Z]{2,5})?$/i; // 语言模式
+        const url = new URL(window.location.href);
+        const segments = url.pathname.split("/");
+        let needChange = true;
+
+        // 检查第一个非空段（索引1）
+        if (segments[3] && langArray.includes(segments[3])) {
+          // 当前有语言代码
+          if (segments[3] === locale) {
+            // 语言相同，不跳转
+            needChange = false;
+          } else {
+            segments[3] = locale;
+          }
+        } else {
+          // 没有语言代码，插入
+          segments.splice(3, 0, locale);
+        }
+        // 重新组合路径
+        url.pathname = segments.join("/");
+        // window.location.href = url.href; // 直接跳转
+        // 如果不想直接跳转，可以返回url.href，然后外部跳转
+        // 但这里根据需求，可以直接跳转，或者返回URL字符串，这里选择直接跳转
+        // 但是注意：如果相同语言我们return false，就不会跳转
+        // return true; // 表示进行了跳转
+        if (needChange) {
+          console.log("需要跳转 url.href", url.href);
+          window.location.href = url.href;
+        }
+      }
+
+      // Redirect logic
+
+      switchToLangPath();
+    </script>
+</body>
+</html>

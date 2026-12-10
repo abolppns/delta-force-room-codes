@@ -1,0 +1,61 @@
+# Delta Force Tracker — Roadmap
+
+**Project:** Delta Force Tracker — a free, public, unofficial community tool for players of Delta Force (Team Jade).
+**Repo:** `abolppns/delta-force-room-codes` (public). Static site on GitHub Pages; data in JSON feeds refreshed by GitHub Actions.
+**What it shows:** daily door/room codes per map, weapon catalogue with top Gunsmith build codes, official news.
+
+## Non-negotiable rules
+
+- No cheats, no memory reading, no game-file access. Only public web pages and public APIs.
+- No backend server, no paid services, no secrets. Python 3.12 standard library for scripts where possible.
+- Respect sources: clear User-Agent, low request rate, robots.txt / ToS checked, sources credited in UI and README.
+- Fail-safe: on any fetch / parse / validation failure keep the previous data, exit non-zero, never publish garbage.
+- Data is separate from code. Every JSON feed has a versioned JSON Schema. Adding a source = adding an adapter, not editing the core.
+- Mobile-first, RTL/LTR (Persian + English), accessible (WCAG AA), works offline (PWA).
+- Never hotlink third-party images. Only own or licensed assets, stored locally as webp, with alt text.
+- Render external text with `textContent`, never `innerHTML`.
+
+## Phases
+
+- [x] **Phase 1 — Define and research** — done 2026-12-10 (PRODUCT.md, SOURCES.md, LEGAL_DRAFT.md).
+  - Deliverables: scope statement; user needs; source inventory with ToS/robots verdict per source; success criteria.
+  - Acceptance: every source the tool will use has a written ToS/robots check; scope approved by Spider.
+- [x] **Phase 2 — Architecture and data contract** — done 2026-12-10 (schemas, sources.yml, ARCHITECTURE.md, v1 migration validated).
+  - Deliverables: repo layout; module boundaries; versioned JSON Schemas for room-codes, weapons, news feeds; adapter interface; fail-safe write contract; PWA/offline approach.
+  - Acceptance: schemas validate the current live feeds; no feed ships without a schema.
+- [x] **Phase 3 — Data pipeline** — done 2026-12-10 (core, 6 adapters, runner, failure reporter, 51 tests, 3 v1 workflows, fixtures).
+  - Deliverables: three scrapers rebuilt as adapters on one shared core (fetch → validate → atomic write; two-source verification for room codes; non-zero exit on failure); GitHub Actions workflows; run log.
+  - Acceptance: all three feeds regenerate end-to-end; tamper and failure tests pass; no garbage published on failure.
+- [x] **Phase 4 — UI/UX design and imagery** — done 2026-12-10 (DESIGN.md, wireframes, tokens, icons, i18n fa/en, contrast 48/48 AA).
+  - Deliverables: mobile-first layouts for all sections; design tokens; RTL/LTR rules; WCAG AA checklist; asset inventory (own/licensed webp, local, with alt text).
+  - Acceptance: no hotlinked images remain; every image local webp with alt text.
+- [x] **Phase 5 — Frontend build** — done 2026-12-10 (5 pages, PWA, RSS, deploy workflow; Lighthouse mobile 92/100/100/100; 77 tests OK).
+  - Deliverables: static site reading all three feeds live; status bars + stale fallbacks; PWA (service worker, offline cache); `textContent`-only rendering of external text.
+  - Acceptance: all sections render from live feeds; works offline; no `innerHTML` for external text.
+- [x] **Phase 6 — Testing and bug fixing** — done 2026-12-10 (79 tests OK, CI workflow, BUGS.md, security review; no open high-severity bug in the rebuild).
+  - Deliverables: test suite; regression test for every fixed bug; accessibility audit; mobile + desktop checks; lint.
+  - Acceptance: tests and lint pass; known v1/v2 bugs (mode/code mismatch, RTL drawer) have regression tests.
+- [x] **Phase 7 — Release** — deliverables done 2026-12-10 (README, LICENSE, CONTRIBUTING, CoC, issue templates, SECURITY, CHANGELOG, RELEASE checklist, screenshots; fresh-clone check passed; tags NOT created — Spider runs them). Acceptance "live site verified on phone and desktop" is pending Spider's upload + phone check (RELEASE.md steps 4–5) — it cannot be verified from this VM.
+  - Deliverables: GitHub Pages publish; README with credits and sources; version tag.
+  - Acceptance: live site verified on phone and desktop.
+- [x] **Phase 8 — Maintenance and extension** — done 2026-12-10 (MAINTENANCE.md, health-check workflow, demo adapter deltaforce.codes as non-voting monitor, history page, backlog; 91 tests OK).
+  - Deliverables: runbook (schedules, monitoring, failure response); adapter guide for adding a source; extension backlog (maps, prices, boss timer — only if a reliable source exists).
+  - Acceptance: runbook written; adding a source needs no core edit — proved end-to-end with the deltaforce.codes monitor adapter (one pre-existing core bug found and fixed: the runner ignored the `voter` flag).
+
+## Backlog (Phase 8, 2026-12-10 — prioritised)
+
+From `docs/MAINTENANCE.md` §6. **P0 (before/at launch):** upload staged files + run the four workflows once; disable the old "Update weapons feed" workflow (SenseOS Terms §5 — the one open high-severity item); delete the live repo's `main.yml` when `update-room-codes.yml` is uploaded; enable GitHub Pages (Source "GitHub Actions"); tag v0.9.0, then v1.0.0 after feedback. **P1 (soon after launch):** send the five permission requests; phone check of the deployed site + cross-browser check; decide the deltaforce.codes probation (promote to voter after a clean ~2-week run + terms check); retire the v0 root mirror JSONs and the old artifact page once the new site is live. **P2 (later):** build comparison; push notifications (needs a delivery design first); community code reports (needs an abuse/storage design); a second game; local webp weapon art once licensed/permitted art exists.
+
+## Feedback loop
+
+User feedback from Phase 8 flows back into Phase 2 (architecture) — the design is a loop, not a one-way line. See the phase diagram.
+
+## Working protocol
+
+- One phase at a time, in order. After each phase: short report (done / decisions / risks / next phase), docs updated, then continue to the next phase.
+- **One "continue" from Spider authorizes all remaining phases in order — no per-phase permission needed.** (Protocol change, 2026-12-10, Spider's decision.)
+- Blocked? Decide yourself when the choice is reversible (log it in PROGRESS.md, report it, Spider can change it later). Stop and wait only when the choice is irreversible (delete, publish, send, pay, change live data). (Protocol refinement, 2026-12-10, Spider's decision.)
+
+## Current phase
+
+**All 8 phases done — 2026-12-10.** The rebuild is complete in staging; what remains is Spider's launch steps in `docs/RELEASE.md` (upload, delete old files, enable Pages, run workflows once, phone check, tag v0.9.0, fix + tag v1.0.0, announce) and the backlog in the section above (`docs/MAINTENANCE.md` §6).

@@ -1,0 +1,66 @@
+name: Health check
+
+# Phase 8. Catches what the data workflows cannot see: a workflow that
+# did not run at all (schedule missed, Actions disabled, commit step
+# broken), or a feed that went stale without a failing run. Runs
+# scripts/check_health.py, which checks every feed's status and the age
+# of its last_success_at against the feed's max age (room-codes 36 h,
+# weapons-feed 168 h, news-feed 48 h — see docs/ARCHITECTURE.md §7).
+#
+# An unhealthy feed records a failure in data/failure-state.json, so
+# the normal Issue path (scripts/report_failure.py) opens an Issue
+# after 3 consecutive bad checks. The Issue is the primary alert.
+#
+# Optional: if the HEALTH_WEBHOOK_URL repo secret is set (a
+# Discord/Telegram webhook URL), the check also POSTs a short alert
+# there. With no secret configured the step is skipped silently. No
+# secret ever lives in this repo.
+
+on:
+  schedule:
+    # Every 6 hours: fast enough to catch a missed room-code rotation
+    # (max age 36 h) well before the data goes visibly stale.
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Exits 1 when any feed is unhealthy; the next steps still run
+      # (if: always()) so the failure state is committed and reported.
+      - name: Check feed health
+        id: health
+        continue-on-error: true
+        run: python3 scripts/check_health.py --data-dir data --webhook-url "${{ secrets.HEALTH_WEBHOOK_URL }}"
+
+      - name: Commit failure state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/failure-state.json
+          git diff --cached --quiet || git commit -m "Health check: update failure state [skip ci]"
+          git push
+
+      # Opens/updates the Issue after 3 consecutive bad checks, closes
+      # it when the feeds recover. Never fails the workflow by itself.
+      - name: Report failures
+        if: always()
+        run: python3 scripts/report_failure.py --feed all

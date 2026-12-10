@@ -1,47 +1,169 @@
-# Delta Force — Daily Room Codes Feed
+# Delta Force Tracker
 
-Public JSON feed of the daily "password room" door codes for Delta Force
-Operations maps, updated automatically by GitHub Actions.
+**Today's door codes, top Gunsmith builds, and official news for Delta Force — free, unofficial, no account.**
 
-## Files
+Live site: **https://abolppns.github.io/delta-force-room-codes/**
 
-| File | What it is |
+![Home on a phone (Persian, dark)](docs/screenshots/home-mobile-fa.png)
+![Home on desktop (English, light)](docs/screenshots/home-desktop-en.png)
+![Top builds on desktop (English, dark)](docs/screenshots/builds-desktop-en.png)
+
+> **Unofficial fan project.** Delta Force Tracker is made by players, for players. It is not affiliated with, endorsed by, or connected to Team Jade, TiMi Studio, or Tencent. Delta Force and all game names, images, and trademarks belong to their owners.
+
+## What it does
+
+- **Door codes** — the six daily door codes (one per map), published only when at least two of three public sources agree. Copy any code with one tap.
+- **History** — past days' codes, newest first, for reference (a code only works on its own day).
+- **Top builds** — the top community Gunsmith build for each weapon, with its code, parts list, and why it is picked. Filter by class and game mode, or search by weapon.
+- **Weapons** — the full catalogue (70 weapons), with new weapons flagged.
+- **News** — official announcements from the Steam News API, newest first.
+- **Works offline** — the site is a PWA: the last saved data stays available with a clear "you're offline" note.
+- **Persian + English** — full RTL/LTR support, Persian is the default.
+
+## How it updates
+
+There is no server and no database. GitHub Actions fetches public pages and APIs on a schedule, validates the result against a versioned JSON Schema, and commits the JSON files only when the content actually changed. The site reads those files.
+
+| Feed | Schedule | Rule |
+|---|---|---|
+| Door codes | every 30 min | published only on **2-of-3 agreement** (deltaforcetools.gg + aimsector.com + dfloadout.gg); on disagreement the previous verified codes stay and the feed is marked `conflict` |
+| News | every 6 h | official Steam announcements only (20 newest) |
+| Weapons / builds | daily 03:00 UTC | top build per weapon from the enabled build source(s) |
+
+**Fail-safe:** on any fetch, parse, or validation failure the previous data is kept, the run exits non-zero, and after 3 consecutive failures an Issue is opened automatically. Garbage is never published. Daily code history lives in `data/history/YYYY-MM.json` (with `data/history/index.json` listing the months). A separate **health check** runs every 6 hours and catches feeds that went stale without a failing run — see `docs/MAINTENANCE.md`.
+
+**Honest limits:** the exact daily reset time is not officially published (observed around midnight UTC) — the site says so and never invents one. There are no live market prices and no boss respawn timer: no reliable public source exists for either.
+
+## Data sources and credits
+
+| Data | Sources |
 |---|---|
-| `room-codes.json` | The live feed. The v2.0 page reads this file (see `FEED_URL`). |
-| `scripts/fetch_room_codes.py` | The scraper (Python stdlib only, no secrets, no API keys). |
-| `.github/workflows/update-room-codes.yml` | Runs the scraper every 30 minutes and commits `room-codes.json` when it changes. |
+| Door codes | [deltaforcetools.gg](https://deltaforcetools.gg/), [aimsector.com](https://www.aimsector.com/games/deltaforce/daily-door-codes), [dfloadout.gg](https://dfloadout.gg/en/mat-khau-hang-ngay) — checked against the official [Delta Force HQ Tool Station](https://www.playdeltaforce.com/events/hq/). [deltaforce.codes](https://deltaforce.codes/) is a non-voting monitor: fetched every run, logged, never decides anything. |
+| Builds | [SenseOS](https://senseos.gg/) and [DF Builds](https://deltaforcebuilds.com/) (see note below) |
+| News | [Steam News API](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950) (app 2507950, no key) |
 
-## How it works
+**Build-source note:** SenseOS's Terms ban scraping, so its scheduled fetching is **paused** until permission is granted — the weapons feed keeps its last good content and says so. DF Builds is wired as the second source and is enabled once its permission request is answered. See `docs/SOURCES.md` for the full audit, risk ratings, and permission status of every source.
 
-1. The scraper reads the two public mirror pages
-   (`deltaforcetools.gg` and `aimsector.com`) and extracts the
-   (map name → 4-digit code) pairs from their page structure.
-2. Both sources must agree on all 6 maps — if they disagree, nothing is
-   written and the previous `room-codes.json` is kept. If only one source
-   is reachable, its codes are written with status `"unverified"`.
-3. The workflow commits the new `room-codes.json`; the page fetches it from
-   `https://raw.githubusercontent.com/<user>/<repo>/main/room-codes.json`.
+Map icons and interface icons are drawn by us. Weapon images are placeholders until licensed or permitted art exists — the site never hotlinks other sites' images.
 
-## Feed format
+## JSON output (public, no key needed)
 
+The feeds are plain JSON under `data/` — free for anyone to read:
+
+`data/room-codes.json` (excerpt):
 ```json
 {
-  "updated_at": "2026-12-09T23:22:22Z",
-  "source": "deltaforcetools.gg + aimsector.com",
+  "schema_version": 1,
   "status": "verified",
-  "rotation_note": "Codes rotate daily around 19:35 Tehran time (00:05 Beijing).",
+  "generated_at": "2026-12-10T01:08:33Z",
   "codes": [
-    { "map": "Zero Dam", "code": "9669", "fetched_at": "...", "source": "...", "status": "verified" }
+    {
+      "map": "Zero Dam",
+      "code": "0713",
+      "valid_from": "2026-12-10",
+      "valid_until": null,
+      "sources": ["deltaforcetools", "aimsector"],
+      "status": "verified"
+    }
   ]
 }
 ```
 
-## Setup
+`data/weapons-feed.json` (excerpt — one top build):
+```json
+{
+  "schema_version": 1,
+  "status": "verified",
+  "counts": { "weapons": 70, "top_builds": 39, "new_weapons": 0 },
+  "top_builds": [
+    {
+      "weapon": "CI-19 Assault Rifle",
+      "slug": "ci-19",
+      "mode": "warfare",
+      "code": "CI-19 Assault Rifle-Warfare-6HLOANO09MFFCME3G7LT2",
+      "parts": ["Muzzle: Sandstorm Vertical Compensator", "..."],
+      "source": "senseos"
+    }
+  ]
+}
+```
 
-See [README-setup-fa.md](README-setup-fa.md) (Persian, step by step).
+`data/news-feed.json` (excerpt):
+```json
+{
+  "schema_version": 1,
+  "status": "verified",
+  "counts": { "items": 20, "events": 10, "updates": 5 },
+  "items": [
+    {
+      "id": "1851095567586660",
+      "title": "G.T.I. Security | Notice of penalties for violations",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567586660",
+      "date": "2026-12-07T09:25:41Z",
+      "kind": "news"
+    }
+  ]
+}
+```
+
+Schemas live in `schemas/`; RSS feeds for news and new weapons in `feeds/` (`news.xml`, `weapons.xml`). The feed status of each feed (last good update, state) is shown on the About page of the site.
+
+## Run it locally
+
+Requirements: Python 3.12 and a browser. No build step, no dependencies to install (the pipeline is standard-library only).
+
+```bash
+git clone https://github.com/abolppns/delta-force-room-codes.git
+cd delta-force-room-codes
+
+# The site (serves web/ + data/):
+python3 -m http.server 8000
+# open http://localhost:8000/web/index.html
+
+# The pipeline, offline, against saved fixtures:
+python3 scripts/run.py --feed all --fixtures tests/fixtures --today 2026-12-10 --dry-run
+
+# The pipeline, live (fetches the real sources):
+python3 scripts/run.py --feed room-codes
+
+# Tests (91 tests, incl. real-browser checks — needs Chrome for Testing):
+python3 -m unittest tests.test_pipeline tests.test_design tests.test_frontend -v
+
+# RSS feeds:
+python3 scripts/generate_feeds.py
+```
+
+## Project layout
+
+```
+config/sources.yml      source registry (what to fetch, who votes, enabled?)
+schemas/                versioned JSON Schemas for every feed
+scripts/core/           fetcher, HTML parser, voting, validation, atomic writes
+scripts/adapters/       one adapter per source (fetch -> parse -> normalize)
+scripts/run.py          the pipeline runner (vote -> validate -> write)
+scripts/check_health.py staleness monitor (see docs/MAINTENANCE.md §1)
+scripts/generate_feeds.py  RSS generator (news + new weapons)
+scripts/report_failure.py  opens/updates a GitHub Issue after 3 failures
+data/                   the published feeds + data/history/YYYY-MM.json
+web/                    the static site (HTML/CSS/JS, PWA, fa/en)
+feeds/                  RSS (news.xml, weapons.xml)
+tests/                  fixtures + test suites + browser smoke tests
+docs/                   PRODUCT.md, SOURCES.md, ARCHITECTURE.md, DESIGN.md,
+                        BUGS.md, ROADMAP.md, PROGRESS.md, RELEASE.md,
+                        MAINTENANCE.md
+.github/workflows/      data updates, health check, site deploy, CI
+```
+
+Adding a source means adding an adapter + a registry entry + a fixture + a test — never a core change. See `docs/ARCHITECTURE.md` §10 and `MAINTENANCE.md` (Phase 8).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and new-source suggestions are welcome as GitHub Issues — use the templates (wrong code, new weapon, bug, feature).
 
 ## License
 
-MIT. The codes themselves are facts published by the mirror sites; the
-official source of truth is the Delta Force HQ Tool Station
-(`playdeltaforce.com/events/hq`).
+Code and documentation: [MIT](LICENSE.md) — free to use, with attribution. Game assets, game names, and third-party data are **not** covered by that license.
+
+## Takedown and contact
+
+If you own content shown here and want it removed, open an issue at <https://github.com/abolppns/delta-force-room-codes/issues> — we answer within 7 days.

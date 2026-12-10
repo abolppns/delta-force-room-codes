@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "month": "2026-12",
+  "days": [
+    {
+      "date": "2026-12-09",
+      "status": "verified",
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "codes": {
+        "Zero Dam": "9669",
+        "Layali Grove": "4095",
+        "Brakkesh": "6775",
+        "Space City": "8189",
+        "Tide Prison": "6886",
+        "AZ3": "2193"
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "status": "verified",
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "codes": {
+        "Zero Dam": "0713",
+        "Layali Grove": "0402",
+        "Brakkesh": "0841",
+        "Space City": "0239",
+        "Tide Prison": "0535",
+        "AZ3": "0020"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T01:08:33.265907Z",
+  "last_success_at": "2026-12-10T01:08:33.265907Z",
+  "status": "verified",
+  "sources": [
+    {
+      "id": "deltaforcetools",
+      "url": "",
+      "fetched_at": "2026-12-10T01:08:33.265907Z",
+      "source_date": "2026-12-10",
+      "status": "ok"
+    },
+    {
+      "id": "aimsector",
+      "url": "",
+      "fetched_at": "2026-12-10T01:08:33.265907Z",
+      "source_date": "2026-12-10",
+      "status": "ok"
+    }
+  ],
+  "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC). Never treat a reset hour as fact.",
+  "codes": [
+    {
+      "map": "Zero Dam",
+      "code": "0713",
+      "valid_from": "2026-12-10",
+      "valid_until": null,
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "status": "verified",
+      "fetched_at": "2026-12-10T01:08:33.265907Z"
+    },
+    {
+      "map": "Layali Grove",
+      "code": "0402",
+      "valid_from": "2026-12-10",
+      "valid_until": null,
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "status": "verified",
+      "fetched_at": "2026-12-10T01:08:33.265907Z"
+    },
+    {
+      "map": "Brakkesh",
+      "code": "0841",
+      "valid_from": "2026-12-10",
+      "valid_until": null,
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "status": "verified",
+      "fetched_at": "2026-12-10T01:08:33.265907Z"
+    },
+    {
+      "map": "Space City",
+      "code": "0239",
+      "valid_from": "2026-12-10",
+      "valid_until": null,
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "status": "verified",
+      "fetched_at": "2026-12-10T01:08:33.265907Z"
+    },
+    {
+      "map": "Tide Prison",
+      "code": "0535",
+      "valid_from": "2026-12-10",
+      "valid_until": null,
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "status": "verified",
+      "fetched_at": "2026-12-10T01:08:33.265907Z"
+    },
+    {
+      "map": "AZ3",
+      "code": "0020",
+      "valid_from": "2026-12-10",
+      "valid_until": null,
+      "sources": [
+        "deltaforcetools",
+        "aimsector"
+      ],
+      "status": "verified",
+      "fetched_at": "2026-12-10T01:08:33.265907Z"
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+/* Delta Force Tracker — shared app core (Phase 5).
+   i18n (fa/en), theme, data loading with offline fallback, status chips,
+   toast, copy-to-clipboard, relative time. No third-party code.
+   External text is rendered with textContent / createElement only —
+   never through the inner HTML property anywhere in this app. */
+
+"use strict";
+
+(function () {
+  var ICONS_URL = "assets/icons/icons.svg";
+  var I18N_URL = "i18n/";
+  var DEFAULT_LANG = "fa";
+  var FALLBACK_LANG = "en";
+
+  /* The site is deployed at the repo root (GitHub Pages staging copies
+     web/ to the site root and data/ alongside it). In local development
+     the pages live under web/, so data is one level up. */
+  var DATA_BASE = window.location.pathname.indexOf("/web/") !== -1
+    ? "../data/"
+    : "data/";
+
+  var strings = null;      // active language strings
+  var fallbackStrings = null;
+  var lang = DEFAULT_LANG;
+
+  /* ---------- small DOM helpers ---------- */
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function icon(name, cls) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", cls || "icon");
+    svg.setAttribute("aria-hidden", "true");
+    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", ICONS_URL + "#" + name);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  /* ---------- i18n ---------- */
+
+  function lookup(obj, key) {
+    var parts = key.split(".");
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur === null || cur === undefined) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+
+  function t(key, vars) {
+    var value = strings ? lookup(strings, key) : undefined;
+    if (value === undefined && fallbackStrings) {
+      value = lookup(fallbackStrings, key);
+    }
+    if (value === undefined) return key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        value = value.replace("{" + k + "}", String(vars[k]));
+      });
+    }
+    return value;
+  }
+
+  function loadStrings(code) {
+    return fetch(I18N_URL + code + ".json", { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("i18n " + code + " " + r.status);
+        return r.json();
+      });
+  }
+
+  function applyStrings() {
+    document.querySelectorAll("[data-i18n]").forEach(function (node) {
+      node.textContent = t(node.getAttribute("data-i18n"));
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (node) {
+      node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder")));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.dir = t("meta.dir");
+    document.title = t("app.name");
+  }
+
+  function setLang(code) {
+    lang = code;
+    try { localStorage.setItem("dft-lang", code); } catch (e) { /* private mode */ }
+    var p = loadStrings(code);
+    if (code !== FALLBACK_LANG && !fallbackStrings) {
+      p = p.then(function (s) {
+        strings = s;
+        return loadStrings(FALLBACK_LANG);
+      }).then(function (s) {
+        fallbackStrings = s;
+        return strings;
+      });
+    } else {
+      p = p.then(function (s) { strings = s; return s; });
+    }
+    return p.then(function () {
+      applyStrings();
+      updateLangButton();
+      if (window.DFT && typeof window.DFT.onLanguageChange === "function") {
+        window.DFT.onLanguageChange();
+      }
+    });
+  }
+
+  function storedLang() {
+    try {
+      var v = localStorage.getItem("dft-lang");
+      if (v === "fa" || v === "en") return v;
+    } catch (e) { /* ignore */ }
+    return DEFAULT_LANG;
+  }
+
+  function updateLangButton() {
+    var btn = document.getElementById("lang-toggle");
+    if (!btn) return;
+    btn.textContent = lang === "fa" ? "EN" : "فا";
+    btn.setAttribute("aria-label", t("common.language") + ": " + t("meta.name"));
+  }
+
+  /* ---------- theme ---------- */
+
+  function applyTheme(mode) {
+    var root = document.documentElement;
+    if (mode === "dark" || mode === "light") {
+      root.setAttribute("data-theme", mode);
+    } else {
+      root.removeAttribute("data-theme"); // follow prefers-color-scheme
+    }
+    var btn = document.getElementById("theme-toggle");
+    if (btn) {
+      btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+      var ic = btn.querySelector("svg");
+      if (ic) ic.remove();
+      btn.insertBefore(icon(mode === "dark" ? "icon-sun" : "icon-moon"), btn.firstChild);
+    }
+  }
+
+  function storedTheme() {
+    try {
+      var v = localStorage.getItem("dft-theme");
+      if (v === "dark" || v === "light" || v === "system") return v;
+    } catch (e) { /* ignore */ }
+    return "system";
+  }
+
+  function cycleTheme() {
+    var next = storedTheme() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("dft-theme", next); } catch (e) { /* ignore */ }
+    applyTheme(next);
+  }
+
+  /* ---------- data loading (network, then localStorage cache) ---------- */
+
+  function cacheKey(name) { return "dft-cache-" + name; }
+
+  function readCache(name) {
+    try {
+      var raw = localStorage.getItem(cacheKey(name));
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function writeCache(name, data) {
+    try { localStorage.setItem(cacheKey(name), JSON.stringify(data)); }
+    catch (e) { /* storage full / private mode — offline fallback just won't work */ }
+  }
+
+  /* Returns {data, fromCache, error}. Never throws. */
+  function fetchFeed(name) {
+    return fetch(DATA_BASE + name + ".json", { cache: "no-cache" })
+      .then(function (r) {
+        if (!r.ok) throw new Error(name + " HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        writeCache(name, data);
+        return { data: data, fromCache: false, error: null };
+      })
+      .catch(function (err) {
+        var cached = readCache(name);
+        if (cached) return { data: cached, fromCache: true, error: null };
+        return { data: null, fromCache: false, error: err };
+      });
+  }
+
+  /* ---------- time ---------- */
+
+  function relativeTime(iso) {
+    if (!iso) return "";
+    var then = new Date(iso).getTime();
+    if (isNaN(then)) return "";
+    var diffMin = Math.max(0, Math.round((Date.now() - then) / 60000));
+    if (diffMin < 1) return t("common.just_now");
+    if (diffMin < 60) {
+      return diffMin === 1
+        ? t("common.minute_ago", { n: 1 })
+        : t("common.minutes_ago", { n: diffMin });
+    }
+    var diffH = Math.round(diffMin / 60);
+    if (diffH < 24) {
+      return diffH === 1
+        ? t("common.hour_ago", { n: 1 })
+        : t("common.hours_ago", { n: diffH });
+    }
+    var diffD = Math.round(diffH / 24);
+    return diffD === 1
+      ? t("common.day_ago", { n: 1 })
+      : t("common.days_ago", { n: diffD });
+  }
+
+  /* Hours/minutes until next UTC midnight — the reset is "around
+     midnight UTC", so this is shown as an approximation, never exact. */
+  function timeToMidnightUTC() {
+    var now = new Date();
+    var next = new Date(Date.UTC(
+      now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0));
+    var mins = Math.max(0, Math.round((next - now) / 60000));
+    return { h: Math.floor(mins / 60), m: mins % 60 };
+  }
+
+  /* ---------- status ---------- */
+
+  var STATUS_ICONS = {
+    verified: "icon-check-circle",
+    unverified: "icon-clock",
+    stale: "icon-clock",
+    conflict: "icon-alert-triangle",
+    paused: "icon-pause-circle",
+    error: "icon-x-circle"
+  };
+
+  function statusChip(status) {
+    var chip = el("span", "chip chip-" + status);
+    chip.appendChild(icon(STATUS_ICONS[status] || "icon-info"));
+    chip.appendChild(document.createTextNode(t("status." + status)));
+    return chip;
+  }
+
+  function banner(kind, strongKey, bodyKey) {
+    var box = el("div", "banner banner-" + kind);
+    box.setAttribute("role", "status");
+    box.appendChild(icon(kind === "danger" ? "icon-alert-triangle"
+      : kind === "info" ? "icon-info" : "icon-clock"));
+    var text = el("div");
+    text.appendChild(el("strong", null, t(strongKey)));
+    text.appendChild(document.createTextNode(t(bodyKey)));
+    box.appendChild(text);
+    return box;
+  }
+
+  /* ---------- links ---------- */
+
+  /* Defense in depth: the schema validator already rejects non-URI
+     values, but a link href must never be able to become a
+     javascript: URL even if a feed is ever tampered with. Only
+     http(s) links get an href; anything else renders as plain text. */
+  function safeUrl(url) {
+    if (typeof url !== "string") return null;
+    try {
+      var parsed = new URL(url, window.location.href);
+      if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+        return parsed.href;
+      }
+    } catch (e) { /* malformed URL */ }
+    return null;
+  }
+
+  function externalLink(url, text) {
+    var href = safeUrl(url);
+    if (!href) return document.createTextNode(text);
+    var link = el("a", null, text);
+    link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    return link;
+  }
+
+  /* ---------- toast / copy ---------- */
+
+  var toastTimer = null;
+  function showToast(message) {
+    var toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = "";
+    toast.appendChild(icon("icon-check"));
+    toast.appendChild(document.createTextNode(message));
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2500);
+  }
+
+  function copyText(text, doneMessage) {
+    function done() { showToast(doneMessage); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        fallbackCopy(text); done();
+      });
+    } else {
+      fallbackCopy(text); done();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- states ---------- */
+
+  function stateBox(kind, titleKey, bodyKey, showRetry) {
+    var box = el("div", "state-box" + (kind === "error" ? " state-error" : ""));
+    box.appendChild(el("h2", null, t(titleKey)));
+    if (bodyKey) box.appendChild(el("p", null, t(bodyKey)));
+    if (showRetry) {
+      var btn = el("button", "btn btn-ghost", t("common.retry"));
+      btn.type = "button";
+      btn.addEventListener("click", function () { window.location.reload(); });
+      box.appendChild(btn);
+    }
+    return box;
+  }
+
+  function skeletonCards(container, n) {
+    container.textContent = "";
+    for (var i = 0; i < n; i++) {
+      container.appendChild(el("div", "skeleton skeleton-card"));
+    }
+  }
+
+  /* ---------- shell init ---------- */
+
+  function initShell() {
+    var themeBtn = document.getElementById("theme-toggle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", cycleTheme);
+      applyTheme(storedTheme());
+    }
+    var langBtn = document.getElementById("lang-toggle");
+    if (langBtn) {
+      langBtn.addEventListener("click", function () {
+        setLang(lang === "fa" ? "en" : "fa");
+      });
+    }
+    // Service worker (PWA) — same-origin, best effort.
+    if ("serviceWorker" in navigator) {
+      var swPath = window.location.pathname.indexOf("/web/") !== -1
+        ? "sw.js" : "sw.js";
+      navigator.serviceWorker.register(swPath).catch(function () { /* offline PWA unavailable */ });
+    }
+  }
+
+  window.DFT = {
+    el: el,
+    icon: icon,
+    t: t,
+    setLang: setLang,
+    storedLang: storedLang,
+    updateLangButton: updateLangButton,
+    applyTheme: applyTheme,
+    storedTheme: storedTheme,
+    fetchFeed: fetchFeed,
+    relativeTime: relativeTime,
+    timeToMidnightUTC: timeToMidnightUTC,
+    statusChip: statusChip,
+    banner: banner,
+    showToast: showToast,
+    copyText: copyText,
+    safeUrl: safeUrl,
+    externalLink: externalLink,
+    stateBox: stateBox,
+    skeletonCards: skeletonCards,
+    initShell: initShell,
+    get lang() { return lang; },
+    DATA_BASE: DATA_BASE
+  };
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initShell();
+    // Screen modules wait on DFT.ready before their first render.
+    DFT.ready = setLang(storedLang());
+  });
+})();

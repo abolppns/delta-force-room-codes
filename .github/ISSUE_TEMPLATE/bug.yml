@@ -1,0 +1,45 @@
+name: Bug report
+description: Something on the site or in the data is broken.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options:
+        - Home (door codes)
+        - Builds
+        - Weapons
+        - News
+        - About
+        - All pages
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ... 2. Tap ... 3. See ..."
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "Android phone, Chrome 120"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else? (screenshots help)
+    validations:
+      required: false

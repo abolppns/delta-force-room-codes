@@ -1,0 +1,94 @@
+# Delta Force Tracker — source registry (v1)
+# The runner reads this file, not hardcoded URLs. Adding a source = adding
+# an entry here + one adapter in scripts/adapters/ (see docs/ARCHITECTURE.md).
+# No source is fetched unless enabled: true.
+version: 1
+
+defaults:
+  timeout_seconds: 20
+  retries: 2
+  delay_between_requests_seconds: 2
+  user_agent: "DeltaForceTracker/1.0 (+https://github.com/abolppns/delta-force-room-codes)"
+
+sources:
+  # --- Door codes: 2-of-3 majority voting (see docs/ARCHITECTURE.md) ---
+  - id: deltaforcetools
+    kind: door-codes
+    url: https://deltaforcetools.gg/
+    priority: 1
+    enabled: true
+    voter: true
+    expected_counts: { maps: 6 }
+    note: "Terms MEDIUM (republication ban); permission requested, see docs/SOURCES.md."
+
+  - id: aimsector
+    kind: door-codes
+    url: https://www.aimsector.com/games/deltaforce/daily-door-codes
+    priority: 2
+    enabled: true
+    voter: true
+    expected_counts: { maps: 6 }
+    note: "Terms LOW; permission recommended via contact form, see docs/SOURCES.md."
+
+  - id: dfloadout
+    kind: door-codes
+    url: https://dfloadout.gg/en/mat-khau-hang-ngay
+    priority: 3
+    enabled: true
+    voter: true
+    expected_counts: { maps: 6 }
+    note: "Third voter, enabled in Phase 3 (2026-12-10): Terms of Use
+      /en/dieu-khoan-su-dung, updated 2026-10-31, read end-to-end. The
+      bot ban (§2) is scoped to spam, fake interaction and ranking
+      manipulation — it does not ban reading public pages. Risk MEDIUM
+      (same grey zone as DFT: §6 is a generic IP clause; the six
+      four-digit codes are facts from the official HQ, not dfloadout's
+      original content). Permission recommended: admin@dfloadout.gg.
+      The page carries its own date ('Updated 12/10/26, 7:00 AM');
+      the vote is the real freshness check. See docs/SOURCES.md §5."
+
+  # --- Door codes: non-voting monitor (Phase 8 demo adapter) ---
+  - id: deltaforcecodes
+    kind: door-codes
+    url: https://deltaforce.codes/
+    priority: 4
+    enabled: true
+    voter: false
+    expected_counts: { maps: 6 }
+    note: "MONITOR ONLY — never votes. Added in Phase 8 as the worked
+      example of adding a source (see docs/MAINTENANCE.md). On probation
+      since 2026-12-09 (showed different codes that day, names no source);
+      6/6 matched official on 2026-12-10. Robots Allow: /; no terms page
+      found. Promote to voter only after a clean ~2-week run AND a terms
+      check, plus a SOURCES.md update."
+
+  # --- Builds: two co-sources (Spider decision, 2026-12-10) ---
+  - id: senseos
+    kind: builds
+    url: https://senseos.gg/wiki/delta-force/weapon-builds/
+    priority: 1
+    enabled: false
+    voter: false
+    expected_counts: { weapons: 60, top_builds: 20 }
+    note: "PAUSED until permission. Terms §5 explicitly bans scraping/automated access
+      (verified 2026-12-10). Permission draft in docs/SOURCES.md appendix."
+
+  - id: dfbuilds
+    kind: builds
+    url: https://deltaforcebuilds.com/
+    priority: 2
+    enabled: false
+    voter: false
+    expected_counts: { weapons: 60, top_builds: 20 }
+    note: "Wire in Phase 3 after the permission request (draft in docs/SOURCES.md).
+      Terms read end-to-end 2026-12-10: no scraping ban; robots Allow: /."
+
+  # --- News: public API, no key ---
+  - id: steam-news
+    kind: news
+    url: "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
+    priority: 1
+    enabled: true
+    voter: false
+    expected_counts: { items: 10 }
+    note: "Steam News API, app 2507950. Terms LOW (100k calls/day; we make ~4)."

@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""Delta Force Tracker — Phase 5 frontend tests (stdlib unittest).
+
+Run from the repo root:
+
+  python3 -m unittest tests.test_frontend -v
+
+Static checks (fast, run everywhere) plus the real-browser smoke test
+(tests/browser_smoke.mjs — needs Chrome for Testing at the path used
+by the visualize skill; skipped with a clear message when it is not
+installed, e.g. on a GitHub Actions runner without it).
+
+Static checks:
+  - every JS file passes node --check
+  - no innerHTML anywhere in web JS (textContent only — XSS rule)
+  - no external URLs in web JS/HTML (same-origin only; the w3.org SVG
+    namespace identifier is allowed — it is not a fetch)
+  - no inline style= attributes in web HTML (strict CSP style-src)
+  - all 5 pages carry a CSP meta, the manifest link, both CSS files,
+    app.js and their screen module, and the toast element
+  - manifest is valid JSON; its icons exist on disk at the right size
+  - RSS feeds parse; news has 20 items; weapons feed is valid with 0
+    items (no new weapons yet)
+  - generate_feeds.py is idempotent (second run writes nothing)
+  - the deploy staging (web + data + feeds, like deploy-pages.yml)
+    contains the shell, the data files, and the feeds
+  - every path the service worker precaches exists in web/
+"""
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WEB = ROOT / "web"
+CHROME = Path(os.environ.get(
+    "CHROME_PATH",
+    "/home/hatch/.agent-browser/browsers/chrome-158.0.8127.107/chrome"))
+
+PAGES = ["index.html", "builds.html", "weapons.html", "news.html",
+         "history.html", "about.html"]
+PAGE_JS = {
+    "index.html": "home.js",
+    "builds.html": "builds.js",
+    "weapons.html": "weapons.js",
+    "news.html": "news.js",
+    "history.html": "history.js",
+    "about.html": "about.js",
+}
+
+
+class TestJavaScript(unittest.TestCase):
+    def test_node_check(self):
+        for path in sorted((WEB / "assets" / "js").glob("*.js")):
+            proc = subprocess.run(["node", "--check", str(path)],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, f"{path}: {proc.stderr}")
+
+    def test_no_inner_html(self):
+        for path in (WEB / "assets" / "js").glob("*.js"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("innerHTML", text, f"{path} uses innerHTML")
+
+    def test_links_use_safe_url(self):
+        # Every href built from feed data must go through safeUrl
+        # (defense in depth against javascript: URLs). app.js must
+        # define it; builds.js and news.js must use externalLink.
+        app = (WEB / "assets" / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("function safeUrl", app)
+        self.assertIn('parsed.protocol === "http:"', app)
+        self.assertIn('parsed.protocol === "https:"', app)
+        for name in ("builds.js", "news.js"):
+            text = (WEB / "assets" / "js" / name).read_text(encoding="utf-8")
+            self.assertIn("externalLink", text, name)
+            self.assertNotIn("link.href = ", text, name)
+        for path in (WEB / "assets" / "js").glob("*.js"):
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("document.write", text, str(path))
+            self.assertNotIn("eval(", text, str(path))
+
+    def test_no_external_urls(self):
+        # No third-party RESOURCE loads (scripts, styles, images, fetches).
+        # A plain <a href="https://..."> navigation (e.g. the GitHub
+        # Issues link on the About page) loads nothing and is allowed.
+        # The w3.org SVG namespace string is an identifier, not a fetch.
+        for path in (WEB / "assets" / "js").glob("*.js"):
+            text = path.read_text(encoding="utf-8")
+            text = text.replace("http://www.w3.org/2000/svg", "")
+            self.assertNotIn("http://", text, f"{path} has an http:// URL")
+            self.assertNotIn("https://", text, f"{path} has an https:// URL")
+        for path in WEB.glob("*.html"):
+            html = path.read_text(encoding="utf-8")
+            for tag in ("script", "link", "img", "iframe", "source"):
+                for m in re.finditer(rf"<{tag}\b[^>]*", html):
+                    self.assertNotIn("http://", m.group(0), f"{path} loads http://")
+                    self.assertNotIn("https://", m.group(0), f"{path} loads https://")
+            self.assertNotIn("url(", html, f"{path} has a CSS url()")
+
+    def test_no_inline_styles(self):
+        for path in WEB.glob("*.html"):
+            self.assertNotIn("style=", path.read_text(encoding="utf-8"),
+                             f"{path} has an inline style attribute")
+
+
+class TestPages(unittest.TestCase):
+    def test_shell_elements(self):
+        for page in PAGES:
+            html = (WEB / page).read_text(encoding="utf-8")
+            self.assertIn('http-equiv="Content-Security-Policy"', html, page)
+            self.assertIn("default-src 'self'", html, page)
+            self.assertIn('rel="manifest"', html, page)
+            self.assertIn('href="assets/css/tokens.css"', html, page)
+            self.assertIn('href="assets/css/app.css"', html, page)
+            self.assertIn('src="assets/js/app.js"', html, page)
+            self.assertIn(f'src="assets/js/{PAGE_JS[page]}"', html, page)
+            self.assertIn('id="toast"', html, page)
+
+    def test_csp_blocks_inline_scripts(self):
+        # No <script> without src, no onclick= handlers.
+        for page in PAGES:
+            html = (WEB / page).read_text(encoding="utf-8")
+            self.assertNotIn("onclick=", html, page)
+            self.assertNotRegex(html, r"<script(?![^>]*src=)", page)
+
+
+class TestPwa(unittest.TestCase):
+    def test_manifest(self):
+        manifest = json.loads((WEB / "manifest.webmanifest").read_text())
+        self.assertEqual(manifest["name"], "Delta Force Tracker")
+        self.assertEqual(manifest["display"], "standalone")
+        self.assertEqual(manifest["start_url"], ".")
+        for icon in manifest["icons"]:
+            path = WEB / icon["src"]
+            self.assertTrue(path.exists(), f"missing icon {icon['src']}")
+            from PIL import Image
+            with Image.open(path) as img:
+                size = int(icon["sizes"].split("x")[0])
+                self.assertEqual(img.size, (size, size), icon["src"])
+
+    def test_service_worker_precache_exists(self):
+        sw = (WEB / "sw.js").read_text(encoding="utf-8")
+        # Cache name is versioned (dft-vN); bump it whenever the shell
+        # changes so old installs pick up the new files. Phase 8 added
+        # the history page, so the cache is dft-v2.
+        self.assertRegex(sw, r'CACHE = "dft-v\d+"')
+        self.assertIn('CACHE = "dft-v2"', sw)
+        for match in re.findall(r'"(\./[^"]+)"', sw):
+            rel = match[2:]  # strip "./"
+            if rel == "":
+                continue
+            self.assertTrue((WEB / rel).exists(), f"SW precaches missing {rel}")
+
+
+class TestFeeds(unittest.TestCase):
+    def test_rss_parses(self):
+        news = ET.parse(ROOT / "feeds" / "news.xml").getroot()
+        self.assertEqual(news.tag, "rss")
+        items = news.find("channel").findall("item")
+        self.assertEqual(len(items), 20)
+        for item in items:
+            self.assertTrue(item.find("title").text)
+            self.assertTrue(item.find("link").text.startswith("https://"))
+            self.assertTrue(item.find("guid").text.startswith("news-"))
+        weapons = ET.parse(ROOT / "feeds" / "weapons.xml").getroot()
+        self.assertEqual(len(weapons.find("channel").findall("item")), 0)
+
+    def test_generator_idempotent(self):
+        proc = subprocess.run([sys.executable, "scripts/generate_feeds.py"],
+                              capture_output=True, text=True, cwd=str(ROOT))
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("no changes", proc.stdout)
+
+
+class TestDeployStaging(unittest.TestCase):
+    def test_stage_like_workflow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp) / "_site"
+            shutil.copytree(WEB, site)
+            (site / ".gitkeep").unlink(missing_ok=True)
+            shutil.copytree(ROOT / "data", site / "data")
+            shutil.copytree(ROOT / "feeds", site / "feeds")
+            for rel in ("index.html", "builds.html", "weapons.html",
+                        "news.html", "about.html", "sw.js",
+                        "manifest.webmanifest",
+                        "data/room-codes.json", "data/weapons-feed.json",
+                        "data/news-feed.json", "feeds/news.xml",
+                        "feeds/weapons.xml"):
+                self.assertTrue((site / rel).exists(), f"missing {rel}")
+            self.assertFalse(list(site.rglob(".gitkeep")))
+
+
+class TestBrowserSmoke(unittest.TestCase):
+    @unittest.skipUnless(CHROME.exists(),
+                         "Chrome for Testing not installed — browser smoke skipped")
+    def test_browser_smoke(self):
+        proc = subprocess.run(
+            ["node", "tests/browser_smoke.mjs", "--root", str(ROOT),
+             "--port", "8125"],
+            capture_output=True, text=True, cwd=str(ROOT), timeout=300,
+            env={**os.environ, "CHROME_PATH": str(CHROME)})
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("ALL BROWSER CHECKS PASSED", proc.stdout)
+
+
+class TestRenderStates(unittest.TestCase):
+    @unittest.skipUnless(CHROME.exists(),
+                         "Chrome for Testing not installed — state tests skipped")
+    def test_render_states(self):
+        proc = subprocess.run(
+            ["node", "tests/render_states.mjs", "--root", str(ROOT),
+             "--port", "8127"],
+            capture_output=True, text=True, cwd=str(ROOT), timeout=300,
+            env={**os.environ, "CHROME_PATH": str(CHROME)})
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn("ALL STATE CHECKS PASSED", proc.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

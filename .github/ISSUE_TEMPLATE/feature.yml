@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest something new for the tracker.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like?
+      description: One idea per issue, please.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: Who benefits, and in what moment (mid-match, before a raid, ...)?
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: "A reminder of the project's limits: no cheats, no game-file access, no backend, no paid services, no live market prices without a reliable public source."
+    validations:
+      required: false

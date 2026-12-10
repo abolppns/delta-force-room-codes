@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="bb6aba764899b37c0da911aa3c5f3326e77e3c5733126ce343572f7d0f3b6106">
+  <meta name="dfb-min-version" content="102">
+  <script>
+  // Inline force-update check — uses live /api/version-check (never cached)
+  // HTML pages are cached 10 min, but this API fetch always returns the current min version
+  (function() {
+    // Multi-method detection for Capacitor Android app (v1.2.9 has no NativeBridge)
+    var isApp = false;
+    if (window.Native) { isApp = true; }
+    if (!isApp && window.Capacitor && window.Capacitor.isNative) { isApp = true; }
+    if (!isApp) {
+      var ua = navigator.userAgent;
+      if (/Android/i.test(ua) && /Version\//.test(ua) && /Chrome\//.test(ua)) { isApp = true; }
+    }
+    if (!isApp) return;
+
+    // document.body is null in <head> — defer until DOM is ready
+    function checkUpdate() {
+      try {
+        var installed = (window.Native && typeof window.Native.getVersionCode === 'function') ? window.Native.getVersionCode() : 0;
+
+        // Live API check — always returns the current min version, never cached
+        fetch('/api/version-check?installed=' + installed)
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            if (!data || !data.updateRequired) return;
+            showOverlay();
+          })
+          .catch(function() {
+            // Offline or API down — don't block the user
+          });
+      } catch(e) {}
+    }
+
+    function showOverlay() {
+      try {
+        // Block interaction — trap back button immediately
+        history.pushState(null, '', location.href);
+        window.addEventListener('popstate', function() { history.pushState(null, '', location.href); });
+
+        var d = document.createElement('div');
+        d.id = 'update-overlay';
+        d.innerHTML = '<div style="position:fixed;inset:0;z-index:99999;background:#000000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center"><div style="font-size:56px;margin-bottom:16px">📦</div><h1 style="color:#ffffff;font-size:22px;font-weight:800;margin:0 0 8px;font-family:system-ui,-apple-system,sans-serif">Update Required</h1><p style="color:#a1a1a6;font-size:14px;margin:0 0 28px;max-width:280px;font-family:system-ui,-apple-system,sans-serif;line-height:1.5">A new version of DF Builds is available. Update now to continue using the app.</p><button id="update-btn" style="background:#0a84ff;color:#fff;border:none;padding:15px 44px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:12px">Update on Play Store</button><button id="exit-btn" style="background:none;color:#636366;border:1px solid #2c2c2e;padding:8px 24px;border-radius:8px;font-size:13px;cursor:pointer;font-family:system-ui">Exit App</button></div>';
+        document.body.appendChild(d);
+
+        var openStore = function() {
+          if (window.Native && typeof window.Native.openPlayStore === 'function') {
+            window.Native.openPlayStore();
+          } else {
+            var a = document.createElement('a');
+            a.href = 'market://details?id=com.dfbuilds.app';
+            a.click();
+          }
+        };
+        d.querySelector('#update-btn').addEventListener('click', openStore);
+        d.querySelector('#exit-btn').addEventListener('click', function() {
+          if (window.Native && typeof window.Native.exitApp === 'function') {
+            window.Native.exitApp();
+          } else if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+            window.Capacitor.Plugins.App.exitApp();
+          }
+        });
+      } catch(e) {}
+    }
+
+    if (document.body) {
+      checkUpdate();
+    } else if (document.addEventListener) {
+      document.addEventListener('DOMContentLoaded', checkUpdate);
+    } else {
+      window.onload = checkUpdate;
+    }
+  })();
+  </script>
+  <script>window._csrfToken="bb6aba764899b37c0da911aa3c5f3326e77e3c5733126ce343572f7d0f3b6106";(function(){var t=window._csrfToken;if(t){var _f=window.fetch;window.fetch=function(u,o){o=o||{};if(!["GET","HEAD","OPTIONS"].includes((o.method||"GET").toUpperCase())){var h=new Headers(o.headers);h.set("X-CSRF-Token",t);o.headers=h}return _f(u,o)}}})();</script>
+  <meta name="google-site-verification" content="K-lEQvykKqk8gCociGDo0QkGvCNZhoPdkyfIraGntiw" />
+  <title>Delta Force Builds — Best Weapon Loadouts &amp; Gun Builds</title>
+  <meta name="description" content="Discover, rate, and share the best Delta Force weapon builds. Browse 65+ Delta Force guns, upload loadouts, vote on builds. Warfare, Operations &amp; Detonation.">
+  <meta name="keywords" content="delta force, delta force builds, delta force loadouts, delta force guns, weapon builds, loadouts, gun builds, fps builds, tactical builds, warfare, operations, detonation">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Delta Force Builds">
+  <link rel="canonical" href="https://deltaforcebuilds.com/">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Delta Force Builds — Best Weapon Loadouts &amp; Gun Builds">
+  <meta property="og:description" content="Discover, rate, and share the best Delta Force weapon builds. 65+ Delta Force guns, community voting, build sharing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deltaforcebuilds.com/">
+  <meta property="og:image" content="https://deltaforcebuilds.com/icon-512.png?v=2">
+  <meta property="og:site_name" content="Delta Force Builds">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Delta Force Builds — Best Weapon Loadouts &amp; Gun Builds">
+  <meta name="twitter:description" content="Discover, rate, and share the best Delta Force weapon builds.">
+  <meta name="twitter:image" content="https://deltaforcebuilds.com/icon-512.png?v=2">
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://deltaforcebuilds.com/#website",
+        "url": "https://deltaforcebuilds.com/",
+        "name": "Delta Force Builds",
+        "description": "Discover, rate, and share the best Delta Force weapon builds and loadouts for Warfare, Operations and Detonation.",
+        "publisher": { "@id": "https://deltaforcebuilds.com/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://deltaforcebuilds.com/#organization",
+        "name": "Delta Force Builds",
+        "url": "https://deltaforcebuilds.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://deltaforcebuilds.com/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=1796504657000">
+  <link rel="icon" type="image/png" href="/favicon.png?v=2">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0a84ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DF Builds">
+  <link rel="apple-touch-icon" href="/icon-192.png?v=2">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K8909JRVD1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K8909JRVD1');
+  </script>
+  <!-- Mediavine Ads - subscribers skip -->
+  
+  <script type="text/javascript" async="async" data-noptimize="1" data-cfasync="false" src="//scripts.scriptwrapper.com/tags/f27d3afd-607e-4834-90ab-e8dfb11d86a2.js"></script>
+  
+</head>
+<body>
+  
+  
+  <!-- Offline Overlay -->
+  <div id="offline-overlay" class="offline-overlay">
+    <div class="offline-card">
+      <div class="offline-icon"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></div>
+      <h2>No Internet Connection</h2>
+      <p>You're offline. Check your connection and try again.</p>
+      <button class="btn btn-primary" id="offline-retry">Try Again</button>
+      <div class="offline-status" id="offline-status"></div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <img src="/favicon.png?v=2" alt="Delta Force Builds" class="logo-icon-img">
+        <span class="logo-text">DF<span class="logo-accent">Builds</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Browse Guns</a>
+        <a href="/latest" class="nav-link">Latest Builds</a>
+        <a href="/leaderboard" class="nav-link">Leaderboard</a>
+        <div class="nav-search">
+          <input type="text" id="navSearch" placeholder="Search builds..." autocomplete="off">
+          <div id="searchResults" class="search-dropdown"></div>
+        </div>
+      </div>
+      <div class="nav-auth">
+        
+          <a href="/login" class="btn btn-primary btn-sm">Sign In</a>
+        
+      </div>
+      
+      </div>
+    </div>
+  </nav>
+  <main class="main-content">
+
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    
+    
+
+    
+      
+<div class="hero-carousel">
+  <div class="hc-header">
+    <div class="hc-accent-label" data-hc-accent></div>
+    <h2 class="hc-headline" data-hc-headline></h2>
+    <p class="hc-subtitle" data-hc-subtitle></p>
+  </div>
+
+  <div class="hc-viewport">
+    <div class="hc-track" data-hc-track>
+      
+        <a class="hc-card"
+         href="https://www.playdeltaforce.com/en/detail/news-the-vlinder-legendary-appearance-draw-is-livehappy-hour-continues-in-operations.html"
+         target="_blank" rel="noopener noreferrer"
+         style="background-image: url('https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-1796468766956-kggjjb.jpg')"
+         data-banner-id="4"
+         data-accent-label="FEATURED"
+         data-headline="VLINDER LEGENDARY APPEARANCE"
+         data-subtitle=""
+         data-accent="#745827">
+        <span class="hc-scrim"></span>
+        <span class="hc-bottom">
+          
+            <img class="hc-icon" src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-icon-1796463281999-x31l1j.jpg" alt="" loading="lazy" />
+          
+          <span class="hc-info">
+            <span class="hc-app-title">Delta Force</span>
+            
+          </span>
+          <span class="hc-cta" style="color: #745827">Open</span>
+        </span>
+      </a>
+      
+        <a class="hc-card"
+         href="https://www.playdeltaforce.com/en/detail/news-the-wait-is-over-metal-gear-solid-snake-eater-collaboration-coming-soon.html"
+         target="_blank" rel="noopener noreferrer"
+         style="background-image: url('https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-1796150314356-ldlwee.jpg')"
+         data-banner-id="1"
+         data-accent-label="FEATURED"
+         data-headline="METAL GEAR SOLID COLLAB"
+         data-subtitle=""
+         data-accent="#15bd7a">
+        <span class="hc-scrim"></span>
+        <span class="hc-bottom">
+          
+            <img class="hc-icon" src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-icon-1796150314698-q6x06p.jpg" alt="" loading="lazy" />
+          
+          <span class="hc-info">
+            <span class="hc-app-title">Delta Force</span>
+            
+          </span>
+          <span class="hc-cta" style="color: #15bd7a">Open</span>
+        </span>
+      </a>
+      
+        <a class="hc-card"
+         href="https://youtu.be/5goBOy_0dGI?si=r0wGwd8Zp-VtUQ_A"
+         target="_blank" rel="noopener noreferrer"
+         style="background-image: url('https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-1796150543310-2dt9ls.jpg')"
+         data-banner-id="2"
+         data-accent-label="FEATURED"
+         data-headline="APEX LEGENDS MOBILE IS BACK!"
+         data-subtitle=""
+         data-accent="#ff0200">
+        <span class="hc-scrim"></span>
+        <span class="hc-bottom">
+          
+            <img class="hc-icon" src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-icon-1796150543467-c0en9u.jpg" alt="" loading="lazy" />
+          
+          <span class="hc-info">
+            <span class="hc-app-title">Apex Legends</span>
+            
+          </span>
+          <span class="hc-cta" style="color: #ff0200">Open</span>
+        </span>
+      </a>
+      
+        <a class="hc-card"
+         href="https://www.playdeltaforce.com/en/detail/news-major-update-season-aurora-is-coming.html"
+         target="_blank" rel="noopener noreferrer"
+         style="background-image: url('https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-1796159829021-wyxt8o.jpg')"
+         data-banner-id="3"
+         data-accent-label="FEATURED"
+         data-headline="SEASON 12 IS HERE!!"
+         data-subtitle=""
+         data-accent="#f8891a">
+        <span class="hc-scrim"></span>
+        <span class="hc-bottom">
+          
+            <img class="hc-icon" src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/banner-icon-1796159829615-2ek0vl.jpg" alt="" loading="lazy" />
+          
+          <span class="hc-info">
+            <span class="hc-app-title">Delta Force</span>
+            
+          </span>
+          <span class="hc-cta" style="color: #f8891a">Open</span>
+        </span>
+      </a>
+      
+    </div>
+  </div>
+
+  
+    <div class="hc-dots">
+      
+        <button type="button" class="hc-dot" data-hc-dot="0" aria-label="Slide 1"></button>
+      
+        <button type="button" class="hc-dot" data-hc-dot="1" aria-label="Slide 2"></button>
+      
+        <button type="button" class="hc-dot" data-hc-dot="2" aria-label="Slide 3"></button>
+      
+        <button type="button" class="hc-dot" data-hc-dot="3" aria-label="Slide 4"></button>
+      
+    </div>
+  
+</div>
+
+<script>
+(function () {
+  var track = document.querySelector('[data-hc-track]');
+  if (!track) return;
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.hc-card'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.hc-dot'));
+  var headerEl = document.querySelector('.hc-header');
+  var label = document.querySelector('[data-hc-accent]');
+  var headline = document.querySelector('[data-hc-headline]');
+  var subtitle = document.querySelector('[data-hc-subtitle]');
+  if (!cards.length) return;
+
+  var active = 0, timer = null;
+
+  // Impression/click tracking (impressions once per banner per page load)
+  var impressed = {};
+  function trackImpression(id) {
+    if (!id || impressed[id]) return;
+    impressed[id] = 1;
+    fetch('/api/banners/' + id + '/impression?platform=web', { method: 'POST' }).catch(function () {});
+  }
+  function trackClick(id) {
+    if (!id) return;
+    fetch('/api/banners/' + id + '/click?platform=web', { method: 'POST' }).catch(function () {});
+  }
+
+  function setHeader(i) {
+    var c = cards[i];
+    var acc = c.getAttribute('data-accent') || '#0A84FF';
+    trackImpression(c.getAttribute('data-banner-id'));
+    if (label) { label.textContent = c.getAttribute('data-accent-label') || 'FEATURED'; label.style.color = acc; }
+    if (headline) headline.textContent = c.getAttribute('data-headline') || '';
+    if (subtitle) {
+      var s = c.getAttribute('data-subtitle') || '';
+      subtitle.textContent = s;
+      subtitle.style.display = s ? '' : 'none';
+    }
+    dots.forEach(function (d, j) { d.classList.toggle('active', j === i); });
+  }
+
+  function go(i) {
+    if (!cards.length) return;
+    active = ((i % cards.length) + cards.length) % cards.length;
+    track.style.transform = 'translateX(-' + (active * 100) + '%)';
+    if (headerEl) headerEl.classList.add('hc-header-swap');
+    setTimeout(function () {
+      setHeader(active);
+      if (headerEl) headerEl.classList.remove('hc-header-swap');
+    }, 180);
+  }
+
+  function start() { if (cards.length > 1 && !timer) timer = setInterval(function () { go(active + 1); }, 5000); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () { stop(); go(parseInt(d.getAttribute('data-hc-dot'), 10)); start(); });
+  });
+  track.addEventListener('mouseenter', stop);
+  track.addEventListener('mouseleave', start);
+
+  // Touch swipe (transform slider has no native scroll)
+  var startX = null;
+  track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; stop(); }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+    startX = null;
+    start();
+  }, { passive: true });
+
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () { trackClick(c.getAttribute('data-banner-id')); });
+  });
+
+  setHeader(0);
+  start();
+})();
+</script>
+
+    
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+        <span class="stat-num">69</span>
+        <span class="stat-label">Weapons</span>
+      </div>
+      <div class="stat">
+        <span class="stat-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <span class="stat-num">1.6k</span>
+        <span class="stat-label">Builds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="intro-section">
+  <div class="intro-content">
+    <h2>The Delta Force Weapon Loadout Hub</h2>
+    <p>DF Builds is the largest community-driven platform for <strong>Delta Force weapon loadouts</strong>. Browse <strong>69 weapons</strong> across 7 categories, discover <strong>1.6k player-created builds</strong>, and find the perfect setup for your playstyle. Every build includes an in-game share code so you can import it directly.</p>
+    <p>Builds are voted on by the community — the best loadouts rise to the top. Whether you play <strong>Warfare</strong> for large-scale battles, <strong>Operations</strong> for tactical extraction, or the new <strong>Detonation</strong> mode, you'll find optimized builds for every weapon and every situation. From assault rifles and SMGs to sniper rifles, marksman rifles, LMGs, shotguns, and pistols — we cover the full arsenal.</p>
+    <p><a href="/about">Learn more about the platform →</a></p>
+  </div>
+</section>
+
+<section class="filters">
+  <div class="filter-bar">
+    <div class="filter-group">
+      <span class="filter-label">Mode:</span>
+      <button type="button" class="filter-chip mode-badge" data-mode="warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg> Warfare</button>
+      <button type="button" class="filter-chip mode-badge" data-mode="operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Operations</button>
+      <button type="button" class="filter-chip mode-badge" data-mode="detonation"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="7"/><path d="M12 8V5"/><path d="M12 5L10 3"/><path d="M12 5L14 3"/></svg> Detonation</button>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Type:</span>
+      <button class="filter-chip filter-type-btn active" data-type="">All</button>
+      
+        <button class="filter-chip filter-type-btn " data-type="Assault Rifle">Assault Rifle</button>
+      
+        <button class="filter-chip filter-type-btn " data-type="SMG">SMG</button>
+      
+        <button class="filter-chip filter-type-btn " data-type="Sniper Rifle">Sniper Rifle</button>
+      
+        <button class="filter-chip filter-type-btn " data-type="MR">MR</button>
+      
+        <button class="filter-chip filter-type-btn " data-type="LMG">LMG</button>
+      
+        <button class="filter-chip filter-type-btn " data-type="Shotgun">Shotgun</button>
+      
+        <button class="filter-chip filter-type-btn " data-type="Pistol">Pistol</button>
+      
+    </div>
+  </div>
+</section>
+
+<section class="guns-section" id="guns">
+  
+  
+    
+    <div class="gun-category">
+      <h2 class="category-title">Assault Rifles</h2>
+      <div class="gun-grid">
+        
+          <a href="/gun/21" class="gun-card" data-gun-id="21">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AK-12.png" alt="AK-12" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">91 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AK-12</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.45×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/5" class="gun-card" data-gun-id="5">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AKM.png" alt="AKM" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">84 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AKM</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">7.62×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/3" class="gun-card" data-gun-id="3">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AKS-74U.png" alt="AKS-74U" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">34 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AKS-74U</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.45×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/68" class="gun-card" data-gun-id="68">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AN-94.png" alt="AN-94" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">20 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AN-94</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.45×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/24" class="gun-card" data-gun-id="24">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AR-57.png" alt="AR-57" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">37 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AR-57</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.7×28mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/11" class="gun-card" data-gun-id="11">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AS_20VAL.png" alt="AS VAL" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">49 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AS VAL</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">9×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/22" class="gun-card" data-gun-id="22">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/ASh-12.png" alt="ASh-12" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">26 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">ASh-12</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">12.7×55mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/12" class="gun-card" data-gun-id="12">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AUG.png" alt="AUG" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">36 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AUG</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/2" class="gun-card" data-gun-id="2">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/CAR-15.png" alt="CAR-15" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">40 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">CAR-15</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/15" class="gun-card" data-gun-id="15">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/CI-19.png" alt="CI-19" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">47 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">CI-19</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/7" class="gun-card" data-gun-id="7">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/G3.png" alt="G3" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">14 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">G3</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/10" class="gun-card" data-gun-id="10">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/K416.png" alt="K416" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">61 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">K416</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/17" class="gun-card" data-gun-id="17">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/K437.png" alt="K437" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">49 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">K437</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/18" class="gun-card" data-gun-id="18">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/KC17.png" alt="KC17" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">44 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">KC17</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/6" class="gun-card" data-gun-id="6">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M16A4.png" alt="M16A4" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">14 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M16A4</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/1" class="gun-card" data-gun-id="1">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M4A1.png" alt="M4A1" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">70 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M4A1</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/58" class="gun-card" data-gun-id="58">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M7.png" alt="M7" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">51 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M7</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">6.8×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/16" class="gun-card" data-gun-id="16">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MCX_20LT.png" alt="MCX LT" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">46 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">MCX LT</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/60" class="gun-card" data-gun-id="60">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MDR.png" alt="MDR" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">22 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">MDR</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/19" class="gun-card" data-gun-id="19">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MK47.png" alt="MK47" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">17 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">MK47</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">7.62×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/23" class="gun-card" data-gun-id="23">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/PTR-32.png" alt="PTR-32" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">21 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">PTR-32</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">7.62×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/9" class="gun-card" data-gun-id="9">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/QBZ95-1.png" alt="QBZ95-1" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">28 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">QBZ95-1</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.8×42mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/59" class="gun-card" data-gun-id="59">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/RM277.png" alt="RM277" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">30 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">RM277</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">6.8×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/4" class="gun-card" data-gun-id="4">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SCAR-H.png" alt="SCAR-H" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">31 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SCAR-H</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/8" class="gun-card" data-gun-id="8">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SG552.png" alt="SG552" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">41 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SG552</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Assault Rifle</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+    
+  
+    
+    <div class="gun-category">
+      <h2 class="category-title">SMGs</h2>
+      <div class="gun-grid">
+        
+          <a href="/gun/30" class="gun-card" data-gun-id="30">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Bizon.png" alt="Bizon" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">8 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Bizon</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">9×18mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/33" class="gun-card" data-gun-id="33">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MK4.png" alt="MK4" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">18 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">MK4</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">9×19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/25" class="gun-card" data-gun-id="25">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MP5.png" alt="MP5" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">23 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">MP5</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">9×19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/28" class="gun-card" data-gun-id="28">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MP7.png" alt="MP7" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">28 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">MP7</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">4.6×30mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/29" class="gun-card" data-gun-id="29">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/P90.png" alt="P90" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">16 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">P90</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">5.7×28mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/34" class="gun-card" data-gun-id="34">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/QCQ171.png" alt="QCQ171" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">20 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">QCQ171</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">9×19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/32" class="gun-card" data-gun-id="32">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SMG-45.png" alt="SMG-45" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">28 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SMG-45</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">.45 ACP</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/31" class="gun-card" data-gun-id="31">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SR-3M.png" alt="SR-3M" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">16 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SR-3M</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">9×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/61" class="gun-card" data-gun-id="61">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Thompson.png" alt="Thompson" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">24 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Thompson</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">.45 ACP</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/26" class="gun-card" data-gun-id="26">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/UZI.png" alt="UZI" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">16 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">UZI</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">9×19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/27" class="gun-card" data-gun-id="27">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Vector.png" alt="Vector" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">14 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Vector</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">.45 ACP</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/35" class="gun-card" data-gun-id="35">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Vityaz.png" alt="Vityaz" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">8 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Vityaz</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">SMG</span>
+                
+                  <span class="gun-caliber">9×19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+    
+  
+    
+    <div class="gun-category">
+      <h2 class="category-title">MRs</h2>
+      <div class="gun-grid">
+        
+          <a href="/gun/62" class="gun-card" data-gun-id="62">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Lever-Action-Rifle.png" alt="Lever Action Rifle" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">8 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Lever Action Rifle</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">.45-70 Govt</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/45" class="gun-card" data-gun-id="45">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M14_20EBR.png" alt="M14 EBR" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">24 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M14 EBR</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/41" class="gun-card" data-gun-id="41">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Mini-14.png" alt="Mini-14" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">6 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Mini-14</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/40" class="gun-card" data-gun-id="40">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/PSG-1.png" alt="PSG-1" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">3 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">PSG-1</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/42" class="gun-card" data-gun-id="42">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SKS.png" alt="SKS" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">5 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SKS</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">7.62×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/13" class="gun-card" data-gun-id="13">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SR-25.png" alt="SR-25" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">18 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SR-25</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/20" class="gun-card" data-gun-id="20">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SR9.png" alt="SR9" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">3 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SR9</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/43" class="gun-card" data-gun-id="43">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SVD.png" alt="SVD" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">7 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SVD</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">7.62×54mmR</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/63" class="gun-card" data-gun-id="63">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SVTH.png" alt="SVTH" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">17 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SVTH</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">7.62×54mmR</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/14" class="gun-card" data-gun-id="14">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/VSS.png" alt="VSS" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">10 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">VSS</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">MR</span>
+                
+                  <span class="gun-caliber">9×39mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+    
+  
+    
+    <div class="gun-category">
+      <h2 class="category-title">Sniper Rifles</h2>
+      <div class="gun-grid">
+        
+          <a href="/gun/36" class="gun-card" data-gun-id="36">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AWM.png" alt="AWM" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">14 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">AWM</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Sniper Rifle</span>
+                
+                  <span class="gun-caliber">.338 Lapua</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/38" class="gun-card" data-gun-id="38">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M700.png" alt="M700" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">11 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M700</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Sniper Rifle</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/44" class="gun-card" data-gun-id="44">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M82.png" alt="M82" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">13 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M82</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Sniper Rifle</span>
+                
+                  <span class="gun-caliber">.50 BMG</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/37" class="gun-card" data-gun-id="37">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/R93.png" alt="R93" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">11 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">R93</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Sniper Rifle</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/39" class="gun-card" data-gun-id="39">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/SV-98.png" alt="SV-98" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">3 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">SV-98</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Sniper Rifle</span>
+                
+                  <span class="gun-caliber">7.62×54mmR</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+    
+  
+    
+    <div class="gun-category">
+      <h2 class="category-title">LMGs</h2>
+      <div class="gun-grid">
+        
+          <a href="/gun/46" class="gun-card" data-gun-id="46">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M249.png" alt="M249" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">28 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M249</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">LMG</span>
+                
+                  <span class="gun-caliber">5.56×45mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/48" class="gun-card" data-gun-id="48">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M250.png" alt="M250" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">22 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M250</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">LMG</span>
+                
+                  <span class="gun-caliber">6.8×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/69" class="gun-card" data-gun-id="69">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MG3.png" alt="MG3" class="gun-card-img" loading="lazy">
+              
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">MG3</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">LMG</span>
+                
+                  <span class="gun-caliber">7.62×51mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/47" class="gun-card" data-gun-id="47">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/PKM.png" alt="PKM" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">31 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">PKM</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">LMG</span>
+                
+                  <span class="gun-caliber">7.62×54mmR</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/49" class="gun-card" data-gun-id="49">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/QJB201.png" alt="QJB201" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">34 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">QJB201</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">LMG</span>
+                
+                  <span class="gun-caliber">5.8×42mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+    
+  
+    
+    <div class="gun-category">
+      <h2 class="category-title">Shotguns</h2>
+      <div class="gun-grid">
+        
+          <a href="/gun/65" class="gun-card" data-gun-id="65">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/725-Double-Barrel.png" alt="725 Double-Barrel" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">4 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">725 Double-Barrel</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Shotgun</span>
+                
+                  <span class="gun-caliber">12 Gauge</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/64" class="gun-card" data-gun-id="64">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/FS-12.png" alt="FS-12" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">6 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">FS-12</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Shotgun</span>
+                
+                  <span class="gun-caliber">12 Gauge</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/52" class="gun-card" data-gun-id="52">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M1014.png" alt="M1014" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">4 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M1014</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Shotgun</span>
+                
+                  <span class="gun-caliber">12 Gauge</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/50" class="gun-card" data-gun-id="50">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M870.png" alt="M870" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">8 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M870</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Shotgun</span>
+                
+                  <span class="gun-caliber">12 Gauge</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/51" class="gun-card" data-gun-id="51">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/S12K.png" alt="S12K" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">7 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">S12K</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Shotgun</span>
+                
+                  <span class="gun-caliber">12 Gauge</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+    
+  
+    
+    <div class="gun-category">
+      <h2 class="category-title">Pistols</h2>
+      <div class="gun-grid">
+        
+          <a href="/gun/57" class="gun-card" data-gun-id="57">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/.357_20Revolver.png" alt=".357 Revolver" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">8 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">.357 Revolver</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Pistol</span>
+                
+                  <span class="gun-caliber">.357 Magnum</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/67" class="gun-card" data-gun-id="67">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/93R.png" alt="93R" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">8 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">93R</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Pistol</span>
+                
+                  <span class="gun-caliber">9x19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/55" class="gun-card" data-gun-id="55">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Desert_20Eagle.png" alt="Desert Eagle" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">8 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Desert Eagle</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Pistol</span>
+                
+                  <span class="gun-caliber">.50 AE</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/66" class="gun-card" data-gun-id="66">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/G17.png" alt="G17" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">4 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">G17</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Pistol</span>
+                
+                  <span class="gun-caliber">9x19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/54" class="gun-card" data-gun-id="54">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Glock_2018.png" alt="Glock 18" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">7 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">Glock 18</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Pistol</span>
+                
+                  <span class="gun-caliber">9×19mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/53" class="gun-card" data-gun-id="53">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/M1911.png" alt="M1911" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">3 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">M1911</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Pistol</span>
+                
+                  <span class="gun-caliber">.45 ACP</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+          <a href="/gun/56" class="gun-card" data-gun-id="56">
+            <div class="gun-card-visual">
+              
+                <img src="https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/QSZ-92G.png" alt="QSZ-92G" class="gun-card-img" loading="lazy">
+              
+              
+                <span class="gun-build-count">4 builds</span>
+              
+            </div>
+            <div class="gun-card-info">
+              <h3 class="gun-name">QSZ-92G</h3>
+              <div class="gun-meta">
+                <span class="gun-type-badge">Pistol</span>
+                
+                  <span class="gun-caliber">5.8×21mm</span>
+                
+              </div>
+              <div class="gun-modes">
+                  <span class="mode-tag warfare"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg></span>
+                  <span class="mode-tag operations"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              </div>
+            </div>
+          </a>
+        
+      </div>
+    </div>
+    
+  
+
+  
+</section>
+
+
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>DF Builds &mdash; Community-driven loadout sharing</p>
+      <p class="footer-small">Not affiliated with Team Jade or TiMi Studios</p>
+      <p class="footer-links">
+        <a href="/about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/refund">Refunds</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Gun Picker Modal (must be before main.js loads) -->
+  <div class="modal-overlay" id="gunPickerModal">
+    <div class="modal-popup">
+      <div class="modal-header">
+        <h3>Pick a Gun</h3>
+        <button class="modal-close" onclick="closeGunPicker()">&times;</button>
+      </div>
+      <input type="text" class="modal-search" placeholder="Search guns..." id="gunSearch" oninput="filterGuns()">
+      <div class="modal-gun-list" id="gunList">
+        <p class="hint">Loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Catch-all for unhandled rejections/errors
+    window.addEventListener('unhandledrejection', function(e) {
+      console.error('[DFB] Unhandled rejection:', e.reason);
+    });
+    window.addEventListener('error', function(e) {
+      console.error('[DFB] Global error:', e.message, e.filename, e.lineno);
+    });
+
+    // Pre-warm AdMob SDK — ONLY for confirmed non-subscribers.
+    // Fire-and-forget before any scripts block so SDK init overlaps
+    // with main.js download/parse.
+    
+    (function(){
+      var c = window.Capacitor;
+      if (!c || !c.Plugins) return;
+      // Check subscription cache — only pre-warm if definitely NOT subscribed
+      try {
+        var subCache = localStorage.getItem('dfb_sub_check_v3');
+        if (subCache !== '0') return; // null (unknown) or '1' (subscribed) → skip
+      } catch(e) { return; }
+      var admob = c.Plugins.AdMobPlus;
+      if (admob) admob.start().catch(function(){});
+    })();
+    
+  </script>
+  <script src="/js/main.js?v=1796504657000"></script>
+  
+  <script src="/js/ump-bridge.js"></script>
+  <script src="/js/admob-bridge.js?v=34"></script>
+  <script src="/js/admob-interstitial.js?v=8"></script>
+  <script src="/js/admob-native-bridge.js?v=3"></script>
+  
+  
+
+  <!-- Group Chat — floating button + panel (bottom-right) -->
+  <div class="chat-widget">
+    <button class="chat-fab" id="chatFab" aria-label="Open group chat">
+      <svg class="chat-fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="chat-fab-badge" id="chatBadge" hidden>0</span>
+    </button>
+
+    <div class="chat-panel" id="chatPanel" hidden>
+      <div class="chat-panel-head">
+        <div class="chat-panel-title">
+          <span class="chat-panel-live" aria-hidden="true"></span>
+          <div>
+            <h3>Group Chat</h3>
+            <p>Messages vanish after 24h</p>
+          </div>
+        </div>
+        <button class="chat-panel-close" id="chatClose" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-body" id="chatBody">
+        <div class="chat-messages" id="chatMessages"></div>
+      </div>
+
+      
+    </div>
+  </div>
+  <script src="/js/chat.js?v=12"></script>
+<script>window.__CF$cv$params={r:'a678e739fd9fe133',t:'MTc5Njg3MDYxOQ==',u:'01a25dd5c0ca71d2b68431cb8e9defd0',ut:'CiLn29L-AJShRPFrDsq3_-E3Q1r0YumFk5DG9F6ueh27PobAHnrU2hJYiyBF8FFRjaUIiEfDw5ocEoHAdvuS2ptYghYMkkm8FP4awWCaZdiLFRx6yQp-S12THrVi4qcbnYlIwwQ9w7-riJ-pT-8k7s0jPFNsvPW5pIO-jeE5HC2r_Ymj3Cw49i8UhV8RzOmlKQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a678e739fd9fe133',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
+

@@ -1,0 +1,193 @@
+/* Delta Force Tracker — design tokens (Phase 4).
+ *
+ * One file, two themes. The page defaults to the system theme
+ * (prefers-color-scheme) and the theme toggle overrides it with
+ * data-theme="light" | "dark" on <html>. Every color used by the site
+ * comes from these variables — no hard-coded colors in components.
+ *
+ * Contrast: every text/background pair in this file is AA or better
+ * (normal text >= 4.5:1, large text / UI >= 3:1). Verified by
+ * scripts/check_contrast.py — re-run it after any token change.
+ * Touch: interactive elements are >= 44px (see --touch-min).
+ *
+ * No webfonts: system stack only, so the page works fully offline.
+ */
+
+:root {
+  /* Type scale (base 16px) */
+  --font-size-xs: 0.75rem;    /* 12px — captions, stamps */
+  --font-size-sm: 0.875rem;   /* 14px — secondary text */
+  --font-size-md: 1rem;       /* 16px — body */
+  --font-size-lg: 1.25rem;    /* 20px — card titles */
+  --font-size-xl: 1.5rem;     /* 24px — section titles */
+  --font-size-2xl: 2rem;      /* 32px — page title, door codes */
+  --font-line-tight: 1.2;
+  --font-line-body: 1.6;
+
+  /* Font stacks — system only, no downloads (offline-first).
+     Vazirmatn first when installed; Tahoma is the safe Persian
+     fallback on Windows, system sans elsewhere. */
+  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, -apple-system,
+    BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas,
+    "Roboto Mono", monospace;
+
+  /* Spacing (4px base unit) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Touch + motion */
+  --touch-min: 44px;          /* WCAG / mobile minimum target size */
+  --motion-fast: 150ms ease;
+  --motion-med: 250ms ease;
+
+  /* Shadows (subtle; dark theme uses a lighter shadow color) */
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+/* ---- Dark theme (default: the tracker is used at night, mid-match) ---- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f141a;              /* page background */
+  --surface: #171e26;         /* cards, panels */
+  --surface-2: #1f2833;       /* inputs, chips, hover */
+  --surface-3: #28323f;       /* pressed / selected */
+  --border: #2a3542;          /* hairlines, card outlines */
+  --border-strong: #5a6b7c;
+
+  --text: #e8edf2;            /* primary text on --bg / --surface */
+  --text-muted: #9aa8b5;      /* secondary text */
+  --text-faint: #6e7d8c;      /* stamps, captions (large/bold only) */
+
+  /* Accent: amber. Distinct from Delta Force's official orange, so the
+     tool never looks like an official page. --accent is a BUTTON FILL
+     and always pairs with near-black text (--on-accent). For amber
+     TEXT or links use --accent-text, never --accent: no single amber
+     passes 4.5:1 both as a fill under dark text and as text on white. */
+  --accent: #f5a524;
+  --accent-hover: #ffb63d;
+  --accent-text: #f5a524;
+  --on-accent: #1a1200;
+
+  /* Status colors — always paired with text + icon, never color alone. */
+  --success: #34c77b;
+  --success-bg: #0e2e1e;
+  --warning: #f5a524;
+  --warning-bg: #33270a;
+  --danger: #f26d6d;
+  --danger-bg: #3a1717;
+  --info: #5aa9e6;
+  --info-bg: #12283a;
+
+  --on-success: #062b18;      /* text on a filled success chip */
+  --on-warning: #1a1200;      /* text on a filled warning chip */
+  --on-danger: #2b0d0d;       /* text on a filled danger chip */
+  --on-info: #0a1f30;         /* text on a filled info chip */
+
+  --focus-ring: #8ec9f5;
+  --skeleton: #232e3a;
+  --skeleton-shine: #2c3947;
+}
+
+/* ---- Light theme ---- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #edf1f4;
+  --surface-3: #dfe6ec;
+  --border: #d5dee6;
+  --border-strong: #6e7d8c;
+
+  --text: #16202a;
+  --text-muted: #55677a;
+  --text-faint: #7a8b9b;
+
+  --accent: #e79b00;          /* button fill only — see dark block */
+  --accent-hover: #c98a00;
+  --accent-text: #8a6100;     /* amber TEXT/links on light backgrounds */
+  --on-accent: #1a1200;
+
+  --success: #1d7a48;
+  --success-bg: #dff3e6;
+  --warning: #8a6100;
+  --warning-bg: #fdf0cd;
+  --danger: #b3261e;
+  --danger-bg: #fbe3e1;
+  --info: #145f9e;
+  --info-bg: #dbeefd;
+
+  --on-success: #ffffff;
+  --on-warning: #ffffff;
+  --on-danger: #ffffff;
+  --on-info: #ffffff;
+
+  --focus-ring: #145f9e;
+  --skeleton: #e3e9ee;
+  --skeleton-shine: #eef2f5;
+
+  --shadow-card: 0 1px 3px rgb(22 32 42 / 0.12);
+  --shadow-pop: 0 8px 24px rgb(22 32 42 / 0.16);
+}
+
+/* System preference when the user has not chosen a theme: the toggle
+   writes data-theme on <html>; without it the media query decides. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-2: #edf1f4;
+    --surface-3: #dfe6ec;
+    --border: #d5dee6;
+    --border-strong: #6e7d8c;
+    --text: #16202a;
+    --text-muted: #55677a;
+    --text-faint: #7a8b9b;
+    --accent: #e79b00;
+    --accent-hover: #c98a00;
+    --accent-text: #8a6100;
+    --on-accent: #1a1200;
+    --success: #1d7a48;
+    --success-bg: #dff3e6;
+    --warning: #8a6100;
+    --warning-bg: #fdf0cd;
+    --danger: #b3261e;
+    --danger-bg: #fbe3e1;
+    --info: #145f9e;
+    --info-bg: #dbeefd;
+    --on-success: #ffffff;
+    --on-warning: #ffffff;
+    --on-danger: #ffffff;
+    --on-info: #ffffff;
+    --focus-ring: #145f9e;
+    --skeleton: #e3e9ee;
+    --skeleton-shine: #eef2f5;
+    --shadow-card: 0 1px 3px rgb(22 32 42 / 0.12);
+    --shadow-pop: 0 8px 24px rgb(22 32 42 / 0.16);
+  }
+}
+
+/* Reduced motion: no transitions or animations anywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

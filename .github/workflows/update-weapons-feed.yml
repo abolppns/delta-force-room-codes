@@ -1,23 +1,32 @@
 name: Update weapons feed
 
-# Reads the Delta Force weapon catalogue and top Gunsmith builds from the
-# public senseos.gg pages (server-rendered HTML, no login, no API key) and
-# commits weapons-feed.json when it changes. New weapons are detected by
-# comparing slugs with the previous feed file (the first run is the
-# baseline, so it flags nothing as new). No secrets are needed.
-# The page reads weapons-feed.json from the raw.githubusercontent.com URL
-# of this repo. On any failure the script exits non-zero and the old file
-# stays in place (the workflow then fails without committing).
+# v1 pipeline (Phase 3). Runs scripts/run.py --feed weapons-feed.
+#
+# IMPORTANT: both build sources are currently DISABLED (see
+# config/sources.yml) — SenseOS's Terms section 5 bans scraping, and DF
+# Builds is waiting for a permission answer. While both are disabled the
+# runner exits 0 and marks the feed `paused`: the previous content stays
+# published and ages into `stale` on the frontend. This workflow is kept
+# running so the pause is recorded honestly, and so the feed resumes
+# automatically the moment a source is enabled in the registry (no
+# workflow change needed). Do NOT enable a source here — enable it in
+# config/sources.yml only after its permission is settled.
+#
+# The runner also writes a v0-shaped mirror at the repo root
+# (weapons-feed.json) so the live v0 page keeps refreshing until Phase 7
+# replaces it. Both files are committed by this workflow. No secrets
+# are needed: all sources are public pages, no login, no API key.
 
 on:
   schedule:
-    # Once a day. Weapons and builds change with seasons and patches, not
-    # hourly, so daily is enough and keeps Actions minutes low.
+    # Once a day. Weapons and builds change with seasons and patches,
+    # not hourly, so daily is enough and keeps Actions minutes low.
     - cron: "0 3 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: weapons-feed
@@ -35,13 +44,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch weapons and builds
-        run: python3 scripts/fetch_weapons_feed.py --out weapons-feed.json
+      - name: Run the pipeline
+        run: python3 scripts/run.py --feed weapons-feed
 
-      - name: Commit updated weapons
+      - name: Regenerate RSS feeds
+        run: python3 scripts/generate_feeds.py
+
+      - name: Validate all feeds
+        run: python3 tests/validate.py --all
+
+      # Runs even when the pipeline failed: the failure-state file and
+      # any status change (stale/paused) must still be committed.
+      - name: Commit updated data
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add weapons-feed.json
-          git diff --cached --quiet || git commit -m "Update weapons feed [skip ci]"
+          git add data/weapons-feed.json data/failure-state.json weapons-feed.json feeds/news.xml feeds/weapons.xml
+          git diff --cached --quiet || git commit -m "Update weapons feed (v1) [skip ci]"
           git push
+
+      # Runs on success AND failure: it closes the Issue when the feed
+      # recovered, and opens/updates one after 3 consecutive failures.
+      # It never fails the workflow by itself.
+      - name: Report failures
+        if: always()
+        run: python3 scripts/report_failure.py --feed weapons-feed

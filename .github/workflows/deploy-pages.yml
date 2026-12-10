@@ -1,0 +1,59 @@
+# Delta Force Tracker — deploy the static site to GitHub Pages.
+#
+# Stages web/ + data/ + feeds/ into _site/ and publishes it. The site
+# is only as fresh as the last deploy, so this workflow also triggers
+# on data/** and feeds/** pushes (the data workflows commit those).
+#
+# One-time setup (Spider, in the repo settings): Settings -> Pages ->
+# Build and deployment -> Source: "GitHub Actions". No other setup.
+
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "data/**"
+      - "feeds/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -r web/. _site/
+          rm -f _site/.gitkeep
+          cp -r data _site/data
+          if [ -d feeds ]; then cp -r feeds _site/feeds; fi
+          ls -R _site | head -50
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

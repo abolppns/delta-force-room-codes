@@ -1,21 +1,25 @@
 name: Update news feed
 
-# Reads official Delta Force news from the public Steam News API (no key,
-# no login), keeps only official Community Announcements, and commits
-# news-feed.json when it changes. No secrets are needed.
-# The page reads news-feed.json from the raw.githubusercontent.com URL of
-# this repo. On any failure the script exits non-zero and the old file
-# stays in place (the workflow then fails without committing).
+# v1 pipeline (Phase 3). Runs scripts/run.py --feed news-feed: official
+# Delta Force news from the public Steam News API (no key, no login),
+# keeps only official Community Announcements (the 20 newest), and
+# commits data/news-feed.json when it changes. On any failure the
+# previous data is kept and the run exits non-zero. No secrets needed.
+#
+# The runner also writes a v0-shaped mirror at the repo root
+# (news-feed.json) so the live v0 page keeps refreshing until Phase 7
+# replaces it. Both files are committed by this workflow.
 
 on:
   schedule:
-    # Every 6 hours. Official news appears a few times a week, so this is
-    # more than frequent enough and keeps Actions minutes low.
+    # Every 6 hours. Official news appears a few times a week, so this
+    # is more than frequent enough and keeps Actions minutes low.
     - cron: "0 */6 * * *"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: news-feed
@@ -33,13 +37,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch news
-        run: python3 scripts/fetch_news_feed.py --out news-feed.json
+      - name: Run the pipeline
+        run: python3 scripts/run.py --feed news-feed
 
-      - name: Commit updated news
+      - name: Regenerate RSS feeds
+        run: python3 scripts/generate_feeds.py
+
+      - name: Validate all feeds
+        run: python3 tests/validate.py --all
+
+      # Runs even when the pipeline failed: the failure-state file and
+      # any status change (stale) must still be committed.
+      - name: Commit updated data
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add news-feed.json
-          git diff --cached --quiet || git commit -m "Update news feed [skip ci]"
+          git add data/news-feed.json data/failure-state.json news-feed.json feeds/news.xml feeds/weapons.xml
+          git diff --cached --quiet || git commit -m "Update news feed (v1) [skip ci]"
           git push
+
+      # Runs on success AND failure: it closes the Issue when the feed
+      # recovered, and opens/updates one after 3 consecutive failures.
+      # It never fails the workflow by itself.
+      - name: Report failures
+        if: always()
+        run: python3 scripts/report_failure.py --feed news-feed

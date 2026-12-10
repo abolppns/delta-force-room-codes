@@ -1,0 +1,42 @@
+name: New weapon
+description: A weapon appeared in the game that the catalogue does not list yet.
+title: "[new weapon] "
+labels: ["new-weapon"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Weapon name
+      placeholder: "AK-12 Assault Rifle"
+    validations:
+      required: true
+  - type: dropdown
+    id: class
+    attributes:
+      label: Class
+      options:
+        - Assault rifle
+        - SMG
+        - LMG
+        - Marksman rifle
+        - Sniper rifle
+        - Shotgun
+        - Pistol
+        - Other
+    validations:
+      required: false
+  - type: input
+    id: season
+    attributes:
+      label: Season it appeared in (if known)
+      placeholder: "Genesis"
+    validations:
+      required: false
+  - type: input
+    id: source
+    attributes:
+      label: Where did you see it?
+      description: A link to the official announcement, a build site page, or similar.
+      placeholder: "https://..."
+    validations:
+      required: false
