@@ -681,3 +681,69 @@ queries in the English UI do not match). The nav on all 9 pages is
 one canonical 9-link block (codes, builds, weapons, news, history,
 map, keycards, market, about), each page marking itself with
 `aria-current="page"`.
+
+## 19. Phase 9 Part 1 — hub structure, drawer nav (2026-12-10)
+
+Part 1 of the Phase 9 expansion (plan v2, hub structure). The site
+now has 15 pages; the SW cache bumped to `dft-v4`.
+
+### Pages
+- `web/index.html` — game wiki home (static; `web/assets/js/wiki.js`
+  is a minimal screen module). `wiki.*` i18n keys, checked
+  2026-12-10 (see `docs/SOURCES.md` §7).
+- `web/codes.html` — today's door codes (the old `index.html`
+  content; `web/assets/js/home.js` renamed to `codes.js`). The codes
+  stay one tap from home: the wiki has a prominent codes card.
+- `web/operations.html` — Operations mode hub (static; `ops.js`):
+  mode overview, the 6 map cards, and the shared explainers written
+  ONCE here (`#door-codes`, `#keycards-explainer`) plus the global
+  Master Keycard. Map hubs link to these sections, never copy them.
+- `web/ops-<slug>.html` × 6 — one template: map overview + key
+  areas + loot note, today's code for that map (via
+  `DFT.fetchFeed("room-codes")`, filtered by map, same status/copy
+  UI as the codes page), the interactive map (generic engine markup,
+  `data-map="<slug>"`), the map's keycards (via
+  `DFT.fetchFeed("keycards")`, filtered by map), and the boss section.
+  All six share `web/assets/js/hub.js`. Zero Dam's hub reuses the
+  existing map + keycards; the boss detail moved there from
+  `market.html` (its `market.boss_*` i18n keys are reused on the hub).
+- `web/map.html` + `web/keycards.html` — redirects to
+  `ops-zero-dam.html` (meta refresh + plain fallback link, strict
+  CSP, no inline scripts). Removed from `PAGES` in the tests; a
+  dedicated redirect test asserts the refresh target + fallback link.
+- `web/market.html` — prices + tracker links only; boss moved out,
+  replaced by a link to the Operations hub.
+
+### Drawer nav
+The flat 9-link bar is replaced by a hierarchical drawer on ALL
+pages (`#nav-toggle` hamburger in the header, `#drawer` +
+`#drawer-backdrop`): Home, Today's codes, Operations (hub + 6 map
+links), Warfare (one disabled "coming soon" entry — no Warfare maps
+are invented), Builds, Weapons, News, History, Market & boss, About.
+CSS in `app.css` (`.drawer`, `.nav-link`, `.nav-sub`,
+`.nav-disabled`); JS in `app.js` `initShell` (shared — no per-page
+nav JS): Esc closes, focus returns to the button, focus moves to the
+first drawer link on open, backdrop click closes, clicking a link
+closes. RTL: the drawer slides from the inline-start side — LTR
+`translateX(-100%)`, RTL `translateX(100%)`, both open at 0 (same
+pattern as the v2.0 drawer bug). The visibility flip is instant on
+open (so `focus()` works) and delayed 150ms on close (so the
+slide-out is visible before the drawer leaves the tab order) — bug 31.
+`aria-current="page"` stays on the current page's link; the drawer
+is `visibility: hidden` while closed, so its links are unreachable
+by keyboard until opened.
+
+### Data
+- `data/keycards.json` — 99 cards (Zero Dam 19, Layali Grove 22,
+  Space City 15, Tide Prison 15, Brakkesh 19, AZ3 9). Schema allows
+  `null` rarity (Ghroth Judgment Card) and `null` guide_price (AZ3
+  Master Keycard); `map` enum covers all six slugs.
+- `data/map-tiles.json` + `schemas/map-tiles.schema.json` DELETED —
+  stale Zero Dam-only tile config, unread since the generic engine.
+- `data/maps/<slug>.json` (6 files, 1,327 markers) unchanged; the
+  engine (`map-engine.js`) fetches them at runtime, never precached.
+- i18n grew from 292 keys to 436: `wiki.*`, `ops.*`, `hub.*`,
+  `nav.operations` / `nav.warfare` / `nav.coming_soon` / `nav.menu`,
+  `keycards.price_not_listed`, `keycards.rarities.none`,
+  `market.boss_link_*`, `common.redirect_*`. Identical key sets in
+  en/fa (enforced by `TestI18n` + `TestNewPagesI18n`).

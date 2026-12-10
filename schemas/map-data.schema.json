@@ -1,18 +1,69 @@
 {
- "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/map-tiles.schema.json",
+ "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/map-data.schema.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "Zero Dam map tile configuration — the th.gl CDN addresses the map page loads at runtime (tile template, marker icon sprite, floor-plan overlays). This is static configuration, not a voted feed: the tile set is far too large to vendor, so the hotlink is deliberate and documented (see docs/SOURCES.md and the note on web/map.html). URLs are locked to cdn.th.gl by pattern. (No $ref/$defs: the stdlib validator does not resolve references, so the overlay item schema is inlined per floor.)",
+ "description": "One Delta Force Operations map for web/assets/js/map-engine.js: tile template, icon sprite (+ pixel size), bounds, CRS transformation, zoom limits, floors, groups, icon rects, valuable types, floor-plan overlays and markers in [type, lat, lng, group, floor] form. Built by scripts/build_map_data.py from the th.gl public CDN (version.json + node .raw files). Tile/sprite/overlay URLs are locked to cdn.th.gl by pattern \u2014 the documented hotlink (the tile set is far too large to vendor). Icon rects cannot be pattern-checked per key by the stdlib validator (it does not resolve $ref and ignores non-false additionalProperties), so tests assert each rect is [x, y, w, h] inside sprite_size; marker element types are asserted by tests too (the validator only checks the 5-item array shape).",
  "properties": {
-  "data_note": {
-   "type": "string"
+  "bounds": {
+   "items": {
+    "items": {
+     "type": "number"
+    },
+    "maxItems": 2,
+    "minItems": 2,
+    "type": "array"
+   },
+   "maxItems": 2,
+   "minItems": 2,
+   "type": "array"
+  },
+  "floors": {
+   "items": {
+    "pattern": "^(ground|f[1-4])$",
+    "type": "string"
+   },
+   "minItems": 1,
+   "type": "array"
   },
   "generated_at": {
    "format": "date-time",
    "type": "string"
   },
-  "last_success_at": {
-   "format": "date-time",
+  "groups": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "icons": {
+   "type": "object"
+  },
+  "markers": {
+   "items": {
+    "maxItems": 5,
+    "minItems": 5,
+    "type": "array"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "max_native_zoom": {
+   "type": "integer"
+  },
+  "max_zoom": {
+   "type": "integer"
+  },
+  "min_native_zoom": {
+   "type": "integer"
+  },
+  "min_zoom": {
+   "type": "integer"
+  },
+  "name": {
+   "type": "string"
+  },
+  "node": {
    "type": "string"
   },
   "overlays": {
@@ -159,12 +210,6 @@
      "type": "array"
     }
    },
-   "required": [
-    "f1",
-    "f2",
-    "f3",
-    "f4"
-   ],
    "type": "object"
   },
   "schema_version": {
@@ -173,55 +218,96 @@
    ],
    "type": "integer"
   },
-  "sources": {
-   "items": {
-    "additionalProperties": false,
-    "properties": {
-     "id": {
-      "type": "string"
-     },
-     "note": {
-      "type": "string"
-     },
-     "url": {
-      "format": "uri",
-      "type": "string"
-     }
+  "slug": {
+   "pattern": "^[a-z0-9-]+$",
+   "type": "string"
+  },
+  "source": {
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string"
     },
-    "required": [
-     "id"
-    ],
-    "type": "object"
+    "note": {
+     "type": "string"
+    },
+    "url": {
+     "format": "uri",
+     "type": "string"
+    },
+    "version_created_at": {
+     "type": "integer"
+    },
+    "version_id": {
+     "type": "string"
+    }
    },
-   "minItems": 1,
-   "type": "array"
+   "required": [
+    "id",
+    "url"
+   ],
+   "type": "object"
   },
   "sprite": {
    "format": "uri",
    "pattern": "^https://cdn\\.th\\.gl/",
    "type": "string"
   },
-  "status": {
-   "enum": [
-    "verified"
-   ],
-   "type": "string"
+  "sprite_size": {
+   "items": {
+    "minimum": 1,
+    "type": "integer"
+   },
+   "maxItems": 2,
+   "minItems": 2,
+   "type": "array"
+  },
+  "tile_size": {
+   "type": "integer"
   },
   "tile_template": {
    "format": "uri",
    "pattern": "^https://cdn\\.th\\.gl/",
    "type": "string"
+  },
+  "transformation": {
+   "items": {
+    "type": "number"
+   },
+   "maxItems": 4,
+   "minItems": 4,
+   "type": "array"
+  },
+  "valuable": {
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
   }
  },
  "required": [
   "schema_version",
+  "slug",
+  "name",
+  "node",
   "generated_at",
-  "last_success_at",
-  "status",
-  "sources",
+  "source",
   "tile_template",
   "sprite",
-  "overlays"
+  "sprite_size",
+  "bounds",
+  "transformation",
+  "min_zoom",
+  "max_zoom",
+  "tile_size",
+  "min_native_zoom",
+  "max_native_zoom",
+  "floors",
+  "groups",
+  "icons",
+  "valuable",
+  "overlays",
+  "markers"
  ],
  "type": "object"
 }

@@ -1,375 +1,1739 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-10T09:27:49Z",
-  "last_success_at": "2026-12-10T09:27:49Z",
-  "status": "verified",
-  "sources": [
-    {
-      "id": "th-gl",
-      "url": "https://deltaforce.th.gl/guides/all-zero-dam-keycards",
-      "fetched_at": "2026-12-10T09:27:49Z",
-      "source_date": "2026-12-10",
-      "status": "ok",
-      "note": "Static reference data transcribed from the th.gl Zero Dam keycard guide; checked 2026-12-09/10. The keycard-to-room mapping is static, so there is no live voting. Prices are th.gl guide prices (reference values), not live market prices."
-    }
-  ],
-  "data_note": "Static reference data from the th.gl Zero Dam keycard guide (checked 2026-12-09/10). Prices are guide prices, not live market prices. lat/lng are the source guide's map coordinates (Leaflet CRS.Simple pixel coordinates), not geographic latitude/longitude.",
-  "cards": [
-    {
-      "slug": "east-mgr",
-      "name": {
-        "en": "East Wing Manager's Office",
-        "fa": "دفتر مدیر بال شرقی"
-      },
-      "area": {
-        "en": "Administrative Center",
-        "fa": "مرکز اداری"
-      },
-      "rarity": "red",
-      "uses": 20,
-      "guide_price": 2258067,
-      "image": "assets/img/keycards/kc-east-mgr.webp",
-      "map": "zero-dam",
-      "lat": -785997,
-      "lng": 367598
-    },
-    {
-      "slug": "west-ctrl",
-      "name": {
-        "en": "West Wing Control Room",
-        "fa": "اتاق کنترل بال غربی"
-      },
-      "area": {
-        "en": "Administrative Center",
-        "fa": "مرکز اداری"
-      },
-      "rarity": "gold",
-      "uses": 20,
-      "guide_price": 903166,
-      "image": "assets/img/keycards/kc-west-ctrl.webp",
-      "map": "zero-dam",
-      "lat": -791175,
-      "lng": 362417
-    },
-    {
-      "slug": "west-mon",
-      "name": {
-        "en": "West Wing Monitoring Room",
-        "fa": "اتاق مانیتورینگ بال غربی"
-      },
-      "area": {
-        "en": "Administrative Center",
-        "fa": "مرکز اداری"
-      },
-      "rarity": "gold",
-      "uses": 20,
-      "guide_price": 563424,
-      "image": "assets/img/keycards/kc-west-mon.webp",
-      "map": "zero-dam",
-      "lat": -787956,
-      "lng": 363551
-    },
-    {
-      "slug": "equip",
-      "name": {
-        "en": "Equipment Collection Room",
-        "fa": "اتاق جمع‌آوری تجهیزات"
-      },
-      "area": {
-        "en": "Administrative Center",
-        "fa": "مرکز اداری"
-      },
-      "rarity": "gold",
-      "uses": 20,
-      "guide_price": 467090,
-      "image": "assets/img/keycards/kc-equip.webp",
-      "map": "zero-dam",
-      "lat": -787687,
-      "lng": 369794
-    },
-    {
-      "slug": "west-inf",
-      "name": {
-        "en": "West Wing Infirmary",
-        "fa": "بهداری بال غربی"
-      },
-      "area": {
-        "en": "Administrative Center",
-        "fa": "مرکز اداری"
-      },
-      "rarity": "blue",
-      "uses": 20,
-      "guide_price": 147000,
-      "image": "assets/img/keycards/kc-west-inf.webp",
-      "map": "zero-dam",
-      "lat": -788169,
-      "lng": 363839
-    },
-    {
-      "slug": "east-sup",
-      "name": {
-        "en": "East Wing Supply Room",
-        "fa": "اتاق تدارکات بال شرقی"
-      },
-      "area": {
-        "en": "Administrative Center",
-        "fa": "مرکز اداری"
-      },
-      "rarity": "blue",
-      "uses": 20,
-      "guide_price": 94500,
-      "image": "assets/img/keycards/kc-east-sup.webp",
-      "map": "zero-dam",
-      "note": {
-        "en": "No map marker",
-        "fa": "روی نقشه علامت نداره"
-      }
-    },
-    {
-      "slug": "sub-tech",
-      "name": {
-        "en": "Substation Tech Room",
-        "fa": "اتاق فنی پست برق"
-      },
-      "area": {
-        "en": "Major Substation",
-        "fa": "پست برق اصلی"
-      },
-      "rarity": "red",
-      "uses": 20,
-      "guide_price": 1728867,
-      "image": "assets/img/keycards/kc-sub-tech.webp",
-      "map": "zero-dam",
-      "lat": -762899,
-      "lng": 369510
-    },
-    {
-      "slug": "sub-dorm",
-      "name": {
-        "en": "Substation Dormitory",
-        "fa": "خوابگاه پست برق"
-      },
-      "area": {
-        "en": "Substation",
-        "fa": "پست برق"
-      },
-      "rarity": "blue",
-      "uses": 20,
-      "guide_price": 42000,
-      "image": "assets/img/keycards/kc-sub-dorm.webp",
-      "map": "zero-dam",
-      "lat": -756485,
-      "lng": 363180
-    },
-    {
-      "slug": "barracks",
-      "name": {
-        "en": "Barracks Storage Room",
-        "fa": "انبار پادگان"
-      },
-      "area": {
-        "en": "Rebel Barracks",
-        "fa": "پادگان شورشیان"
-      },
-      "rarity": "purple",
-      "uses": 20,
-      "guide_price": 488646,
-      "image": "assets/img/keycards/kc-barracks.webp",
-      "map": "zero-dam",
-      "lat": -795295,
-      "lng": 337070
-    },
-    {
-      "slug": "cement-office",
-      "name": {
-        "en": "Cement Plant Office",
-        "fa": "دفتر کارخانه سیمان"
-      },
-      "area": {
-        "en": "Cement Plant",
-        "fa": "کارخانه سیمان"
-      },
-      "rarity": "purple",
-      "uses": 20,
-      "guide_price": 334659,
-      "image": "assets/img/keycards/kc-cement-office.webp",
-      "map": "zero-dam",
-      "lat": -769213,
-      "lng": 337914
-    },
-    {
-      "slug": "cement-dorm",
-      "name": {
-        "en": "Cement Plant – Dormitory 201",
-        "fa": "کارخانه سیمان – خوابگاه ۲۰۱"
-      },
-      "area": {
-        "en": "Cement Plant",
-        "fa": "کارخانه سیمان"
-      },
-      "rarity": "purple",
-      "uses": 20,
-      "guide_price": 401119,
-      "image": "assets/img/keycards/kc-cement-dorm.webp",
-      "map": "zero-dam",
-      "lat": -773602,
-      "lng": 330002,
-      "note": {
-        "en": "Two marked doors",
-        "fa": "دو تا درِ علامت‌دار داره"
-      }
-    },
-    {
-      "slug": "ticket",
-      "name": {
-        "en": "Ticket Office",
-        "fa": "دفتر بلیت"
-      },
-      "area": {
-        "en": "Visitor Center",
-        "fa": "مرکز بازدیدکنندگان"
-      },
-      "rarity": "purple",
-      "uses": 20,
-      "guide_price": 501037,
-      "image": "assets/img/keycards/kc-ticket.webp",
-      "map": "zero-dam",
-      "lat": -744912,
-      "lng": 392950
-    },
-    {
-      "slug": "vip",
-      "name": {
-        "en": "Central VIP Room",
-        "fa": "اتاق VIP مرکزی"
-      },
-      "area": {
-        "en": "Visitor Center",
-        "fa": "مرکز بازدیدکنندگان"
-      },
-      "rarity": "purple",
-      "uses": 20,
-      "guide_price": 357350,
-      "image": "assets/img/keycards/kc-vip.webp",
-      "map": "zero-dam",
-      "lat": -749548,
-      "lng": 394536
-    },
-    {
-      "slug": "underground",
-      "name": {
-        "en": "Underground Passage Keycard",
-        "fa": "کی‌کارت گذرگاه زیرزمینی"
-      },
-      "area": {
-        "en": "Underground Passage",
-        "fa": "گذرگاه زیرزمینی"
-      },
-      "rarity": "purple",
-      "uses": 20,
-      "guide_price": 250000,
-      "image": "assets/img/keycards/kc-underground.webp",
-      "map": "zero-dam",
-      "lat": -770125,
-      "lng": 358447
-    },
-    {
-      "slug": "david",
-      "name": {
-        "en": "David Room Keycard",
-        "fa": "کی‌کارت اتاق دیوید"
-      },
-      "area": {
-        "en": "River Bank",
-        "fa": "کنار رودخانه"
-      },
-      "rarity": "gold",
-      "uses": 20,
-      "guide_price": 1765,
-      "image": "assets/img/keycards/kc-david.webp",
-      "map": "zero-dam",
-      "lat": -778212,
-      "lng": 349711
-    },
-    {
-      "slug": "saeed",
-      "name": {
-        "en": "Saeed Black Card",
-        "fa": "کارت سیاه سعید"
-      },
-      "area": {
-        "en": "Any Zero Dam keycard room",
-        "fa": "هر اتاق کی‌کارت زیرو دم"
-      },
-      "rarity": "red",
-      "uses": 1,
-      "guide_price": 50000,
-      "image": "assets/img/keycards/kc-saeed.webp",
-      "map": "zero-dam",
-      "note": {
-        "en": "Opens any keycard room",
-        "fa": "هر اتاق کی‌کارت رو باز می‌کنه"
-      }
-    },
-    {
-      "slug": "d1",
-      "name": {
-        "en": "???#D1-3",
-        "fa": "???#D1-3"
-      },
-      "area": {
-        "en": "Hidden / protocol rooms",
-        "fa": "اتاق‌های مخفی / پروتکل"
-      },
-      "rarity": "gold",
-      "uses": 1,
-      "guide_price": 6000,
-      "image": "assets/img/keycards/kc-d1.webp",
-      "map": "zero-dam",
-      "note": {
-        "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
-        "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
-      }
-    },
-    {
-      "slug": "d2",
-      "name": {
-        "en": "???#D2-3",
-        "fa": "???#D2-3"
-      },
-      "area": {
-        "en": "Hidden / protocol rooms",
-        "fa": "اتاق‌های مخفی / پروتکل"
-      },
-      "rarity": "gold",
-      "uses": 1,
-      "guide_price": 6000,
-      "image": "assets/img/keycards/kc-d2.webp",
-      "map": "zero-dam",
-      "note": {
-        "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
-        "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
-      }
-    },
-    {
-      "slug": "d3",
-      "name": {
-        "en": "???#D3-3",
-        "fa": "???#D3-3"
-      },
-      "area": {
-        "en": "Hidden / protocol rooms",
-        "fa": "اتاق‌های مخفی / پروتکل"
-      },
-      "rarity": "gold",
-      "uses": 1,
-      "guide_price": 6000,
-      "image": "assets/img/keycards/kc-d3.webp",
-      "map": "zero-dam",
-      "note": {
-        "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
-        "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
-      }
-    }
-  ]
+ "schema_version": 1,
+ "generated_at": "2026-12-10T11:30:00Z",
+ "last_success_at": "2026-12-10T11:30:00Z",
+ "status": "verified",
+ "sources": [
+  {
+   "id": "th-gl",
+   "url": "https://deltaforce.th.gl/guides/all-zero-dam-keycards",
+   "fetched_at": "2026-12-10T09:27:49Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Static reference data transcribed from the th.gl Zero Dam keycard guide; checked 2026-12-09/10. The keycard-to-room mapping is static, so there is no live voting. Prices are th.gl guide prices (reference values), not live market prices."
+  },
+  {
+   "id": "th-gl-layali-grove",
+   "url": "https://deltaforce.th.gl/guides/all-layali-grove-keycards",
+   "fetched_at": "2026-12-10T11:30:00Z",
+   "source_date": "2026-10-31",
+   "status": "ok",
+   "note": "Static reference data transcribed from the th.gl layali-grove keycard guide (guide date 2026-10-31, checked 2026-12-10). Prices are th.gl guide prices (reference values), not live market prices."
+  },
+  {
+   "id": "th-gl-space-city",
+   "url": "https://deltaforce.th.gl/guides/all-space-city-keycards",
+   "fetched_at": "2026-12-10T11:30:00Z",
+   "source_date": "2026-10-31",
+   "status": "ok",
+   "note": "Static reference data transcribed from the th.gl space-city keycard guide (guide date 2026-10-31, checked 2026-12-10). Prices are th.gl guide prices (reference values), not live market prices."
+  },
+  {
+   "id": "th-gl-tide-prison",
+   "url": "https://deltaforce.th.gl/guides/all-tide-prison-keycards",
+   "fetched_at": "2026-12-10T11:30:00Z",
+   "source_date": "2026-10-31",
+   "status": "ok",
+   "note": "Static reference data transcribed from the th.gl tide-prison keycard guide (guide date 2026-10-31, checked 2026-12-10). Prices are th.gl guide prices (reference values), not live market prices."
+  },
+  {
+   "id": "th-gl-brakkesh",
+   "url": "https://deltaforce.th.gl/guides/all-brakkesh-keycards",
+   "fetched_at": "2026-12-10T11:30:00Z",
+   "source_date": "2026-10-31",
+   "status": "ok",
+   "note": "Static reference data transcribed from the th.gl brakkesh keycard guide (guide date 2026-10-31, checked 2026-12-10). Prices are th.gl guide prices (reference values), not live market prices."
+  },
+  {
+   "id": "th-gl-az3",
+   "url": "https://deltaforce.th.gl/guides/all-az3-keycards",
+   "fetched_at": "2026-12-10T11:30:00Z",
+   "source_date": "2026-10-31",
+   "status": "ok",
+   "note": "Static reference data transcribed from the th.gl az3 keycard guide (guide date 2026-10-31, checked 2026-12-10). Prices are th.gl guide prices (reference values), not live market prices."
+  }
+ ],
+ "data_note": "Static reference data from the th.gl keycard guides for all six Operations maps (checked 2026-12-10; guide date 2026-10-31). Prices are guide prices, not live market prices. lat/lng are the source guide's map coordinates (Leaflet CRS.Simple pixel coordinates), not geographic latitude/longitude; only Zero Dam cards carry them.",
+ "cards": [
+  {
+   "slug": "east-mgr",
+   "name": {
+    "en": "East Wing Manager's Office",
+    "fa": "دفتر مدیر بال شرقی"
+   },
+   "area": {
+    "en": "Administrative Center",
+    "fa": "مرکز اداری"
+   },
+   "rarity": "red",
+   "uses": 20,
+   "guide_price": 2258067,
+   "image": "assets/img/keycards/kc-east-mgr.webp",
+   "map": "zero-dam",
+   "lat": -785997,
+   "lng": 367598
+  },
+  {
+   "slug": "west-ctrl",
+   "name": {
+    "en": "West Wing Control Room",
+    "fa": "اتاق کنترل بال غربی"
+   },
+   "area": {
+    "en": "Administrative Center",
+    "fa": "مرکز اداری"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 903166,
+   "image": "assets/img/keycards/kc-west-ctrl.webp",
+   "map": "zero-dam",
+   "lat": -791175,
+   "lng": 362417
+  },
+  {
+   "slug": "west-mon",
+   "name": {
+    "en": "West Wing Monitoring Room",
+    "fa": "اتاق مانیتورینگ بال غربی"
+   },
+   "area": {
+    "en": "Administrative Center",
+    "fa": "مرکز اداری"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 563424,
+   "image": "assets/img/keycards/kc-west-mon.webp",
+   "map": "zero-dam",
+   "lat": -787956,
+   "lng": 363551
+  },
+  {
+   "slug": "equip",
+   "name": {
+    "en": "Equipment Collection Room",
+    "fa": "اتاق جمع‌آوری تجهیزات"
+   },
+   "area": {
+    "en": "Administrative Center",
+    "fa": "مرکز اداری"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 467090,
+   "image": "assets/img/keycards/kc-equip.webp",
+   "map": "zero-dam",
+   "lat": -787687,
+   "lng": 369794
+  },
+  {
+   "slug": "west-inf",
+   "name": {
+    "en": "West Wing Infirmary",
+    "fa": "بهداری بال غربی"
+   },
+   "area": {
+    "en": "Administrative Center",
+    "fa": "مرکز اداری"
+   },
+   "rarity": "blue",
+   "uses": 20,
+   "guide_price": 147000,
+   "image": "assets/img/keycards/kc-west-inf.webp",
+   "map": "zero-dam",
+   "lat": -788169,
+   "lng": 363839
+  },
+  {
+   "slug": "east-sup",
+   "name": {
+    "en": "East Wing Supply Room",
+    "fa": "اتاق تدارکات بال شرقی"
+   },
+   "area": {
+    "en": "Administrative Center",
+    "fa": "مرکز اداری"
+   },
+   "rarity": "blue",
+   "uses": 20,
+   "guide_price": 94500,
+   "image": "assets/img/keycards/kc-east-sup.webp",
+   "map": "zero-dam",
+   "note": {
+    "en": "No map marker",
+    "fa": "روی نقشه علامت نداره"
+   }
+  },
+  {
+   "slug": "sub-tech",
+   "name": {
+    "en": "Substation Tech Room",
+    "fa": "اتاق فنی پست برق"
+   },
+   "area": {
+    "en": "Major Substation",
+    "fa": "پست برق اصلی"
+   },
+   "rarity": "red",
+   "uses": 20,
+   "guide_price": 1728867,
+   "image": "assets/img/keycards/kc-sub-tech.webp",
+   "map": "zero-dam",
+   "lat": -762899,
+   "lng": 369510
+  },
+  {
+   "slug": "sub-dorm",
+   "name": {
+    "en": "Substation Dormitory",
+    "fa": "خوابگاه پست برق"
+   },
+   "area": {
+    "en": "Substation",
+    "fa": "پست برق"
+   },
+   "rarity": "blue",
+   "uses": 20,
+   "guide_price": 42000,
+   "image": "assets/img/keycards/kc-sub-dorm.webp",
+   "map": "zero-dam",
+   "lat": -756485,
+   "lng": 363180
+  },
+  {
+   "slug": "barracks",
+   "name": {
+    "en": "Barracks Storage Room",
+    "fa": "انبار پادگان"
+   },
+   "area": {
+    "en": "Rebel Barracks",
+    "fa": "پادگان شورشیان"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 488646,
+   "image": "assets/img/keycards/kc-barracks.webp",
+   "map": "zero-dam",
+   "lat": -795295,
+   "lng": 337070
+  },
+  {
+   "slug": "cement-office",
+   "name": {
+    "en": "Cement Plant Office",
+    "fa": "دفتر کارخانه سیمان"
+   },
+   "area": {
+    "en": "Cement Plant",
+    "fa": "کارخانه سیمان"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 334659,
+   "image": "assets/img/keycards/kc-cement-office.webp",
+   "map": "zero-dam",
+   "lat": -769213,
+   "lng": 337914
+  },
+  {
+   "slug": "cement-dorm",
+   "name": {
+    "en": "Cement Plant – Dormitory 201",
+    "fa": "کارخانه سیمان – خوابگاه ۲۰۱"
+   },
+   "area": {
+    "en": "Cement Plant",
+    "fa": "کارخانه سیمان"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 401119,
+   "image": "assets/img/keycards/kc-cement-dorm.webp",
+   "map": "zero-dam",
+   "lat": -773602,
+   "lng": 330002,
+   "note": {
+    "en": "Two marked doors",
+    "fa": "دو تا درِ علامت‌دار داره"
+   }
+  },
+  {
+   "slug": "ticket",
+   "name": {
+    "en": "Ticket Office",
+    "fa": "دفتر بلیت"
+   },
+   "area": {
+    "en": "Visitor Center",
+    "fa": "مرکز بازدیدکنندگان"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 501037,
+   "image": "assets/img/keycards/kc-ticket.webp",
+   "map": "zero-dam",
+   "lat": -744912,
+   "lng": 392950
+  },
+  {
+   "slug": "vip",
+   "name": {
+    "en": "Central VIP Room",
+    "fa": "اتاق VIP مرکزی"
+   },
+   "area": {
+    "en": "Visitor Center",
+    "fa": "مرکز بازدیدکنندگان"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 357350,
+   "image": "assets/img/keycards/kc-vip.webp",
+   "map": "zero-dam",
+   "lat": -749548,
+   "lng": 394536
+  },
+  {
+   "slug": "underground",
+   "name": {
+    "en": "Underground Passage Keycard",
+    "fa": "کی‌کارت گذرگاه زیرزمینی"
+   },
+   "area": {
+    "en": "Underground Passage",
+    "fa": "گذرگاه زیرزمینی"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 250000,
+   "image": "assets/img/keycards/kc-underground.webp",
+   "map": "zero-dam",
+   "lat": -770125,
+   "lng": 358447
+  },
+  {
+   "slug": "david",
+   "name": {
+    "en": "David Room Keycard",
+    "fa": "کی‌کارت اتاق دیوید"
+   },
+   "area": {
+    "en": "River Bank",
+    "fa": "کنار رودخانه"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 1765,
+   "image": "assets/img/keycards/kc-david.webp",
+   "map": "zero-dam",
+   "lat": -778212,
+   "lng": 349711
+  },
+  {
+   "slug": "saeed",
+   "name": {
+    "en": "Saeed Black Card",
+    "fa": "کارت سیاه سعید"
+   },
+   "area": {
+    "en": "Any Zero Dam keycard room",
+    "fa": "هر اتاق کی‌کارت زیرو دم"
+   },
+   "rarity": "red",
+   "uses": 1,
+   "guide_price": 50000,
+   "image": "assets/img/keycards/kc-saeed.webp",
+   "map": "zero-dam",
+   "note": {
+    "en": "Opens any keycard room",
+    "fa": "هر اتاق کی‌کارت رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "d1",
+   "name": {
+    "en": "???#D1-3",
+    "fa": "???#D1-3"
+   },
+   "area": {
+    "en": "Hidden / protocol rooms",
+    "fa": "اتاق‌های مخفی / پروتکل"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 6000,
+   "image": "assets/img/keycards/kc-d1.webp",
+   "map": "zero-dam",
+   "note": {
+    "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
+    "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
+   }
+  },
+  {
+   "slug": "d2",
+   "name": {
+    "en": "???#D2-3",
+    "fa": "???#D2-3"
+   },
+   "area": {
+    "en": "Hidden / protocol rooms",
+    "fa": "اتاق‌های مخفی / پروتکل"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 6000,
+   "image": "assets/img/keycards/kc-d2.webp",
+   "map": "zero-dam",
+   "note": {
+    "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
+    "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
+   }
+  },
+  {
+   "slug": "d3",
+   "name": {
+    "en": "???#D3-3",
+    "fa": "???#D3-3"
+   },
+   "area": {
+    "en": "Hidden / protocol rooms",
+    "fa": "اتاق‌های مخفی / پروتکل"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 6000,
+   "image": "assets/img/keycards/kc-d3.webp",
+   "map": "zero-dam",
+   "note": {
+    "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
+    "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
+   }
+  },
+  {
+   "slug": "layali-q-l0-0",
+   "name": {
+    "en": "???#L0-0",
+    "fa": "؟؟؟#L0-0"
+   },
+   "area": {
+    "en": "???",
+    "fa": "؟؟؟"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 6000,
+   "image": "assets/img/keycards/kc-layali-q-l0-0.webp",
+   "map": "layali-grove",
+   "note": {
+    "en": "Opens the secret room in Aminya Village",
+    "fa": "اتاق مخفی روستای آمینیا رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "layali-q-l1-3",
+   "name": {
+    "en": "???#L1-3",
+    "fa": "؟؟؟#L1-3"
+   },
+   "area": {
+    "en": "???",
+    "fa": "؟؟؟"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 6000,
+   "image": "assets/img/keycards/kc-layali-q-l1-3.webp",
+   "map": "layali-grove",
+   "note": {
+    "en": "Opens the secret room in Ghurab Desolation",
+    "fa": "اتاق مخفی منطقه غوراب رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "layali-q-l2-3",
+   "name": {
+    "en": "???#L2-3",
+    "fa": "؟؟؟#L2-3"
+   },
+   "area": {
+    "en": "???",
+    "fa": "؟؟؟"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 6000,
+   "image": "assets/img/keycards/kc-layali-q-l2-3.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-q-l3-3",
+   "name": {
+    "en": "???#L3-3",
+    "fa": "؟؟؟#L3-3"
+   },
+   "area": {
+    "en": "???",
+    "fa": "؟؟؟"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 6000,
+   "image": "assets/img/keycards/kc-layali-q-l3-3.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-cargo-conf",
+   "name": {
+    "en": "Cargo Plane Conference Room",
+    "fa": "اتاق کنفرانس هواپیمای باری"
+   },
+   "area": {
+    "en": "Cargo Havoc",
+    "fa": "محل سقوط بار هوایی"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 512665,
+   "image": "assets/img/keycards/kc-layali-cargo-conf.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-checkpoint",
+   "name": {
+    "en": "Checkpoint Storeroom",
+    "fa": "انبار ایست بازرسی"
+   },
+   "area": {
+    "en": "Checkpoint",
+    "fa": "ایست بازرسی"
+   },
+   "rarity": "blue",
+   "uses": 20,
+   "guide_price": 252000,
+   "image": "assets/img/keycards/kc-layali-checkpoint.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-diamonds",
+   "name": {
+    "en": "Diamonds Room",
+    "fa": "اتاق الماس"
+   },
+   "area": {
+    "en": "Sparkling Empress Hotel",
+    "fa": "هتل ملکه درخشان"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 676819,
+   "image": "assets/img/keycards/kc-layali-diamonds.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-farm-admin",
+   "name": {
+    "en": "Farm Admin Room",
+    "fa": "اتاق مدیریت مزرعه"
+   },
+   "area": {
+    "en": "Desert Trails Farm",
+    "fa": "مزرعه صحرایی"
+   },
+   "rarity": "blue",
+   "uses": 20,
+   "guide_price": 42000,
+   "image": "assets/img/keycards/kc-layali-farm-admin.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-generals",
+   "name": {
+    "en": "General's Room",
+    "fa": "اتاق ژنرال"
+   },
+   "area": {
+    "en": "Sparkling Empress Hotel",
+    "fa": "هتل ملکه درخشان"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 755096,
+   "image": "assets/img/keycards/kc-layali-generals.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-kings-suite",
+   "name": {
+    "en": "King's Suite",
+    "fa": "سوئیت پادشاه"
+   },
+   "area": {
+    "en": "Sparkling Empress Hotel",
+    "fa": "هتل ملکه درخشان"
+   },
+   "rarity": "red",
+   "uses": 20,
+   "guide_price": 2363076,
+   "image": "assets/img/keycards/kc-layali-kings-suite.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-lab-archive",
+   "name": {
+    "en": "Lab Building Archive Room",
+    "fa": "اتاق بایگانی ساختمان آزمایشگاه"
+   },
+   "area": {
+    "en": "Haavk WSR Lab",
+    "fa": "آزمایشگاه هاوک"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 847528,
+   "image": "assets/img/keycards/kc-layali-lab-archive.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-lab-office",
+   "name": {
+    "en": "Lab Building Office",
+    "fa": "دفتر ساختمان آزمایشگاه"
+   },
+   "area": {
+    "en": "Haavk WSR Lab",
+    "fa": "آزمایشگاه هاوک"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 772987,
+   "image": "assets/img/keycards/kc-layali-lab-office.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-princes-suite",
+   "name": {
+    "en": "Prince's Suite",
+    "fa": "سوئیت شاهزاده"
+   },
+   "area": {
+    "en": "Sparkling Empress Hotel",
+    "fa": "هتل ملکه درخشان"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 1075773,
+   "image": "assets/img/keycards/kc-layali-princes-suite.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-radar-conf",
+   "name": {
+    "en": "Radar Station Conference Room",
+    "fa": "اتاق کنفرانس ایستگاه رادار"
+   },
+   "area": {
+    "en": "Haavk WSR Lab",
+    "fa": "آزمایشگاه هاوک"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 491353,
+   "image": "assets/img/keycards/kc-layali-radar-conf.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-radar-control",
+   "name": {
+    "en": "Radar Station Control Room",
+    "fa": "اتاق کنترل ایستگاه رادار"
+   },
+   "area": {
+    "en": "Haavk WSR Lab",
+    "fa": "آزمایشگاه هاوک"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 776703,
+   "image": "assets/img/keycards/kc-layali-radar-control.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-radar-data",
+   "name": {
+    "en": "Radar Station Data Center",
+    "fa": "مرکز داده ایستگاه رادار"
+   },
+   "area": {
+    "en": "Haavk WSR Lab",
+    "fa": "آزمایشگاه هاوک"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 941173,
+   "image": "assets/img/keycards/kc-layali-radar-data.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-radar-side",
+   "name": {
+    "en": "Radar Station Side Entrance Keycard",
+    "fa": "کی‌کارت ورودی جانبی ایستگاه رادار"
+   },
+   "area": {
+    "en": "Haavk WSR Lab",
+    "fa": "آزمایشگاه هاوک"
+   },
+   "rarity": "blue",
+   "uses": 20,
+   "guide_price": 200000,
+   "image": "assets/img/keycards/kc-layali-radar-side.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-radar-uav",
+   "name": {
+    "en": "Radar Station UAV Platform",
+    "fa": "سکوی پهپاد ایستگاه رادار"
+   },
+   "area": {
+    "en": "Haavk WSR Lab",
+    "fa": "آزمایشگاه هاوک"
+   },
+   "rarity": "red",
+   "uses": 20,
+   "guide_price": 1964029,
+   "image": "assets/img/keycards/kc-layali-radar-uav.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-reis-black",
+   "name": {
+    "en": "Reis Black Card",
+    "fa": "کارت سیاه ریس"
+   },
+   "area": {
+    "en": "Layali Grove",
+    "fa": "لیالی گروو"
+   },
+   "rarity": "red",
+   "uses": 1,
+   "guide_price": 50000,
+   "image": "assets/img/keycards/kc-layali-reis-black.webp",
+   "map": "layali-grove",
+   "note": {
+    "en": "Opens any Layali Grove keycard room. Single-use; cannot be taken into a match after extraction.",
+    "fa": "هر اتاق کی‌کارت لیالی گروو رو باز می‌کنه. یک‌بار مصرفه؛ بعد از خروج از مسابقه نمی‌شه دوباره بردش توی مسابقه."
+   }
+  },
+  {
+   "slug": "layali-train-ticket",
+   "name": {
+    "en": "Small Train Station Ticket Office",
+    "fa": "دفتر بلیت ایستگاه قطار کوچک"
+   },
+   "area": {
+    "en": "Small Train Station",
+    "fa": "ایستگاه قطار کوچک"
+   },
+   "rarity": "blue",
+   "uses": 20,
+   "guide_price": 42000,
+   "image": "assets/img/keycards/kc-layali-train-ticket.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-spades",
+   "name": {
+    "en": "Spades Room",
+    "fa": "اتاق پیک"
+   },
+   "area": {
+    "en": "Sparkling Empress Hotel",
+    "fa": "هتل ملکه درخشان"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 839468,
+   "image": "assets/img/keycards/kc-layali-spades.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "layali-town-diner",
+   "name": {
+    "en": "Town Diner",
+    "fa": "غذاخوری شهر"
+   },
+   "area": {
+    "en": "Aminya Village",
+    "fa": "روستای آمینیا"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 555841,
+   "image": "assets/img/keycards/kc-layali-town-diner.webp",
+   "map": "layali-grove"
+  },
+  {
+   "slug": "sc-assembly-lab",
+   "name": {
+    "en": "Assembly Workshop 2F Lab",
+    "fa": "آزمایشگاه طبقه دوم کارگاه مونتاژ"
+   },
+   "area": {
+    "en": "Assembly Workshop",
+    "fa": "کارگاه مونتاژ"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 868277,
+   "image": "assets/img/keycards/kc-sc-assembly-lab.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-black-chamber",
+   "name": {
+    "en": "Black Chamber Server Room",
+    "fa": "اتاق سرور محفظه سیاه"
+   },
+   "area": {
+    "en": "Black Chamber",
+    "fa": "محفظه سیاه"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 2091300,
+   "image": "assets/img/keycards/kc-sc-black-chamber.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-buoyancy",
+   "name": {
+    "en": "Buoyancy Lab Infirmary",
+    "fa": "بهداری آزمایشگاه شناوری"
+   },
+   "area": {
+    "en": "Buoyancy Lab",
+    "fa": "آزمایشگاه شناوری"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 357094,
+   "image": "assets/img/keycards/kc-sc-buoyancy.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-central-3f",
+   "name": {
+    "en": "Central Command 3F Room",
+    "fa": "اتاق طبقه سوم فرماندهی مرکزی"
+   },
+   "area": {
+    "en": "Central Command Zone",
+    "fa": "منطقه فرماندهی مرکزی"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 581835,
+   "image": "assets/img/keycards/kc-sc-central-3f.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-ceo-reception",
+   "name": {
+    "en": "CEO Office Reception Room",
+    "fa": "اتاق پذیرش دفتر مدیرعامل"
+   },
+   "area": {
+    "en": "CEO Office",
+    "fa": "دفتر مدیرعامل"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 3749050,
+   "image": "assets/img/keycards/kc-sc-ceo-reception.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-ceo-screening",
+   "name": {
+    "en": "CEO Office Screening Room",
+    "fa": "اتاق بازرسی دفتر مدیرعامل"
+   },
+   "area": {
+    "en": "CEO Office",
+    "fa": "دفتر مدیرعامل"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 2310000,
+   "image": "assets/img/keycards/kc-sc-ceo-screening.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-east-bridge",
+   "name": {
+    "en": "Eastern Suspension Bridge",
+    "fa": "پل معلق شرقی"
+   },
+   "area": {
+    "en": "Eastern Suspension Bridge",
+    "fa": "پل معلق شرقی"
+   },
+   "rarity": "gold",
+   "uses": 40,
+   "guide_price": 2120000,
+   "image": "assets/img/keycards/kc-sc-east-bridge.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-employee-passage",
+   "name": {
+    "en": "Employee Passage",
+    "fa": "گذرگاه کارکنان"
+   },
+   "area": {
+    "en": "Employee Passage",
+    "fa": "گذرگاه کارکنان"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 740000,
+   "image": "assets/img/keycards/kc-sc-employee-passage.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-dorm-3",
+   "name": {
+    "en": "No.3 Dormitory Back Room",
+    "fa": "اتاق پشتی خوابگاه شماره ۳"
+   },
+   "area": {
+    "en": "Dormitory Area",
+    "fa": "منطقه خوابگاه"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 688823,
+   "image": "assets/img/keycards/kc-sc-dorm-3.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-badge-a",
+   "name": {
+    "en": "Pristine Class A Work Badge",
+    "fa": "بج کاری کلاس A سالم"
+   },
+   "area": {
+    "en": "Space City",
+    "fa": "اسپیس سیتی"
+   },
+   "rarity": "gold",
+   "uses": 1,
+   "guide_price": 29979,
+   "image": "assets/img/keycards/kc-sc-badge-a.webp",
+   "map": "space-city",
+   "note": {
+    "en": "Employee badge for Carlos Hudson — Access Level A (Reception Center). No map marker.",
+    "fa": "بج کارمندی کارلوس هادسون — سطح دسترسی A (مرکز پذیرش). روی نقشه علامت نداره."
+   }
+  },
+  {
+   "slug": "sc-master",
+   "name": {
+    "en": "Space City Master Keycard",
+    "fa": "مستر کی‌کارت اسپیس سیتی"
+   },
+   "area": {
+    "en": "—",
+    "fa": "—"
+   },
+   "rarity": "red",
+   "uses": 1,
+   "guide_price": 20000,
+   "image": "assets/img/keycards/kc-sc-master.webp",
+   "map": "space-city",
+   "note": {
+    "en": "Opens Space City keycard rooms",
+    "fa": "اتاق‌های کی‌کارت اسپیس سیتی رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "sc-test-core",
+   "name": {
+    "en": "Test Range Core",
+    "fa": "هسته میدان آزمایش"
+   },
+   "area": {
+    "en": "Test Range",
+    "fa": "میدان آزمایش"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 2040774,
+   "image": "assets/img/keycards/kc-sc-test-core.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-test-data",
+   "name": {
+    "en": "Test Range Data Center",
+    "fa": "مرکز داده میدان آزمایش"
+   },
+   "area": {
+    "en": "Test Range",
+    "fa": "میدان آزمایش"
+   },
+   "rarity": "gold",
+   "uses": 40,
+   "guide_price": 1165521,
+   "image": "assets/img/keycards/kc-sc-test-data.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-test-glass",
+   "name": {
+    "en": "Test Range Glass Room",
+    "fa": "اتاق شیشه‌ای میدان آزمایش"
+   },
+   "area": {
+    "en": "Test Range",
+    "fa": "میدان آزمایش"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 1227945,
+   "image": "assets/img/keycards/kc-sc-test-glass.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "sc-west-gate",
+   "name": {
+    "en": "West Gate",
+    "fa": "دروازه غربی"
+   },
+   "area": {
+    "en": "West Gate",
+    "fa": "دروازه غربی"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 800000,
+   "image": "assets/img/keycards/kc-sc-west-gate.webp",
+   "map": "space-city"
+  },
+  {
+   "slug": "tide-bio-sample",
+   "name": {
+    "en": "Biological Sample Room",
+    "fa": "اتاق نمونه‌های زیستی"
+   },
+   "area": {
+    "en": "Medical Experiment Zone",
+    "fa": "منطقه آزمایش‌های پزشکی"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 2575696,
+   "image": "assets/img/keycards/kc-tide-bio-sample.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-cafeteria",
+   "name": {
+    "en": "Cafeteria Dishwashing Room",
+    "fa": "اتاق ظرفشویی غذاخوری"
+   },
+   "area": {
+    "en": "Prisoner Activity Area – Cafeteria",
+    "fa": "غذاخوری زندانیان"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 1400735,
+   "image": "assets/img/keycards/kc-tide-cafeteria.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-ghroth",
+   "name": {
+    "en": "Ghroth Judgment Card",
+    "fa": "کارت قضاوت گروث"
+   },
+   "area": {
+    "en": "Prison Cells",
+    "fa": "سلول‌های زندان"
+   },
+   "rarity": null,
+   "uses": 1,
+   "guide_price": 66666,
+   "image": "assets/img/keycards/kc-tide-ghroth.webp",
+   "map": "tide-prison",
+   "note": {
+    "en": "Opens three Judgment Rooms: Cell Block A 1F, Solitary Confinement, Maximum Security Block. Single-use; cannot be extracted.",
+    "fa": "سه اتاق قضاوت رو باز می‌کنه: بلوک سلول A طبقه ۱، سلول انفرادی و بلوک امنیت حداکثری. یک‌بار مصرفه و نمی‌شه از مسابقه بیرونش برد."
+   }
+  },
+  {
+   "slug": "tide-mannequin",
+   "name": {
+    "en": "Mannequin Printing Room",
+    "fa": "اتاق چاپ مانکن"
+   },
+   "area": {
+    "en": "Warden Office",
+    "fa": "دفتر رئیس زندان"
+   },
+   "rarity": "gold",
+   "uses": 40,
+   "guide_price": 1467914,
+   "image": "assets/img/keycards/kc-tide-mannequin.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-access-1",
+   "name": {
+    "en": "Prison Access Card Lv.1",
+    "fa": "کارت دسترسی زندان سطح ۱"
+   },
+   "area": {
+    "en": "Prison Cells",
+    "fa": "سلول‌های زندان"
+   },
+   "rarity": "purple",
+   "uses": 100,
+   "guide_price": 985104,
+   "image": "assets/img/keycards/kc-tide-access-1.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-access-2",
+   "name": {
+    "en": "Prison Access Card Lv.2",
+    "fa": "کارت دسترسی زندان سطح ۲"
+   },
+   "area": {
+    "en": "Prison Cells",
+    "fa": "سلول‌های زندان"
+   },
+   "rarity": "gold",
+   "uses": 100,
+   "guide_price": 1654005,
+   "image": "assets/img/keycards/kc-tide-access-2.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-access-3",
+   "name": {
+    "en": "Prison Access Card Lv.3",
+    "fa": "کارت دسترسی زندان سطح ۳"
+   },
+   "area": {
+    "en": "Prison Cells",
+    "fa": "سلول‌های زندان"
+   },
+   "rarity": "red",
+   "uses": 80,
+   "guide_price": 2734271,
+   "image": "assets/img/keycards/kc-tide-access-3.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-interrogation",
+   "name": {
+    "en": "Prison Interrogation Room",
+    "fa": "اتاق بازجویی زندان"
+   },
+   "area": {
+    "en": "Prison Guard Work Area",
+    "fa": "محل کار نگهبانان زندان"
+   },
+   "rarity": "gold",
+   "uses": 40,
+   "guide_price": 1857276,
+   "image": "assets/img/keycards/kc-tide-interrogation.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-medical",
+   "name": {
+    "en": "Prison Medical Examination Room",
+    "fa": "اتاق معاینه پزشکی زندان"
+   },
+   "area": {
+    "en": "Medical Experiment Zone",
+    "fa": "منطقه آزمایش‌های پزشکی"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 762402,
+   "image": "assets/img/keycards/kc-tide-medical.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-server",
+   "name": {
+    "en": "Prison Server Room",
+    "fa": "اتاق سرور زندان"
+   },
+   "area": {
+    "en": "Hydraulic Drainage",
+    "fa": "زهکشی هیدرولیک"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 905746,
+   "image": "assets/img/keycards/kc-tide-server.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-master",
+   "name": {
+    "en": "Tide Prison Master Keycard",
+    "fa": "مستر کی‌کارت تاید پریزن"
+   },
+   "area": {
+    "en": "—",
+    "fa": "—"
+   },
+   "rarity": "red",
+   "uses": 1,
+   "guide_price": 20000,
+   "image": "assets/img/keycards/kc-tide-master.webp",
+   "map": "tide-prison",
+   "note": {
+    "en": "Opens Tide Prison keycard rooms",
+    "fa": "اتاق‌های کی‌کارت تاید پریزن رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "tide-top-office",
+   "name": {
+    "en": "Top Floor Office",
+    "fa": "دفتر طبقه بالا"
+   },
+   "area": {
+    "en": "Recreation Area",
+    "fa": "منطقه تفریحی"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 767691,
+   "image": "assets/img/keycards/kc-tide-top-office.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-wardens",
+   "name": {
+    "en": "Warden's Collection Room",
+    "fa": "اتاق کلکسیون رئیس زندان"
+   },
+   "area": {
+    "en": "Warden Office",
+    "fa": "دفتر رئیس زندان"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 2934984,
+   "image": "assets/img/keycards/kc-tide-wardens.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-warehouse",
+   "name": {
+    "en": "Warehouse Surveillance Room",
+    "fa": "اتاق نظارت انبار"
+   },
+   "area": {
+    "en": "Unloading Area",
+    "fa": "منطقه تخلیه بار"
+   },
+   "rarity": "purple",
+   "uses": 40,
+   "guide_price": 792215,
+   "image": "assets/img/keycards/kc-tide-warehouse.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "tide-water-level",
+   "name": {
+    "en": "Water Level Control Room",
+    "fa": "اتاق کنترل سطح آب"
+   },
+   "area": {
+    "en": "Tidal Control Room",
+    "fa": "اتاق کنترل جزر و مد"
+   },
+   "rarity": "gold",
+   "uses": 40,
+   "guide_price": 1365434,
+   "image": "assets/img/keycards/kc-tide-water-level.webp",
+   "map": "tide-prison"
+  },
+  {
+   "slug": "brak-bio-data",
+   "name": {
+    "en": "Biological Data Server Room",
+    "fa": "اتاق سرور داده‌های زیستی"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 639240,
+   "image": "assets/img/keycards/kc-brak-bio-data.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-master",
+   "name": {
+    "en": "Brakkesh Master Keycard",
+    "fa": "مستر کی‌کارت براکش"
+   },
+   "area": {
+    "en": "—",
+    "fa": "—"
+   },
+   "rarity": "red",
+   "uses": 1,
+   "guide_price": 20000,
+   "image": "assets/img/keycards/kc-brak-master.webp",
+   "map": "brakkesh",
+   "note": {
+    "en": "Opens Brakkesh keycard rooms",
+    "fa": "اتاق‌های کی‌کارت براکش رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "brak-ceo-conf",
+   "name": {
+    "en": "CEO Conference Room",
+    "fa": "اتاق کنفرانس مدیرعامل"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 1774520,
+   "image": "assets/img/keycards/kc-brak-ceo-conf.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-east-bedroom",
+   "name": {
+    "en": "East Town Residential Bedroom",
+    "fa": "اتاق خواب مسکونی شهر شرقی"
+   },
+   "area": {
+    "en": "East Town",
+    "fa": "شهر شرقی"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 348233,
+   "image": "assets/img/keycards/kc-brak-east-bedroom.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-hotel-dining",
+   "name": {
+    "en": "Hotel Dining Room",
+    "fa": "سالن غذاخوری هتل"
+   },
+   "area": {
+    "en": "Hotel",
+    "fa": "هتل"
+   },
+   "rarity": "red",
+   "uses": 20,
+   "guide_price": 1235119,
+   "image": "assets/img/keycards/kc-brak-hotel-dining.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-hotel-break",
+   "name": {
+    "en": "Hotel Staff Break Room",
+    "fa": "اتاق استراحت کارکنان هتل"
+   },
+   "area": {
+    "en": "Hotel",
+    "fa": "هتل"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 352394,
+   "image": "assets/img/keycards/kc-brak-hotel-break.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-interrogation-1",
+   "name": {
+    "en": "Interrogation Room No.1",
+    "fa": "اتاق بازجویی شماره ۱"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 735673,
+   "image": "assets/img/keycards/kc-brak-interrogation-1.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-medical-conf",
+   "name": {
+    "en": "Medical Conference Room",
+    "fa": "اتاق کنفرانس پزشکی"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 912675,
+   "image": "assets/img/keycards/kc-brak-medical-conf.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-museum-abandoned",
+   "name": {
+    "en": "Museum Abandoned Exhibition Hall",
+    "fa": "سالن نمایشگاه متروکه موزه"
+   },
+   "area": {
+    "en": "Museum",
+    "fa": "موزه"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 852975,
+   "image": "assets/img/keycards/kc-brak-museum-abandoned.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-museum-suite",
+   "name": {
+    "en": "Museum Exhibition Suite",
+    "fa": "سوئیت نمایشگاه موزه"
+   },
+   "area": {
+    "en": "Museum",
+    "fa": "موزه"
+   },
+   "rarity": "red",
+   "uses": 20,
+   "guide_price": 976833,
+   "image": "assets/img/keycards/kc-brak-museum-suite.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-museum-surv",
+   "name": {
+    "en": "Museum Surveillance Room",
+    "fa": "اتاق نظارت موزه"
+   },
+   "area": {
+    "en": "Museum",
+    "fa": "موزه"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 352154,
+   "image": "assets/img/keycards/kc-brak-museum-surv.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-power-access",
+   "name": {
+    "en": "New Tower of Babel Power Supply Access Card",
+    "fa": "کارت دسترسی برق برج جدید بابل"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 320000,
+   "image": "assets/img/keycards/kc-brak-power-access.webp",
+   "map": "brakkesh",
+   "note": {
+    "en": "Unlocks the New Tower of Babel Access Gate",
+    "fa": "دروازه دسترسی برج جدید بابل رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "brak-ocean-hall",
+   "name": {
+    "en": "Ocean Monitoring Hall",
+    "fa": "سالن پایش اقیانوس"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 617012,
+   "image": "assets/img/keycards/kc-brak-ocean-hall.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-bath-diner",
+   "name": {
+    "en": "Old Bath Diner",
+    "fa": "غذاخوری حمام قدیمی"
+   },
+   "area": {
+    "en": "Old Bath",
+    "fa": "حمام قدیمی"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 459088,
+   "image": "assets/img/keycards/kc-brak-bath-diner.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-bath-vip",
+   "name": {
+    "en": "Old Bath VIP Room",
+    "fa": "اتاق ویژه حمام قدیمی"
+   },
+   "area": {
+    "en": "Old Bath",
+    "fa": "حمام قدیمی"
+   },
+   "rarity": "red",
+   "uses": 20,
+   "guide_price": 976684,
+   "image": "assets/img/keycards/kc-brak-bath-vip.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-outpatient",
+   "name": {
+    "en": "Outpatient Room",
+    "fa": "اتاق معاینه سرپایی"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 413339,
+   "image": "assets/img/keycards/kc-brak-outpatient.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-relink",
+   "name": {
+    "en": "Relink Implantation Surgery Room",
+    "fa": "اتاق جراحی کاشت ریلینک"
+   },
+   "area": {
+    "en": "New Tower of Babel",
+    "fa": "برج جدید بابل"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 1032977,
+   "image": "assets/img/keycards/kc-brak-relink.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-vault",
+   "name": {
+    "en": "Underground Vault Storage",
+    "fa": "انبار گاوصندوق زیرزمینی"
+   },
+   "area": {
+    "en": "Underground Vault",
+    "fa": "گاوصندوق زیرزمینی"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 1866365,
+   "image": "assets/img/keycards/kc-brak-vault.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "brak-west-bedroom",
+   "name": {
+    "en": "West Town Residential Bedroom",
+    "fa": "اتاق خواب مسکونی شهر غربی"
+   },
+   "area": {
+    "en": "West Town",
+    "fa": "شهر غربی"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 244606,
+   "image": "assets/img/keycards/kc-brak-west-bedroom.webp",
+   "map": "brakkesh"
+  },
+  {
+   "slug": "az3-master",
+   "name": {
+    "en": "AZ3 Master Keycard",
+    "fa": "مستر کی‌کارت ای‌زی‌۳"
+   },
+   "area": {
+    "en": "—",
+    "fa": "—"
+   },
+   "rarity": "red",
+   "uses": 100,
+   "guide_price": null,
+   "image": "assets/img/keycards/kc-az3-master.webp",
+   "map": "az3",
+   "note": {
+    "en": "Opens AZ3 keycard rooms",
+    "fa": "اتاق‌های کی‌کارت ای‌زی‌۳ رو باز می‌کنه"
+   }
+  },
+  {
+   "slug": "az3-h1000",
+   "name": {
+    "en": "H1000 Black Card",
+    "fa": "کارت سیاه اچ۱۰۰۰"
+   },
+   "area": {
+    "en": "AZ3",
+    "fa": "ای‌زی‌۳"
+   },
+   "rarity": "red",
+   "uses": 1,
+   "guide_price": 50000,
+   "image": "assets/img/keycards/kc-az3-h1000.webp",
+   "map": "az3",
+   "note": {
+    "en": "Opens any AZ3 keycard room. Single-use; cannot be taken into a match after extraction.",
+    "fa": "هر اتاق کی‌کارت ای‌زی‌۳ رو باز می‌کنه. یک‌بار مصرفه؛ بعد از خروج از مسابقه نمی‌شه دوباره بردش توی مسابقه."
+   }
+  },
+  {
+   "slug": "az3-pwr-server",
+   "name": {
+    "en": "Pressurized Water Reactor Server Room",
+    "fa": "اتاق سرور راکتور آب تحت فشار"
+   },
+   "area": {
+    "en": "Pressurized Water Reactor",
+    "fa": "راکتور آب تحت فشار"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 1021310,
+   "image": "assets/img/keycards/kc-az3-pwr-server.webp",
+   "map": "az3"
+  },
+  {
+   "slug": "az3-railway",
+   "name": {
+    "en": "Railway Passage",
+    "fa": "گذرگاه راه‌آهن"
+   },
+   "area": {
+    "en": "Transport Warehouse",
+    "fa": "انبار حمل‌ونقل"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 500000,
+   "image": "assets/img/keycards/kc-az3-railway.webp",
+   "map": "az3"
+  },
+  {
+   "slug": "az3-reactor-core",
+   "name": {
+    "en": "Reactor Master Control Core",
+    "fa": "هسته کنترل اصلی راکتور"
+   },
+   "area": {
+    "en": "Core Reactor",
+    "fa": "راکتور اصلی"
+   },
+   "rarity": "red",
+   "uses": 40,
+   "guide_price": 3968980,
+   "image": "assets/img/keycards/kc-az3-reactor-core.webp",
+   "map": "az3"
+  },
+  {
+   "slug": "az3-spent-server",
+   "name": {
+    "en": "Spent Fuel Plant Server Room",
+    "fa": "اتاق سرور کارخانه سوخت مصرف‌شده"
+   },
+   "area": {
+    "en": "Spent Fuel Processing Plant",
+    "fa": "کارخانه فرآوری سوخت مصرف‌شده"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 1061770,
+   "image": "assets/img/keycards/kc-az3-spent-server.webp",
+   "map": "az3"
+  },
+  {
+   "slug": "az3-stellarator",
+   "name": {
+    "en": "Stellarator Control Room",
+    "fa": "اتاق کنترل استلراتور"
+   },
+   "area": {
+    "en": "Stellarator Research Institute",
+    "fa": "موسسه تحقیقاتی استلراتور"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 891020,
+   "image": "assets/img/keycards/kc-az3-stellarator.webp",
+   "map": "az3"
+  },
+  {
+   "slug": "az3-tokamak",
+   "name": {
+    "en": "Tokamak Data Center",
+    "fa": "مرکز داده توکامک"
+   },
+   "area": {
+    "en": "Old Academy of Sciences",
+    "fa": "آکادمی قدیمی علوم"
+   },
+   "rarity": "purple",
+   "uses": 20,
+   "guide_price": 982010,
+   "image": "assets/img/keycards/kc-az3-tokamak.webp",
+   "map": "az3"
+  },
+  {
+   "slug": "az3-turbine",
+   "name": {
+    "en": "Turbine Control Room",
+    "fa": "اتاق کنترل توربین"
+   },
+   "area": {
+    "en": "Core Reactor",
+    "fa": "راکتور اصلی"
+   },
+   "rarity": "gold",
+   "uses": 20,
+   "guide_price": 1139180,
+   "image": "assets/img/keycards/kc-az3-turbine.webp",
+   "map": "az3"
+  }
+ ]
 }

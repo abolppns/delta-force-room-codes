@@ -7,6 +7,17 @@ All notable changes to Delta Force Tracker. Format follows
 
 ### Added
 
+- **Phase 9 Part 1 — wiki home, Operations hub, 6 map hubs, drawer nav (2026-12-10).** `index.html` is now the game wiki (what the game is, platforms, download size, PC + iOS requirements, modes with the Warfare player-count discrepancy stated, free-to-play, Season 12 Aurora — all checked 2026-12-10, check date labelled on the page); today's codes moved to `codes.html`, one tap from home. `operations.html`: mode overview, 6 map cards, the door-code and keycard explainers written once, and the global Master Keycard shown once. Six map hubs (`ops-zero-dam.html`, `ops-layali-grove.html`, `ops-space-city.html`, `ops-tide-prison.html`, `ops-brakkesh.html`, `ops-az3.html`) on one template — overview, loot + key areas, today's code for that map, interactive map, that map's keycards, boss (Saeed, Reis, Desmoulins-or-Hudson, Warden Ghroth + Raven note, Blue Eagle, H1000; no respawn timer anywhere). Keycards extended 19 → 99 with 81 new local 96×96 WebP images (per-card ids read from the th.gl guide HTML); AZ3 Master Keycard has no guide price (null) and the Ghroth Judgment Card has no rarity (null) — both are guide facts, not gaps. The Brakkesh guide text names the Power Supply Access Card as the Access Gate card, resolving that open item. Hierarchical drawer nav on all 15 pages (Home, codes, Operations + 6 maps, Warfare as a disabled "coming soon" entry, builds, weapons, news, history, market, about) with Esc/backdrop close and focus return. `map.html`/`keycards.html` are now redirects to the Zero Dam hub. i18n 292 → 436 keys, identical sets in en/fa. SW cache `dft-v4`.
+
+### Changed
+
+- **Market page no longer carries the boss section.** Saeed moved to the Zero Dam hub; the market page keeps prices + tracker links and links to the Operations hub for bosses.
+- **Stale `data/map-tiles.json` removed** (with its schema and test). It was the old Zero Dam-only tile config, unread by anything since the generic map engine; per-map tile data lives in `data/maps/<slug>.json`.
+
+### Fixed
+
+- **Drawer focus failed on open (bug 31).** The drawer's `visibility` transition kept it computed-hidden at the moment `openDrawer()` called `focus()`, so keyboard focus stayed on the hamburger button and the next Tab landed outside the drawer. The visibility flip is now instant on open and delayed 150ms on close (slide-out still visible before the drawer leaves the tab order). Regression test in `tests/render_states.mjs` (keyboard drawer section).
+
 - **Zero Dam interactive map (features1 port, 2026-12-10).** New
   `map.html` in the site shell (fa default + en toggle, theme
   toggle): the standalone viewer's 581 markers, floor switcher

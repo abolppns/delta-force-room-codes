@@ -100,45 +100,81 @@ features were missing; he chose to add all of them, in order (map,
 keycards, market + boss). These three sections are static reference
 data, not live feeds — nothing here is re-fetched by a workflow.
 
-### 6a. Zero Dam map — tiles, overlays, sprite hotlinked from cdn.th.gl
+### 6a. Maps — tiles, overlays, sprite hotlinked from cdn.th.gl
 
-The interactive map (`web/map.html`, Leaflet 1.9.4 vendored locally
-under `web/assets/leaflet/`, BSD-2-Clause) shows the 581 markers of
-the standalone viewer (Ground 457 / 1F 23 / 2F 49 / 3F 52, 4F plan
-only) with floor switcher, search + fly-to + auto floor switch,
-category toggles, route drawing, and a valuable-only filter (68).
-**Honest exception to the no-hotlink rule:** the map tiles, the 6
+The interactive maps (Leaflet 1.9.4 vendored locally under
+`web/assets/leaflet/`, BSD-2-Clause) show the markers of the
+standalone viewer with floor switcher, search + fly-to + auto floor
+switch, category toggles, route drawing, and a valuable-only filter
+(68 on Zero Dam ground). Phase 9 Part 1 moved the maps from the
+single `web/map.html` page onto the six map hubs (`web/ops-<slug>.html`,
+one generic engine `web/assets/js/map-engine.js`); `map.html` is now
+a redirect to the Zero Dam hub.
+**Honest exception to the no-hotlink rule:** the map tiles, the
 floor-plan overlays, and the icon sprite are NOT vendored — the tile
 set is far too large to store in the repo — so they load at runtime
 from `https://cdn.th.gl/delta-force/...` (template, sprite, and
-overlay URLs live in `data/map-tiles.json`, locked to
-`^https://cdn\.th\.gl/` by `schemas/map-tiles.schema.json`). The map
+overlay URLs live in `data/maps/<slug>.json`, locked to
+`^https://cdn\.th\.gl/` by `schemas/map-data.schema.json`). A hub
 page therefore needs a connection; the page says so
-(`map.tiles_note`) and its CSP is the one page that allows
+(`map.tiles_note`) and its CSP is the one exception that allows
 `img-src https://cdn.th.gl` (bug 30). Everything else on the page —
 Leaflet, CSS, JS, markers — is local and works offline.
 Marker/item names use the viewer's own EN/FA strings, copied
 verbatim; search matches the active-language name + the normalized
 type id, so cross-language search is reduced. Valuable-only shows
 68 markers on the ground floor, 83 across all floors.
+**Sprite change (Phase 9, recorded 2026-12-10):** the icon sprite
+hash and icon rects come from the live `version.json` and changed
+once already (`icons.89abb1d8…` → `icons.70cf45…`, 431×520 →
+440×524, several rects moved), so rebuilding the map data files with
+`scripts/build_map_data.py` can change marker icons without any code
+change. The script verifies every floor count against
+`version.json` counts and refuses to write on a mismatch.
+**Stale file removed (Phase 9 Part 1):** `data/map-tiles.json` was
+the old Zero Dam-only tile config, unread by anything since the
+generic engine; it and `schemas/map-tiles.schema.json` and their
+test were deleted (see `docs/CHANGELOG.md`).
 
-### 6b. Keycards — static transcription of the th.gl guide
+### 6b. Keycards — static transcription of the th.gl guides (all six maps)
 
-The 19 Zero Dam keycards (`data/keycards.json` +
-`schemas/keycards.schema.json`, exactly 19 items) are transcribed from
-the th.gl guide «All Zero Dam Keycards»
-(`https://deltaforce.th.gl/guides/all-zero-dam-keycards`), checked
-2026-12-09/10. The room-to-card mapping is static and effectively 1:1
-by name; the feed is not re-fetched or voted on. `status: verified`
-means only that the transcription was checked — **the prices are
-th.gl guide/reference prices, not live market prices**, and the page
-labels them as guide prices. Rarity split: 7 Gold, 6 Purple, 3 Red,
-3 Blue; 15 cards have 20 uses, 4 have 1 use (Saeed Black Card opens
-any keycard room; the three `???` cards are Gold, guide price 6,000).
-The 19 card images are th.gl-derived, copied locally as 96×96 WebP
-(77.5 KB total) under `web/assets/img/keycards/`, credited on the
-page; nothing is hotlinked. The `lat`/`lng` values in the feed are
-Leaflet map coordinates (large integers), not geographic coordinates.
+The 99 keycards (`data/keycards.json` +
+`schemas/keycards.schema.json`, exactly 99 items) are transcribed from
+the six th.gl guides (all dated 2026-10-31, checked 2026-12-10):
+Zero Dam 19 (`https://deltaforce.th.gl/guides/all-zero-dam-keycards`,
+checked 2026-12-09/10), Layali Grove 22
+(`…/all-layali-grove-keycards`), Space City 15
+(`…/all-space-city-keycards`), Tide Prison 15
+(`…/all-tide-prison-keycards`), Brakkesh 19
+(`…/all-brakkesh-keycards`), AZ3 9 (`…/all-az3-keycards`). The
+room-to-card mapping is static and effectively 1:1 by name; the feed
+is not re-fetched or voted on. `status: verified` means only that
+the transcription was checked — **the prices are th.gl
+guide/reference prices, not live market prices**, and the pages
+label them as guide prices. Rarity split: 36 Gold, 31 Purple,
+24 Red, 7 Blue, 1 with no rarity (Tide Prison Ghroth Judgment Card —
+the guide lists none, so the feed stores `null`, allowed by the
+schema). Uses: 54 × 20, 26 × 40, 15 × 1, 3 × 100 (AZ3 Master
+Keycard + Prison Access Cards Lv.1–2), 1 × 80 (Lv.3). The AZ3 Master
+Keycard's guide price is **not listed** in its guide — the feed
+stores `null`, never an invented number. The global Master Keycard
+(Red, 1 use, guide price 200,000) is described in every guide but
+counted in none of them; it is shown once on the Operations hub, not
+in the per-map totals.
+The 99 card images (+ the global Master icon) are th.gl-derived,
+copied locally as 96×96 WebP under `web/assets/img/keycards/`,
+credited on the pages; nothing is hotlinked. Per-card image ids were
+read from each guide's HTML (`/db/keycards/item_<id>` links matched
+to the card name in the same table row; item-id prefixes 150501–
+150506 per map, 150509… for `???` cards, 150599… for master/black
+cards). The `lat`/`lng` values in the feed are Leaflet map
+coordinates (large integers), not geographic coordinates, and only
+Zero Dam cards carry them.
+**Resolved (Phase 9 Part 1):** the Brakkesh guide says one card
+unlocks the New Tower of Babel Access Gate without naming it in its
+table — its guide text names the New Tower of Babel Power Supply
+Access Card (`item_15050400014`) as the gate card, so that card now
+carries the note.
 
 ### 6c. Market prices — no live prices, no public API
 
@@ -168,6 +204,45 @@ and none is shown on this page; spawn is not guaranteed every raid.**
 Bosses move during limited events (June 2025 rotation: Reis on Zero
 Dam, Saeed on Layali Grove for two weeks). The ~10-minute figure
 sometimes quoted is for H1000 on AZ3, not Saeed, and is omitted.
+Phase 9 Part 1 moved the Saeed section from the market page to the
+Zero Dam hub; the other five bosses (Reis — Layali Grove;
+Desmoulins or Hudson — Space City; Warden Ghroth, with Raven via
+special operations — Tide Prison; the Blue Eagle HAAVK-64 helicopter
+— Brakkesh; H1000 — AZ3) live on their own hubs, from the same
+SenseOS bosses page (checked against Season 11, 30 Oct 2026) and
+timesaver.gg's bosses guide. No respawn timer is published for any
+boss; none is shown anywhere.
+
+## 7. Phase 9 Part 1 — game wiki facts + per-map overviews (2026-12-10)
+
+Wiki facts on the home page were checked 2026-12-10 against the
+Steam store page / Steam API (`appdetails?appids=2507950`:
+`platforms: windows only`, `is_free: true`, developer Team Jade,
+publisher TiMi Studio Group), the official site
+(`playdeltaforce.com`), the App Store listing
+(`apps.apple.com/nz/app/delta-force/id6451399876`), Wikipedia, and
+the SenseOS history page. Season 12: Aurora, live since 10 Nov 2026
+(version 1.202.37119). PC system requirements are the exact Steam
+values (min 8 GB RAM / GTX 660 / 88 GB; recommended 16 GB / GTX 1060
+5G / 88 GB); iOS requirements are the App Store's own (min iOS 12 /
+2 GB / A10; recommended iOS 14 / 4 GB / A13). The Warfare
+player-count discrepancy is stated on the page, not resolved
+silently: official site 24v24, Steam 64 players (PC), App Store 48.
+**Deliberately not published:** console install sizes (no published
+figure found), Android device specs (secondary source only — Exitlag;
+Google Play fetch returned no specs block), the Epic Games Store URL
+(confirmed as a PC route by secondary sources only), and whether a
+Level Infinite Pass account is required on PC (Wikipedia mirror
+only). The Steam store header still shows stale "Reorientation"
+branding — Aurora (S12) is the current season; re-check at publish
+time. Per-map overviews, loot notes and boss assignments come from
+the th.gl keycard guides, the Season Reorientation / Aurora notes,
+the SenseOS bosses page, and df-build.com's Season 10 recap (see
+`phase9a/research-notes.md` for the full per-fact source list and
+the UNVERIFIED list). Marker counts on the hub cards (581 / 96 /
+416 / 93 / 71 / 70) come from the verified `data/maps/*.json` files
+(built by `scripts/build_map_data.py` against `version.json`
+counts), not from the th.gl map pages, which are JS shells.
 
 ## Appendix — draft permission requests (send from Spider's email)
 

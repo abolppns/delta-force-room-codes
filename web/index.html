@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Delta Force Tracker — today's door codes, top builds, and official news. Free, unofficial, no account.">
+<meta name="description" content="Delta Force Tracker — the game wiki: platforms, download size, system requirements, modes and today's door codes.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#0f141a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,6 +15,7 @@
 <body>
 <header class="site-header">
   <div class="header-inner">
+    <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
     <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">D</span>
       <span class="brand-name" data-i18n="app.name">Delta Force Tracker</span>
@@ -24,34 +25,125 @@
       <button id="lang-toggle" class="icon-btn" type="button" aria-label="Language">EN</button>
     </div>
   </div>
-  <nav class="main-nav" aria-label="Main">
-    <div class="nav-inner">
-      <a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.codes">Door codes</a>
+</header>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Main">
+  <div class="drawer-inner">
+    <div class="drawer-group">
+      <a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
+      <a class="nav-link nav-sub" href="ops-zero-dam.html" data-i18n="maps.zero_dam">Zero Dam</a>
+      <a class="nav-link nav-sub" href="ops-layali-grove.html" data-i18n="maps.layali">Layali Grove</a>
+      <a class="nav-link nav-sub" href="ops-space-city.html" data-i18n="maps.space_city">Space City</a>
+      <a class="nav-link nav-sub" href="ops-tide-prison.html" data-i18n="maps.tide_prison">Tide Prison</a>
+      <a class="nav-link nav-sub" href="ops-brakkesh.html" data-i18n="maps.brakkesh">Brakkesh</a>
+      <a class="nav-link nav-sub" href="ops-az3.html" data-i18n="maps.az3">AZ3</a>
+    </div>
+    <div class="drawer-group">
+      <p class="drawer-heading" data-i18n="nav.warfare">Warfare</p>
+      <span class="nav-link nav-disabled" aria-disabled="true"><span data-i18n="nav.warfare">Warfare</span> <span class="coming-soon" data-i18n="nav.coming_soon">Coming soon</span></span>
+    </div>
+    <div class="drawer-group">
       <a class="nav-link" href="builds.html" data-i18n="nav.builds">Builds</a>
       <a class="nav-link" href="weapons.html" data-i18n="nav.weapons">Weapons</a>
       <a class="nav-link" href="news.html" data-i18n="nav.news">News</a>
       <a class="nav-link" href="history.html" data-i18n="nav.history">History</a>
-      <a class="nav-link" href="map.html" data-i18n="nav.map">Map</a>
-      <a class="nav-link" href="keycards.html" data-i18n="nav.keycards">Keycards</a>
       <a class="nav-link" href="market.html" data-i18n="nav.market">Market &amp; boss</a>
       <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
     </div>
-  </nav>
-</header>
+  </div>
+</nav>
 
 <main>
   <div class="page-head">
-    <h1 data-i18n="home.title">Today's door codes</h1>
-    <p data-i18n="home.subtitle">Six maps, six codes — checked against at least two public sources.</p>
+    <h1 data-i18n="wiki.title">Delta Force — game wiki</h1>
+    <p data-i18n="wiki.subtitle">What the game is, where to play it, and what you need before you install it. Checked against official pages on 10 Dec 2026.</p>
   </div>
+  <p class="page-note" data-i18n="wiki.checked_note">Facts on this page were checked on 10 Dec 2026.</p>
 
-  <div id="offline-bar" class="offline-bar" role="status"></div>
-  <div id="statusbar" class="statusbar" aria-live="polite"></div>
-  <div id="banner-slot"></div>
-  <p id="countdown" class="page-note"></p>
+  <article class="card">
+    <h2 data-i18n="wiki.codes_title">Today's door codes</h2>
+    <p data-i18n="wiki.codes_body">Six maps, six codes — checked against at least two public sources. One tap from here.</p>
+    <p><a class="btn btn-primary" href="codes.html" data-i18n="wiki.codes_link">See today's codes</a></p>
+  </article>
 
-  <div id="codes" class="cards cols-3" aria-live="polite"></div>
-  <p class="foot-note" data-i18n="home.map_codes_note">Each code opens the doors on its map for today.</p>
+  <h2 class="section-title spaced" data-i18n="wiki.season_title">Current season</h2>
+  <p data-i18n="wiki.season_body">Season 12: Aurora — live since 10 Nov 2026. New Assault Operator Martelo, Brakkesh 2.0 rework, new Warfare map Zenith Port, Firing Range 2.0, and the Delta Force × Phantom Blade Zero collaboration (27 Nov–31 Dec 2026).</p>
+
+  <h2 class="section-title spaced" data-i18n="wiki.what_title">What Delta Force is</h2>
+  <p data-i18n="wiki.what_body">A free-to-play, operator-based tactical first-person shooter by Team Jade and TiMi Studio Group, built in Unreal Engine 5. Play as elite Operators, customize an ever-expanding arsenal, and deploy across multiple modes — with cross-platform play across PC, mobile and console.</p>
+
+  <h2 class="section-title spaced" data-i18n="wiki.platforms_title">Platforms</h2>
+  <ul>
+      <li data-i18n="wiki.platforms_pc">Windows PC — Steam, Epic Games Store, official client, Google Play Games. Open beta Dec 2024; global launch 21 Apr 2025.</li>
+      <li data-i18n="wiki.platforms_ios">iOS (iPhone / iPad) — App Store, since 21 Apr 2025.</li>
+      <li data-i18n="wiki.platforms_android">Android — Google Play (Level Infinite global; Garena publishes a separate version for Southeast Asia), since 21 Apr 2025.</li>
+      <li data-i18n="wiki.platforms_ps5">PlayStation 5 — PlayStation Store (PS5 Pro Enhanced), since 19 Aug 2025.</li>
+      <li data-i18n="wiki.platforms_xbox">Xbox Series X|S — Microsoft Store (also Xbox Cloud Gaming), since 19 Aug 2025.</li>
+  </ul>
+  <p data-i18n="wiki.platforms_no">No version for PS4, Xbox One, macOS or Linux.</p>
+
+  <h2 class="section-title spaced" data-i18n="wiki.size_title">Download size</h2>
+  <ul>
+      <li data-i18n="wiki.size_pc">PC (Steam listing): 88 GB of free space.</li>
+      <li data-i18n="wiki.size_ios">iOS: 1.4 GB from the App Store, plus more resources downloaded in game after first launch.</li>
+      <li data-i18n="wiki.size_android">Android: about 1.3 GB from the store, plus in-game downloads. (Reported by a secondary source — not confirmed on Google Play.)</li>
+  </ul>
+  <p data-i18n="wiki.size_pc_note">That is the store listing, not the real folder size — players report the live install running larger.</p>
+  <p data-i18n="wiki.size_console">Console sizes are not published on an official page we could read — we don't guess them.</p>
+
+  <h2 class="section-title spaced" data-i18n="wiki.req_title">System requirements (PC, from Steam)</h2>
+  <p data-i18n="wiki.req_64bit">Requires a 64-bit processor and operating system</p>
+  <h3 data-i18n="wiki.req_min_title">Minimum</h3>
+  <ul>
+      <li data-i18n="wiki.req_min_os">OS: Windows 10 64-bit</li>
+      <li data-i18n="wiki.req_min_cpu">Processor: Intel Core i3-4150 / AMD FX-6300</li>
+      <li data-i18n="wiki.req_min_ram">Memory: 8 GB RAM</li>
+      <li data-i18n="wiki.req_min_gpu">Graphics: Nvidia GeForce GTX 660 / AMD HD 7870 / Intel Arc A380</li>
+      <li data-i18n="wiki.req_min_dx">DirectX: version 12</li>
+      <li data-i18n="wiki.req_min_net">Network: broadband internet connection</li>
+      <li data-i18n="wiki.req_min_storage">Storage: 88 GB available space</li>
+  </ul>
+  <h3 data-i18n="wiki.req_rec_title">Recommended</h3>
+  <ul>
+      <li data-i18n="wiki.req_rec_os">OS: Windows 10 64-bit</li>
+      <li data-i18n="wiki.req_rec_cpu">Processor: Intel Core i5-6500 / AMD Ryzen 5 1500x</li>
+      <li data-i18n="wiki.req_rec_ram">Memory: 16 GB RAM</li>
+      <li data-i18n="wiki.req_rec_gpu">Graphics: Nvidia GeForce GTX 1060 5G / AMD RX5500 XT / Intel Arc A580</li>
+      <li data-i18n="wiki.req_rec_dx">DirectX: version 12</li>
+      <li data-i18n="wiki.req_rec_storage">Storage: 88 GB available space</li>
+  </ul>
+  <p data-i18n="wiki.req_note">Older pages still quote 12 GB RAM and 50–60 GB storage — those are the pre-2026 listing. The current listing is 8 GB / 88 GB.</p>
+
+  <h2 class="section-title spaced" data-i18n="wiki.mobile_title">Mobile requirements (iOS, from the App Store)</h2>
+  <p data-i18n="wiki.mobile_min">Minimum: iOS 12 or later, 2 GB RAM or more, A10 processor or better (iPhone 7 or newer, iPad 6 or newer).</p>
+  <p data-i18n="wiki.mobile_rec">Recommended: iOS 14 or later, 4 GB RAM or more, A13 processor or better (iPhone 11 or newer, iPad 9 or newer).</p>
+  <p data-i18n="wiki.mobile_note">The store compatibility line says iOS 13 or later. Android requirements are not confirmed on an official page, so we don't list them.</p>
+
+  <h2 class="section-title spaced" data-i18n="wiki.modes_title">Game modes</h2>
+  <div class="cards cols-3">
+    <article class="card">
+      <h3 data-i18n="wiki.modes_ops_title">Operations — extraction shooter</h3>
+      <p data-i18n="wiki.modes_ops_body">Join the G.T.I. as an elite Operator, loot, decipher entry codes, fight bosses, and extract. No pay to win — you play to win.</p>
+    </article>
+    <article class="card">
+      <h3 data-i18n="wiki.modes_warfare_title">Warfare — large-scale PvP</h3>
+      <p data-i18n="wiki.modes_warfare_body">Land, sea and air combat with tanks and helicopters, in massive battles.</p>
+    </article>
+    <article class="card">
+      <h3 data-i18n="wiki.modes_bhd_title">Black Hawk Down — co-op campaign</h3>
+      <p data-i18n="wiki.modes_bhd_body">A free co-op campaign DLC (PC and consoles).</p>
+    </article>
+  </div>
+  <p class="foot-note" data-i18n="wiki.modes_note">Player counts differ by platform: the PC Warfare figure is 64 players, while mobile Warfare is 24v24. The App Store description says 48 players. We state the PC figure here and note the mobile one.</p>
+
+  <h2 class="section-title spaced" data-i18n="wiki.free_title">Free to play</h2>
+  <p data-i18n="wiki.free_body">Free on every platform, with in-app purchases (Delta Coins).</p>
+
+  <p><a class="btn btn-ghost" href="operations.html" data-i18n="wiki.ops_link">Explore the Operations maps</a></p>
 </main>
 
 <footer class="site-footer">
@@ -61,6 +153,6 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/app.js"></script>
-<script src="assets/js/home.js"></script>
+<script src="assets/js/wiki.js"></script>
 </body>
 </html>

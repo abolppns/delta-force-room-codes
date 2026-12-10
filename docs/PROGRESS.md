@@ -419,3 +419,43 @@ and wrote the tests + docs.
   overflow); those checks were added to the browser smoke test,
   which grew from 34 to 37 checks. Valuable count clarified: 68 on
   Ground, 83 total across floors (1F 1, 2F 2, 3F 12).
+
+## Phase 9 Part 1 — hub structure (2026-12-10, in staging)
+
+- **Wiki home:** `index.html` rebuilt as the game wiki from the
+  Phase 9A research notes (verified facts only, check date
+  2026-12-10 labelled on the page); today's codes moved to
+  `codes.html` (`home.js` → `codes.js`), one tap from home via a
+  prominent codes card. Season 12 Aurora; PC 88 GB store listing
+  with the live-install caveat; Android size labelled as reported,
+  not confirmed; console sizes, Android specs, Epic URL and Level
+  Infinite Pass requirement deliberately NOT published (UNVERIFIED).
+- **Operations hub:** `operations.html` with the mode overview, 6
+  map cards (marker counts from the verified map data files), the
+  door-code and keycard explainers written once
+  (`#door-codes`, `#keycards-explainer` — hubs link, never copy),
+  and the global Master Keycard shown once (Red, 1 use, 200,000).
+- **Map hubs:** `ops-<slug>.html` × 6 on one template
+  (`web/assets/js/hub.js` shared): overview + key areas + loot note,
+  today's code for that map, interactive map (generic engine),
+  that map's keycards, boss. Zero Dam reuses the existing map +
+  keycards; Saeed moved there from the market page.
+- **Keycards 19 → 99** (`data/keycards.json` + schema): Layali 22,
+  Space City 15, Tide 15, Brakkesh 19, AZ3 9; per-card image ids read
+  from the th.gl guide HTML; 81 new local 96×96 WebP images
+  (verified dimensions); AZ3 Master Keycard price `null`, Ghroth
+  Judgment Card rarity `null` (schema allows both). The Brakkesh
+  guide text resolves the Access Gate card (Power Supply Access
+  Card) — previously UNVERIFIED.
+- **Drawer nav** replaces the flat 9-link bar on all 15 pages
+  (hamburger, groups, Warfare disabled "coming soon", Esc/backdrop
+  close, focus return, RTL-correct slide direction). `map.html` /
+  `keycards.html` are redirects to the Zero Dam hub. SW `dft-v4`;
+  i18n 292 → 436 keys; stale `data/map-tiles.json` + schema removed.
+- **Verification: 110 tests, OK** (was 106) + `tests/validate.py
+  --all` passes + browser smoke + render states pass. One new bug
+  found and fixed with a regression test (bug 31: drawer focus vs
+  visibility transition). One flake observed: a lone
+  `test_frontend` re-run failed once right after the full suite
+  (port reuse), then passed twice in a row — not a product bug.
+  No push zip built (coordinator's job); nothing pushed.

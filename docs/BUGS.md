@@ -368,6 +368,28 @@ asserts the feed's URLs are cdn.th.gl-only.
 
 ---
 
+## Phase 9 Part 1 — 2026-12-10
+
+### 31. Drawer focus failed on open: visibility transition kept it hidden — low (found during the Phase 9 Part 1 browser tests, 2026-12-10)
+
+The new drawer hides with `visibility: hidden` + a `transform` /
+`visibility` transition. `openDrawer()` calls `focus()` on the first
+drawer link immediately after adding `.open` — but a transitioning
+`visibility` flips discretely, so at that moment the drawer was
+still computed-hidden and `focus()` was a no-op: keyboard focus
+stayed on the hamburger button, and the next Tab landed on the brand
+link outside the drawer.
+**Fix:** the visibility flip is now instant on open
+(`transition: transform …, visibility 0s` on `.drawer.open`, so
+`focus()` works) and delayed 150ms on close
+(`visibility 0s linear 150ms` on `.drawer`, so the slide-out is
+still visible before the drawer leaves the tab order).
+**Regression test:** `tests/render_states.mjs` — the keyboard
+drawer section (Enter on the hamburger opens the drawer, Tab reaches
+a drawer link, Esc closes it and focus returns to the button).
+
+---
+
 ## Known, not fixed (deliberate)
 
 - **G18's `why` text disagrees with its code.** The feed's `why`

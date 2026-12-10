@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Home screen: today's door codes (Phase 5). */
+/* Delta Force Tracker — Codes screen: today's door codes (Phase 5; moved from index.html to codes.html in Phase 9 Part 1). */
 
 "use strict";
 

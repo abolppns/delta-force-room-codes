@@ -70,25 +70,62 @@ input { font-family: inherit; }
 }
 .icon-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
-.main-nav {
+/* Hierarchical drawer nav (Phase 9 Part 1) — replaces the flat
+   9-link bar. The drawer slides in from the inline-start side:
+   from the left in LTR, from the right in RTL. A bare
+   translateX(-100%) would slide it the wrong way in RTL, so the
+   RTL rules below mirror it (same pattern as the v2.0 drawer bug,
+   BUG 28 family: physical direction must flip with dir). */
+.drawer {
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  width: min(320px, 85vw);
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-  scrollbar-width: none;
+  border-inline-end: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+  z-index: 60;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  /* Opening flips visibility at once (so openDrawer can focus the
+     first link immediately); closing delays the flip 150ms so the
+     slide-out is visible before the drawer leaves the tab order. */
+  transition: transform var(--motion-fast), visibility 0s linear 150ms;
 }
-.main-nav::-webkit-scrollbar { display: none; }
-.nav-inner {
-  max-width: 1060px; margin: 0 auto; padding: 0 8px;
-  display: flex; gap: 4px;
+.drawer.open { transform: translateX(0); visibility: visible; pointer-events: auto; transition: transform var(--motion-fast), visibility 0s; }
+html[dir="rtl"] .drawer { left: auto; right: 0; transform: translateX(100%); }
+html[dir="rtl"] .drawer.open { transform: translateX(0); pointer-events: auto; }
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 55;
+}
+.drawer-backdrop[hidden] { display: none; }
+.drawer-inner { padding: 12px 8px 24px; }
+.drawer-group { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.drawer-group:last-child { border-bottom: none; }
+.drawer-heading {
+  margin: 0; padding: 8px 12px 4px;
+  color: var(--text-muted);
+  font-size: var(--text-sm); font-weight: 700;
 }
 .nav-link {
-  display: inline-flex; align-items: center; gap: 6px;
+  display: flex; align-items: center; gap: 6px;
   min-height: 44px; padding: 0 12px;
   color: var(--text-muted); text-decoration: none;
   font-weight: 600; font-size: var(--text-sm);
-  border-bottom: 3px solid transparent; white-space: nowrap;
+  border-inline-start: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
 }
-.nav-link[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+.nav-link[aria-current="page"] {
+  color: var(--text);
+  background: var(--surface-2);
+  border-inline-start-color: var(--accent);
+}
+.nav-sub { padding-inline-start: 28px; }
+.nav-disabled { opacity: 0.65; }
+.nav-disabled .coming-soon { font-weight: 400; font-size: var(--text-sm); }
 
 /* ---------- Page layout ---------- */
 

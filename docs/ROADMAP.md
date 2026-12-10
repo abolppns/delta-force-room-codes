@@ -63,6 +63,23 @@ URLs vs `test_no_external_urls`). Shipped as
 `delta-force-tracker-features1.zip` for Spider to push via Termux.
 See `docs/PROGRESS.md` and `docs/SOURCES.md` §6 for the full record.
 
+**Second loop, 2026-12-10 (Phase 9 Part 1).** The hub-structure
+expansion, Part 1 only (Warfare hubs, shared content and music are
+Parts 2–4, not built): wiki home (`index.html`), today's codes moved
+to `codes.html` (one tap from home), Operations hub with the shared
+door-code/keycard explainers written once, six map hubs on one
+template (overview, loot + key areas, today's code for that map,
+interactive map, that map's keycards, boss), keycards extended 19 →
+99 with 81 new local images, Saeed moved from the market page to
+the Zero Dam hub, hierarchical drawer nav replacing the flat bar on
+all pages, `map.html`/`keycards.html` as redirects to the Zero Dam
+hub, SW cache `dft-v4`, i18n 292 → 436 keys, stale
+`data/map-tiles.json` removed. 110 tests OK (was 106) + browser
+smoke + render states pass. One new bug found and fixed with a
+regression test (bug 31: drawer focus vs visibility transition).
+Shipped as a staging tree for the coordinator to zip (no push yet).
+See `docs/PROGRESS.md` and `docs/SOURCES.md` §6–§7 for the record.
+
 ## Working protocol
 
 - One phase at a time, in order. After each phase: short report (done / decisions / risks / next phase), docs updated, then continue to the next phase.
@@ -71,4 +88,5 @@ See `docs/PROGRESS.md` and `docs/SOURCES.md` §6 for the full record.
 
 ## Current phase
 
-**All 8 phases done — 2026-12-10.** The rebuild is complete in staging; what remains is Spider's launch steps in `docs/RELEASE.md` (upload, delete old files, enable Pages, run workflows once, phone check, tag v0.9.0, fix + tag v1.0.0, announce) and the backlog in the section above (`docs/MAINTENANCE.md` §6).
+**All 8 phases done — 2026-12-10, plus Phase 9 Part 1 in staging.**
+The rebuild is complete in staging; what remains is Spider's launch steps in `docs/RELEASE.md` (upload, delete old files, enable Pages, run workflows once, phone check, tag v0.9.0, fix + tag v1.0.0, announce) and the backlog in the section above (`docs/MAINTENANCE.md` §6). Phase 9 Part 1 (wiki home, Operations hub, 6 map hubs, drawer nav) is built and tested in staging, awaiting the coordinator's push zip and Spider's push; Parts 2–4 (Warfare, shared content, music) are not started.

@@ -6,7 +6,8 @@
  * DESIGN.md section 5 in a real browser, plus keyboard access, small
  * screens, and slow-network loading.
  *
- * Scenarios (home page unless noted):
+ * Scenarios (codes page unless noted — Phase 9 Part 1 moved the
+ * codes from index.html to codes.html; index.html is the wiki now):
  *   stale       — status stale, last success 3 days ago -> amber banner
  *   conflict    — status conflict -> red banner, old codes still shown
  *   unverified  — status unverified -> amber banner
@@ -117,7 +118,7 @@ try {
       d.generated_at = "2026-12-07T01:08:33Z";
     });
     const { page, ctx, errors } = await freshPage();
-    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -136,7 +137,7 @@ try {
   {
     writeRoomCodes((d) => { d.status = "conflict"; });
     const { page, ctx } = await freshPage();
-    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -154,7 +155,7 @@ try {
   {
     writeRoomCodes((d) => { d.status = "unverified"; });
     const { page, ctx } = await freshPage();
-    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -170,7 +171,7 @@ try {
   {
     writeRoomCodes((d) => { d.codes = []; });
     const { page, ctx } = await freshPage();
-    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelector("#codes .state-box") !== null, { timeout: 10000 });
     const title = await page.evaluate(() => document.querySelector("#codes .state-box h2").textContent);
@@ -182,7 +183,7 @@ try {
   {
     fs.unlinkSync(roomCodesPath);
     const { page, ctx } = await freshPage();
-    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelector("#codes .state-box") !== null, { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -240,7 +241,7 @@ try {
   // --- 360px small screen ---
   {
     const { page, ctx } = await freshPage(360);
-    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
     const r = await page.evaluate(() => ({
@@ -260,7 +261,7 @@ try {
       offline: false, latency: 400, downloadThroughput: 50 * 1024, uploadThroughput: 20 * 1024,
     });
     const start = Date.now();
-    await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "codes.html", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 30000 });
     const elapsed = Date.now() - start;
@@ -282,7 +283,7 @@ try {
         req.continue();
       }
     });
-    await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+    await page.goto(base + "codes.html", { waitUntil: "domcontentloaded" });
     const sawSkeleton = await page.waitForFunction(
       () => document.querySelectorAll("#codes .skeleton").length === 6,
       { timeout: 8000 }).then(() => true).catch(() => false);
@@ -295,25 +296,28 @@ try {
   // --- keyboard + a11y names ---
   {
     const { page, ctx } = await freshPage();
-    await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+    await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
-    // Tab through the page: collect the focused elements' tags/labels.
-    // 15 tabs: brand + theme + lang + 9 nav links + first copy buttons.
+    // Tab through the page: hamburger, brand, theme, lang, then the
+    // six copy buttons (the drawer links are hidden while the drawer
+    // is closed, so Tab must skip them), then the footer link.
     const focused = [];
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < 12; i++) {
       await page.keyboard.press("Tab");
       const f = await page.evaluate(() => {
         const a = document.activeElement;
         if (!a || a === document.body) return null;
-        return (a.tagName + ":" + (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 30));
+        return (a.tagName + ":" + (a.id || "") + ":" + (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 30));
       });
       if (f) focused.push(f);
     }
+    const reachedMenu = focused.some((f) => f.includes("nav-toggle"));
     const reachedCopy = focused.some((f) => f.includes("Copy code") || f.includes("کپی"));
-    const reachedNav = focused.some((f) => f.includes("Builds") || f.includes("بیلد"));
-    check("keyboard: Tab reaches nav links", reachedNav, focused.slice(0, 6).join(" | "));
+    const reachedDrawerLink = focused.some((f) => f.includes("ops-") || f.includes("Builds") || f.includes("بیلد"));
+    check("keyboard: Tab reaches the hamburger button", reachedMenu, focused.slice(0, 6).join(" | "));
     check("keyboard: Tab reaches copy buttons", reachedCopy, focused.slice(0, 8).join(" | "));
+    check("keyboard: Tab skips hidden drawer links while closed", !reachedDrawerLink, focused.slice(0, 8).join(" | "));
     // Focus ring: a keyboard-focused element must show an outline.
     const outline = await page.evaluate(() => {
       const a = document.activeElement;
@@ -321,7 +325,10 @@ try {
       return cs.outlineWidth + " " + cs.outlineStyle;
     });
     check("keyboard: visible focus outline", !outline.startsWith("0px"), outline);
-    // Enter on the focused copy button triggers the toast.
+    // Enter on a copy button triggers the toast (focus it directly:
+    // after 12 tabs the focus has wrapped past the footer link).
+    await page.evaluate(() =>
+      document.querySelector("#codes .code-card .btn-primary").focus());
     await page.keyboard.press("Enter");
     await page.waitForFunction(
       () => document.getElementById("toast").classList.contains("show"),
@@ -329,6 +336,26 @@ try {
     const toastShown = await page.evaluate(() =>
       document.getElementById("toast").classList.contains("show"));
     check("keyboard: Enter on copy button shows toast", toastShown);
+    // Drawer by keyboard: focus the hamburger, Enter opens it, Tab
+    // reaches the first drawer link, Esc closes it and focus returns.
+    await page.evaluate(() => document.getElementById("nav-toggle").focus());
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(
+      () => document.getElementById("drawer").classList.contains("open"),
+      { timeout: 5000 });
+    check("keyboard: Enter on hamburger opens the drawer", true);
+    await page.keyboard.press("Tab");
+    const drawerFocus = await page.evaluate(() => ({
+      href: document.activeElement.getAttribute("href") || "",
+      inDrawer: !!document.activeElement.closest("#drawer"),
+    }));
+    check("keyboard: Tab inside the open drawer reaches a drawer link", drawerFocus.inDrawer && drawerFocus.href.length > 0, JSON.stringify(drawerFocus));
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(
+      () => !document.getElementById("drawer").classList.contains("open"),
+      { timeout: 5000 });
+    const backFocus = await page.evaluate(() => document.activeElement.id);
+    check("keyboard: Esc closes the drawer and focus returns to the button", backFocus === "nav-toggle", backFocus);
     // Accessible names: every button has text or an aria-label.
     const unnamed = await page.evaluate(() =>
       [...document.querySelectorAll("button")].filter((b) =>

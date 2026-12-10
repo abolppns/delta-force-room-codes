@@ -16,7 +16,7 @@ Static checks:
   - no external URLs in web JS/HTML (same-origin only; the w3.org SVG
     namespace identifier is allowed — it is not a fetch)
   - no inline style= attributes in web HTML (strict CSP style-src)
-  - all 5 pages carry a CSP meta, the manifest link, both CSS files,
+  - all 15 pages carry a CSP meta, the manifest link, both CSS files,
     app.js and their screen module, and the toast element
   - manifest is valid JSON; its icons exist on disk at the right size
   - RSS feeds parse; news has 20 items; weapons feed is valid with 0
@@ -59,19 +59,31 @@ def _png_size(path):
     width, height = struct.unpack(">II", data[16:24])
     return (width, height)
 
-PAGES = ["index.html", "builds.html", "weapons.html", "news.html",
-         "history.html", "about.html", "keycards.html", "market.html",
-         "map.html"]
+# Phase 9 Part 1: the wiki home (index.html), the codes page
+# (codes.html — the old index.html content), the Operations hub,
+# one hub per map, and the unchanged general pages. map.html and
+# keycards.html are redirects to ops-zero-dam.html now, not pages.
+PAGES = ["index.html", "codes.html", "operations.html",
+         "ops-zero-dam.html", "ops-layali-grove.html", "ops-space-city.html",
+         "ops-tide-prison.html", "ops-brakkesh.html", "ops-az3.html",
+         "builds.html", "weapons.html", "news.html",
+         "history.html", "about.html", "market.html"]
 PAGE_JS = {
-    "index.html": "home.js",
+    "index.html": "wiki.js",
+    "codes.html": "codes.js",
+    "operations.html": "ops.js",
+    "ops-zero-dam.html": "hub.js",
+    "ops-layali-grove.html": "hub.js",
+    "ops-space-city.html": "hub.js",
+    "ops-tide-prison.html": "hub.js",
+    "ops-brakkesh.html": "hub.js",
+    "ops-az3.html": "hub.js",
     "builds.html": "builds.js",
     "weapons.html": "weapons.js",
     "news.html": "news.js",
     "history.html": "history.js",
     "about.html": "about.js",
-    "keycards.html": "keycards.js",
     "market.html": "market.js",
-    "map.html": "map.js",
 }
 
 
@@ -166,9 +178,11 @@ class TestPwa(unittest.TestCase):
         # Cache name is versioned (dft-vN); bump it whenever the shell
         # changes so old installs pick up the new files. Phase 8 added
         # the history page, so the cache is dft-v2; the features1 port
-        # (map, keycards, market) bumped it to dft-v3.
+        # (map, keycards, market) bumped it to dft-v3; Phase 9 Part 1
+        # (wiki home, codes page, Operations hub, 6 map hubs, 81 new
+        # keycard images) bumped it to dft-v4.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v3"', sw)
+        self.assertIn('CACHE = "dft-v4"', sw)
         for match in re.findall(r'"(\./[^"]+)"', sw):
             rel = match[2:]  # strip "./"
             if rel == "":
@@ -204,7 +218,11 @@ class TestDeployStaging(unittest.TestCase):
             (site / ".gitkeep").unlink(missing_ok=True)
             shutil.copytree(ROOT / "data", site / "data")
             shutil.copytree(ROOT / "feeds", site / "feeds")
-            for rel in ("index.html", "builds.html", "weapons.html",
+            for rel in ("index.html", "codes.html", "operations.html",
+                        "ops-zero-dam.html", "ops-layali-grove.html",
+                        "ops-space-city.html", "ops-tide-prison.html",
+                        "ops-brakkesh.html", "ops-az3.html",
+                        "builds.html", "weapons.html",
                         "news.html", "about.html", "sw.js",
                         "manifest.webmanifest",
                         "data/room-codes.json", "data/weapons-feed.json",
@@ -245,18 +263,35 @@ class TestRenderStates(unittest.TestCase):
 
 
 class TestKeycards(unittest.TestCase):
-    """Features1 port: the 19 Zero Dam keycards (data/keycards.json)."""
+    """Phase 9 Part 1: all 99 keycards across the six Operations maps
+    (data/keycards.json). Per-map counts from the th.gl guides
+    (checked 2026-12-10, guide date 2026-10-31). Uses differ per map:
+    Space City / Tide Prison room cards have 40 uses, Tide Prison
+    Access Cards 100/100/80, AZ3 Master Keycard 100. Two nulls are
+    real guide facts, not gaps: Tide Prison Ghroth Judgment Card has
+    no rarity, AZ3 Master Keycard has no guide price."""
+
+    PER_MAP = {"zero-dam": 19, "layali-grove": 22, "space-city": 15,
+               "tide-prison": 15, "brakkesh": 19, "az3": 9}
+    USES = {"zero-dam": (20, 1), "layali-grove": (20, 1),
+            "space-city": (40, 1), "tide-prison": (40, 80, 100, 1),
+            "brakkesh": (20, 40, 1), "az3": (20, 40, 100, 1)}
 
     def test_feed_shape(self):
         feed = json.loads((ROOT / "data" / "keycards.json").read_text())
         self.assertEqual(feed["schema_version"], 1)
-        self.assertEqual(len(feed["cards"]), 19)
-        counts = {"gold": 0, "purple": 0, "red": 0, "blue": 0}
+        self.assertEqual(len(feed["cards"]), 99)
+        counts = {"gold": 0, "purple": 0, "red": 0, "blue": 0, None: 0}
+        per_map = {}
+        slugs = set()
         for card in feed["cards"]:
             counts[card["rarity"]] += 1
-            self.assertIn(card["uses"], (20, 1))
-            self.assertIsInstance(card["guide_price"], int)
-            self.assertGreaterEqual(card["guide_price"], 0)
+            per_map[card["map"]] = per_map.get(card["map"], 0) + 1
+            self.assertIn(card["uses"], self.USES[card["map"]],
+                          f"{card['slug']} uses {card['uses']}")
+            self.assertTrue(card["guide_price"] is None or
+                            (isinstance(card["guide_price"], int) and
+                             card["guide_price"] >= 0))
             self.assertTrue(card["name"]["en"] and card["name"]["fa"])
             self.assertTrue(card["area"]["en"] and card["area"]["fa"])
             self.assertRegex(card["image"],
@@ -264,8 +299,17 @@ class TestKeycards(unittest.TestCase):
             self.assertNotIn("http", card["image"])
             self.assertTrue((WEB / card["image"]).exists(),
                             f"missing image {card['image']}")
-            self.assertEqual(card["map"], "zero-dam")
-        self.assertEqual(counts, {"gold": 7, "purple": 6, "red": 3, "blue": 3})
+            self.assertNotIn(card["slug"], slugs, f"duplicate {card['slug']}")
+            slugs.add(card["slug"])
+        self.assertEqual(per_map, self.PER_MAP)
+        self.assertEqual(counts, {"gold": 36, "purple": 31, "red": 24,
+                                  "blue": 7, None: 1})
+        # The two nulls are exactly the documented guide facts.
+        null_rarity = [c["slug"] for c in feed["cards"] if c["rarity"] is None]
+        null_price = [c["slug"] for c in feed["cards"]
+                      if c["guide_price"] is None]
+        self.assertEqual(null_rarity, ["tide-ghroth"])
+        self.assertEqual(null_price, ["az3-master"])
 
     def test_validate_keycards(self):
         proc = subprocess.run(
@@ -276,7 +320,10 @@ class TestKeycards(unittest.TestCase):
 
 
 class TestMarketPage(unittest.TestCase):
-    """Features1 port: market prices + boss (web/market.html)."""
+    """Features1 port: market prices (web/market.html). Phase 9 Part 1
+    moved the boss OUT of this page and into the map hubs: market
+    keeps prices + tracker links and links to the Operations hub for
+    bosses instead."""
 
     def test_market_page(self):
         html = (WEB / "market.html").read_text(encoding="utf-8")
@@ -300,13 +347,37 @@ class TestMarketPage(unittest.TestCase):
         self.assertNotIn("style=", html)
         self.assertNotRegex(html, r"<script(?![^>]*src=)")
 
+    def test_boss_moved_to_hubs(self):
+        # market.html no longer renders any boss detail; it links to
+        # the Operations hub, and the Saeed detail lives on the Zero
+        # Dam hub (its old market.boss_* keys, reused there).
+        html = (WEB / "market.html").read_text(encoding="utf-8")
+        js = (WEB / "assets" / "js" / "market.js").read_text(encoding="utf-8")
+        self.assertNotIn("boss-groups", html)
+        self.assertNotIn("boss-banner", html)
+        self.assertNotIn("BOSS_GROUPS", js)
+        self.assertNotIn("renderBoss", js)
+        self.assertIn('data-i18n="market.boss_link_title"', html)
+        self.assertIn('href="operations.html"', html)
+        hub = (WEB / "ops-zero-dam.html").read_text(encoding="utf-8")
+        self.assertIn('data-i18n="market.boss_title"', hub)
+        self.assertIn('data-i18n="market.boss_where_title"', hub)
+        self.assertIn('data-i18n="market.boss_drops_title"', hub)
+        self.assertIn('data-i18n="market.boss_sources"', hub)
+
 
 class TestNewPagesNav(unittest.TestCase):
-    """Features1 port: all pages share one 9-link nav."""
+    """Phase 9 Part 1: all pages share one hierarchical drawer nav
+    (replacing the flat 9-link bar). Home, codes, Operations hub +
+    6 map hubs, builds, weapons, news, history, market, about;
+    Warfare is one disabled "coming soon" entry, never a link."""
 
-    NAV_HREFS = ["index.html", "builds.html", "weapons.html", "news.html",
-                 "history.html", "map.html", "keycards.html", "market.html",
-                 "about.html"]
+    NAV_HREFS = ["index.html", "codes.html", "operations.html",
+                 "ops-zero-dam.html", "ops-layali-grove.html",
+                 "ops-space-city.html", "ops-tide-prison.html",
+                 "ops-brakkesh.html", "ops-az3.html",
+                 "builds.html", "weapons.html", "news.html",
+                 "history.html", "market.html", "about.html"]
 
     def test_every_page_links_all_pages(self):
         for page in PAGES:
@@ -316,10 +387,37 @@ class TestNewPagesNav(unittest.TestCase):
             self.assertEqual(html.count('aria-current="page"'), 1, page)
             self.assertIn(f'href="{page}" aria-current="page"', html, page)
 
+    def test_drawer_markup(self):
+        for page in PAGES:
+            html = (WEB / page).read_text(encoding="utf-8")
+            self.assertIn('id="nav-toggle"', html, page)
+            self.assertIn('aria-controls="drawer"', html, page)
+            self.assertIn('id="drawer"', html, page)
+            self.assertIn('id="drawer-backdrop"', html, page)
+            self.assertIn('data-i18n="nav.operations"', html, page)
+            self.assertIn('data-i18n="nav.warfare"', html, page)
+            # Warfare is disabled, not a link to an invented page.
+            self.assertNotIn('href="warfare', html, page)
+            self.assertIn('aria-disabled="true"', html, page)
+            self.assertIn('data-i18n="nav.coming_soon"', html, page)
+            # The flat bar is gone.
+            self.assertNotIn("main-nav", html, page)
+            self.assertNotIn('href="map.html"', html, page)
+            self.assertNotIn('href="keycards.html"', html, page)
+
+    def test_drawer_rtl_css(self):
+        css = (WEB / "assets" / "css" / "app.css").read_text(encoding="utf-8")
+        # The drawer must slide from the correct side in RTL: LTR
+        # hides it off the left, RTL off the right, both open at 0.
+        self.assertIn(".drawer.open { transform: translateX(0);", css)
+        self.assertIn('html[dir="rtl"] .drawer {', css)
+        self.assertIn('html[dir="rtl"] .drawer.open { transform: translateX(0);', css)
+        self.assertIn(".nav-link[aria-current=", css)
+
 
 class TestNewPagesI18n(unittest.TestCase):
-    """Features1 port: every keycards.*/market.*/map.* key referenced in
-    web files exists in both i18n files (with identical key sets)."""
+    """Features1 port + Phase 9 Part 1: every key referenced in web
+    files exists in both i18n files (with identical key sets)."""
 
     def test_referenced_keys_exist(self):
         en = json.loads((WEB / "i18n" / "en.json").read_text())
@@ -341,23 +439,28 @@ class TestNewPagesI18n(unittest.TestCase):
             # Only data-i18n* attributes are key references in HTML —
             # href="keycards.html" must not be mistaken for one.
             refs.update(re.findall(
-                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav)\.[a-z0-9_.]+)"',
+                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav|wiki|ops|hub|common|home|maps)\.[a-z0-9_.]+)"',
                 text))
         for path in (WEB / "assets" / "js").glob("*.js"):
             text = path.read_text(encoding="utf-8")
-            refs.update(re.findall(r'"((?:keycards|market|map)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
+            refs.update(re.findall(r'"((?:keycards|market|map|wiki|ops|hub|common|home|status)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
         # Rarity names are referenced dynamically ("keycards.rarities." + value).
         refs.update("keycards.rarities." + r for r in
-                    ("gold", "purple", "red", "blue"))
+                    ("gold", "purple", "red", "blue", "none"))
+        # Map names are referenced dynamically ("maps." + slug) by the
+        # codes page and the hub pages.
+        refs.update("maps." + s for s in
+                    ("zero_dam", "layali", "brakkesh", "space_city",
+                     "tide_prison", "az3"))
         # Map names/groups/floors are referenced dynamically too
-        # ("map.names." + type etc.); derive them from the map data.
-        map_js = (WEB / "assets" / "js" / "map.js").read_text(encoding="utf-8")
-        icons = json.loads(re.search(r"var ICONS = (\{.*?\});", map_js, re.S).group(1))
-        refs.update("map.names." + t for t in icons)
-        refs.update("map.groups." + g for g in
-                    re.findall(r'"([a-z_]+)"', re.search(r"var GROUPS = \[(.*?)\];", map_js, re.S).group(1)))
-        refs.update("map.floors." + f for f in
-                    re.findall(r'"([a-z0-9]+)"', re.search(r"var FLOORS = \[(.*?)\];", map_js, re.S).group(1)))
+        # ("map.names." + type etc.); derive them from the map data
+        # files (Phase 9: the engine reads data/maps/<slug>.json).
+        for map_file in sorted((ROOT / "data" / "maps").glob("*.json")):
+            data = json.loads(map_file.read_text(encoding="utf-8"))
+            refs.update("map.names." + t for t in data["icons"])
+            refs.update("map.names." + r[0] for r in data["markers"])
+            refs.update("map.groups." + g for g in data["groups"])
+            refs.update("map.floors." + f for f in data["floors"])
         self.assertTrue(refs, "no new-page i18n keys referenced")
         for key in sorted(refs):
             self.assertIn(key, en_keys, f"missing in en.json: {key}")
@@ -365,40 +468,75 @@ class TestNewPagesI18n(unittest.TestCase):
 
 
 class TestMap(unittest.TestCase):
-    """Features1 port: the Zero Dam map (web/map.html + data/map-tiles.json)."""
+    """Phase 9: the Zero Dam map runs on the generic engine
+    (web/assets/js/map-engine.js + data/maps/zero-dam.json)."""
 
-    def test_tile_config_feed(self):
-        feed = json.loads((ROOT / "data" / "map-tiles.json").read_text())
-        self.assertEqual(feed["schema_version"], 1)
-        self.assertTrue(feed["tile_template"].startswith("https://cdn.th.gl/"))
-        self.assertTrue(feed["sprite"].startswith("https://cdn.th.gl/"))
-        self.assertEqual(set(feed["overlays"]), {"f1", "f2", "f3", "f4"})
-        for layers in feed["overlays"].values():
-            for layer in layers:
-                self.assertTrue(layer["url"].startswith("https://cdn.th.gl/"))
-                self.assertEqual(len(layer["bounds"]), 2)
+    def test_map_tiles_removed(self):
+        # Phase 9 Part 1 cleanup: data/map-tiles.json was the old
+        # Zero Dam-only tile config, unread by anything since the
+        # generic engine (data/maps/<slug>.json carries tiles now).
+        # Removing it and its schema + test is a genuine change, not
+        # a weakened assertion: the per-map data files are still
+        # validated by TestMapData.
+        self.assertFalse((ROOT / "data" / "map-tiles.json").exists())
+        self.assertFalse((ROOT / "schemas" / "map-tiles.schema.json").exists())
+        validate = (ROOT / "tests" / "validate.py").read_text(encoding="utf-8")
+        self.assertNotIn("map-tiles", validate)
 
-    def test_map_js_has_no_external_urls(self):
-        # BUG 30: the tile/sprite/overlay URLs used to live in map.js
-        # and broke test_no_external_urls. They now live in
-        # data/map-tiles.json; this file must stay URL-free.
-        js = (WEB / "assets" / "js" / "map.js").read_text(encoding="utf-8")
+    def test_map_engine_has_no_external_urls(self):
+        # BUG 30 (features1): the tile/sprite/overlay URLs used to live
+        # in map.js and broke test_no_external_urls. They now live in
+        # the per-map data files; this file must stay URL-free and load
+        # its data through DFT.fetchFeed.
+        js = (WEB / "assets" / "js" / "map-engine.js").read_text(encoding="utf-8")
         self.assertNotIn("https://", js)
         self.assertNotIn("http://", js.replace("http://www.w3.org/2000/svg", ""))
-        self.assertIn('DFT.fetchFeed("map-tiles")', js)
+        self.assertIn('DFT.fetchFeed("maps/" + slug)', js)
+        self.assertNotIn("map.js", js)
 
-    def test_map_page(self):
-        html = (WEB / "map.html").read_text(encoding="utf-8")
-        # The page discloses the tile hotlink and allows it in its CSP.
-        self.assertIn("img-src 'self' data: https://cdn.th.gl", html)
-        self.assertIn('data-i18n="map.tiles_note"', html)
-        self.assertIn('src="assets/leaflet/leaflet.js"', html)
-        self.assertIn('href="assets/leaflet/leaflet.css"', html)
-        self.assertIn('id="map"', html)
-        self.assertIn('aria-current="page"', html)
-        js = (WEB / "assets" / "js" / "map.js").read_text(encoding="utf-8")
-        markers = re.findall(r'\["[a-z_0-9]+",-?\d+,-?\d+,"[a-z_]+","[a-z0-9]+"\],?', js)
-        self.assertEqual(len(markers), 581)
+    def test_redirect_pages(self):
+        # Phase 9 Part 1: map.html and keycards.html are redirects to
+        # the Zero Dam hub — meta refresh plus a plain fallback link,
+        # same strict CSP, no inline scripts.
+        for old in ("map.html", "keycards.html"):
+            html = (WEB / old).read_text(encoding="utf-8")
+            self.assertIn('http-equiv="refresh" content="0; url=ops-zero-dam.html"', html, old)
+            self.assertIn('href="ops-zero-dam.html"', html, old)
+            self.assertIn('http-equiv="Content-Security-Policy"', html, old)
+            self.assertIn("default-src 'self'", html, old)
+            self.assertNotIn('src="assets/js/map-engine.js"', html, old)
+            self.assertNotIn('src="assets/js/keycards.js"', html, old)
+            self.assertNotRegex(html, r"<script(?![^>]*src=)", old)
+            self.assertIn('id="drawer"', html, old)
+
+    def test_hub_map_pages(self):
+        # The engine markup moved from map.html to the six hubs.
+        for slug in ("zero-dam", "layali-grove", "space-city",
+                     "tide-prison", "brakkesh", "az3"):
+            html = (WEB / f"ops-{slug}.html").read_text(encoding="utf-8")
+            self.assertIn("img-src 'self' data: https://cdn.th.gl", html, slug)
+            self.assertIn('data-i18n="map.tiles_note"', html, slug)
+            self.assertIn('src="assets/leaflet/leaflet.js"', html, slug)
+            self.assertIn('href="assets/leaflet/leaflet.css"', html, slug)
+            self.assertIn('id="map"', html, slug)
+            self.assertIn(f'data-map="{slug}"', html, slug)
+            self.assertIn('src="assets/js/map-engine.js"', html, slug)
+            self.assertIn('src="assets/js/hub.js"', html, slug)
+            self.assertNotIn('src="assets/js/map.js"', html, slug)
+            # Each hub shows its own code slot + keycard grid + boss.
+            self.assertIn('id="hub-code"', html, slug)
+            self.assertIn('id="hub-keycards"', html, slug)
+            self.assertIn('id="hub-boss-banner"', html, slug)
+            self.assertIn('href="operations.html#door-codes"', html, slug)
+        # The 581 Zero Dam markers now live in the data file, not in JS.
+        data = json.loads((ROOT / "data" / "maps" / "zero-dam.json").read_text())
+        self.assertEqual(len(data["markers"]), 581)
+        self.assertFalse((WEB / "assets" / "js" / "map.js").exists(),
+                         "map.js must be gone once the engine replaces it")
+        self.assertFalse((WEB / "assets" / "js" / "home.js").exists(),
+                         "home.js was renamed to codes.js")
+        self.assertFalse((WEB / "assets" / "js" / "keycards.js").exists(),
+                         "keycards.js was folded into hub.js")
 
     def test_leaflet_vendored_locally(self):
         for rel in ("assets/leaflet/leaflet.js", "assets/leaflet/leaflet.css",
@@ -409,6 +547,90 @@ class TestMap(unittest.TestCase):
             self.assertGreater(path.stat().st_size, 0, rel)
         leaflet = (WEB / "assets" / "leaflet" / "leaflet.js").read_text(encoding="utf-8")
         self.assertIn("1.9.4", leaflet[:2000])
+
+
+class TestMapData(unittest.TestCase):
+    """Phase 9: data/maps/<slug>.json for all 6 Operations maps."""
+
+    # Verified against cdn.th.gl version.json counts.byMap at build time
+    # (Dec 2026); scripts/build_map_data.py refuses to write a file
+    # whose counts differ from version.json.
+    EXPECTED = {
+        "zero-dam": {"ground": 457, "f1": 23, "f2": 49, "f3": 52, "f4": 0},
+        "layali-grove": {"ground": 96},
+        "space-city": {"ground": 410, "f1": 0, "f2": 6},
+        "tide-prison": {"ground": 93},
+        "brakkesh": {"ground": 71},
+        "az3": {"ground": 70},
+    }
+
+    def test_all_six_files_exist(self):
+        files = sorted(p.name for p in (ROOT / "data" / "maps").glob("*.json"))
+        self.assertEqual(files, sorted(f"{s}.json" for s in self.EXPECTED))
+
+    def test_validate_all_map_files(self):
+        proc = subprocess.run(
+            [sys.executable, "tests/validate.py", "--all"],
+            capture_output=True, text=True, cwd=str(ROOT))
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        for slug in self.EXPECTED:
+            self.assertIn(f"data/maps/{slug}.json", proc.stdout)
+
+    def test_counts_and_shape(self):
+        en = json.loads((WEB / "i18n" / "en.json").read_text())
+        fa = json.loads((WEB / "i18n" / "fa.json").read_text())
+        total = 0
+        for slug, expected in self.EXPECTED.items():
+            data = json.loads(
+                (ROOT / "data" / "maps" / f"{slug}.json").read_text())
+            self.assertEqual(data["slug"], slug)
+            self.assertEqual(data["schema_version"], 1)
+            # Counts per floor match version.json (zero-marker floors
+            # such as Zero Dam f4 still count as a floor).
+            counts = {f: 0 for f in data["floors"]}
+            for r in data["markers"]:
+                counts[r[4]] = counts.get(r[4], 0) + 1
+            for floor in expected:
+                self.assertEqual(counts.get(floor, 0), expected[floor],
+                                 f"{slug} {floor}")
+            self.assertEqual(set(counts), set(expected), slug)
+            total += len(data["markers"])
+            # Tile/sprite/overlay URLs stay on the documented CDN.
+            for url in [data["tile_template"], data["sprite"]] + [
+                    o["url"] for layers in data["overlays"].values()
+                    for o in layers]:
+                self.assertTrue(url.startswith("https://cdn.th.gl/"), url)
+            self.assertEqual(data["floors"][0], "ground", slug)
+            self.assertEqual(set(data["overlays"]), set(data["overlays"]) &
+                             set(data["floors"]) - {"ground"}, slug)
+            self.assertEqual(len(data["transformation"]), 4, slug)
+            self.assertEqual(len(data["bounds"]), 2, slug)
+            sw, sh = data["sprite_size"]
+            for r in data["markers"]:
+                self.assertEqual(len(r), 5, f"{slug} {r}")
+                self.assertIsInstance(r[0], str)
+                self.assertIsInstance(r[1], int)
+                self.assertIsInstance(r[2], int)
+                self.assertIsInstance(r[3], str)
+                self.assertIsInstance(r[4], str)
+                self.assertIn(r[0], data["icons"], f"{slug} {r}")
+                self.assertIn(r[3], data["groups"], f"{slug} {r}")
+                self.assertIn(r[4], data["floors"], f"{slug} {r}")
+            for t, rect in data["icons"].items():
+                self.assertEqual(len(rect), 4, f"{slug} {t}")
+                self.assertTrue(all(isinstance(v, int) for v in rect))
+                self.assertLessEqual(rect[0] + rect[2], sw, f"{slug} {t}")
+                self.assertLessEqual(rect[1] + rect[3], sh, f"{slug} {t}")
+                # Every marker type has a display name in both languages.
+                self.assertIn(t, en["map"]["names"], f"en missing {t}")
+                self.assertIn(t, fa["map"]["names"], f"fa missing {t}")
+            for g in data["groups"]:
+                self.assertIn(g, en["map"]["groups"], f"en missing group {g}")
+                self.assertIn(g, fa["map"]["groups"], f"fa missing group {g}")
+            for f in data["floors"]:
+                self.assertIn(f, en["map"]["floors"], f"en missing floor {f}")
+                self.assertIn(f, fa["map"]["floors"], f"fa missing floor {f}")
+        self.assertEqual(total, 1327)
 
 
 if __name__ == "__main__":

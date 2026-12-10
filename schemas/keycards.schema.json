@@ -2,10 +2,10 @@
  "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/keycards.schema.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "Zero Dam keycards — static reference data transcribed from the th.gl keycard guide (checked 2026-12-09/10). The keycard-to-room mapping never changes, so this feed is not voted on or re-fetched daily; prices are th.gl guide prices (reference values), never live market prices. Card images are local files under web/assets/img/keycards/ (th.gl-derived, credited on the keycards page). See docs/SOURCES.md.",
+ "description": "All six Operations maps' keycards — static reference data transcribed from the th.gl keycard guides (checked 2026-12-10; guide date 2026-10-31). The keycard-to-room mapping never changes, so this feed is not voted on or re-fetched daily; prices are th.gl guide prices (reference values), never live market prices. Card images are local files under web/assets/img/keycards/ (th.gl-derived, credited on the keycard pages). See docs/SOURCES.md.",
  "properties": {
   "cards": {
-   "description": "All 19 Zero Dam keycards, in the guide's order.",
+   "description": "All 99 keycards (Zero Dam 19, Layali Grove 22, Space City 15, Tide Prison 15, Brakkesh 19, AZ3 9), in guide order per map.",
    "items": {
     "additionalProperties": false,
     "properties": {
@@ -26,9 +26,16 @@
       "type": "object"
      },
      "guide_price": {
-      "description": "th.gl guide price (reference value), in game currency. Not a live market price.",
-      "minimum": 0,
-      "type": "integer"
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "th.gl guide price (reference value), in game currency. Not a live market price. Null when the guide does not list one (AZ3 Master Keycard)."
      },
      "image": {
       "description": "Local image path, relative to web/. Never a remote URL.",
@@ -46,7 +53,12 @@
      "map": {
       "description": "The map this keycard belongs to.",
       "enum": [
-       "zero-dam"
+       "zero-dam",
+       "layali-grove",
+       "space-city",
+       "tide-prison",
+       "brakkesh",
+       "az3"
       ],
       "type": "string"
      },
@@ -84,13 +96,21 @@
       "type": "object"
      },
      "rarity": {
-      "enum": [
-       "gold",
-       "purple",
-       "red",
-       "blue"
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "gold",
+         "purple",
+         "red",
+         "blue"
+        ]
+       },
+       {
+        "type": "null"
+       }
       ],
-      "type": "string"
+      "description": "Card rarity. Null when the guide lists none (Tide Prison Ghroth Judgment Card)."
      },
      "slug": {
       "description": "Card id, from the image file name without the kc- prefix.",
@@ -98,7 +118,7 @@
       "type": "string"
      },
      "uses": {
-      "description": "How many times the card can open its room. 20 for room cards, 1 for the Saeed Black Card and the three ??? cards.",
+      "description": "How many times the card can open its room. 20/40 for room cards, 100 for the AZ3 Master Keycard and Prison Access Cards Lv.1-2, 80 for Lv.3, 1 for black/master/??? cards.",
       "minimum": 1,
       "type": "integer"
      }
@@ -115,8 +135,8 @@
     ],
     "type": "object"
    },
-   "maxItems": 19,
-   "minItems": 19,
+   "maxItems": 99,
+   "minItems": 99,
    "type": "array"
   },
   "data_note": {
@@ -205,6 +225,6 @@
   "data_note",
   "cards"
  ],
- "title": "Delta Force Tracker — Zero Dam keycards (v1)",
+ "title": "Delta Force Tracker — keycards, all six Operations maps (v1)",
  "type": "object"
 }

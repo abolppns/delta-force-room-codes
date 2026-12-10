@@ -15,6 +15,7 @@
 <body>
 <header class="site-header">
   <div class="header-inner">
+    <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
     <a class="brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">D</span>
       <span class="brand-name" data-i18n="app.name">Delta Force Tracker</span>
@@ -24,20 +25,37 @@
       <button id="lang-toggle" class="icon-btn" type="button" aria-label="Language">EN</button>
     </div>
   </div>
-  <nav class="main-nav" aria-label="Main">
-    <div class="nav-inner">
-      <a class="nav-link" href="index.html" data-i18n="nav.codes">Door codes</a>
+</header>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Main">
+  <div class="drawer-inner">
+    <div class="drawer-group">
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
+      <a class="nav-link nav-sub" href="ops-zero-dam.html" data-i18n="maps.zero_dam">Zero Dam</a>
+      <a class="nav-link nav-sub" href="ops-layali-grove.html" data-i18n="maps.layali">Layali Grove</a>
+      <a class="nav-link nav-sub" href="ops-space-city.html" data-i18n="maps.space_city">Space City</a>
+      <a class="nav-link nav-sub" href="ops-tide-prison.html" data-i18n="maps.tide_prison">Tide Prison</a>
+      <a class="nav-link nav-sub" href="ops-brakkesh.html" data-i18n="maps.brakkesh">Brakkesh</a>
+      <a class="nav-link nav-sub" href="ops-az3.html" data-i18n="maps.az3">AZ3</a>
+    </div>
+    <div class="drawer-group">
+      <p class="drawer-heading" data-i18n="nav.warfare">Warfare</p>
+      <span class="nav-link nav-disabled" aria-disabled="true"><span data-i18n="nav.warfare">Warfare</span> <span class="coming-soon" data-i18n="nav.coming_soon">Coming soon</span></span>
+    </div>
+    <div class="drawer-group">
       <a class="nav-link" href="builds.html" data-i18n="nav.builds">Builds</a>
       <a class="nav-link" href="weapons.html" aria-current="page" data-i18n="nav.weapons">Weapons</a>
       <a class="nav-link" href="news.html" data-i18n="nav.news">News</a>
       <a class="nav-link" href="history.html" data-i18n="nav.history">History</a>
-      <a class="nav-link" href="map.html" data-i18n="nav.map">Map</a>
-      <a class="nav-link" href="keycards.html" data-i18n="nav.keycards">Keycards</a>
       <a class="nav-link" href="market.html" data-i18n="nav.market">Market &amp; boss</a>
       <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
     </div>
-  </nav>
-</header>
+  </div>
+</nav>
 
 <main>
   <div class="page-head">

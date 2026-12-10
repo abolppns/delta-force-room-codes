@@ -113,7 +113,6 @@ SCHEMA_FOR = {
     "weapons-feed.json": "weapons-feed.schema.json",
     "news-feed.json": "news-feed.schema.json",
     "keycards.json": "keycards.schema.json",
-    "map-tiles.json": "map-tiles.schema.json",
 }
 
 
@@ -128,8 +127,12 @@ def main(argv):
     if "--all" in argv:
         for data_name, schema_name in SCHEMA_FOR.items():
             pairs.append((ROOT / "schemas" / schema_name, ROOT / "data" / data_name))
-        for hist in sorted((ROOT / "data" / "history").glob("*.json")):
-            # data/history/index.json is a different document (a month list),
+        # Phase 9: one data file per Operations map, all against the
+        # same schema (data/maps/<slug>.json, built by
+        # scripts/build_map_data.py).
+        for map_file in sorted((ROOT / "data" / "maps").glob("*.json")):
+            pairs.append((ROOT / "schemas" / "map-data.schema.json", map_file))
+        for hist in sorted((ROOT / "data" / "history").glob("*.json")):            # data/history/index.json is a different document (a month list),
             # validated against its own schema — not history.schema.json.
             # (Bug 25: --all used to fail on index.json for this reason.)
             if hist.name == "index.json":

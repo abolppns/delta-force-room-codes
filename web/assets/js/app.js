@@ -361,6 +361,44 @@
         setLang(lang === "fa" ? "en" : "fa");
       });
     }
+    // Hierarchical drawer nav (Phase 9 Part 1). The drawer is hidden
+    // with visibility (not display) so the transition runs, and hidden
+    // links are unreachable by keyboard while it is closed. Esc closes
+    // it and returns focus to the hamburger button.
+    var navBtn = document.getElementById("nav-toggle");
+    var drawer = document.getElementById("drawer");
+    var backdrop = document.getElementById("drawer-backdrop");
+    if (navBtn && drawer) {
+      navBtn.insertBefore(icon("icon-menu"), navBtn.firstChild);
+      var lastFocus = null;
+      var openDrawer = function () {
+        lastFocus = document.activeElement;
+        drawer.classList.add("open");
+        if (backdrop) backdrop.hidden = false;
+        navBtn.setAttribute("aria-expanded", "true");
+        var first = drawer.querySelector("a.nav-link");
+        if (first) first.focus();
+      };
+      var closeDrawer = function () {
+        drawer.classList.remove("open");
+        if (backdrop) backdrop.hidden = true;
+        navBtn.setAttribute("aria-expanded", "false");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      };
+      navBtn.addEventListener("click", function () {
+        if (drawer.classList.contains("open")) closeDrawer();
+        else openDrawer();
+      });
+      if (backdrop) backdrop.addEventListener("click", closeDrawer);
+      drawer.addEventListener("click", function (e) {
+        if (e.target.closest("a")) closeDrawer();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer.classList.contains("open")) {
+          closeDrawer();
+        }
+      });
+    }
     // Service worker (PWA) — same-origin, best effort.
     if ("serviceWorker" in navigator) {
       var swPath = window.location.pathname.indexOf("/web/") !== -1
