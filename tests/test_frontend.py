@@ -237,9 +237,10 @@ class TestPwa(unittest.TestCase):
         # collectibles, crafting, gear, consumables, Emergency Access
         # Card) bumped it to dft-v6; Fixes2 (operator abilities, 34 own
         # Database icons + icon-music, music toggle in app.js and all
-        # 25 pages) bumped it to dft-v7.
+        # 25 pages) bumped it to dft-v7; Fixes5 (operator portraits for
+        # all 18 operators, 27 photos) bumped it to dft-v8.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v7"', sw)
+        self.assertIn('CACHE = "dft-v8"', sw)
         for match in re.findall(r'"(\./[^"]+)"', sw):
             rel = match[2:]  # strip "./"
             if rel == "":

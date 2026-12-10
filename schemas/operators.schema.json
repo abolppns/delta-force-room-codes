@@ -2,7 +2,7 @@
  "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/operators.schema.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "All 18 Delta Force operators — static reference data transcribed from the th.gl operators guide (updated 2026-11-30) and the 18 th.gl operator database pages (checked 2026-12-10), cross-checked against Spider's 17 in-game screenshot profiles. Abilities (Fixes 4, 2026-12-10) are the verbatim in-game DEMO text from Spider's screenshots of all 18 operators — the Fandom paraphrase is replaced; th.gl publishes no ability data at all. Every operator has exactly 4 abilities (72 total). Portraits are official game art and are not copied or hotlinked — text only. 12 of the 18 operators have no in-game description on th.gl, so description is optional. Only 2 numbers are published anywhere in the checked sources (Stinger Smokescreen cooldown 45s, Nox Silent Assault duration 25s); every other cooldown/duration/charge is null, never invented. See docs/SOURCES.md.",
+ "description": "All 18 Delta Force operators — static reference data transcribed from the th.gl operators guide (updated 2026-11-30) and the 18 th.gl operator database pages (checked 2026-12-10), cross-checked against Spider's 17 in-game screenshot profiles. Abilities (Fixes 4, 2026-12-10) are the verbatim in-game DEMO text from Spider's screenshots of all 18 operators — the Fandom paraphrase is replaced; th.gl publishes no ability data at all. Every operator has exactly 4 abilities (72 total). Portraits: all 18 operators (Fixes 5, 2026-12-11) carry a 96x96 headshot avatar supplied by Spider, and 9 of them also carry a 386x259 promotional render — 27 local WebP photos in total; no operator is imageless anymore. 12 of the 18 operators have no in-game description on th.gl, so description is optional. Only 2 numbers are published anywhere in the checked sources (Stinger Smokescreen cooldown 45s, Nox Silent Assault duration 25s); every other cooldown/duration/charge is null, never invented. See docs/SOURCES.md.",
  "properties": {
   "data_note": {
    "description": "Honest provenance note: static reference data; which fields are genuinely absent in the source.",
@@ -238,6 +238,15 @@
        "type": "object"
       },
       "type": "array"
+     },
+     "images": {
+      "description": "Local portrait paths, headshot first, landscape render second where one exists (Fixes 5, 2026-12-11). All 18 operators carry at least the 96x96 headshot; the 9 operators Spider also sent a landscape render for carry both. Never a remote URL, never invented.",
+      "items": {
+       "pattern": "^assets/img/operators/[a-z0-9-]+\\.webp$",
+       "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
      }
     },
     "required": [
@@ -249,7 +258,8 @@
      "dob",
      "height_cm",
      "weight_kg",
-     "thgl_id"
+     "thgl_id",
+     "images"
     ],
     "type": "object"
    },

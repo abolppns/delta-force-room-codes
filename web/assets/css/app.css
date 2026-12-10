@@ -270,6 +270,20 @@ main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
   color: var(--text-muted);
 }
 .weapon-thumb .icon { width: 32px; height: 32px; }
+/* Fixes 5: operator portrait thumb. The renders are landscape 386x259,
+   so the thumb is 96x64 (3:2, the render's own ratio) with object-fit
+   cover — the photo is never stretched or squashed. */
+.weapon-thumb.photo { width: 96px; height: 64px; padding: 0; overflow: hidden; background: none; }
+.weapon-thumb.photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+/* Fixes 5: operator headshot avatar. The headshots are square 96x96, so
+   the thumb is 96x96 — the photo is shown at its own size, never upscaled. */
+.weapon-thumb.head { width: 96px; height: 96px; padding: 0; overflow: hidden; background: none; }
+.weapon-thumb.head img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; display: block; }
+/* Fixes 5: second, wider landscape shot on the operator card. The renders
+   are 386x259, so the shot is at most 386px wide (its own size) at a 3:2
+   ratio, object-fit cover — never stretched, never upscaled. */
+.operator-shot { margin: 12px 0 0; max-width: 386px; }
+.operator-shot img { width: 100%; aspect-ratio: 386 / 259; object-fit: cover; border-radius: 8px; display: block; }
 .weapon-row .weapon-info { flex: 1; min-width: 0; }
 .new-badge {
   background: var(--accent); color: var(--on-accent);

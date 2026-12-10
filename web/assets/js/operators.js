@@ -1,9 +1,14 @@
 /* Delta Force Tracker — Operators screen (th.gl additions, Phase 9 Part 3).
-   All 18 operators, text only: portraits are official game art and are
-   never copied or hotlinked. Class icons are the site's own SVG set
-   (assault = rifle, support = shield, engineer = wrench, recon = search).
-   Numbers go through DFT.faNum in the fa UI (BUG 36/37: bare Latin
-   digits inside Persian sentences scramble under bidi). */
+   All 18 operators carry a local portrait (Fixes 5, 2026-12-11): a square
+   96x96 headshot avatar supplied by Spider, plus a landscape 386x259
+   promotional render for 9 of them — 27 photos in total, stored as WebP
+   under assets/img/operators/. Portraits are never hotlinked and every
+   image path is validated to the local folder before use (same pattern
+   as hub.js). The class icon survives only as a fallback for an operator
+   with no photos at all (none at present). Class icons are the site's own
+   SVG set (assault = rifle, support = shield, engineer = wrench,
+   recon = search). Numbers go through DFT.faNum in the fa UI (BUG 36/37:
+   bare Latin digits inside Persian sentences scramble under bidi). */
 
 "use strict";
 
@@ -147,14 +152,35 @@
     return section;
   }
 
+  /* Local portrait path only — never a remote or javascript: URL, even
+     if the feed is ever tampered with (same pattern as hub.js). */
+  function safeImagePath(path) {
+    if (typeof path !== "string") return null;
+    if (/^assets\/img\/operators\/[a-z0-9-]+\.webp$/.test(path)) return path;
+    return null;
+  }
+
   function operatorCard(op) {
     var card = DFT.el("article", "card");
     var row = DFT.el("div", "weapon-row");
 
     var thumb = DFT.el("div", "weapon-thumb");
-    thumb.appendChild(DFT.icon(CLASS_ICONS[op.class] || "icon-rifle"));
-    thumb.setAttribute("role", "img");
-    thumb.setAttribute("aria-label", op.name.en);
+    var images = Array.isArray(op.images) ? op.images : [];
+    var headPath = images.length ? safeImagePath(images[0]) : null;
+    if (headPath) {
+      /* Square 96x96 headshot avatar: shown at 96px, its own size —
+         never upscaled. */
+      thumb.classList.add("head");
+      var img = document.createElement("img");
+      img.setAttribute("src", headPath);
+      img.setAttribute("alt", op.name.en);
+      img.setAttribute("loading", "lazy");
+      thumb.appendChild(img);
+    } else {
+      thumb.appendChild(DFT.icon(CLASS_ICONS[op.class] || "icon-rifle"));
+      thumb.setAttribute("role", "img");
+      thumb.setAttribute("aria-label", op.name.en);
+    }
     row.appendChild(thumb);
 
     var info = DFT.el("div", "weapon-info");
@@ -165,6 +191,20 @@
     info.appendChild(meta);
     row.appendChild(info);
     card.appendChild(row);
+
+    var shotPath = images.length > 1 ? safeImagePath(images[1]) : null;
+    if (shotPath) {
+      /* Landscape 386x259 render: a second, wider shot below the row,
+         at most 386px wide (its own size), object-fit cover — never
+         stretched or upscaled. */
+      var shot = DFT.el("figure", "operator-shot");
+      var shotImg = document.createElement("img");
+      shotImg.setAttribute("src", shotPath);
+      shotImg.setAttribute("alt", op.name.en);
+      shotImg.setAttribute("loading", "lazy");
+      shot.appendChild(shotImg);
+      card.appendChild(shot);
+    }
 
     card.appendChild(DFT.el("p", "muted", detailsText(op)));
     if (op.description) {

@@ -271,8 +271,13 @@ only th.gl-derived image added here is the Emergency Access Card
 (local WebP, see §6b).
 
 - **Operators** (`data/operators.json`, 18): codename, real name,
-  DOB, height, weight, division, class, description. Text-only —
-  operator portraits are official game art and are never copied.
+  DOB, height, weight, division, class, description. Operator
+  portraits (Fixes 5, 2026-12-11): Spider supplied all 27 portraits
+  himself — one 96×96 headshot avatar per operator, plus a 386×259
+  promotional render for 9 of them — stored locally as WebP, never
+  hotlinked. The 6 files he re-sent were byte-identical duplicates
+  and were used once. Portraits are official game art, used at his
+  direction.
   Tempest (Claire Ann Byers, 3/27/2006, 174 cm, 68 kg, Assault,
   Haavk Security Department) is the 18th operator; the game lists
   her under Haavk, not G.T.I. Descriptions exist for only 6
@@ -282,16 +287,19 @@ only th.gl-derived image added here is the Emergency Access Card
   / Spider's in-game screenshots over th.gl (D-Wolf,
   "Lina van der Meer").
 
-  **Real photos still need th.gl permission.** The Database pages now
+  **Real photos still need th.gl permission — except operator
+  portraits.** Operator portraits are now on the page because Spider
+  supplied them himself (Fixes 5, 2026-12-11 — see above), so the
+  permission route no longer applies to them. The other Database pages
   show the site's own abstract line-art icons (Fixes 2, 2026-12-10:
   34 new symbols in `web/assets/icons/icons.svg`, 38 → 72), not the
   game's item art: they mark each row so the pages no longer look
   imageless, but they do not show what any item actually looks like.
-  Real operator portraits, weapon photos, and item photos are official
-  game art and must not be copied into the repo or hotlinked. If real
-  photos are ever wanted on these pages, the permission request already
-  drafted in appendix F is the route — it has not been sent yet. Until
-  that permission arrives, these own SVG icons are the intended state,
+  Real weapon photos and item photos are official game art and must
+  not be copied into the repo or hotlinked. If real photos are ever
+  wanted for those pages, the permission request already drafted in
+  appendix F is the route — it has not been sent yet. Until that
+  permission arrives, these own SVG icons are the intended state,
   not a stopgap awaiting a silent hotlink.
 - **Boss corrections (D5 second-source check):** Space City has TWO
   bosses — Desmoulins AND Hudson — confirmed by a second source

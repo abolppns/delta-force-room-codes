@@ -24,7 +24,9 @@
  *  - Fixes2: operator abilities (D-Wolf's 4, Stinger 45 s, Nox 25 s),
  *    Fixes4: Martelo lists all 4 abilities (no operator is empty any
  *    more), own SVG icons on the 7 Database
- *    pages (every thumb resolves in the sprite, no <img>), music
+ *    pages (every thumb resolves in the sprite, no <img>), Fixes5:
+ *    all 18 operators show a local portrait photo (headshot avatar,
+ *    plus a wider render for 9 of them), no class-icon thumb; music
  *    toggle (off by default with no iframe; enabling creates the
  *    youtube-nocookie iframe, choice persists, close turns it off,
  *    offline shows the note with no iframe — after the error gate,
@@ -473,6 +475,46 @@ try {
   check("operators abilities: Martelo lists all 4 abilities",
     ["Ariete", "Smoke Halo", "HE Grenade", "Guerreira"]
       .every((n) => abilities.martelo.includes(n)), abilities.martelo.slice(0, 120));
+  // Fixes5: all 18 operators show a local headshot avatar; the 9 with a
+  // landscape render show a second, wider shot. No operator keeps the
+  // class-icon thumb.
+  // Fixes5: lazy images below the fold only load once scrolled into
+  // view, so scroll the whole page first — otherwise `loaded` counts
+  // only the cards in the initial viewport. The check below still
+  // asserts the real loaded count; this just exercises the page the
+  // way a user scrolling through it would.
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 400) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForFunction(
+    () => [...document.querySelectorAll("#operators .card img")]
+      .every((i) => i.complete),
+    { timeout: 15000 }).catch(() => {});
+  const thumbs = await page.evaluate(() => {
+    const imgs = [...document.querySelectorAll("#operators .card img")];
+    return {
+      n: imgs.length,
+      loaded: imgs.filter((i) => i.complete && i.naturalWidth > 0).length,
+      alts: imgs.filter((i) => (i.getAttribute("alt") || "").length > 0).length,
+      lazy: imgs.filter((i) => i.getAttribute("loading") === "lazy").length,
+      local: imgs.filter((i) => (i.getAttribute("src") || "").startsWith("assets/img/operators/")).length,
+      heads: document.querySelectorAll("#operators .weapon-thumb.head img").length,
+      shots: document.querySelectorAll("#operators .operator-shot img").length,
+      icons: document.querySelectorAll("#operators .weapon-thumb svg").length,
+    };
+  });
+  check("operators portraits: 27 photos on 18 cards", thumbs.n === 27, `got ${thumbs.n}`);
+  check("operators portraits: all 27 photos loaded", thumbs.loaded === 27, `got ${thumbs.loaded}`);
+  check("operators portraits: photos have alt text and lazy loading",
+    thumbs.alts === 27 && thumbs.lazy === 27, JSON.stringify(thumbs));
+  check("operators portraits: photo srcs are local", thumbs.local === 27, `got ${thumbs.local}`);
+  check("operators portraits: 18 headshot avatars, 9 wider shots",
+    thumbs.heads === 18 && thumbs.shots === 9, JSON.stringify(thumbs));
+  check("operators portraits: no card keeps the class-icon thumb", thumbs.icons === 0, `got ${thumbs.icons}`);
   await page.evaluate(() => document.querySelector("#class-chips .filter-chip:nth-child(2)").click());
   await new Promise((r) => setTimeout(r, 500));
   const assaultOps = await page.evaluate(() => document.querySelectorAll("#operators .card").length);

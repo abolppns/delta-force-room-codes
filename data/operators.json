@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-10T20:06:32Z",
- "last_success_at": "2026-12-10T20:06:32Z",
+ "generated_at": "2026-12-10T22:26:21Z",
+ "last_success_at": "2026-12-10T22:26:21Z",
  "status": "verified",
  "sources": [
   {
@@ -75,7 +75,7 @@
    "note": "All 18 operators' ability DEMO screenshots from Spider (shared 2026-12-10, files 9241-9330): operator screen + one DEMO screen per ability, 90 screenshots. Descriptions are the verbatim in-game text; names and kinds follow the in-game screens. No cooldown/duration numbers appear on any screen."
   }
  ],
- "data_note": "Static reference data from the game's operator profiles, transcribed from th.gl. Portraits are official game art and are not copied or hotlinked — this page is text only. 12 of the 18 operators have no in-game description on th.gl, so those entries carry no description field. Hackclaw's weight is listed as Redacted in the game; Nox has no division listed. Abilities (Fixes 4, 2026-12-10): all 18 operators' ability descriptions are now the verbatim in-game DEMO text from Spider's screenshots (2026-12-10), replacing the Fandom paraphrase — 72 abilities across 18 operators, every operator with exactly 4. th.gl publishes no ability data at all; the Fandom wiki was the source for Fixes 2 only. Only 2 numbers are published anywhere in the checked sources: Stinger's Smokescreen cooldown 45s and Nox's Silent Assault base duration 25s; every other cooldown, duration and charge is null and the page shows 'اعلام نشده' (not announced). Ranges and counts inside descriptions (30m, 60m, 90m, 40m, 10m, 4m, 6 signals, 5 marks, 4 bombs, 6 grenades, 3 crawlers, 4 pulses, suspension up to 1 minute) are part of the in-game text, not numeric fields. Ability names are English proper nouns in both languages; descriptions are translated to Persian. Press:/Hold: lines from the in-game screens are folded into the description text as extra sentences (no separate schema field).",
+ "data_note": "Static reference data from the game's operator profiles, transcribed from th.gl. Portraits are official game art and are not copied or hotlinked — this page is text only. 12 of the 18 operators have no in-game description on th.gl, so those entries carry no description field. Hackclaw's weight is listed as Redacted in the game; Nox has no division listed. Abilities (Fixes 4, 2026-12-10): all 18 operators' ability descriptions are now the verbatim in-game DEMO text from Spider's screenshots (2026-12-10), replacing the Fandom paraphrase — 72 abilities across 18 operators, every operator with exactly 4. th.gl publishes no ability data at all; the Fandom wiki was the source for Fixes 2 only. Only 2 numbers are published anywhere in the checked sources: Stinger's Smokescreen cooldown 45s and Nox's Silent Assault base duration 25s; every other cooldown, duration and charge is null and the page shows 'اعلام نشده' (not announced). Ranges and counts inside descriptions (30m, 60m, 90m, 40m, 10m, 4m, 6 signals, 5 marks, 4 bombs, 6 grenades, 3 crawlers, 4 pulses, suspension up to 1 minute) are part of the in-game text, not numeric fields. Ability names are English proper nouns in both languages; descriptions are translated to Persian. Press:/Hold: lines from the in-game screens are folded into the description text as extra sentences (no separate schema field). Portraits (Fixes 5, 2026-12-11): all 18 operators now carry a square headshot avatar (96x96) supplied by Spider, and the 9 operators d-wolf, vyron, nox, stinger, shepherd, sineva, uluru, hackclaw, luna also carry a landscape promotional render (386x259) — 27 photos in total, stored locally as WebP, never hotlinked. The 6 files Spider re-sent were byte-identical duplicates of the first send and were used once",
  "operators": [
   {
    "slug": "d-wolf",
@@ -157,6 +157,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/d-wolf-head.webp",
+    "assets/img/operators/d-wolf.webp"
    ]
   },
   {
@@ -235,6 +239,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/martelo-head.webp"
    ]
   },
   {
@@ -310,6 +317,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/nox-head.webp",
+    "assets/img/operators/nox.webp"
    ]
   },
   {
@@ -388,6 +399,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/tempest-head.webp"
    ]
   },
   {
@@ -470,6 +484,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/vyron-head.webp",
+    "assets/img/operators/vyron.webp"
    ]
   },
   {
@@ -548,6 +566,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/rover-head.webp"
    ]
   },
   {
@@ -630,6 +651,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/stinger-head.webp",
+    "assets/img/operators/stinger.webp"
    ]
   },
   {
@@ -708,6 +733,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/toxik-head.webp"
    ]
   },
   {
@@ -786,6 +814,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/vlinder-head.webp"
    ]
   },
   {
@@ -864,6 +895,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/gizmo-head.webp"
    ]
   },
   {
@@ -942,6 +976,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/n-two-head.webp"
    ]
   },
   {
@@ -1024,6 +1061,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/shepherd-head.webp",
+    "assets/img/operators/shepherd.webp"
    ]
   },
   {
@@ -1102,6 +1143,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/sineva-head.webp",
+    "assets/img/operators/sineva.webp"
    ]
   },
   {
@@ -1180,6 +1225,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/uluru-head.webp",
+    "assets/img/operators/uluru.webp"
    ]
   },
   {
@@ -1262,6 +1311,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/hackclaw-head.webp",
+    "assets/img/operators/hackclaw.webp"
    ]
   },
   {
@@ -1344,6 +1397,10 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/luna-head.webp",
+    "assets/img/operators/luna.webp"
    ]
   },
   {
@@ -1422,6 +1479,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/morse-head.webp"
    ]
   },
   {
@@ -1500,6 +1560,9 @@
      "duration_s": null,
      "charges": null
     }
+   ],
+   "images": [
+    "assets/img/operators/raptor-head.webp"
    ]
   }
  ]

@@ -5,7 +5,7 @@
 
 "use strict";
 
-var CACHE = "dft-v7";
+var CACHE = "dft-v8";
 
 var SHELL = [
   "./",
@@ -166,6 +166,33 @@ var SHELL = [
   "./assets/img/keycards/kc-az3-turbine.webp",
   "./assets/img/keycards/kc-master.webp",
   "./assets/img/keycards/kc-emergency-access.webp",
+  "./assets/img/operators/d-wolf.webp",
+  "./assets/img/operators/vyron.webp",
+  "./assets/img/operators/nox.webp",
+  "./assets/img/operators/stinger.webp",
+  "./assets/img/operators/shepherd.webp",
+  "./assets/img/operators/sineva.webp",
+  "./assets/img/operators/uluru.webp",
+  "./assets/img/operators/hackclaw.webp",
+  "./assets/img/operators/luna.webp",
+  "./assets/img/operators/d-wolf-head.webp",
+  "./assets/img/operators/gizmo-head.webp",
+  "./assets/img/operators/hackclaw-head.webp",
+  "./assets/img/operators/luna-head.webp",
+  "./assets/img/operators/martelo-head.webp",
+  "./assets/img/operators/morse-head.webp",
+  "./assets/img/operators/n-two-head.webp",
+  "./assets/img/operators/nox-head.webp",
+  "./assets/img/operators/raptor-head.webp",
+  "./assets/img/operators/rover-head.webp",
+  "./assets/img/operators/shepherd-head.webp",
+  "./assets/img/operators/sineva-head.webp",
+  "./assets/img/operators/stinger-head.webp",
+  "./assets/img/operators/tempest-head.webp",
+  "./assets/img/operators/toxik-head.webp",
+  "./assets/img/operators/uluru-head.webp",
+  "./assets/img/operators/vlinder-head.webp",
+  "./assets/img/operators/vyron-head.webp",
   "./assets/icons/icons.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
