@@ -781,3 +781,58 @@ filter + drawer Database links; one real layout bug found and
 fixed — the 10-column ammo table overflowed 390px, now scrolls
 inside its container) and render_states gained an operators empty
 state. Full record: `docs/SOURCES.md` §8, `docs/CHANGELOG.md`.
+
+## 19. Fixes2 — operator abilities + own Database icons (2026-12-10)
+
+Spider phone-checked the pushed th.gl additions site: the Database
+section had no images anywhere, and the operators page was too thin
+(only name/age/height/nationality). Two fixes in staging, no push
+yet. (1) Operator abilities: `data/operators.json` schema v2 adds an
+`abilities` array per operator (name, kind, description, cooldown_s
+/ duration_s / charges, all number-or-null) — 40 abilities across 11
+operators; th.gl publishes no ability data at all (re-checked
+2026-12-10), so the data comes from the Delta Force Fandom wiki
+(operator pages + Tactical Gear / Gadgets / Traits index tables),
+with D-Wolf's four abilities cross-checked against Spider's in-game
+screenshots (match exactly). Only 2 numbers are published anywhere
+(Stinger Smokescreen cooldown 45 s, Nox Silent Assault base duration
+25 s); every other cooldown/duration/charge is null and renders as
+«اعلام نشده». 7 operators have no published abilities in the checked
+sources and honestly say so. i18n 686 → 697 keys. (2) Own icons:
+`web/assets/icons/icons.svg` 38 → 72 symbols (same 24×24, 1.8px
+stroke style) — one per collectibles category (11), one fish per
+rarity tier (6), one per gear slot (4), one per consumables type (2),
+one shared bullet for ammo, one per Black Site facility group (9 for
+11), one craft fallback — wired into the 7 Database renderers
+(fishing, collectibles, gear, consumables, ammo-chart, blacksite,
+crafting); operators page already had class icons. No game art copied
+or hotlinked; real photos still need the th.gl permission drafted in
+SOURCES.md appendix F. Tests: 8 new abilities tests + 13 new icons
+tests. SW cache bump to `dft-v7` happens with the music toggle
+(Fixes2 item 3), which also touches the same sprite and shell files.
+Full record: `docs/SOURCES.md` §8, `docs/CHANGELOG.md`.
+
+Music player (Fixes 2 item 3, Phase 9 Part 4): the header music toggle
+is wired in the shared core (`web/assets/js/app.js`, `initMusic()` /
+`setMusic()`). Choice is stored in localStorage under `dft-music`
+(`"on"`/`"off"`, default off when absent). The fixed player bar is
+built with `createElement`/`textContent` only and appears only while
+music is enabled; the YouTube iframe is created only inside that
+enabled path and only when `navigator.onLine !== false` — while music
+is off there is no iframe in the DOM and no request to YouTube. Every
+page's CSP meta gains exactly one directive, `frame-src
+https://www.youtube-nocookie.com https://www.youtube.com;` — no other
+directive is weakened (`default-src 'self'`, `script-src 'self'`,
+`object-src 'none'` unchanged). The service worker (`web/sw.js`) is
+untouched and only handles same-origin requests, so YouTube responses
+are never cached. i18n keys live under `music.*` (`toggle_label`,
+`player_title`, `note`, `close`, `offline_note`, `on`, `off`); the
+toggle button uses `data-i18n-aria="music.toggle_label"` and
+`aria-pressed` state. The single approved YouTube-nocookie embed URL
+is allowlisted in `tests/test_frontend.py::test_no_external_urls`
+(exactly one occurrence, in `app.js`). 13 new tests in
+`tests/test_fixes2_music.py`; browser smoke covers the toggle
+(off by default, enabling creates the nocookie iframe, choice
+persists, close turns it off, offline shows the note with no iframe).
+SW cache `dft-v7`. Full record: `docs/SOURCES.md` §9,
+`docs/CHANGELOG.md`.

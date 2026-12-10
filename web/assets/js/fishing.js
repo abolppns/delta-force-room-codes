@@ -11,6 +11,20 @@
   var MAPS = ["all", "zero-dam", "layali-grove", "az3"];
   var TIERS = ["all", "white", "green", "blue", "purple", "gold", "red"];
   var MAP_KEY = { "zero-dam": "zero_dam", "layali-grove": "layali", "az3": "az3" };
+  /* Fixes 2: one own fish icon per rarity tier. The card shows the
+     fish's highest tier (rarity order below); the tier label is
+     already shown in the tier table, so no new i18n key is needed. */
+  var RARITY_ORDER = ["white", "green", "blue", "purple", "gold", "red"];
+
+  function highestTier(fish) {
+    var best = "white";
+    fish.tiers.forEach(function (t) {
+      if (RARITY_ORDER.indexOf(t.rarity) > RARITY_ORDER.indexOf(best)) {
+        best = t.rarity;
+      }
+    });
+    return best;
+  }
 
   var lastResult = null;
   var mapFilter = "all";
@@ -112,9 +126,18 @@
 
   function fishCard(fish) {
     var card = DFT.el("article", "card");
-    card.appendChild(DFT.el("h2", null, nameOf(fish)));
-    card.appendChild(DFT.el("p", "muted",
+    var row = DFT.el("div", "weapon-row");
+    var thumb = DFT.el("div", "weapon-thumb");
+    thumb.appendChild(DFT.icon("icon-fish-" + highestTier(fish)));
+    thumb.setAttribute("role", "img");
+    thumb.setAttribute("aria-label", nameOf(fish));
+    row.appendChild(thumb);
+    var info = DFT.el("div", "weapon-info");
+    info.appendChild(DFT.el("h2", null, nameOf(fish)));
+    info.appendChild(DFT.el("p", "muted",
       DFT.lang === "fa" ? fish.description.fa : fish.description.en));
+    row.appendChild(info);
+    card.appendChild(row);
 
     card.appendChild(section("fishing.tiers_title", function (box) {
       box.appendChild(tierTable(fish));

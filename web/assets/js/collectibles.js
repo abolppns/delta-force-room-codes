@@ -22,6 +22,21 @@
     "space-city": "space_city", "tide-prison": "tide_prison",
     "brakkesh": "brakkesh", "az3": "az3"
   };
+  /* Fixes 2: one own icon per category (same 11 keys as
+     collectibles.category.* — no new i18n key is needed). */
+  var CATEGORY_ICONS = {
+    "household-item": "icon-cat-household-item",
+    "medical-item": "icon-cat-medical-item",
+    "craftwork": "icon-cat-craftwork",
+    "tool-material": "icon-cat-tool-material",
+    "energy-fuel": "icon-cat-energy-fuel",
+    "electronic-product": "icon-cat-electronic-product",
+    "food-drink": "icon-cat-food-drink",
+    "intel": "icon-cat-intel",
+    "dfg-109": "icon-cat-dfg-109",
+    "fish": "icon-cat-fish",
+    "rare-fish": "icon-cat-rare-fish"
+  };
 
   var lastResult = null;
   var categoryFilter = "all";
@@ -116,12 +131,20 @@
 
   function itemCard(item) {
     var card = DFT.el("article", "card");
-    card.appendChild(DFT.el("h2", null, nameOf(item)));
-    var meta = DFT.el("p", "muted",
+    var row = DFT.el("div", "weapon-row");
+    var thumb = DFT.el("div", "weapon-thumb");
+    thumb.appendChild(DFT.icon(CATEGORY_ICONS[item.category] || "icon-info"));
+    thumb.setAttribute("role", "img");
+    thumb.setAttribute("aria-label", nameOf(item));
+    row.appendChild(thumb);
+    var info = DFT.el("div", "weapon-info");
+    info.appendChild(DFT.el("h2", null, nameOf(item)));
+    info.appendChild(DFT.el("p", "muted",
       DFT.t("collectibles.category." + item.category) +
       " · " + (item.rarity ? DFT.t("collectibles.rarity." + item.rarity)
-        : DFT.t("collectibles.no_rarity")));
-    card.appendChild(meta);
+        : DFT.t("collectibles.no_rarity"))));
+    row.appendChild(info);
+    card.appendChild(row);
 
     var table = DFT.el("table", "health-table");
     var body = DFT.el("tbody");

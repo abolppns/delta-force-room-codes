@@ -577,6 +577,15 @@
   "lang": "en",
   "name": "English"
  },
+ "music": {
+  "close": "Close music player",
+  "note": "Official track by Delta Force, played from YouTube. Music needs internet and is off by default.",
+  "off": "Music off",
+  "offline_note": "You're offline — music needs internet, so nothing is playing.",
+  "on": "Music on",
+  "player_title": "We are going home — Delta Force",
+  "toggle_label": "Music"
+ },
  "nav": {
   "about": "About",
   "ammo_chart": "Ammo chart",
@@ -618,6 +627,8 @@
   "title": "News and events"
  },
  "operators": {
+  "abilities_empty": "No abilities published for this operator yet.",
+  "abilities_title": "Abilities",
   "all_title": "All operators",
   "class_all": "All classes",
   "classes": {
@@ -626,12 +637,20 @@
    "recon": "Recon",
    "support": "Support"
   },
+  "cooldown_label": "Cooldown",
   "division_none": "No division listed",
   "dob_label": "Born",
+  "duration_label": "Duration",
   "empty_body": "Try a different name or class.",
   "empty_title": "No operators match",
   "error_title": "Operators could not be loaded",
   "height_label": "Height",
+  "kind_gadget": "Gadget",
+  "kind_passive": "Passive",
+  "kind_tactical": "Tactical Gear",
+  "kind_trait": "Trait",
+  "kind_ultimate": "Ultimate",
+  "not_announced": "Not announced",
   "search_label": "Search operators",
   "search_placeholder": "Search operators…",
   "source_note": "Profiles from the game's data, via th.gl. Portraits are official game art, so this page is text only.",
@@ -639,6 +658,7 @@
   "title": "Operators",
   "unit_cm": "cm",
   "unit_kg": "kg",
+  "unit_s": "sec",
   "weight_label": "Weight",
   "weight_redacted": "Redacted"
  },

@@ -281,6 +281,18 @@ only th.gl-derived image added here is the Emergency Access Card
   Hackclaw's weight is Redacted (`null`). Spellings follow the game
   / Spider's in-game screenshots over th.gl (D-Wolf,
   "Lina van der Meer").
+
+  **Real photos still need th.gl permission.** The Database pages now
+  show the site's own abstract line-art icons (Fixes 2, 2026-12-10:
+  34 new symbols in `web/assets/icons/icons.svg`, 38 → 72), not the
+  game's item art: they mark each row so the pages no longer look
+  imageless, but they do not show what any item actually looks like.
+  Real operator portraits, weapon photos, and item photos are official
+  game art and must not be copied into the repo or hotlinked. If real
+  photos are ever wanted on these pages, the permission request already
+  drafted in appendix F is the route — it has not been sent yet. Until
+  that permission arrives, these own SVG icons are the intended state,
+  not a stopgap awaiting a silent hotlink.
 - **Boss corrections (D5 second-source check):** Space City has TWO
   bosses — Desmoulins AND Hudson — confirmed by a second source
   (SenseOS citing Team Jade: two Haavk bosses, chance split evenly
@@ -342,6 +354,64 @@ only th.gl-derived image added here is the Emergency Access Card
   helmets with no Reference Price; 30 gear + 8 consumables list no
   Source; 3 placeholder rows are real DB rows ("Not Included"
   helmet, "Not Deployed" backpack, "PvE-AI - RPG Backpack").
+
+### Operator abilities (2026-12-10, schema v2)
+
+- th.gl publishes NO ability data. Re-checked 2026-12-10: the operators
+  guide (https://deltaforce.th.gl/guides/all-operators) and the D-Wolf
+  (op_88000000030) and Martelo (op_88000000052) detail pages carry profile
+  fields only — "Motorized", "Blaster", "Tactical", "Gadget" and "Ultimate"
+  appear 0 times; the Skill/Cooldown/Passive hits are a shared i18n bundle
+  for other games (Dune: Awakening, Courier Pet, asc.* keys).
+- Abilities were transcribed from the Delta Force Fandom wiki (the one
+  further public source checked): the operator pages
+  (https://deltaforce.fandom.com/wiki/Operators and the per-operator pages)
+  plus the Tactical Gear (https://deltaforce.fandom.com/wiki/Tactical_Gear),
+  Gadgets (https://deltaforce.fandom.com/wiki/Gadgets) and Traits
+  (https://deltaforce.fandom.com/wiki/Traits) index tables. Fandom's
+  direct fetch returns 403 to plain curl, so the pages were read via the
+  managed browser fetch on 2026-12-10.
+- Coverage: 40 abilities, 11 operators. Empty (nothing published in the
+  checked sources — not "no abilities in the game"): Martelo, Toxik,
+  Shepherd and Luna are empty Fandom stubs; Rover, Vlinder, Gizmo, N-Two
+  and Morse have no Fandom page at all. Shepherd and Luna were still
+  covered (4 each) from the Tactical Gear / Gadgets / Traits index tables.
+  Raptor has 1 (Silver Wing, from the prose on its page — its trait is
+  described but never named there, so it is omitted, not guessed).
+  Tempest has 3 (Fandom lists no second gadget for her).
+- Numbers: only 2 published anywhere — Stinger Smokescreen cooldown 45 s
+  ("This ability takes 45 seconds to cooldown", Stinger page) and Nox
+  Silent Assault base duration 25 s (35 s solo / all squadmates downed,
+  15 s with several Nox players, Nox page). All other cooldowns (39),
+  durations (39) and charges (40) are null and render as «اعلام نشده».
+- D-Wolf cross-check (Spider's in-game screenshots): Motorized Exoskeleton
+  (Tactical Gear), Triple Blaster, Tactical Smoke Grenade, Tactical Slide
+  (Trait) — all four names and kinds match Fandom exactly. Fandom's D-Wolf
+  page itself renames them (Exoskeleton Overload, Smoke Deployment,
+  Tactical Slides, plus a spurious "Health Recovery" entry) and was NOT
+  used for D-Wolf names.
+- Kind labels follow Fandom's own labels where it gives them (Tempest and
+  Sineva operator pages; the three index tables). Where Fandom lists
+  abilities without labels, kinds follow the game's standard 1 Tactical
+  Gear + 2 Gadgets + 1 Trait slot structure and each ability's own
+  description.
+- Known Fandom conflicts, resolved as noted (not silently): Stinger's
+  Hive-Tech Pistol is Tactical Gear in the Tactical Gear table but grouped
+  under "Gadgets:" on the operator page — table used (tactical). Stinger's
+  trait is "Expertly Rescue" on the operator page but "Quick Rescue" in
+  the Traits table — operator page used. Nox's ability is listed as
+  "Jammers" on the operator page but the text says it is "known simply as
+  Silent Assault" — Silent Assault used. Vyron's "Magnetic Bomb" (operator
+  page) is "E-Bomb" in the Gadgets table and "Air Shell Launcher" is the
+  "QLL32 Crouching Tiger" — table names used. Luna's tactical gear is
+  "Recon Arrow" in the table (its own description calls it a Detection
+  Arrow). Hackclaw is listed under her old codename "Hydra" in the tables.
+  The Nox page text is partly garbled (Caesar-shifted "Ewweypx" for
+  "Assault") but the ability facts are still readable.
+- Fandom's index tables are from the 2024 Hawk Ops era and omit newer
+  operators (Nox, Tempest, Martelo, Toxik, Vlinder, Rover, Gizmo, N-Two,
+  Morse, Raptor) — that is why those operators rely on their operator
+  pages alone, or have nothing at all.
 - **Left out, deliberately:** attachments (975 — huge, low value,
   excluded per the survey); the official map-embed iframe and the
   item-tooltips script (both conflict with the offline-first PWA and
@@ -349,6 +419,20 @@ only th.gl-derived image added here is the Emergency Access Card
   calculator, production planner, crafting-calculator interaction,
   checklists, map Live tracking); copyrighted art; `/archive` and
   `/nodes/` (robots-disallowed).
+
+## 9. Music toggle — official track via YouTube embed (2026-12-10)
+
+Music: the single track "We are going home" (Delta Force - Topic),
+https://www.youtube.com/watch?v=RgfLn1SZaa0 — verified 2026-12-10 via
+the YouTube oEmbed endpoint (title "We are going home!", author
+"Delta Force - Topic"). Played only through the privacy-enhanced
+embed https://www.youtube-nocookie.com/embed/RgfLn1SZaa0, opt-in and
+off by default, no autoplay. No MP3 or other audio file is hosted in
+the repo: the official soundtrack is copyrighted and must not be
+re-hosted. No verified official Delta Force / TiMi OST playlist was
+found on YouTube (two web searches, 2026-12-10 — only the album on
+Qobuz/Apple Music and fan-made videos/playlists turned up), so there
+is a single track only, no playlist option.
 
 ## Appendix — draft permission requests (send from Spider's email)
 

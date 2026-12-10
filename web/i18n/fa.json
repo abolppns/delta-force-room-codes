@@ -577,6 +577,15 @@
   "lang": "fa",
   "name": "فارسی"
  },
+ "music": {
+  "close": "بستن پخش‌کنندهٔ موزیک",
+  "note": "آهنگ رسمی Delta Force که از یوتیوب پخش می‌شه. موزیک برای پخش به اینترنت نیاز داره و به‌صورت پیش‌فرض خاموشه.",
+  "off": "موزیک خاموش",
+  "offline_note": "آفلاینی — موزیک برای پخش به اینترنت نیاز داره، پس الان چیزی پخش نمی‌شه.",
+  "on": "موزیک روشن",
+  "player_title": "آهنگ We are going home — Delta Force",
+  "toggle_label": "موزیک"
+ },
  "nav": {
   "about": "درباره",
   "ammo_chart": "جدول مهمات",
@@ -618,6 +627,8 @@
   "title": "خبرها و رویدادها"
  },
  "operators": {
+  "abilities_empty": "برای این اپراتور هنوز توانایی‌ای منتشر نشده.",
+  "abilities_title": "توانایی‌ها",
   "all_title": "همهٔ اپراتورها",
   "class_all": "همهٔ کلاس‌ها",
   "classes": {
@@ -626,12 +637,20 @@
    "recon": "شناسایی",
    "support": "پشتیبانی"
   },
+  "cooldown_label": "زمان شارژ/کول‌داون",
   "division_none": "شاخه‌ای ذکر نشده",
   "dob_label": "تولد",
+  "duration_label": "مدت اثر",
   "empty_body": "یه اسم یا کلاس دیگه رو امتحان کن.",
   "empty_title": "اپراتوری پیدا نشد",
   "error_title": "اپراتورها بارگذاری نشدن",
   "height_label": "قد",
+  "kind_gadget": "گجت",
+  "kind_passive": "پسیو",
+  "kind_tactical": "تجهیز تاکتیکی",
+  "kind_trait": "ویژگی",
+  "kind_ultimate": "آلتیمیت",
+  "not_announced": "اعلام نشده",
   "search_label": "جستجوی اپراتورها",
   "search_placeholder": "اپراتورها رو جستجو کن…",
   "source_note": "مشخصات از داده‌های بازی، از طریق th.gl. پرتره‌ها آثار رسمی بازین، پس این صفحه فقط متنه.",
@@ -639,6 +658,7 @@
   "title": "اپراتورها",
   "unit_cm": "سانتی‌متر",
   "unit_kg": "کیلوگرم",
+  "unit_s": "ثانیه",
   "weight_label": "وزن",
   "weight_redacted": "اعلام نشده"
  },

@@ -15,6 +15,8 @@
  *   error       — feed file missing + fresh profile -> error box + retry
  *   builds-empty — top_builds [] -> "No builds match" empty state
  *   operators-empty — operators [] -> empty state (th.gl additions)
+ *   operators-abilities — D-Wolf lists its 4 abilities; Martelo shows
+ *     the honest empty state (Fixes2 item 1)
  *   360px       — home at 360px wide: no horizontal overflow
  *   slow-3g     — Slow 3G emulation: skeletons first, 6 cards < 30 s
  *   keyboard    — Tab reaches nav links and copy buttons; Enter on a
@@ -228,6 +230,27 @@ try {
     check("operators empty: empty state shown", title.length > 0, title);
     await ctx.close();
     restoreAll();
+  }
+
+  // --- operators abilities (Fixes2 item 1): real data, no doctoring ---
+  {
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "operators.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelectorAll("#operators .card").length === 18, { timeout: 10000 });
+    const r = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll("#operators .card")];
+      const find = (name) => cards.find((c) => c.textContent.includes(name));
+      const dwolf = find("D-Wolf");
+      const martelo = find("Martelo");
+      return {
+        dwolfAbilities: dwolf ? ["Motorized Exoskeleton", "Triple Blaster", "Tactical Smoke Grenade", "Tactical Slide"].every((n) => dwolf.textContent.includes(n)) : false,
+        marteloEmpty: martelo ? /هنوز توانایی‌ای منتشر نشده/.test(martelo.textContent) : false,
+      };
+    });
+    check("operators abilities: D-Wolf card lists its 4 abilities", r.dwolfAbilities);
+    check("operators abilities: Martelo card shows the honest empty state", r.marteloEmpty);
+    await ctx.close();
   }
 
   // --- xss: tampered feed with a javascript: URL must not become a link ---

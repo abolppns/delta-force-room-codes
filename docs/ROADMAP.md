@@ -100,6 +100,8 @@ for the coordinator to zip (no push yet) — the zip also carries the
 unpushed Bugfix 1 files, so one push covers both. See
 `docs/PROGRESS.md` and `docs/SOURCES.md` §8 for the record.
 
+**Fourth loop, 2026-12-10 (Fixes2, in staging).** Spider phone-checked the pushed th.gl additions site: Database pages had no images anywhere, and the operators page was too thin. Fixes2: (1) operator abilities with cooldown/duration (schema v2, 40 abilities, Fandom wiki source — th.gl publishes none; only 2 numbers published anywhere, the rest «اعلام نشده»), (2) own SVG icons on the 7 Database pages (34 new symbols, 38 → 72, no game art copied), (3) music toggle (Phase 9 Part 4, YouTube embed, opt-in default-off). See `docs/PROGRESS.md` and `docs/SOURCES.md` §8 for the record.
+
 ## Working protocol
 
 - One phase at a time, in order. After each phase: short report (done / decisions / risks / next phase), docs updated, then continue to the next phase.
@@ -109,4 +111,4 @@ unpushed Bugfix 1 files, so one push covers both. See
 ## Current phase
 
 **All 8 phases done — 2026-12-10, plus Phase 9 Part 1 and the th.gl additions in staging.**
-The rebuild is complete in staging; what remains is Spider's launch steps in `docs/RELEASE.md` (upload, delete old files, enable Pages, run workflows once, phone check, tag v0.9.0, fix + tag v1.0.0, announce) and the backlog in the section above (`docs/MAINTENANCE.md` §6). Phase 9 Part 1 (wiki home, Operations hub, 6 map hubs, drawer nav), Bugfix 1 (bugs 32–38), and the th.gl additions (8 Database pages, 9 feeds) are built and tested in staging, awaiting the coordinator's push zip and Spider's push; Parts 2–4 (Warfare, shared content, music) are not started.
+The rebuild is complete in staging; what remains is Spider's launch steps in `docs/RELEASE.md` (upload, delete old files, enable Pages, run workflows once, phone check, tag v0.9.0, fix + tag v1.0.0, announce) and the backlog in the section above (`docs/MAINTENANCE.md` §6). Phase 9 Part 1 (wiki home, Operations hub, 6 map hubs, drawer nav), Bugfix 1 (bugs 32–38), and the th.gl additions (8 Database pages, 9 feeds) are built and tested in staging, awaiting the coordinator's push zip and Spider's push; Fixes2 (operator abilities, own Database icons, music toggle = Phase 9 Part 4) is built and tested in staging too. Parts 2–3 (Warfare, shared content) are not started.

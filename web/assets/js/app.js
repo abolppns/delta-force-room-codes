@@ -162,6 +162,114 @@
     applyTheme(next);
   }
 
+  /* ---------- music (Fixes 2, item 3) ----------
+     Opt-in only, default OFF: the official track "We are going home"
+     (Delta Force - Topic) plays through a privacy-enhanced YouTube
+     embed (youtube-nocookie). No audio file is hosted in the repo
+     (copyright), no autoplay — the user presses play inside the
+     player. The iframe is created ONLY after the user enables music,
+     so nothing is requested from YouTube while music is off; offline,
+     the bar shows an honest note and no iframe is created at all.
+     The choice is remembered in localStorage ("dft-music": "on"/"off"). */
+  var MUSIC_KEY = "dft-music";
+  var MUSIC_SRC = "https://www.youtube-nocookie.com/embed/RgfLn1SZaa0";
+  var musicOn = false;
+
+  function storedMusic() {
+    try { return localStorage.getItem(MUSIC_KEY) === "on"; }
+    catch (e) { return false; }
+  }
+
+  function updateMusicButton() {
+    var btn = document.getElementById("music-toggle");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    var ic = btn.querySelector("svg");
+    if (ic) ic.remove();
+    btn.insertBefore(icon("icon-music"), btn.firstChild);
+  }
+
+  /* Builds the fixed player bar with createElement/textContent only.
+     The YouTube iframe exists only inside the `navigator.onLine`
+     branch below — enabling music while offline shows the offline
+     note and creates no iframe. */
+  function buildMusicBar() {
+    var bar = el("div", "music-bar");
+    bar.id = "music-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", t("music.player_title"));
+    var text = el("div", "music-text");
+    var title = el("strong", null, t("music.player_title"));
+    title.setAttribute("data-i18n", "music.player_title");
+    text.appendChild(title);
+    var online = navigator.onLine !== false;
+    var note = el("p", "music-note", t(online ? "music.note" : "music.offline_note"));
+    note.setAttribute("data-i18n", online ? "music.note" : "music.offline_note");
+    text.appendChild(note);
+    bar.appendChild(text);
+    if (online) {
+      var frame = document.createElement("iframe");
+      frame.src = MUSIC_SRC;
+      frame.title = t("music.player_title");
+      frame.setAttribute("allow", "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.setAttribute("loading", "lazy");
+      bar.appendChild(frame);
+    }
+    var closeBtn = el("button", "icon-btn music-close");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("data-i18n-aria", "music.close");
+    closeBtn.setAttribute("aria-label", t("music.close"));
+    closeBtn.appendChild(icon("icon-close"));
+    closeBtn.addEventListener("click", function () { setMusic(false); });
+    bar.appendChild(closeBtn);
+    return bar;
+  }
+
+  function showMusicBar() {
+    hideMusicBar();
+    document.body.appendChild(buildMusicBar());
+    document.body.classList.add("has-music");
+  }
+
+  function hideMusicBar() {
+    var old = document.getElementById("music-bar");
+    if (old) old.remove();
+    document.body.classList.remove("has-music");
+  }
+
+  function setMusic(on) {
+    musicOn = !!on;
+    try { localStorage.setItem(MUSIC_KEY, musicOn ? "on" : "off"); }
+    catch (e) { /* private mode — choice just won't persist */ }
+    updateMusicButton();
+    if (musicOn) showMusicBar();
+    else hideMusicBar();
+  }
+
+  function initMusic() {
+    var btn = document.getElementById("music-toggle");
+    if (!btn) return;
+    updateMusicButton();
+    btn.addEventListener("click", function () { setMusic(!musicOn); });
+    // Restore a stored "on" choice (still no autoplay — the user
+    // presses play inside the player). Offline, the bar shows the
+    // offline note and no iframe is created.
+    if (storedMusic()) {
+      musicOn = true;
+      updateMusicButton();
+      showMusicBar();
+    }
+    // Coming back online with music on but no player yet: rebuild
+    // the bar so the iframe appears.
+    window.addEventListener("online", function () {
+      if (musicOn && !document.querySelector("#music-bar iframe")) {
+        showMusicBar();
+      }
+    });
+  }
+
   /* ---------- data loading (network, then localStorage cache) ---------- */
 
   function cacheKey(name) { return "dft-cache-" + name; }
@@ -385,6 +493,7 @@
         setLang(lang === "fa" ? "en" : "fa");
       });
     }
+    initMusic();
     // Hierarchical drawer nav (Phase 9 Part 1). The drawer is hidden
     // with visibility (not display) so the transition runs, and hidden
     // links are unreachable by keyboard while it is closed. Esc closes
@@ -442,6 +551,8 @@
     updateLangButton: updateLangButton,
     applyTheme: applyTheme,
     storedTheme: storedTheme,
+    setMusic: setMusic,
+    storedMusic: storedMusic,
     fetchFeed: fetchFeed,
     relativeTime: relativeTime,
     timeToMidnightUTC: timeToMidnightUTC,

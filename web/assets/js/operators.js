@@ -100,6 +100,53 @@
     return parts.join(" · ");
   }
 
+  /* Ability kind labels: full literal keys so the i18n coverage tests
+     can see them (same pattern as the classes keys). Names are English
+     proper nouns, identical in both languages. */
+  var KIND_LABELS = {
+    tactical: "operators.kind_tactical",
+    gadget: "operators.kind_gadget",
+    ultimate: "operators.kind_ultimate",
+    trait: "operators.kind_trait",
+    passive: "operators.kind_passive"
+  };
+
+  /* Seconds value, or "not announced" when the source publishes none. */
+  function secondsText(value) {
+    if (value === null || value === undefined) {
+      return DFT.t("operators.not_announced");
+    }
+    return num(value) + " " + DFT.t("operators.unit_s");
+  }
+
+  function abilitiesSection(op) {
+    var section = DFT.el("div", "abilities");
+    section.appendChild(DFT.el("h3", null, DFT.t("operators.abilities_title")));
+    var abilities = op.abilities || [];
+    if (abilities.length === 0) {
+      section.appendChild(DFT.el("p", "muted",
+        DFT.t("operators.abilities_empty")));
+      return section;
+    }
+    var list = DFT.el("ul", "parts-list");
+    abilities.forEach(function (ab) {
+      var item = DFT.el("li", null);
+      var kindKey = KIND_LABELS[ab.kind];
+      var head = kindKey ? ab.name.en + " · " + DFT.t(kindKey) : ab.name.en;
+      item.appendChild(DFT.el("div", null, head));
+      if (ab.description) {
+        item.appendChild(DFT.el("p", "muted", langStr(ab.description)));
+      }
+      item.appendChild(DFT.el("p", "muted",
+        DFT.t("operators.cooldown_label") + ": " + secondsText(ab.cooldown_s) +
+        " · " + DFT.t("operators.duration_label") + ": " +
+        secondsText(ab.duration_s)));
+      list.appendChild(item);
+    });
+    section.appendChild(list);
+    return section;
+  }
+
   function operatorCard(op) {
     var card = DFT.el("article", "card");
     var row = DFT.el("div", "weapon-row");
@@ -123,6 +170,7 @@
     if (op.description) {
       card.appendChild(DFT.el("p", null, langStr(op.description)));
     }
+    card.appendChild(abilitiesSection(op));
     return card;
   }
 

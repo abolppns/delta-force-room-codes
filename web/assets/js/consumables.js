@@ -8,6 +8,11 @@
 (function () {
   var DFT = window.DFT;
   var TYPES = ["all", "meds", "repair"];
+  /* Fixes 2: one own icon per type (same 2 keys as consumables.type.*). */
+  var TYPE_ICONS = {
+    "meds": "icon-cons-meds",
+    "repair": "icon-cons-repair"
+  };
 
   var lastResult = null;
   var typeFilter = "all";
@@ -79,9 +84,18 @@
 
   function consCard(item) {
     var card = DFT.el("article", "card");
-    card.appendChild(DFT.el("h2", null, nameOf(item)));
-    card.appendChild(DFT.el("p", "muted",
+    var row = DFT.el("div", "weapon-row");
+    var thumb = DFT.el("div", "weapon-thumb");
+    thumb.appendChild(DFT.icon(TYPE_ICONS[item.type] || "icon-info"));
+    thumb.setAttribute("role", "img");
+    thumb.setAttribute("aria-label", nameOf(item));
+    row.appendChild(thumb);
+    var info = DFT.el("div", "weapon-info");
+    info.appendChild(DFT.el("h2", null, nameOf(item)));
+    info.appendChild(DFT.el("p", "muted",
       DFT.t("consumables.type." + item.type) + " · " + DFT.t("gear.rarity." + item.rarity)));
+    row.appendChild(info);
+    card.appendChild(row);
     card.appendChild(DFT.el("p", "muted",
       DFT.lang === "fa" ? item.description.fa : item.description.en));
 

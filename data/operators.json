@@ -1,7 +1,7 @@
 {
- "schema_version": 1,
- "generated_at": "2026-12-10T14:58:46Z",
- "last_success_at": "2026-12-10T14:58:46Z",
+ "schema_version": 2,
+ "generated_at": "2026-12-10T19:02:32Z",
+ "last_success_at": "2026-12-10T19:02:32Z",
  "status": "verified",
  "sources": [
   {
@@ -19,9 +19,56 @@
    "source_date": "2026-12-10",
    "status": "ok",
    "note": "All 18 operator pages fetched (one per operator, thgl_id in each entry); class, real name, date of birth, height, weight and division. Cross-checked against Spider's 17 in-game screenshot profiles — names and divisions match."
+  },
+  {
+   "id": "th-gl-abilities-check",
+   "url": "https://deltaforce.th.gl/guides/all-operators",
+   "fetched_at": "2026-12-10T19:02:32Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Re-checked 2026-12-10 (guide + D-Wolf op_88000000030 and Martelo op_88000000052 detail pages): no ability names, cooldowns or durations anywhere — 'Motorized', 'Blaster', 'Tactical', 'Gadget', 'Ultimate' appear 0 times; the Skill/Cooldown/Passive hits are a shared i18n bundle for other games."
+  },
+  {
+   "id": "fandom-operator-pages",
+   "url": "https://deltaforce.fandom.com/wiki/Operators",
+   "fetched_at": "2026-12-10T19:02:32Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Operator pages read 2026-12-10: D-Wolf, Nox, Tempest, Vyron, Stinger, Sineva, Uluru, Hackclaw, Raptor. Martelo, Toxik, Shepherd, Luna are empty stubs; Rover, Vlinder, Gizmo, N-Two, Morse have no page at all. Names, kind labels and descriptions transcribed; cooldowns/durations are not published there (only 2 numbers in total — see data_note)."
+  },
+  {
+   "id": "fandom-tactical-gear",
+   "url": "https://deltaforce.fandom.com/wiki/Tactical_Gear",
+   "fetched_at": "2026-12-10T19:02:32Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Tactical Gear index: slot labels + descriptions for D-Wolf (Motorized Exoskeleton), Vyron (QLL32 Crouching Tiger), Luna (Recon Arrow), Hackclaw (Signal Decoder, listed under old codename 'Hydra'), Shepherd (Sonic Paralysis), Sineva (Total Armor), Stinger (Hive-Tech Pistol), Uluru (Loitering Munition). No numbers published."
+  },
+  {
+   "id": "fandom-gadgets",
+   "url": "https://deltaforce.fandom.com/wiki/Gadgets",
+   "fetched_at": "2026-12-10T19:02:32Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Gadgets index: slot labels + descriptions incl. Vyron Dynamic Propulsion + E-Bomb, D-Wolf Triple Blaster + Smoke Grenade, Stinger Smokescreen + Hive-Tech Smoke Grenade, Shepherd Sonic Trap + Frag Grenade, Luna Volt Arrow + Frag Grenade, Sineva Grapple Gun + Razor Wire, Uluru Quickset Cover + Composite Incendiary, Hackclaw Data Knife. No numbers published."
+  },
+  {
+   "id": "fandom-traits",
+   "url": "https://deltaforce.fandom.com/wiki/Traits",
+   "fetched_at": "2026-12-10T19:02:32Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Traits index: slot labels + descriptions incl. D-Wolf Tactical Slide, Vyron Dynamic Auxiliary System, Stinger Quick Rescue (conflicts with the operator page's 'Expertly Rescue' — operator page used), Shepherd Buffer Defense, Uluru Battle Hardened, Hackclaw Silent Step, Luna Hunter's Mark. No numbers published."
+  },
+  {
+   "id": "spider-screenshots-dwolf",
+   "fetched_at": "2026-12-10T19:02:32Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "D-Wolf ability names and kinds from Spider's in-game screenshots (shared 2026-12-10): Motorized Exoskeleton (Tactical Gear), Triple Blaster, Tactical Smoke Grenade, Tactical Slide (Trait). All four names match Fandom — cross-check passed."
   }
  ],
- "data_note": "Static reference data from the game's operator profiles, transcribed from th.gl. Portraits are official game art and are not copied or hotlinked — this page is text only. 12 of the 18 operators have no in-game description on th.gl, so those entries carry no description field. Hackclaw's weight is listed as Redacted in the game; Nox has no division listed.",
+ "data_note": "Static reference data from the game's operator profiles, transcribed from th.gl. Portraits are official game art and are not copied or hotlinked — this page is text only. 12 of the 18 operators have no in-game description on th.gl, so those entries carry no description field. Hackclaw's weight is listed as Redacted in the game; Nox has no division listed. Abilities (v2, 2026-12-10): th.gl publishes no ability data at all, so abilities come from the Delta Force Fandom wiki (operator pages + Tactical Gear / Gadgets / Traits indexes), cross-checked against Spider's D-Wolf screenshots. 40 abilities across 11 operators; 7 operators (Martelo, Rover, Toxik, Vlinder, Gizmo, N-Two, Morse) have no ability content on Fandom at all, so their abilities arrays are empty — that means nothing published in the checked sources, not that they have no abilities in the game. Only 2 numbers are published anywhere in the checked sources: Stinger's Smokescreen cooldown 45s and Nox's Silent Assault base duration 25s; every other cooldown, duration and charge is null and the page shows 'اعلام نشده' (not announced). Ability names are English proper nouns in both languages; descriptions are translated to Persian.",
  "operators": [
   {
    "slug": "d-wolf",
@@ -45,7 +92,65 @@
    "description": {
     "en": "Kai Silva, a sergeant major in Delta Force, spent his childhood traveling to military bases worldwide with his parents. This global upbringing made him quick to adapt and skilled in multiple languages.",
     "fa": "کای سیلوا، گروهبان ارشد دلتا فورس، بچه‌گی‌ش رو با پدر و مادرش از یه پایگاه نظامی به پایگاه دیگه سفر کرده. همین بزرگ شدن توی جاهای مختلف باعث شده زود خودش رو وفق بده و چند زبان بلد باشه."
-   }
+   },
+   "abilities": [
+    {
+     "name": {
+      "en": "Motorized Exoskeleton",
+      "fa": "Motorized Exoskeleton"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Enables the wrist-mounted activator to overload the exoskeleton's power, increasing sprint speed. Knocking down enemies restores HP and extends the duration.",
+      "fa": "با فعال‌کننده‌ی مچی، قدرت اسکلت خارجی رو زیاد می‌کنه و سرعت دویدن بیشتر می‌شه. اگه دشمن رو زمین بزنی، جون برمی‌گرده و مدت اثر هم بیشتر می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Triple Blaster",
+      "fa": "Triple Blaster"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "A hand-mounted triple grenade launcher. Its grenades can stick to vehicles.",
+      "fa": "یه نارنجک‌انداز سه‌تایی دستی؛ نارنجک‌هاش به ماشین‌ها هم می‌چسبن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Tactical Smoke Grenade",
+      "fa": "Tactical Smoke Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "An offensive low-load smoke grenade that releases rapidly dissipating smoke on impact.",
+      "fa": "یه نارنجک دودی سبک که به محض برخورد دود می‌کنه و دودش زود پخش می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Tactical Slide",
+      "fa": "Tactical Slide"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Use the exoskeleton to perform rapid tactical slides.",
+      "fa": "با اسکلت خارجی می‌تونی سریع سر بخوری و جابه‌جا بشی."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "martelo",
@@ -65,7 +170,8 @@
    "dob": "2008-11-27",
    "height_cm": 176,
    "weight_kg": 69.0,
-   "thgl_id": "op_88000000052"
+   "thgl_id": "op_88000000052",
+   "abilities": []
   },
   {
    "slug": "nox",
@@ -82,7 +188,65 @@
    "dob": "2010-10-30",
    "height_cm": 178,
    "weight_kg": 79.0,
-   "thgl_id": "op_88000000038"
+   "thgl_id": "op_88000000038",
+   "abilities": [
+    {
+     "name": {
+      "en": "Silent Assault",
+      "fa": "Silent Assault"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Jammers make Nox faster and harder to hear; enemy recon gadgets can only detect where he turned them on. Base duration 25 seconds — 35 seconds when playing solo or when all squadmates are downed, 15 seconds if several players pick Nox.",
+      "fa": "جمِرها ناکس رو سریع‌تر و بی‌صداتر می‌کنن و گجت‌های شناسایی دشمن فقط جایی که روشنشون کرده رو نشون می‌دن. مدت پایه‌ش ۲۵ ثانیه‌ست؛ وقتی تنها بازی می‌کنی یا همه‌ی هم‌تیمی‌ها زمین خوردن ۳۵ ثانیه می‌شه، اگه چند نفر ناکس بردارن ۱۵ ثانیه."
+     },
+     "cooldown_s": null,
+     "duration_s": 25,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Whirlwind Disc",
+      "fa": "Whirlwind Disc"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Fast discs that explode on impact, bursting into shrapnel that slows movement and inflicts bleeding. They can lock onto targets.",
+      "fa": "دیسک‌های سریعی که به هدف بخورن منفجر می‌شن و ترکش‌هاشون سرعت دشمن رو کم می‌کنه و خونریزی می‌دن. می‌تونن روی هدف قفل کنن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Tactical Flashbang",
+      "fa": "Tactical Flashbang"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "A flashbang grenade that detonates after hitting a surface, blinding anyone in a small radius.",
+      "fa": "یه نارنجک فلش که بعد از برخورد به سطح منفجر می‌شه و هرکی توی شعاع کوچیکی باشه رو کور می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Deep Trauma",
+      "fa": "Deep Trauma"
+     },
+     "kind": "passive",
+     "description": {
+      "en": "Whirlwind Discs apply Deep Trauma, keeping hit enemies from healing properly.",
+      "fa": "دیسک‌های گردباد روی دشمن اثر «ترومای عمیق» می‌ذارن و نمی‌ذارن درست جون بگیرن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "tempest",
@@ -102,7 +266,51 @@
    "dob": "2006-03-27",
    "height_cm": 174,
    "weight_kg": 68.0,
-   "thgl_id": "op_88000000039"
+   "thgl_id": "op_88000000039",
+   "abilities": [
+    {
+     "name": {
+      "en": "Emergency Evasion Device",
+      "fa": "Emergency Evasion Device"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Launches a safety-rope anchor point. Activating it again, or taking fatal damage, pulls Tempest back to the anchor; if downed, she can self-revive once with her spinal defibrillator (Operations only).",
+      "fa": "یه نقطه‌ی امن با طناب می‌سازه؛ اگه دوباره فعالش کنی یا ضربه‌ی کشنده بخوری، تمپست رو برمی‌گردونه همون‌جا. اگه زمین بخوره، یه بار می‌تونه خودش رو احیا کنه (فقط توی عملیات)."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Drill Charge",
+      "fa": "Drill Charge"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throws a drill that breaks hard surfaces, releasing conductive powder and electric currents that disarm and briefly paralyze enemies through cover.",
+      "fa": "یه مته پرت می‌کنه که سطح‌های سخت رو می‌شکنه؛ پودر رسانا و جریان برق آزاد می‌کنه و دشمن رو از پشت کاور هم خلع سلاح و برای مدت کوتاهی فلج می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Combat Roll",
+      "fa": "Combat Roll"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Boosts core strength to roll swiftly in multiple directions. Knocking down enemies reduces the cooldown.",
+      "fa": "می‌تونی سریع به چند جهت غلت بزنی. اگه دشمن رو زمین بزنی، کول‌داونش کمتر می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "vyron",
@@ -126,7 +334,65 @@
    "description": {
     "en": "He believes action speaks louder than words, confidence is neither arrogance nor bombast, but peace, humility, and focus.",
     "fa": "معتقده عمل بلندتر از حرف حرف می‌زنه؛ اعتمادبه‌نفس نه غروره نه لاف‌زنی، بلکه آرامش، فروتنی و تمرکزه."
-   }
+   },
+   "abilities": [
+    {
+     "name": {
+      "en": "QLL32 Crouching Tiger",
+      "fa": "QLL32 Crouching Tiger"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Fires a compressed-air round that knocks down nearby enemies on impact.",
+      "fa": "یه گلوله‌ی هوای فشرده شلیک می‌کنه که دشمن‌های نزدیک رو به محض برخورد زمین می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Dynamic Propulsion",
+      "fa": "Dynamic Propulsion"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Activates the portable dynamic auxiliary device to advance in the designated direction. Knocking down an enemy reduces its cooldown.",
+      "fa": "دستگاه کمکی رو فعال می‌کنه و به سمتی که مشخص کردی حرکت می‌کنه. اگه دشمن رو زمین بزنی، کول‌داونش کمتر می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "E-Bomb",
+      "fa": "E-Bomb"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "High-explosive E-Bombs that can stick to walls and vehicles until the timer runs out and they explode.",
+      "fa": "بمب‌های انفجاری که به دیوار و ماشین می‌چسبن و وقتی زمانشون تموم شد منفجر می‌شن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Dynamic Auxiliary System",
+      "fa": "Dynamic Auxiliary System"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "When falling from a height, the system kicks into overdrive, minimizing fall damage while boosting speed. Using gear and gadgets also increases speed.",
+      "fa": "وقتی از ارتفاع می‌افتی، سیستم وارد حالت ویژه می‌شه؛ آسیب سقوط رو کم می‌کنه و سرعتت رو بیشتر می‌کنه. استفاده از تجهیزات و گجت‌ها هم سرعت رو زیاد می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "rover",
@@ -146,7 +412,8 @@
    "dob": "2012-07-26",
    "height_cm": 178,
    "weight_kg": 78.0,
-   "thgl_id": "op_88000000051"
+   "thgl_id": "op_88000000051",
+   "abilities": []
   },
   {
    "slug": "stinger",
@@ -170,7 +437,65 @@
    "description": {
     "en": "A violent temper combined with frequent outbursts tends to get Roy into all sorts of trouble, but his will to save lives at all costs always supersedes everything—one of the traits that has endeared him to his squadmates.",
     "fa": "خلق تند و جوش‌های مکرر معمولاً روی رو به دردسر می‌ندازه، ولی اراده‌ش برای نجات جون‌ها به هر قیمتی همیشه بالاتر از همه‌چیزه — یکی از همون ویژگی‌هایی که اون رو بین هم‌تیمی‌هاش محبوب کرده."
-   }
+   },
+   "abilities": [
+    {
+     "name": {
+      "en": "Hive-Tech Pistol",
+      "fa": "Hive-Tech Pistol"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Fires homing bullets that heal allies (up to 50 metres) and suppress their pain. Shoot it into your smoke to turn it into healing smoke, or hold to inject yourself.",
+      "fa": "گلوله‌های هدف‌یاب شلیک می‌کنه که هم‌تیمی‌ها رو تا ۵۰ متر درمان می‌کنه و دردشون رو کم می‌کنه. اگه به دود خودت شلیک کنی، دود درمان‌کننده می‌شه؛ با نگه داشتن هم به خودت تزریق می‌کنی."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Smokescreen",
+      "fa": "Smokescreen"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Launches a gesture-controlled UAV that emits a smokescreen while flying forward. Hold and turn to steer it.",
+      "fa": "یه پهپاد می‌فرسته که موقع پرواز به جلو دود می‌ده؛ با نگه داشتن و چرخوندن می‌تونی هدایتش کنی."
+     },
+     "cooldown_s": 45,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Hive-Tech Smoke Grenade",
+      "fa": "Hive-Tech Smoke Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "A multi-purpose smoke grenade. Shoot it with the Hive-Tech Pistol to turn it into healing smoke.",
+      "fa": "یه نارنجک دودی چندکاره؛ اگه با تفنگ هایو-تک بهش شلیک کنی، دود درمان‌کننده می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Expertly Rescue",
+      "fa": "Expertly Rescue"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Nanorobots revive teammates faster, and revived operators come back with full health.",
+      "fa": "با نانوروبات‌ها هم‌تیمی‌ها سریع‌تر احیا می‌شن و با جون کامل برمی‌گردن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "toxik",
@@ -190,7 +515,8 @@
    "dob": "2002-08-08",
    "height_cm": 171,
    "weight_kg": 62.0,
-   "thgl_id": "op_88000000036"
+   "thgl_id": "op_88000000036",
+   "abilities": []
   },
   {
    "slug": "vlinder",
@@ -210,7 +536,8 @@
    "dob": "2008-03-04",
    "height_cm": 167,
    "weight_kg": 57.0,
-   "thgl_id": "op_88000000045"
+   "thgl_id": "op_88000000045",
+   "abilities": []
   },
   {
    "slug": "gizmo",
@@ -230,7 +557,8 @@
    "dob": "2009-04-06",
    "height_cm": 187,
    "weight_kg": 90.0,
-   "thgl_id": "op_88000000041"
+   "thgl_id": "op_88000000041",
+   "abilities": []
   },
   {
    "slug": "n-two",
@@ -250,7 +578,8 @@
    "dob": "2002-05-29",
    "height_cm": 187,
    "weight_kg": 82.0,
-   "thgl_id": "op_88000000047"
+   "thgl_id": "op_88000000047",
+   "abilities": []
   },
   {
    "slug": "shepherd",
@@ -274,7 +603,65 @@
    "description": {
     "en": "Terry Musa, a former Delta Force sergeant specializing in heavy weapons, grew up in a religious family. A quiet and introspective kid, he loved to take things apart to see how they worked.",
     "fa": "تری موسا، گروهبان سابق دلتا فورس، متخصص سلاح‌های سنگین."
-   }
+   },
+   "abilities": [
+    {
+     "name": {
+      "en": "Sonic Paralysis",
+      "fa": "Sonic Paralysis"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Deploys a Sonic Drone ahead to suppress enemies and reduce their fire rate through acoustic pressure. The drone destroys enemy sonic devices and interferes with recon devices.",
+      "fa": "یه پهپاد صوتی جلو می‌فرسته که دشمن رو سرکوب می‌کنه و سرعت شلیکش رو با فشار صدا کم می‌کنه. پهپاد دستگاه‌های صوتی دشمن رو نابود می‌کنه و توی کار گجت‌های شناسایی اختلال می‌ندازه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Sonic Trap",
+      "fa": "Sonic Trap"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Deploys a sonic trap that sticks to hard surfaces. When triggered, it sends out a subsonic wave that penetrates vests and slows enemies down.",
+      "fa": "یه تله‌ی صوتی می‌ذاره که به سطح‌های سخت می‌چسبه؛ وقتی فعال بشه، موج صوتی می‌فرسته که از جلیقه رد می‌شه و دشمن رو کند می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Frag Grenade",
+      "fa": "Frag Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "A defensive grenade that deals area damage with shrapnel.",
+      "fa": "یه نارنجک دفاعی که با ترکش به همه‌ی اطراف آسیب می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Buffer Defense",
+      "fa": "Buffer Defense"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Uses a hand device to generate anti-phase sound waves that reduce damage from explosion shock.",
+      "fa": "با یه دستگاه دستی موج‌های صوتی می‌سازه که آسیب موج انفجار رو کم می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "sineva",
@@ -294,7 +681,65 @@
    "dob": "1990-07-22",
    "height_cm": 198,
    "weight_kg": 125.0,
-   "thgl_id": "op_88000000037"
+   "thgl_id": "op_88000000037",
+   "abilities": [
+    {
+     "name": {
+      "en": "Total Armor",
+      "fa": "Total Armor"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Equips a heavy EOD set and a full-body shield that greatly reduces all damage received. Shield attacks can knock down enemies or deflect throwables.",
+      "fa": "یه ست سنگین خنثی‌سازی و یه سپر تمام‌قد می‌پوشه که آسیب رو خیلی کم می‌کنه. با سپر می‌تونی دشمن رو زمین بزنی یا نارنجک‌ها رو برگردونی."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Grapple Gun",
+      "fa": "Grapple Gun"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Fires a grappling hook that pulls back enemies, downed squadmates, or gear crates on hit.",
+      "fa": "یه قلاب شلیک می‌کنه که دشمن، هم‌تیمی زمین‌خورده یا جعبه‌ی تجهیزات رو به سمت خودت می‌کشه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Razor Wire Grenade",
+      "fa": "Razor Wire Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Deploys razor wire on impact. Enemies moving through it are slowed, damaged, and make noise.",
+      "fa": "به محض برخورد سیم خاردار پهن می‌کنه؛ دشمنی که از توش رد بشه کند می‌شه، آسیب می‌بینه و صدا می‌ده."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Rear Guard",
+      "fa": "Rear Guard"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "When not in use, the blast shield hangs on the operator's back, blocking bullets from behind.",
+      "fa": "وقتی از سپر استفاده نمی‌کنی، سپر پشتت آویزونه و گلوله‌های از پشت رو می‌گیره."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "uluru",
@@ -314,7 +759,65 @@
    "dob": "1995-04-25",
    "height_cm": 191,
    "weight_kg": 118.0,
-   "thgl_id": "op_88000000035"
+   "thgl_id": "op_88000000035",
+   "abilities": [
+    {
+     "name": {
+      "en": "Loitering Munition",
+      "fa": "Loitering Munition"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Fires an image-guided missile; when aimed, it splits into four bombs on impact. Hip-fired, it follows preset guidance.",
+      "fa": "یه موشک هدایت‌شونده شلیک می‌کنه؛ اگه نشونه بگیری، به محض برخورد به چهار تا بمب تقسیم می‌شه. بدون نشونه هم مسیر از پیش تعیین‌شده رو می‌ره."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Quickset Cover",
+      "fa": "Quickset Cover"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Tosses a quick-setting concrete sprayer that creates a waist-high, destructible barrier to block sightlines and damage.",
+      "fa": "یه پاشنده‌ی بتنی پرت می‌کنه که یه مانع تا کمر درست می‌کنه؛ جلوی دید و آسیب رو می‌گیره و قابل تخریبه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Composite Incendiary",
+      "fa": "Composite Incendiary"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throws an incendiary grenade that detonates on landing, igniting the area to restrict enemy movement.",
+      "fa": "یه نارنجک آتش‌زا پرت می‌کنه که به محض فرود منفجر می‌شه و منطقه رو آتیش می‌زنه تا دشمن نتونه راحت حرکت کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Battle Hardened",
+      "fa": "Battle Hardened"
+     },
+     "kind": "passive",
+     "description": {
+      "en": "Reduces the impact of slowing effects from fractures and class gear, keeping Uluru mobile and stable.",
+      "fa": "اثر کندشدن از شکستگی و تجهیزات کلاس رو کمتر می‌کنه، تا اولورو سرحال و پایدار بمونه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "hackclaw",
@@ -338,7 +841,65 @@
    "description": {
     "en": "A vengeful girl struggling against fate, a mysterious hacker, an expert in deception, and a pro internet surfer.",
     "fa": "دختری انتقام‌جو که با سرنوشتش می‌جنگه؛ هکری مرموز، استاد فریب و یه حرفه‌ای اینترنت."
-   }
+   },
+   "abilities": [
+    {
+     "name": {
+      "en": "Signal Decoder",
+      "fa": "Signal Decoder"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Periodically scans up to 6 enemy electronic signals in a 60-metre, 60-degree cone ahead and shows their movement in her contact lenses. The closest signal is highlighted in red.",
+      "fa": "به‌صورت دوره‌ای تا ۶ تا سیگنال الکترونیکی دشمن رو توی ۶۰ متر جلو و زاویه‌ی ۶۰ درجه اسکن می‌کنه و حرکتشون رو توی لنز نشون می‌ده. نزدیک‌ترین سیگنال قرمز می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Flash Drone",
+      "fa": "Flash Drone"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Releases a drone forward that emits a blinding flash against enemies.",
+      "fa": "یه پهپاد به جلو می‌فرسته که با فلش دشمن رو کور می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Data Knife",
+      "fa": "Data Knife"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throws a knife that hacks nearby electronic devices on impact, briefly disabling them. Direct hits deal significant damage.",
+      "fa": "یه چاقو پرت می‌کنه که به محض برخورد دستگاه‌های الکترونیکی نزدیک رو هک و برای مدت کوتاهی از کار می‌ندازه. برخورد مستقیم آسیب زیادی می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Silent Step",
+      "fa": "Silent Step"
+     },
+     "kind": "passive",
+     "description": {
+      "en": "Increases movement speed while walking or crouching, with quieter footsteps that are harder to detect.",
+      "fa": "موقع راه رفتن یا خمیده حرکت کردن سرعتت بیشتر می‌شه و صدای قدم‌ها کمتره، پس سخت‌تر پیدات می‌کنن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "luna",
@@ -362,7 +923,65 @@
    "description": {
     "en": "From experience, Luna knows that behind every great programmer is a greater hacker. An intruder only needs one loophole, though the true crime is not breaking into the system, but what we do with it.",
     "fa": "لونا از تجربه می‌دونه که پشت هر برنامه‌نویس بزرگی، یه هکر بزرگ‌تره. نفوذی فقط به یه روزنه نیاز داره؛ ولی جرم واقعی شکستن سیستم نیست، کاریه که باهاش می‌کنیم."
-   }
+   },
+   "abilities": [
+    {
+     "name": {
+      "en": "Recon Arrow",
+      "fa": "Recon Arrow"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Fires a Detection Arrow that exposes enemies below and leaves micro-sensors along its trajectory to detect moving targets.",
+      "fa": "یه تیر شناسایی شلیک می‌کنه که دشمن‌های پایین رو لو می‌ده و سنسورهای ریز توی مسیرش می‌ذاره تا هدف‌های در حال حرکت رو پیدا کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Volt Arrow",
+      "fa": "Volt Arrow"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Fires a Volt Arrow with a bow. Its arrowhead generates electric currents that deal damage over time.",
+      "fa": "با کمان یه تیر ولت شلیک می‌کنه؛ سر تیر جریان برق درست می‌کنه و به مرور آسیب می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Frag Grenade",
+      "fa": "Frag Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "A defensive grenade that deals area damage with shrapnel.",
+      "fa": "یه نارنجک دفاعی که با ترکش به همه‌ی اطراف آسیب می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Hunter's Mark",
+      "fa": "Hunter's Mark"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Luna's damage marks enemies hit for a short duration.",
+      "fa": "آسیبی که لونا می‌زنه، دشمن رو برای مدت کوتاهی علامت‌گذاری می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "morse",
@@ -382,7 +1001,8 @@
    "dob": "2003-06-15",
    "height_cm": 180,
    "weight_kg": 83.0,
-   "thgl_id": "op_88000000046"
+   "thgl_id": "op_88000000046",
+   "abilities": []
   },
   {
    "slug": "raptor",
@@ -402,7 +1022,23 @@
    "dob": "1974-10-13",
    "height_cm": 181,
    "weight_kg": 80.0,
-   "thgl_id": "op_88000000040"
+   "thgl_id": "op_88000000040",
+   "abilities": [
+    {
+     "name": {
+      "en": "Silver Wing",
+      "fa": "Silver Wing"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "A scouting gadget that watches from above, detects enemies instantly, and can drop an EMP grenade.",
+      "fa": "یه گجت شناسایی که از بالا دیده‌بانی می‌کنه، دشمن رو فوری پیدا می‌کنه و می‌تونه نارنجک EMP بندازه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   }
  ]
 }

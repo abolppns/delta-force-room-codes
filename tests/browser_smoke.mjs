@@ -21,6 +21,13 @@
  *  - offline: after a first load, reload with the network cut — the
  *    home page still shows the last saved codes (SW + localStorage)
  *  - no horizontal overflow at 390px on any page
+ *  - Fixes2: operator abilities (D-Wolf's 4, Stinger 45 s, Nox 25 s,
+ *    Martelo's honest empty state), own SVG icons on the 7 Database
+ *    pages (every thumb resolves in the sprite, no <img>), music
+ *    toggle (off by default with no iframe; enabling creates the
+ *    youtube-nocookie iframe, choice persists, close turns it off,
+ *    offline shows the note with no iframe — after the error gate,
+ *    since the iframe request fails in this offline VM by design)
  *
  * Usage: node tests/browser_smoke.mjs [--root DIR] [--port N]
  * Exits non-zero on any failure. Prints a PASS/FAIL line per check.
@@ -380,6 +387,47 @@ try {
     check(`${p.file}: ${p.count} rows render`, got.n === p.count, `got ${got.n}`);
     check(`${p.file}: no horizontal overflow at 390px`, got.scrollW === got.innerW, `scrollW=${got.scrollW}`);
   }
+  // Fixes2 item 2: own SVG icons on the 7 Database pages — every card
+  // carries a thumb whose <use> resolves in the sprite; no <img> at all.
+  const ICON_PAGES = [
+    { file: "fishing.html", sel: "#fish .card .weapon-thumb svg use", count: 27 },
+    { file: "collectibles.html", sel: "#items .card .weapon-thumb svg use", count: 50 },
+    { file: "gear.html", sel: "#gear .card .weapon-thumb svg use", count: 115 },
+    { file: "consumables.html", sel: "#consumables .card .weapon-thumb svg use", count: 38 },
+    { file: "blacksite.html", sel: "#facilities .card .weapon-thumb svg use", count: 11 },
+    { file: "crafting.html", sel: "#recipes .card .weapon-thumb svg use", count: 232 },
+  ];
+  for (const p of ICON_PAGES) {
+    await page.goto(base + p.file, { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      (sel, n) => document.querySelectorAll(sel).length === n,
+      { timeout: 15000 }, p.sel, p.count);
+    const uses = await page.evaluate(async (sel) => {
+      const hrefs = [...document.querySelectorAll(sel)].map((u) => u.getAttribute("href"));
+      const text = await fetch("assets/icons/icons.svg").then((r) => r.text());
+      const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+      const ids = new Set([...doc.querySelectorAll("symbol")].map((s) => s.getAttribute("id")));
+      return {
+        n: hrefs.length,
+        missing: hrefs.filter((h) => !h || !ids.has(h.split("#")[1])),
+        imgs: document.querySelectorAll("img").length,
+      };
+    }, p.sel);
+    check(`${p.file}: ${p.count} thumbs, all resolve in the sprite`,
+      uses.n === p.count && uses.missing.length === 0, `n=${uses.n} missing=${uses.missing.join(",")}`);
+    check(`${p.file}: no <img> tags (icons are SVG only)`, uses.imgs === 0, `got ${uses.imgs}`);
+  }
+  // Ammo chart: 21 caliber group headers carry the shared bullet icon.
+  await page.goto(base + "ammo-chart.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll('#ammo-table tbody th[colspan="10"]').length === 21,
+    { timeout: 15000 });
+  const ammoIcons = await page.evaluate(() =>
+    [...document.querySelectorAll('#ammo-table tbody th[colspan="10"] svg use')]
+      .map((u) => u.getAttribute("href")));
+  check("ammo-chart: 21 caliber headers show the bullet icon",
+    ammoIcons.length === 21 && ammoIcons.every((h) => h && h.endsWith("#icon-ammo-bullet")),
+    `got ${ammoIcons.length}`);
   // Collectibles: 816 items paginated at 50/page; the pager advances.
   await page.goto(base + "collectibles.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
@@ -398,6 +446,31 @@ try {
   await page.goto(base + "operators.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
     () => document.querySelectorAll("#operators .card").length === 18, { timeout: 15000 });
+  // Fixes2 item 1: operator abilities render on the cards (fa UI).
+  const abilities = await page.evaluate(() => {
+    const cards = [...document.querySelectorAll("#operators .card")];
+    const find = (name) => cards.find((c) => c.textContent.includes(name));
+    return {
+      dwolf: (find("D-Wolf") || { textContent: "" }).textContent,
+      stinger: (find("Stinger") || { textContent: "" }).textContent,
+      nox: (find("Nox") || { textContent: "" }).textContent,
+      martelo: (find("Martelo") || { textContent: "" }).textContent,
+    };
+  });
+  check("operators abilities: D-Wolf lists all 4 abilities",
+    ["Motorized Exoskeleton", "Triple Blaster", "Tactical Smoke Grenade", "Tactical Slide"]
+      .every((n) => abilities.dwolf.includes(n)), abilities.dwolf.slice(0, 120));
+  check("operators abilities: cooldown/duration labels render in Persian",
+    abilities.dwolf.includes("زمان شارژ/کول‌داون") && abilities.dwolf.includes("مدت اثر"),
+    abilities.dwolf.slice(0, 120));
+  check("operators abilities: unpublished values show اعلام نشده",
+    abilities.dwolf.includes("اعلام نشده"), abilities.dwolf.slice(0, 120));
+  check("operators abilities: Stinger Smokescreen cooldown ۴۵ ثانیه",
+    abilities.stinger.includes("۴۵ ثانیه"), abilities.stinger.slice(0, 120));
+  check("operators abilities: Nox Silent Assault duration ۲۵ ثانیه",
+    abilities.nox.includes("۲۵ ثانیه"), abilities.nox.slice(0, 120));
+  check("operators abilities: Martelo shows the honest empty state",
+    abilities.martelo.includes("هنوز توانایی‌ای منتشر نشده"), abilities.martelo.slice(0, 120));
   await page.evaluate(() => document.querySelector("#class-chips .filter-chip:nth-child(2)").click());
   await new Promise((r) => setTimeout(r, 500));
   const assaultOps = await page.evaluate(() => document.querySelectorAll("#operators .card").length);
@@ -431,6 +504,58 @@ try {
   await page.setOfflineMode(false);
 
   check("no console errors / failed requests on any page", errors.length === 0, errors.slice(0, 3).join(" | "));
+
+  // --- Fixes2 item 3: music toggle (after the error gate: enabling
+  // music loads a YouTube iframe, which fails in this offline VM by
+  // design — the gate above already ran, so it cannot poison it). ---
+  await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+  const musicOff = await page.evaluate(() => ({
+    toggle: !!document.getElementById("music-toggle"),
+    pressed: document.getElementById("music-toggle")?.getAttribute("aria-pressed"),
+    bar: !!document.getElementById("music-bar"),
+    iframe: !!document.querySelector("#music-bar iframe"),
+    stored: localStorage.getItem("dft-music"),
+  }));
+  check("music: toggle present, off by default, no bar/iframe",
+    musicOff.toggle && musicOff.pressed === "false" && !musicOff.bar && !musicOff.iframe && musicOff.stored !== "on",
+    JSON.stringify(musicOff));
+  await page.click("#music-toggle");
+  await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
+  const musicOn = await page.evaluate(() => ({
+    pressed: document.getElementById("music-toggle").getAttribute("aria-pressed"),
+    src: document.querySelector("#music-bar iframe")?.getAttribute("src") || "",
+    stored: localStorage.getItem("dft-music"),
+  }));
+  check("music: enabling creates the nocookie iframe (no autoplay)",
+    musicOn.pressed === "true" && musicOn.src === "https://www.youtube-nocookie.com/embed/RgfLn1SZaa0" && musicOn.stored === "on",
+    JSON.stringify(musicOn));
+  await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
+  const musicPersist = await page.evaluate(() => ({
+    bar: !!document.getElementById("music-bar"),
+    iframe: !!document.querySelector("#music-bar iframe"),
+  }));
+  check("music: choice persists across reload", musicPersist.bar && musicPersist.iframe, JSON.stringify(musicPersist));
+  await page.click("#music-bar .music-close");
+  await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
+  const musicClosed = await page.evaluate(() => ({
+    pressed: document.getElementById("music-toggle").getAttribute("aria-pressed"),
+    stored: localStorage.getItem("dft-music"),
+  }));
+  check("music: close turns it off again", musicClosed.pressed === "false" && musicClosed.stored === "off", JSON.stringify(musicClosed));
+  // Offline: enabling shows the offline note and creates no iframe.
+  await page.setOfflineMode(true);
+  await page.click("#music-toggle");
+  await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
+  const musicOffline = await page.evaluate(() => ({
+    iframe: !!document.querySelector("#music-bar iframe"),
+    note: document.getElementById("music-bar").textContent,
+  }));
+  check("music offline: bar shows the offline note, no iframe",
+    !musicOffline.iframe && /آفلاین|offline/i.test(musicOffline.note), musicOffline.note.slice(0, 80));
+  await page.click("#music-bar .music-close");
+  await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
+  await page.setOfflineMode(false);
 
   // --- Map (after the error gate: its tiles load from cdn.th.gl, so in
   // an offline VM the tile requests fail by design — that is the

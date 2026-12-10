@@ -73,7 +73,7 @@ def _load_feed():
 class TestOperatorsFeed(unittest.TestCase):
     def test_feed_shape(self):
         feed = _load_feed()
-        self.assertEqual(feed["schema_version"], 1)
+        self.assertEqual(feed["schema_version"], 2)
         self.assertEqual(feed["status"], "verified")
         self.assertEqual(len(feed["operators"]), 18)
         counts = {}

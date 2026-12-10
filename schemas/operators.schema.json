@@ -2,7 +2,7 @@
  "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/operators.schema.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "All 18 Delta Force operators — static reference data transcribed from the th.gl operators guide (updated 2026-11-30) and the 18 th.gl operator database pages (checked 2026-12-10), cross-checked against Spider's 17 in-game screenshot profiles. Portraits are official game art and are not copied or hotlinked — text only. 12 of the 18 operators have no in-game description on th.gl, so description is optional. See docs/SOURCES.md.",
+ "description": "All 18 Delta Force operators — static reference data transcribed from the th.gl operators guide (updated 2026-11-30) and the 18 th.gl operator database pages (checked 2026-12-10), cross-checked against Spider's 17 in-game screenshot profiles. Abilities (v2, 2026-12-10) come from the Delta Force Fandom wiki — th.gl publishes no ability data at all — cross-checked against Spider's D-Wolf screenshots; 7 operators have no ability content on Fandom, so their abilities arrays are empty. Portraits are official game art and are not copied or hotlinked — text only. 12 of the 18 operators have no in-game description on th.gl, so description is optional. Only 2 numbers are published anywhere in the checked sources (Stinger Smokescreen cooldown 45s, Nox Silent Assault duration 25s); every other cooldown/duration/charge is null, never invented. See docs/SOURCES.md.",
  "properties": {
   "data_note": {
    "description": "Honest provenance note: static reference data; which fields are genuinely absent in the source.",
@@ -14,7 +14,7 @@
    "type": "string"
   },
   "last_success_at": {
-   "description": "UTC time of the last successful check against the th.gl operator pages.",
+   "description": "UTC time of the last successful check against the th.gl operator pages (profiles, 2026-12-10) and the Fandom wiki operator pages (abilities, 2026-12-10).",
    "format": "date-time",
    "type": "string"
   },
@@ -142,6 +142,102 @@
        }
       ],
       "description": "Weight in kilograms. Null for Hackclaw — the game lists it as Redacted."
+     },
+     "abilities": {
+      "description": "The operator's abilities. Empty array when the checked sources publish no ability content for this operator (7 operators in v2) — not 'no abilities in the game'.",
+      "items": {
+       "additionalProperties": false,
+       "description": "One ability. Name is an English proper noun, identical in both languages. Kind follows the source's own label where Fandom gives one, else the game's standard 1 Tactical Gear + 2 Gadgets + 1 Trait slot structure. Cooldown/duration/charges are null unless the source publishes the number — never invented.",
+       "properties": {
+        "name": {
+         "additionalProperties": false,
+         "description": "Ability name. A proper noun, identical in both languages.",
+         "properties": {
+          "en": {
+           "type": "string"
+          },
+          "fa": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "en",
+          "fa"
+         ],
+         "type": "object"
+        },
+        "kind": {
+         "description": "Ability slot: tactical = Tactical Gear, gadget = Gadget, ultimate = Ultimate, trait = Trait, passive = passive effect.",
+         "enum": [
+          "tactical",
+          "gadget",
+          "ultimate",
+          "trait",
+          "passive"
+         ],
+         "type": "string"
+        },
+        "description": {
+         "additionalProperties": false,
+         "description": "What the ability does; en from Fandom, fa translated to simple casual Persian.",
+         "properties": {
+          "en": {
+           "type": "string"
+          },
+          "fa": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "en",
+          "fa"
+         ],
+         "type": "object"
+        },
+        "cooldown_s": {
+         "anyOf": [
+          {
+           "minimum": 0,
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "Cooldown / charge time in seconds. Null when not published anywhere."
+        },
+        "duration_s": {
+         "anyOf": [
+          {
+           "minimum": 0,
+           "type": "number"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "Duration / active time in seconds. Null when not published anywhere."
+        },
+        "charges": {
+         "anyOf": [
+          {
+           "minimum": 1,
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "Number of charges. Null when not published anywhere."
+        }
+       },
+       "required": [
+        "name",
+        "kind"
+       ],
+       "type": "object"
+      },
+      "type": "array"
      }
     },
     "required": [
@@ -163,7 +259,7 @@
   },
   "schema_version": {
    "enum": [
-    1
+    2
    ],
    "type": "integer"
   },
@@ -231,6 +327,6 @@
   "data_note",
   "operators"
  ],
- "title": "Delta Force Tracker — operators, all 18 (v1)",
+ "title": "Delta Force Tracker — operators, all 18 (v2)",
  "type": "object"
 }

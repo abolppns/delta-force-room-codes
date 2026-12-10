@@ -125,8 +125,12 @@
       if (r.caliber !== lastCaliber) {
         lastCaliber = r.caliber;
         var grow = DFT.el("tr");
-        var gth = DFT.el("th", null, r.caliber);
+        /* Fixes 2: one own bullet icon per caliber group header
+           (21 calibers share it; the caliber name is the label). */
+        var gth = DFT.el("th");
         gth.colSpan = 10;
+        gth.appendChild(DFT.icon("icon-ammo-bullet"));
+        gth.appendChild(document.createTextNode(" " + r.caliber));
         grow.appendChild(gth);
         body.appendChild(grow);
       }

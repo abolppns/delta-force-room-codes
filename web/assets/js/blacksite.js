@@ -9,6 +9,23 @@
 (function () {
   var DFT = window.DFT;
 
+  /* Fixes 2: one own icon per facility. The two benches share the
+     bench icon and the two divisions share the badge icon, so 11
+     facilities use 9 icons; no new i18n key is needed (facility
+     names come from the data). */
+  var FACILITY_ICONS = {
+    "central-command-hq": "icon-fac-hq",
+    "cyber-warfare-division": "icon-fac-division",
+    "csd": "icon-fac-division",
+    "armor-bench": "icon-fac-bench",
+    "pharmacy": "icon-fac-pharmacy",
+    "workbench": "icon-fac-bench",
+    "stash": "icon-fac-stash",
+    "firing-range": "icon-fac-range",
+    "diving-center": "icon-fac-diving",
+    "collection-room": "icon-fac-collection",
+    "decon-chamber": "icon-fac-decon"
+  };
   var lastResult = null;
   var query = "";
 
@@ -106,8 +123,17 @@
 
   function facilityCard(facility) {
     var card = DFT.el("article", "card");
-    card.appendChild(DFT.el("h2", null, nameOf(facility)));
-    card.appendChild(DFT.el("p", "muted", descOf(facility)));
+    var row = DFT.el("div", "weapon-row");
+    var thumb = DFT.el("div", "weapon-thumb");
+    thumb.appendChild(DFT.icon(FACILITY_ICONS[facility.slug] || "icon-info"));
+    thumb.setAttribute("role", "img");
+    thumb.setAttribute("aria-label", nameOf(facility));
+    row.appendChild(thumb);
+    var info = DFT.el("div", "weapon-info");
+    info.appendChild(DFT.el("h2", null, nameOf(facility)));
+    info.appendChild(DFT.el("p", "muted", descOf(facility)));
+    row.appendChild(info);
+    card.appendChild(row);
     card.appendChild(DFT.el("p", null,
       DFT.t("blacksite.max_level", { n: fmt(facility.max_level) }) +
       " · " +

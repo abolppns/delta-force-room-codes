@@ -11,6 +11,18 @@
 (function () {
   var DFT = window.DFT;
 
+  /* Fixes 2: recipe thumb by output category, reusing the icons
+     from the other Database pages (bullet for ammo, toolbox for
+     attachments, vest for gear, rifle for weapons, capsule for
+     consumables). icon-craft is the fallback for any new output
+     category; no new i18n key is needed. */
+  var OUTPUT_ICONS = {
+    "ammo": "icon-ammo-bullet",
+    "attachments": "icon-cat-tool-material",
+    "gear": "icon-gear-vest",
+    "weapons": "icon-rifle",
+    "consumables": "icon-cons-meds"
+  };
   var lastResult = null;
   var stationFilter = "all";
   var query = "";
@@ -83,9 +95,18 @@
 
   function recipeCard(recipe) {
     var card = DFT.el("article", "card");
-    card.appendChild(DFT.el("h2", null, recipe.name.en));
-    card.appendChild(DFT.el("p", "muted",
+    var row = DFT.el("div", "weapon-row");
+    var thumb = DFT.el("div", "weapon-thumb");
+    thumb.appendChild(DFT.icon(OUTPUT_ICONS[recipe.output_category] || "icon-craft"));
+    thumb.setAttribute("role", "img");
+    thumb.setAttribute("aria-label", recipe.name.en);
+    row.appendChild(thumb);
+    var info = DFT.el("div", "weapon-info");
+    info.appendChild(DFT.el("h2", null, recipe.name.en));
+    info.appendChild(DFT.el("p", "muted",
       DFT.t("crafting.makes_per_craft", { n: fmt(recipe.makes_per_craft) })));
+    row.appendChild(info);
+    card.appendChild(row);
 
     var mats = DFT.el("div");
     mats.appendChild(DFT.el("h3", null, DFT.t("crafting.materials_title")));
