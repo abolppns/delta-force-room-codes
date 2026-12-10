@@ -371,47 +371,61 @@ only th.gl-derived image added here is the Emergency Access Card
   (https://deltaforce.fandom.com/wiki/Traits) index tables. Fandom's
   direct fetch returns 403 to plain curl, so the pages were read via the
   managed browser fetch on 2026-12-10.
-- Coverage: 40 abilities, 11 operators. Empty (nothing published in the
-  checked sources — not "no abilities in the game"): Martelo, Toxik,
-  Shepherd and Luna are empty Fandom stubs; Rover, Vlinder, Gizmo, N-Two
-  and Morse have no Fandom page at all. Shepherd and Luna were still
-  covered (4 each) from the Tactical Gear / Gadgets / Traits index tables.
-  Raptor has 1 (Silver Wing, from the prose on its page — its trait is
-  described but never named there, so it is omitted, not guessed).
-  Tempest has 3 (Fandom lists no second gadget for her).
+- All 18 operators' ability descriptions are the verbatim in-game DEMO text
+  from Spider's own screenshots (2026-12-10, files 9241–9330: operator screen
+  + one DEMO screen per ability, 90 screenshots), replacing the Fandom
+  paraphrase. Names and kinds follow the in-game screens too. The in-game
+  screens show no cooldown or duration numbers, so those stay «اعلام نشده».
+  Press/Hold lines from the DEMO screens are included in the descriptions.
+- Coverage: 72 abilities, 18 operators — every operator has exactly 4.
+  The 7 operators Fandom had nothing for (Martelo, Rover, Toxik, Vlinder,
+  Gizmo, N-Two, Morse) are now covered from the in-game screens, all 4 each.
+  Tempest has 4 in-game (Fandom listed 3 — the fourth, Auxiliary Surge
+  Spine, is added here). Raptor has 4 (Fandom had only Silver Wing; its
+  trait now has its in-game name, Trace Tracker). No operator is empty.
 - Numbers: only 2 published anywhere — Stinger Smokescreen cooldown 45 s
   ("This ability takes 45 seconds to cooldown", Stinger page) and Nox
   Silent Assault base duration 25 s (35 s solo / all squadmates downed,
-  15 s with several Nox players, Nox page). All other cooldowns (39),
-  durations (39) and charges (40) are null and render as «اعلام نشده».
+  15 s with several Nox players, Nox page). All other cooldowns (71),
+  durations (71) and charges (72) are null and render as «اعلام نشده».
 - D-Wolf cross-check (Spider's in-game screenshots): Motorized Exoskeleton
   (Tactical Gear), Triple Blaster, Tactical Smoke Grenade, Tactical Slide
   (Trait) — all four names and kinds match Fandom exactly. Fandom's D-Wolf
   page itself renames them (Exoskeleton Overload, Smoke Deployment,
   Tactical Slides, plus a spurious "Health Recovery" entry) and was NOT
   used for D-Wolf names.
-- Kind labels follow Fandom's own labels where it gives them (Tempest and
-  Sineva operator pages; the three index tables). Where Fandom lists
-  abilities without labels, kinds follow the game's standard 1 Tactical
-  Gear + 2 Gadgets + 1 Trait slot structure and each ability's own
-  description.
-- Known Fandom conflicts, resolved as noted (not silently): Stinger's
-  Hive-Tech Pistol is Tactical Gear in the Tactical Gear table but grouped
+- Kind labels follow the game's standard 1 Tactical Gear + 2 Gadgets + 1 Trait
+  slot structure: slot 1 tactical, slots 2–3 gadget, slot 4 trait — except a
+  slot-4 always-on persistent effect, which is passive (Nox Deep Trauma,
+  Uluru Battle Hardened, Hackclaw Silent Step, Gizmo Firewall, Morse Sonic
+  Sense). That is why Tempest's Combat Roll is a gadget (slot 2), not a trait
+  as Fandom had it. In-game descriptive labels that are not slots (Gizmo
+  "Buff", Morse "Recon", N-Two "Frozen" / "Track", Raptor "Recon") are mapped
+  by slot, never invented as new kinds.
+- Known Fandom conflicts, settled by the in-game screens (not silently):
+  Stinger's Hive-Tech Pistol is Tactical Gear in the Tactical Gear table but grouped
   under "Gadgets:" on the operator page — table used (tactical). Stinger's
   trait is "Expertly Rescue" on the operator page but "Quick Rescue" in
-  the Traits table — operator page used. Nox's ability is listed as
-  "Jammers" on the operator page but the text says it is "known simply as
-  Silent Assault" — Silent Assault used. Vyron's "Magnetic Bomb" (operator
-  page) is "E-Bomb" in the Gadgets table and "Air Shell Launcher" is the
-  "QLL32 Crouching Tiger" — table names used. Luna's tactical gear is
-  "Recon Arrow" in the table (its own description calls it a Detection
-  Arrow). Hackclaw is listed under her old codename "Hydra" in the tables.
-  The Nox page text is partly garbled (Caesar-shifted "Ewweypx" for
-  "Assault") but the ability facts are still readable.
+  the Traits table — operator page used, and the in-game screen confirms
+  "Expertly Rescue". Nox's ability is listed as "Jammers" on the operator
+  page but the text says it is "known simply as Silent Assault" — Silent
+  Assault used, and the in-game screen confirms it. Vyron's "Magnetic Bomb"
+  (operator page) is "E-Bomb" in the Gadgets table — the in-game screen
+  confirms "Magnetic Bomb". Luna's tactical gear is "Recon Arrow" in the
+  table (its own description calls it a Detection Arrow) — the in-game
+  screen confirms "Detection Arrow", and her trait is "Enemy Analysis"
+  (not "Hunter's Mark"). Shepherd's frag grenade is the "GE2 Frag Grenade"
+  and his trait is "Sonic Defense" (not "Buffer Defense"). Sineva's
+  tactical gear is the "EOD Set" (not "Total Armor"). Hackclaw is listed
+  under her old codename "Hydra" in the tables — the in-game screen
+  confirms "Hackclaw". The Nox page text is partly garbled (Caesar-shifted
+  "Ewweypx" for "Assault") but the ability facts are still readable.
 - Fandom's index tables are from the 2024 Hawk Ops era and omit newer
   operators (Nox, Tempest, Martelo, Toxik, Vlinder, Rover, Gizmo, N-Two,
-  Morse, Raptor) — that is why those operators rely on their operator
-  pages alone, or have nothing at all.
+  Morse, Raptor) — that is why those operators used to rely on their
+  operator pages alone, or had nothing at all. All of them are now covered
+  from Spider's in-game screenshots instead, so Fandom is no longer the
+  source of any ability description on the site.
 - **Left out, deliberately:** attachments (975 — huge, low value,
   excluded per the survey); the official map-embed iframe and the
   item-tooltips script (both conflict with the offline-first PWA and

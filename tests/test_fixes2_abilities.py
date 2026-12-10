@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — fixes2 item 1: operator abilities (schema v2).
+"""Delta Force Tracker — fixes2 item 1: operator abilities (schema v2),
+updated by Fixes 4 (2026-12-10): every ability description is now the
+verbatim in-game DEMO text from Spider's screenshots (90 screenshots,
+all 18 operators), replacing the Fandom paraphrase.
 
 Run from the staging root:
 
@@ -9,16 +12,22 @@ Static checks only (no browser, no full suite — the coordinator runs
 those centrally). Covers:
 
   - data/operators.json: still 18 operators, schema_version 2, every
-    operator carries an "abilities" array (empty allowed), every ability
+    operator carries exactly 4 abilities (72 total), every ability
     has name {en, fa} + kind, cooldown/duration/charges are null or
     numbers — never invented. The exact null counts are pinned:
-    39/40 cooldowns null, 39/40 durations null, 40/40 charges null.
+    71/72 cooldowns null, 71/72 durations null, 72/72 charges null.
     The only 2 published numbers are pinned: Stinger Smokescreen
     cooldown 45s and Nox Silent Assault base duration 25s.
-  - per-operator ability counts pinned (7 operators have none: their
-    Fandom pages are empty stubs or do not exist at all).
+  - per-operator ability counts pinned (4 each — no operator is empty
+    any more; the 7 that Fandom had nothing for are covered from the
+    in-game screens, Tempest gained her 4th, Raptor gained 3).
   - D-Wolf cross-check against Spider's in-game screenshots: exactly
     the 4 screenshot abilities, kinds tactical/gadget/gadget/trait.
+  - verbatim in-game text spot-checks (exact EN strings) + FA
+    translations present, Press/Hold lines included where the DEMO
+    screens show them, and the odd kind labels pinned (Gizmo Firewall
+    and Morse Sonic Sense are passive; Raptor Wing Cam is tactical;
+    Tempest Combat Roll is a gadget).
   - schema validation via tests/validate.py
   - fixes2/i18n-abilities.json: en/fa key sets identical, all values
     non-empty strings, every key under operators.
@@ -36,20 +45,23 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 FRAGMENT = ROOT.parent.parent / "fixes2" / "i18n-abilities.json"
 
-# Per-operator ability counts, pinned. The 7 empty operators have no
-# ability content on the Fandom wiki at all (empty stub page: Martelo,
-# Toxik; no page at all: Rover, Vlinder, Gizmo, N-Two, Morse) — empty
-# means "nothing published in the checked sources", not "no abilities
-# in the game".
+# Per-operator ability counts, pinned. Fixes 4 (2026-12-10): every operator
+# has exactly 4 — the 7 Fandom had nothing for (Martelo, Rover, Toxik,
+# Vlinder, Gizmo, N-Two, Morse) are covered from Spider's in-game DEMO
+# screenshots, Tempest gained her 4th (Auxiliary Surge Spine), Raptor
+# gained 3 (Wing Cam, EMP Grenade, Trace Tracker). No operator is empty.
 ABILITY_COUNTS = {
-    "d-wolf": 4, "martelo": 0, "nox": 4, "tempest": 3, "vyron": 4,
-    "rover": 0, "stinger": 4, "toxik": 0, "vlinder": 0, "gizmo": 0,
-    "n-two": 0, "shepherd": 4, "sineva": 4, "uluru": 4, "hackclaw": 4,
-    "luna": 4, "morse": 0, "raptor": 1,
+    "d-wolf": 4, "martelo": 4, "nox": 4, "tempest": 4, "vyron": 4,
+    "rover": 4, "stinger": 4, "toxik": 4, "vlinder": 4, "gizmo": 4,
+    "n-two": 4, "shepherd": 4, "sineva": 4, "uluru": 4, "hackclaw": 4,
+    "luna": 4, "morse": 4, "raptor": 4,
 }
 
-# Kind split pinned: 10 tactical, 20 gadget, 7 trait, 3 passive, 0 ultimate.
-KIND_COUNTS = {"tactical": 10, "gadget": 20, "trait": 7, "passive": 3,
+# Kind split pinned: 18 tactical, 36 gadget, 13 trait, 5 passive, 0 ultimate.
+# Slot rule: slot 1 tactical, slots 2-3 gadget, slot 4 trait, except a
+# slot-4 always-on persistent effect is passive (Nox Deep Trauma, Uluru
+# Battle Hardened, Hackclaw Silent Step, Gizmo Firewall, Morse Sonic Sense).
+KIND_COUNTS = {"tactical": 18, "gadget": 36, "trait": 13, "passive": 5,
                "ultimate": 0}
 
 # D-Wolf, from Spider's in-game screenshots (shared 2026-12-10):
@@ -85,7 +97,7 @@ class TestAbilitiesFeed(unittest.TestCase):
             counts[op["slug"]] = len(op["abilities"])
         self.assertEqual(counts, ABILITY_COUNTS)
         total = sum(counts.values())
-        self.assertEqual(total, 40)
+        self.assertEqual(total, 72)
 
     def test_every_ability_shape(self):
         feed = _load_feed()
@@ -133,9 +145,9 @@ class TestAbilitiesFeed(unittest.TestCase):
         self.assertNotIn("ultimate", kinds)  # in the enum, unused in v2 data
         # Never invented: exactly the two published numbers, everything else null.
         self.assertEqual(seen_numbers, PUBLISHED_NUMBERS)
-        self.assertEqual(null_cd, 39)
-        self.assertEqual(null_du, 39)
-        self.assertEqual(null_ch, 40)
+        self.assertEqual(null_cd, 71)
+        self.assertEqual(null_du, 71)
+        self.assertEqual(null_ch, 72)
 
     def test_dwolf_screenshot_cross_check(self):
         feed = _load_feed()
@@ -143,20 +155,106 @@ class TestAbilitiesFeed(unittest.TestCase):
         got = {ab["name"]["en"]: ab["kind"] for ab in dwolf["abilities"]}
         self.assertEqual(got, DWOLF_SCREENSHOT)
 
-    def test_empty_operators_are_the_unpublished_ones(self):
+    def test_no_operator_is_empty(self):
+        # Fixes 4: the 7 operators Fandom had nothing for are covered from
+        # Spider's in-game screenshots now — no abilities array is empty.
         feed = _load_feed()
         empty = {o["slug"] for o in feed["operators"] if not o["abilities"]}
-        self.assertEqual(empty, {"martelo", "rover", "toxik", "vlinder",
-                                 "gizmo", "n-two", "morse"})
+        self.assertEqual(empty, set())
+
+    def test_verbatim_ingame_text(self):
+        # Fixes 4: spot-check that descriptions are the exact in-game DEMO
+        # text (not the old Fandom paraphrase) and that FA translations
+        # exist and differ from EN. Full text lives in data/operators.json;
+        # these pins catch a regression back to the Fandom wording.
+        feed = _load_feed()
+        by_slug = {o["slug"]: {a["name"]["en"]: a for a in o["abilities"]}
+                   for o in feed["operators"]}
+        verbatim = {
+            ("vyron", "Magnetic Bomb"):
+                "Throws a high-explosive bomb that sticks to hard surfaces "
+                "and detonates after a countdown.",
+            ("martelo", "Ariete"):
+                "Deploys her Ariete, providing frontal ballistic protection, "
+                "and charges forward, reducing damage taken from the front.",
+            ("tempest", "Auxiliary Surge Spine"):
+                "When a bullet or explosive threat is nearby, Tempest's "
+                "auxiliary spine releases electric currents, greatly "
+                "enhancing her core muscles and increasing her sprint speed. "
+                "Also increases swimming speed under normal conditions.",
+            ("raptor", "Trace Tracker"):
+                "Can detect the recent footprints left behind by enemies. "
+                "Aim at enemy footprints or opened containers to scan and "
+                "reveal intel of the enemy operator, including their "
+                "identity, gear, and location.",
+            ("morse", "Sonic Sense"):
+                "Enhance your hearing perception range, and when enemies fire "
+                "nearby, they will be roughly marked on the map.",
+            ("gizmo", "Firewall"):
+                "Improves firearm handling when near his own deployables.",
+            ("nox", "Silent Assault"):
+                "Activates his jammers to disrupt nearby enemies. This "
+                "significantly reduces his sound range and enhances mobility.",
+            ("luna", "Detection Arrow"):
+                "Fires a Detection Arrow that exposes enemies below and "
+                "leaves micro-sensors along its trajectory to detect moving "
+                "targets.",
+        }
+        for (slug, name), text in verbatim.items():
+            ab = by_slug[slug][name]
+            self.assertTrue(ab["description"]["en"].startswith(text),
+                            f"{slug}/{name}: not the verbatim in-game text")
+            self.assertTrue(ab["description"]["fa"].strip(),
+                            f"{slug}/{name}: missing FA translation")
+            self.assertNotEqual(ab["description"]["fa"],
+                                ab["description"]["en"],
+                                f"{slug}/{name}: FA equals EN (untranslated)")
+        # Press/Hold lines from the DEMO screens are included where shown.
+        press_hold = {
+            ("martelo", "Smoke Halo"),
+            ("stinger", "Hive-Tech Pistol"),
+            ("shepherd", "Sonic Paralysis"),
+            ("shepherd", "GE2 Frag Grenade"),
+            ("sineva", "Grapple Gun"),
+            ("vlinder", "Med Drones"),
+            ("rover", "Man's Best Friend"),
+            ("luna", "GE2 Frag Grenade"),
+        }
+        for slug, name in press_hold:
+            ab = by_slug[slug][name]
+            self.assertIn("Press:", ab["description"]["en"],
+                          f"{slug}/{name}: missing Press line")
+            self.assertIn("Hold:", ab["description"]["en"],
+                          f"{slug}/{name}: missing Hold line")
+            self.assertIn("فشار:", ab["description"]["fa"],
+                          f"{slug}/{name}: missing FA Press line")
+            self.assertIn("نگه داشتن:", ab["description"]["fa"],
+                          f"{slug}/{name}: missing FA Hold line")
+
+    def test_odd_kind_labels(self):
+        # Fixes 4 kind-mapping judgment calls, pinned so a later edit
+        # cannot silently re-map them: in-game descriptive labels that
+        # are not slots are mapped by slot, and slot-4 always-on
+        # persistent effects are passive.
+        feed = _load_feed()
+        by_slug = {o["slug"]: {a["name"]["en"]: a["kind"] for a in o["abilities"]}
+                   for o in feed["operators"]}
+        self.assertEqual(by_slug["gizmo"]["Firewall"], "passive")
+        self.assertEqual(by_slug["morse"]["Sonic Sense"], "passive")
+        self.assertEqual(by_slug["raptor"]["Wing Cam"], "tactical")
+        self.assertEqual(by_slug["tempest"]["Combat Roll"], "gadget")
+        self.assertEqual(by_slug["n-two"]["Cryo-Flask"], "gadget")
+        self.assertEqual(by_slug["n-two"]["Homing Stun Grenade"], "gadget")
 
     def test_sources_cover_abilities(self):
         feed = _load_feed()
         ids = {s["id"] for s in feed["sources"]}
         for wanted in ("th-gl-abilities-check", "fandom-operator-pages",
                        "fandom-tactical-gear", "fandom-gadgets",
-                       "fandom-traits", "spider-screenshots-dwolf"):
+                       "fandom-traits", "spider-screenshots-dwolf",
+                       "spider-screenshots-abilities"):
             self.assertIn(wanted, ids, f"missing source {wanted}")
-        self.assertIn("40 abilities", feed["data_note"])
+        self.assertIn("72 abilities", feed["data_note"])
         self.assertIn("اعلام نشده", feed["data_note"])
 
     def test_validate_operators(self):

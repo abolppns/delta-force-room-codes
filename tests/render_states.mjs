@@ -15,8 +15,8 @@
  *   error       — feed file missing + fresh profile -> error box + retry
  *   builds-empty — top_builds [] -> "No builds match" empty state
  *   operators-empty — operators [] -> empty state (th.gl additions)
- *   operators-abilities — D-Wolf lists its 4 abilities; Martelo shows
- *     the honest empty state (Fixes2 item 1)
+ *   operators-abilities — D-Wolf lists its 4 abilities; Martelo lists
+ *     its 4 abilities too (Fixes4 — no operator is empty any more)
  *   360px       — home at 360px wide: no horizontal overflow
  *   slow-3g     — Slow 3G emulation: skeletons first, 6 cards < 30 s
  *   keyboard    — Tab reaches nav links and copy buttons; Enter on a
@@ -245,11 +245,11 @@ try {
       const martelo = find("Martelo");
       return {
         dwolfAbilities: dwolf ? ["Motorized Exoskeleton", "Triple Blaster", "Tactical Smoke Grenade", "Tactical Slide"].every((n) => dwolf.textContent.includes(n)) : false,
-        marteloEmpty: martelo ? /هنوز توانایی‌ای منتشر نشده/.test(martelo.textContent) : false,
+        marteloAbilities: martelo ? ["Ariete", "Smoke Halo", "HE Grenade", "Guerreira"].every((n) => martelo.textContent.includes(n)) : false,
       };
     });
     check("operators abilities: D-Wolf card lists its 4 abilities", r.dwolfAbilities);
-    check("operators abilities: Martelo card shows the honest empty state", r.marteloEmpty);
+    check("operators abilities: Martelo card lists its 4 abilities", r.marteloAbilities);
     await ctx.close();
   }
 

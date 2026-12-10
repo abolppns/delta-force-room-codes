@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-10T19:02:32Z",
- "last_success_at": "2026-12-10T19:02:32Z",
+ "generated_at": "2026-12-10T20:06:32Z",
+ "last_success_at": "2026-12-10T20:06:32Z",
  "status": "verified",
  "sources": [
   {
@@ -66,9 +66,16 @@
    "source_date": "2026-12-10",
    "status": "ok",
    "note": "D-Wolf ability names and kinds from Spider's in-game screenshots (shared 2026-12-10): Motorized Exoskeleton (Tactical Gear), Triple Blaster, Tactical Smoke Grenade, Tactical Slide (Trait). All four names match Fandom — cross-check passed."
+  },
+  {
+   "id": "spider-screenshots-abilities",
+   "fetched_at": "2026-12-10T20:04:55Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "All 18 operators' ability DEMO screenshots from Spider (shared 2026-12-10, files 9241-9330): operator screen + one DEMO screen per ability, 90 screenshots. Descriptions are the verbatim in-game text; names and kinds follow the in-game screens. No cooldown/duration numbers appear on any screen."
   }
  ],
- "data_note": "Static reference data from the game's operator profiles, transcribed from th.gl. Portraits are official game art and are not copied or hotlinked — this page is text only. 12 of the 18 operators have no in-game description on th.gl, so those entries carry no description field. Hackclaw's weight is listed as Redacted in the game; Nox has no division listed. Abilities (v2, 2026-12-10): th.gl publishes no ability data at all, so abilities come from the Delta Force Fandom wiki (operator pages + Tactical Gear / Gadgets / Traits indexes), cross-checked against Spider's D-Wolf screenshots. 40 abilities across 11 operators; 7 operators (Martelo, Rover, Toxik, Vlinder, Gizmo, N-Two, Morse) have no ability content on Fandom at all, so their abilities arrays are empty — that means nothing published in the checked sources, not that they have no abilities in the game. Only 2 numbers are published anywhere in the checked sources: Stinger's Smokescreen cooldown 45s and Nox's Silent Assault base duration 25s; every other cooldown, duration and charge is null and the page shows 'اعلام نشده' (not announced). Ability names are English proper nouns in both languages; descriptions are translated to Persian.",
+ "data_note": "Static reference data from the game's operator profiles, transcribed from th.gl. Portraits are official game art and are not copied or hotlinked — this page is text only. 12 of the 18 operators have no in-game description on th.gl, so those entries carry no description field. Hackclaw's weight is listed as Redacted in the game; Nox has no division listed. Abilities (Fixes 4, 2026-12-10): all 18 operators' ability descriptions are now the verbatim in-game DEMO text from Spider's screenshots (2026-12-10), replacing the Fandom paraphrase — 72 abilities across 18 operators, every operator with exactly 4. th.gl publishes no ability data at all; the Fandom wiki was the source for Fixes 2 only. Only 2 numbers are published anywhere in the checked sources: Stinger's Smokescreen cooldown 45s and Nox's Silent Assault base duration 25s; every other cooldown, duration and charge is null and the page shows 'اعلام نشده' (not announced). Ranges and counts inside descriptions (30m, 60m, 90m, 40m, 10m, 4m, 6 signals, 5 marks, 4 bombs, 6 grenades, 3 crawlers, 4 pulses, suspension up to 1 minute) are part of the in-game text, not numeric fields. Ability names are English proper nouns in both languages; descriptions are translated to Persian. Press:/Hold: lines from the in-game screens are folded into the description text as extra sentences (no separate schema field).",
  "operators": [
   {
    "slug": "d-wolf",
@@ -101,8 +108,8 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Enables the wrist-mounted activator to overload the exoskeleton's power, increasing sprint speed. Knocking down enemies restores HP and extends the duration.",
-      "fa": "با فعال‌کننده‌ی مچی، قدرت اسکلت خارجی رو زیاد می‌کنه و سرعت دویدن بیشتر می‌شه. اگه دشمن رو زمین بزنی، جون برمی‌گرده و مدت اثر هم بیشتر می‌شه."
+      "en": "Activates his wrist-mounted activator to overload his exoskeleton, increasing sprint speed. Downing enemies while it is active restores HP and extends the duration.",
+      "fa": "فعال‌کننده‌ی مچی رو روشن می‌کنه تا اسکلت خارجی بیش از حد کار کنه و سرعت دویدن بیشتر بشه. اگه وقتی فعاله دشمن رو زمین بزنی، جون برمی‌گرده و مدت اثر هم بیشتر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -115,8 +122,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "A hand-mounted triple grenade launcher. Its grenades can stick to vehicles.",
-      "fa": "یه نارنجک‌انداز سه‌تایی دستی؛ نارنجک‌هاش به ماشین‌ها هم می‌چسبن."
+      "en": "Equips his Triple Blaster and fires high-explosive grenades by pulling a trigger ring. These grenades stick to vehicles upon impact.",
+      "fa": "بلستر سه‌تایی رو برمی‌داره و با کشیدن حلقه‌ی ماشه، نارنجک‌های انفجاری قوی شلیک می‌کنه. این نارنجک‌ها به محض برخورد به ماشین‌ها می‌چسبن."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -129,8 +136,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "An offensive low-load smoke grenade that releases rapidly dissipating smoke on impact.",
-      "fa": "یه نارنجک دودی سبک که به محض برخورد دود می‌کنه و دودش زود پخش می‌شه."
+      "en": "A lightweight smoke grenade that releases fast-dissipating smoke on impact.",
+      "fa": "یه نارنجک دودی سبک که به محض برخورد، دودی که زود پخش می‌شه آزاد می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -143,8 +150,8 @@
      },
      "kind": "trait",
      "description": {
-      "en": "Use the exoskeleton to perform rapid tactical slides.",
-      "fa": "با اسکلت خارجی می‌تونی سریع سر بخوری و جابه‌جا بشی."
+      "en": "Utilizes his exoskeleton to perform a swift tactical slide.",
+      "fa": "با اسکلت خارجی یه سر خوردن تاکتیکی سریع انجام می‌ده."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -171,7 +178,64 @@
    "height_cm": 176,
    "weight_kg": 69.0,
    "thgl_id": "op_88000000052",
-   "abilities": []
+   "abilities": [
+    {
+     "name": {
+      "en": "Ariete",
+      "fa": "Ariete"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Deploys her Ariete, providing frontal ballistic protection, and charges forward, reducing damage taken from the front. The charge ends upon hitting an enemy or wall, delivering a heavy strike that damages and knocks down nearby enemies. Knockdown duration increases with charge distance. Reactivating the gadget ends the charge early with a leap and ground slam, damaging and knocking down enemies in range.",
+      "fa": "آریته رو مستقر می‌کنه که از جلو محافظت بالستیک می‌ده و به جلو حمله می‌کنه؛ آسیبی که از جلو می‌گیره کمتر می‌شه. حمله وقتی به دشمن یا دیوار بخوره تموم می‌شه و یه ضربه‌ی سنگین می‌زنه که دشمن‌های نزدیک رو آسیب می‌زنه و زمین می‌زنه. مدت زمین خوردن با مسافت حمله بیشتر می‌شه. اگه دوباره فعالش کنی، حمله زودتر تموم می‌شه؛ با یه پرش و کوبیدن به زمین، دشمن‌های توی محدوده رو آسیب می‌زنه و زمین می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Smoke Halo",
+      "fa": "Smoke Halo"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Fires multiple smoke grenades from a shoulder-mounted launcher around herself, creating a halo of smoke upon detonation. Hold to enter single-shot mode, then release after selecting a target location to fire a smoke grenade that creates a full smokescreen covering the entire area. Press: Launches a smoke grenade around herself. Hold: Selects a location to launch a smoke grenade.",
+      "fa": "از یه پرتاب‌کننده‌ی روی شونه چند تا نارنجک دودی دور خودش شلیک می‌کنه و موقع انفجار یه حلقه‌ی دود درست می‌کنه. نگه دار تا وارد حالت تک‌تیر بشی، بعد از انتخاب محل هدف، رها کن تا یه نارنجک دودی شلیک بشه که یه پرده‌ی دود کامل درست می‌کنه و کل منطقه رو می‌پوشونه. فشار: یه نارنجک دودی دور خودش پرت می‌کنه. نگه داشتن: یه محل رو انتخاب می‌کنه تا نارنجک دودی پرت بشه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "HE Grenade",
+      "fa": "HE Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Quickly throws a high-explosive grenade forward. It begins its detonation countdown upon being thrown and explodes after a few seconds.",
+      "fa": "یه نارنجک انفجاری قوی رو سریع به جلو پرت می‌کنه. شمارش معکوس انفجار به محض پرت کردن شروع می‌شه و بعد از چند ثانیه منفجر می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Guerreira",
+      "fa": "Guerreira"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "The fiercer the battle, the stronger Martelo's fighting spirit becomes. Knocking down an enemy or falling below a certain HP threshold briefly increases her movement and reload speeds.",
+      "fa": "هرچی نبرد شدیدتر بشه، روحیه‌ی جنگی مارتلو قوی‌تر می‌شه. اگه دشمن رو زمین بزنی یا جونت از یه حدی کمتر بشه، برای مدت کوتاهی سرعت حرکت و سرعت خشاب‌گذاری بیشتر می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "nox",
@@ -197,8 +261,8 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Jammers make Nox faster and harder to hear; enemy recon gadgets can only detect where he turned them on. Base duration 25 seconds — 35 seconds when playing solo or when all squadmates are downed, 15 seconds if several players pick Nox.",
-      "fa": "جمِرها ناکس رو سریع‌تر و بی‌صداتر می‌کنن و گجت‌های شناسایی دشمن فقط جایی که روشنشون کرده رو نشون می‌دن. مدت پایه‌ش ۲۵ ثانیه‌ست؛ وقتی تنها بازی می‌کنی یا همه‌ی هم‌تیمی‌ها زمین خوردن ۳۵ ثانیه می‌شه، اگه چند نفر ناکس بردارن ۱۵ ثانیه."
+      "en": "Activates his jammers to disrupt nearby enemies. This significantly reduces his sound range and enhances mobility. During this period, enemy recon gadgets will only detect his initial location upon their activation. If Nox has no squadmates or squadmates are downed, the gadget duration is extended.",
+      "fa": "جمِرها رو فعال می‌کنه تا دشمن‌های نزدیک رو مختل کنه. این کار شعاع صدای خودش رو خیلی کم می‌کنه و تحرکش رو بیشتر می‌کنه. توی این مدت، گجت‌های شناسایی دشمن فقط جایی که موقع فعال شدن بوده رو نشون می‌دن. اگه ناکس هم‌تیمی نداشته باشه یا هم‌تیمی‌هاش زمین خورده باشن، مدت گجت بیشتر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": 25,
@@ -211,8 +275,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Fast discs that explode on impact, bursting into shrapnel that slows movement and inflicts bleeding. They can lock onto targets.",
-      "fa": "دیسک‌های سریعی که به هدف بخورن منفجر می‌شن و ترکش‌هاشون سرعت دشمن رو کم می‌کنه و خونریزی می‌دن. می‌تونن روی هدف قفل کنن."
+      "en": "Locks onto an enemy ahead. Once locked, it can be thrown to automatically track the enemy and detonate, unleashing shrapnel that deals damage, slows movement, and inflicts bleed. Locking from behind speeds up targeting. If thrown without a lock, it explodes on impact after a brief delay.",
+      "fa": "روی یه دشمن جلو قفل می‌کنه. وقتی قفل شد، می‌تونی پرتش کنی تا خودش دشمن رو دنبال کنه و منفجر بشه؛ ترکش‌هاش آسیب می‌زنن، حرکت رو کند می‌کنن و خونریزی می‌دن. اگه از پشت قفل کنی، هدف‌گیری سریع‌تر می‌شه. اگه بدون قفل پرتش کنی، بعد از یه مکث کوتاه به محض برخورد منفجر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -225,8 +289,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "A flashbang grenade that detonates after hitting a surface, blinding anyone in a small radius.",
-      "fa": "یه نارنجک فلش که بعد از برخورد به سطح منفجر می‌شه و هرکی توی شعاع کوچیکی باشه رو کور می‌کنه."
+      "en": "Throws a flashbang that detonates briefly after impact, blinding and stunning all nearby enemies.",
+      "fa": "یه نارنجک فلش پرت می‌کنه که کمی بعد از برخورد منفجر می‌شه و همه‌ی دشمن‌های نزدیک رو کور و گیج می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -239,8 +303,8 @@
      },
      "kind": "passive",
      "description": {
-      "en": "Whirlwind Discs apply Deep Trauma, keeping hit enemies from healing properly.",
-      "fa": "دیسک‌های گردباد روی دشمن اثر «ترومای عمیق» می‌ذارن و نمی‌ذارن درست جون بگیرن."
+      "en": "Enemies injured by Nox take longer to use meds, and downed enemies also take longer to rescue. When Nox has no squadmates, or when his squadmates are downed, the rescue time is further increased.",
+      "fa": "دشمن‌هایی که ناکس زخمیشون کرده دیرتر می‌تونن دارو استفاده کنن، و دشمن‌های زمین‌خورده هم دیرتر نجات داده می‌شن. اگه ناکس هم‌تیمی نداشته باشه یا هم‌تیمی‌هاش زمین خورده باشن، زمان نجات باز هم بیشتر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -275,8 +339,22 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Launches a safety-rope anchor point. Activating it again, or taking fatal damage, pulls Tempest back to the anchor; if downed, she can self-revive once with her spinal defibrillator (Operations only).",
-      "fa": "یه نقطه‌ی امن با طناب می‌سازه؛ اگه دوباره فعالش کنی یا ضربه‌ی کشنده بخوری، تمپست رو برمی‌گردونه همون‌جا. اگه زمین بخوره، یه بار می‌تونه خودش رو احیا کنه (فقط توی عملیات)."
+      "en": "After deploying the device, it launches a safety rope anchor point. When Tempest activates it again or takes fatal damage, she gets pulled back to the anchor point. If downed during this, she can activate her auxiliary spinal defibrillator to self-revive once. The safety rope activates suspension mode for up to 1 minute when Tempest falls a certain distance.",
+      "fa": "بعد از اینکه دستگاه رو می‌ذاره، یه نقطه‌ی لنگر با طناب ایمنی پرت می‌کنه. وقتی تمپست دوباره فعالش کنه یا ضربه‌ی کشنده بخوره، با طناب به نقطه‌ی لنگر کشیده می‌شه. اگه توی این حالت زمین بخوره، می‌تونه با دفیبریلاتور ستون فقرات کمکی خودش رو یه بار احیا کنه. طناب ایمنی وقتی تمپست از یه ارتفاع مشخص می‌افته، تا ۱ دقیقه حالت معلق رو فعال می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Combat Roll",
+      "fa": "Combat Roll"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Activates her auxiliary spine to boost core strength, allowing her to swiftly roll in multiple directions. Knocking down enemies reduces the cooldown.",
+      "fa": "ستون فقرات کمکی رو فعال می‌کنه تا قدرت مرکزی بدن بیشتر بشه و بتونه سریع به چند جهت غلت بزنه. اگه دشمن رو زمین بزنی، کول‌داونش کمتر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -289,8 +367,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Throws a drill that breaks hard surfaces, releasing conductive powder and electric currents that disarm and briefly paralyze enemies through cover.",
-      "fa": "یه مته پرت می‌کنه که سطح‌های سخت رو می‌شکنه؛ پودر رسانا و جریان برق آزاد می‌کنه و دشمن رو از پشت کاور هم خلع سلاح و برای مدت کوتاهی فلج می‌کنه."
+      "en": "Throws forward a drill that breaks hard surfaces. It releases conductive powder and electric currents that penetrate covers, disarming enemies and temporarily paralyzing them.",
+      "fa": "یه مته به جلو پرت می‌کنه که سطح‌های سخت رو می‌شکنه؛ پودر رسانا و جریان برق آزاد می‌کنه که از کاور رد می‌شه، دشمن رو خلع سلاح می‌کنه و برای مدت کوتاهی فلجش می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -298,13 +376,13 @@
     },
     {
      "name": {
-      "en": "Combat Roll",
-      "fa": "Combat Roll"
+      "en": "Auxiliary Surge Spine",
+      "fa": "Auxiliary Surge Spine"
      },
      "kind": "trait",
      "description": {
-      "en": "Boosts core strength to roll swiftly in multiple directions. Knocking down enemies reduces the cooldown.",
-      "fa": "می‌تونی سریع به چند جهت غلت بزنی. اگه دشمن رو زمین بزنی، کول‌داونش کمتر می‌شه."
+      "en": "When a bullet or explosive threat is nearby, Tempest's auxiliary spine releases electric currents, greatly enhancing her core muscles and increasing her sprint speed. Also increases swimming speed under normal conditions.",
+      "fa": "وقتی گلوله یا تهدید انفجاری نزدیکه، ستون فقرات کمکی تمپست جریان برق آزاد می‌کنه و عضله‌های مرکزی بدن رو خیلی قوی‌تر می‌کنه و سرعت دویدنش رو بیشتر می‌کنه. توی حالت عادی سرعت شنا رو هم بیشتر می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -343,8 +421,8 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Fires a compressed-air round that knocks down nearby enemies on impact.",
-      "fa": "یه گلوله‌ی هوای فشرده شلیک می‌کنه که دشمن‌های نزدیک رو به محض برخورد زمین می‌زنه."
+      "en": "Fires a compressed air blast that knocks down nearby enemies on impact.",
+      "fa": "یه موج هوای فشرده شلیک می‌کنه که به محض برخورد، دشمن‌های نزدیک رو زمین می‌زنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -357,8 +435,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Activates the portable dynamic auxiliary device to advance in the designated direction. Knocking down an enemy reduces its cooldown.",
-      "fa": "دستگاه کمکی رو فعال می‌کنه و به سمتی که مشخص کردی حرکت می‌کنه. اگه دشمن رو زمین بزنی، کول‌داونش کمتر می‌شه."
+      "en": "Activates his Dynamic Auxiliary Device to advance in the designated direction. Knocking down enemies reduces the cooldown.",
+      "fa": "دستگاه کمکی دینامیک رو فعال می‌کنه و به سمتی که مشخص شده حرکت می‌کنه. اگه دشمن رو زمین بزنی، کول‌داونش کمتر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -366,13 +444,13 @@
     },
     {
      "name": {
-      "en": "E-Bomb",
-      "fa": "E-Bomb"
+      "en": "Magnetic Bomb",
+      "fa": "Magnetic Bomb"
      },
      "kind": "gadget",
      "description": {
-      "en": "High-explosive E-Bombs that can stick to walls and vehicles until the timer runs out and they explode.",
-      "fa": "بمب‌های انفجاری که به دیوار و ماشین می‌چسبن و وقتی زمانشون تموم شد منفجر می‌شن."
+      "en": "Throws a high-explosive bomb that sticks to hard surfaces and detonates after a countdown.",
+      "fa": "یه بمب انفجاری قوی پرت می‌کنه که به سطح‌های سخت می‌چسبه و بعد از شمارش معکوس منفجر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -385,8 +463,8 @@
      },
      "kind": "trait",
      "description": {
-      "en": "When falling from a height, the system kicks into overdrive, minimizing fall damage while boosting speed. Using gear and gadgets also increases speed.",
-      "fa": "وقتی از ارتفاع می‌افتی، سیستم وارد حالت ویژه می‌شه؛ آسیب سقوط رو کم می‌کنه و سرعتت رو بیشتر می‌کنه. استفاده از تجهیزات و گجت‌ها هم سرعت رو زیاد می‌کنه."
+      "en": "Briefly boosts system performance when using a gadget or falling, reducing fall damage and increasing movement speed.",
+      "fa": "وقتی از گجت استفاده می‌کنی یا داری می‌افتی، برای مدت کوتاهی عملکرد سیستم رو بالا می‌بره؛ آسیب سقوط رو کم می‌کنه و سرعت حرکت رو بیشتر می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -413,7 +491,64 @@
    "height_cm": 178,
    "weight_kg": 78.0,
    "thgl_id": "op_88000000051",
-   "abilities": []
+   "abilities": [
+    {
+     "name": {
+      "en": "Man's Best Friend",
+      "fa": "Man's Best Friend"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Blows his dog whistle to call in a military dog to fight alongside him. While active, the dog will chase the nearest enemy within range, dealing damage and marking them on contact. If no enemies are nearby, it will follow Rover and stay on guard. Press: Deploys the military dog to guard the designated location. Hold: Recalls the military dog to follow its handler.",
+      "fa": "سوت سگش رو می‌زنه تا یه سگ نظامی رو صدا کنه که کنارش بجنگه. وقتی فعاله، سگ نزدیک‌ترین دشمن توی محدوده رو دنبال می‌کنه، بهش آسیب می‌زنه و به محض برخورد علامتش می‌کنه. اگه دشمنی نزدیک نباشه، دنبال روور می‌مونه و مراقب می‌مونه. فشار: سگ نظامی رو می‌فرسته تا از محل مشخص‌شده نگهبانی بده. نگه داشتن: سگ نظامی رو برمی‌گردونه تا دنبال صاحبش بیاد."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Dart Rifle",
+      "fa": "Dart Rifle"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Fires syringes using his Dart Rifle. Upon hit, each syringe releases a lingering mist that continuously heals allies' limb damage, reduces the max HP of enemies within range, and deals damage over time.",
+      "fa": "با تفنگ دارت سرنگ شلیک می‌کنه. به محض برخورد، هر سرنگ یه غبار موندگار آزاد می‌کنه که مدام آسیب اندام هم‌تیمی‌ها رو درمان می‌کنه، حداکثر جون دشمن‌های توی محدوده رو کم می‌کنه و به مرور آسیب می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Irritant",
+      "fa": "Irritant"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Tosses an irritant smoke grenade that releases a cloud on impact, causing enemies within it to cough.",
+      "fa": "یه نارنجک دودی تحریک‌کننده پرت می‌کنه که به محض برخورد یه ابر آزاد می‌کنه و دشمن‌های توش رو به سرفه می‌ندازه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Guard Drive",
+      "fa": "Guard Drive"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Enemies hit by his gadget are easier for his dog to track. Extends the operator's downed duration. Successfully rescuing an ally removes multiple stacks of their limb injury.",
+      "fa": "دشمن‌هایی که گجتش بهشون بخوره، سگ راحت‌تر ردشون رو می‌گیره. مدت زمین خوردن اپراتور رو بیشتر می‌کنه. اگه یه هم‌تیمی رو با موفقیت نجات بدی، چند تا از آسیب‌های اندامش رو پاک می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "stinger",
@@ -446,8 +581,8 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Fires homing bullets that heal allies (up to 50 metres) and suppress their pain. Shoot it into your smoke to turn it into healing smoke, or hold to inject yourself.",
-      "fa": "گلوله‌های هدف‌یاب شلیک می‌کنه که هم‌تیمی‌ها رو تا ۵۰ متر درمان می‌کنه و دردشون رو کم می‌کنه. اگه به دود خودت شلیک کنی، دود درمان‌کننده می‌شه؛ با نگه داشتن هم به خودت تزریق می‌کنی."
+      "en": "Equips a Hive-Tech Pistol that fires homing bullets at multiple targets, slowly healing allies and suppressing their pain. When aiming down sights, it locks onto a single target. Press: Switches to the Hive-Tech Pistol. Hold: Uses the Hive-Tech Pistol to self-heal.",
+      "fa": "یه تفنگ هایو-تک برمی‌داره که گلوله‌های هدف‌یاب به چند تا هدف شلیک می‌کنه و آروم هم‌تیمی‌ها رو درمان می‌کنه و دردشون رو کم می‌کنه. وقتی نشونه می‌گیری، روی یه هدف قفل می‌کنه. فشار: تفنگ هایو-تک رو برمی‌داره. نگه داشتن: با تفنگ هایو-تک خودش رو درمان می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -460,8 +595,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Launches a gesture-controlled UAV that emits a smokescreen while flying forward. Hold and turn to steer it.",
-      "fa": "یه پهپاد می‌فرسته که موقع پرواز به جلو دود می‌ده؛ با نگه داشتن و چرخوندن می‌تونی هدایتش کنی."
+      "en": "Launches a gesture-controlled UAV that emits a smokescreen while flying forward. Press and hold the Fire button to steer the UAV.",
+      "fa": "یه پهپاد با کنترل حرکتی پرت می‌کنه که موقع پرواز به جلو دود می‌ده. دکمه‌ی شلیک رو نگه دار تا پهپاد رو هدایت کنی."
      },
      "cooldown_s": 45,
      "duration_s": null,
@@ -474,8 +609,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "A multi-purpose smoke grenade. Shoot it with the Hive-Tech Pistol to turn it into healing smoke.",
-      "fa": "یه نارنجک دودی چندکاره؛ اگه با تفنگ هایو-تک بهش شلیک کنی، دود درمان‌کننده می‌شه."
+      "en": "Tosses a Hive-Tech Smoke Grenade. Its smoke provides healing when hit by the Hive-Tech Pistol.",
+      "fa": "یه نارنجک دودی هایو-تک پرت می‌کنه. اگه دودش با تفنگ هایو-تک برخورد کنه، درمان می‌ده."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -488,8 +623,8 @@
      },
      "kind": "trait",
      "description": {
-      "en": "Nanorobots revive teammates faster, and revived operators come back with full health.",
-      "fa": "با نانوروبات‌ها هم‌تیمی‌ها سریع‌تر احیا می‌شن و با جون کامل برمی‌گردن."
+      "en": "Improves rescue effectiveness with the Hive-Tech Pistol, restoring more HP to rescued squadmates. In Operations, it also removes debuffs that reduce Max HP.",
+      "fa": "نجات دادن با تفنگ هایو-تک رو بهتر می‌کنه و به هم‌تیمی‌های نجات‌داده‌شده جون بیشتری برمی‌گردونه. توی عملیات، اثرهای منفی که حداکثر جون رو کم می‌کنن رو هم پاک می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -516,7 +651,64 @@
    "height_cm": 171,
    "weight_kg": 62.0,
    "thgl_id": "op_88000000036",
-   "abilities": []
+   "abilities": [
+    {
+     "name": {
+      "en": "\"Dragonfly\" Swarm System",
+      "fa": "\"Dragonfly\" Swarm System"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Releases a swarm of UAVs forward. Allies along the path gain a temporary adrenaline boost while enemies suffer from temporary interference that impairs their hearing and vision and reduces their Max HP.",
+      "fa": "یه دسته پهپاد به جلو رها می‌کنه. هم‌تیمی‌هایی که سر راهشون هستن برای مدتی آدرنالین می‌گیرن، و دشمن‌ها دچار اختلال موقت می‌شن که شنوایی و بیناییشون رو ضعیف می‌کنه و حداکثر جونشون رو کم می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Adreno-Boost",
+      "fa": "Adreno-Boost"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Deploys drones to buff nearby allies, increasing their Handling, reducing their Hit Flinch, and temporarily increasing their movement speed. When an ally gets a kill or assist while buffed, the next buff will be enhanced.",
+      "fa": "پهپادهایی می‌فرسته که هم‌تیمی‌های نزدیک رو تقویت می‌کنن؛ هندلینگشون رو بیشتر می‌کنه، لرز خوردن از ضربه رو کم می‌کنه و برای مدتی سرعت حرکتشون رو بیشتر می‌کنه. اگه یه هم‌تیمی وقتی تقویت شده دشمن رو بکشه یا کمک کنه، تقویت بعدی قوی‌تر می‌شه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Blinding Gas",
+      "fa": "Blinding Gas"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throws a Blinding Gas Grenade. Enemies who inhale too much smoke become blinded.",
+      "fa": "یه نارنجک گاز کورکننده پرت می‌کنه. دشمن‌هایی که بیش از حد دود استنشاق کنن کور می‌شن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Swift Healing",
+      "fa": "Swift Healing"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "In Operations, shortens nearby squadmates' time to use consumables. In Warfare, shortens nearby squadmates' HP recovery delay after taking damage.",
+      "fa": "توی عملیات، زمان استفاده از آیتم‌های مصرفی هم‌تیمی‌های نزدیک رو کمتر می‌کنه. توی وارفِر، تأخیر برگشتن جون هم‌تیمی‌های نزدیک بعد از آسیب دیدن رو کمتر می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "vlinder",
@@ -537,7 +729,64 @@
    "height_cm": 167,
    "weight_kg": 57.0,
    "thgl_id": "op_88000000045",
-   "abilities": []
+   "abilities": [
+    {
+     "name": {
+      "en": "Flutter Rescue UAVs",
+      "fa": "Flutter Rescue UAVs"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Press to deploy a rescue drone swarm, which automatically delivers plasma injections to allies around. After injection is complete, the drones close in to activate defibrillation to rescue allies. During deployment, active defense drones will actively intercept damage once and provide buffs.",
+      "fa": "با فشردن، یه دسته پهپاد نجات مستقر می‌شه که خودش به هم‌تیمی‌های دور تزریق پلاسما می‌ده. وقتی تزریق تموم شد، پهپادها نزدیک می‌شن تا دفیبریلاسیون رو فعال کنن و هم‌تیمی‌ها رو نجات بدن. موقع مستقر شدن، پهپادهای دفاعی فعال یه بار جلوی آسیب رو می‌گیرن و تقویت می‌دن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Med Drones",
+      "fa": "Med Drones"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Deploy medical UAVs that lock onto and track squadmates, healing nearby allies with medical dust. The UAV follows its target for a short duration. Press: Switches to Med Drones. Hold: Uses Med Drones to self-heal.",
+      "fa": "پهپادهای پزشکی مستقر می‌کنه که روی هم‌تیمی‌ها قفل می‌کنن و دنبالشون می‌رن و با غبار پزشکی هم‌تیمی‌های نزدیک رو درمان می‌کنن. پهپاد برای مدت کوتاهی هدفش رو دنبال می‌کنه. فشار: پهپادهای پزشکی رو برمی‌داره. نگه داشتن: با پهپادهای پزشکی خودش رو درمان می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Windmill Smoke Grenade",
+      "fa": "Windmill Smoke Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throws a smoke grenade guided by a gesture-sensing device. Hold the Gadget button to steer its flight path.",
+      "fa": "یه نارنجک دودی پرت می‌کنه که با یه دستگاه حسگر حرکتی هدایت می‌شه. دکمه‌ی گجت رو نگه دار تا مسیر پروازش رو هدایت کنی."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Bio Scan",
+      "fa": "Bio Scan"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "In Operations, squadmates' downed and dying timers are extended. When using Med Drones, contact lenses display squadmate silhouettes and their HP status. In Warfare, rescuing squadmates reduces the cooldown of Flutter Rescue UAVs.",
+      "fa": "توی عملیات، زمان زمین خوردن و در حال مرگ بودن هم‌تیمی‌ها بیشتر می‌شه. وقتی از پهپادهای پزشکی استفاده می‌کنی، لنزها سایه‌ی هم‌تیمی‌ها و وضعیت جونشون رو نشون می‌دن. توی وارفِر، نجات دادن هم‌تیمی‌ها کول‌داون پهپادهای نجات فلاتر رو کمتر می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "gizmo",
@@ -558,7 +807,64 @@
    "height_cm": 187,
    "weight_kg": 90.0,
    "thgl_id": "op_88000000041",
-   "abilities": []
+   "abilities": [
+    {
+     "name": {
+      "en": "T.I.M (Tenacious Interception Module)",
+      "fa": "T.I.M (Tenacious Interception Module)"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Deploys a self-propelled T.I.M (Tenacious Interception Module) to patrol ahead. Upon detecting an enemy, it pursues them and fires a restraining net that severely limits their mobility and prevents them from aiming down sights or using operator gadgets. If deployed while an enemy is affected by corrosion, it will immediately pursue that target.",
+      "fa": "یه تیم (ماژول رهگیری سرسخت) خودکشش مستقر می‌کنه که جلوتر گشت بزنه. وقتی دشمن رو پیدا کنه، دنبالش می‌کنه و یه تور مهار شلیک می‌کنه که حرکتش رو خیلی محدود می‌کنه و نمی‌ذاره نشونه بگیره یا از گجت‌های اپراتور استفاده کنه. اگه وقتی مستقر بشه که یه دشمن دچار خوردگیه، همون هدف رو فوری دنبال می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Crawler Nest",
+      "fa": "Crawler Nest"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Deploys a mechanical nest containing three crawlers. The crawlers are triggered by nearby enemy units, tracking and exploding upon proximity to deal damage and apply corrosion, increasing bullet damage taken by enemies. Enemies affected by corrosion will be marked in Smart Smoke.",
+      "fa": "یه لانه‌ی مکانیکی مستقر می‌کنه که سه تا خزنده‌ی مکانیکی توشه. خزنده‌ها با نزدیک شدن دشمن فعال می‌شن؛ دنبالش می‌کنن و به محض نزدیک شدن منفجر می‌شن تا آسیب بزنن و خوردگی بدن که آسیب گلوله‌ای که دشمن می‌گیره رو بیشتر می‌کنه. دشمن‌های دچار خوردگی توی دود هوشمند علامت‌گذاری می‌شن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Smoke Mine",
+      "fa": "Smoke Mine"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Deploys Smart Smoke that sticks to hard surfaces. The smoke is triggered by nearby enemy units, slowing enemies who enter it. Enemies affected by corrosion will be marked in Smart Smoke.",
+      "fa": "دود هوشمند مستقر می‌کنه که به سطح‌های سخت می‌چسبه. دود با نزدیک شدن دشمن فعال می‌شه و دشمن‌هایی که واردش می‌شن رو کند می‌کنه. دشمن‌های دچار خوردگی توی دود هوشمند علامت‌گذاری می‌شن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Firewall",
+      "fa": "Firewall"
+     },
+     "kind": "passive",
+     "description": {
+      "en": "Improves firearm handling when near his own deployables.",
+      "fa": "وقتی نزدیک وسایل مستقرشده‌ی خودشه، هندلینگ سلاح رو بهتر می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "n-two",
@@ -579,7 +885,64 @@
    "height_cm": 187,
    "weight_kg": 82.0,
    "thgl_id": "op_88000000047",
-   "abilities": []
+   "abilities": [
+    {
+     "name": {
+      "en": "Frost Launcher",
+      "fa": "Frost Launcher"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Temporarily equips a revolver-style launcher that fires up to six frost grenades. Grenades detonate after a short delay on impact, freezing enemies and dealing damage. Consecutive shots increase fire rate.",
+      "fa": "برای مدتی یه پرتاب‌کننده‌ی شبیه هفت‌تیر برمی‌داره که تا ۶ تا نارنجک یخی شلیک می‌کنه. نارنجک‌ها کمی بعد از برخورد منفجر می‌شن، دشمن رو یخ می‌زنن و آسیب می‌زنن. شلیک‌های پشت سر هم سرعت شلیک رو بیشتر می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Cryo-Flask",
+      "fa": "Cryo-Flask"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throws a Cryo Canister that releases freezing gas on impact, lingering over the affected zone for an extended period. Enemies inside continuously accumulate Cryo effects and begin coughing. Freezes closed doors.",
+      "fa": "یه کپسول سرمایی پرت می‌کنه که به محض برخورد گاز یخ‌زا آزاد می‌کنه و برای مدت طولانی روی منطقه می‌مونه. دشمن‌های توش مدام اثر سرما جمع می‌کنن و شروع به سرفه می‌کنن. درهای بسته رو یخ می‌زنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Homing Stun Grenade",
+      "fa": "Homing Stun Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Deploys a rotor stun grenade that automatically homes in on nearby enemy operators, marking them and disrupting their vision on impact.",
+      "fa": "یه نارنجک گیج‌کننده‌ی روتوردار مستقر می‌کنه که خودش به سمت اپراتورهای دشمن نزدیک می‌ره؛ علامتشون می‌کنه و به محض برخورد دیدشون رو مختل می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Frostbite",
+      "fa": "Frostbite"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Low temperature gradually slows enemy movement until they are completely frozen. N-Two can see the enemy's hypothermia level, and frozen enemies will be pinged. Low temperature reduces enemy fracture resistance in Operations.",
+      "fa": "دمای پایین کم‌کم حرکت دشمن رو کند می‌کنه تا کاملاً یخ بزنه. ان-تو می‌تونه سطح سرمازدگی دشمن رو ببینه، و دشمن‌های یخ‌زده علامت‌گذاری می‌شن. دمای پایین توی عملیات مقاومت دشمن در برابر شکستگی رو کم می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "shepherd",
@@ -612,8 +975,8 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Deploys a Sonic Drone ahead to suppress enemies and reduce their fire rate through acoustic pressure. The drone destroys enemy sonic devices and interferes with recon devices.",
-      "fa": "یه پهپاد صوتی جلو می‌فرسته که دشمن رو سرکوب می‌کنه و سرعت شلیکش رو با فشار صدا کم می‌کنه. پهپاد دستگاه‌های صوتی دشمن رو نابود می‌کنه و توی کار گجت‌های شناسایی اختلال می‌ندازه."
+      "en": "Deploys a Sonic Drone to suppress enemies within a 30m radius, reducing their fire rate. Destroys enemy sonic devices and interferes with recon devices. Press: Deploys a UAV forward to unleash 1 suppression pulse. Hold: Deploys a UAV in place to unleash 4 suppression pulses.",
+      "fa": "یه پهپاد صوتی مستقر می‌کنه تا دشمن‌های توی شعاع ۳۰ متری رو سرکوب کنه و سرعت شلیکشون رو کم کنه. دستگاه‌های صوتی دشمن رو نابود می‌کنه و توی کار دستگاه‌های شناسایی اختلال می‌ندازه. فشار: یه پهپاد به جلو می‌فرسته تا ۱ موج سرکوب‌کننده آزاد کنه. نگه داشتن: یه پهپاد همون‌جا مستقر می‌کنه تا ۴ موج سرکوب‌کننده آزاد کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -626,8 +989,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Deploys a sonic trap that sticks to hard surfaces. When triggered, it sends out a subsonic wave that penetrates vests and slows enemies down.",
-      "fa": "یه تله‌ی صوتی می‌ذاره که به سطح‌های سخت می‌چسبه؛ وقتی فعال بشه، موج صوتی می‌فرسته که از جلیقه رد می‌شه و دشمن رو کند می‌کنه."
+      "en": "Deploys a Sonic Trap that sticks to hard surfaces. It triggers when an enemy unit comes within 4m, damaging and slowing all enemies in a larger area. The trap cannot repeatedly damage the same target.",
+      "fa": "یه تله‌ی صوتی می‌ذاره که به سطح‌های سخت می‌چسبه. وقتی یه دشمن به فاصله‌ی ۴ متری برسه فعال می‌شه و به همه‌ی دشمن‌های توی یه منطقه‌ی بزرگ‌تر آسیب می‌زنه و کندشون می‌کنه. تله نمی‌تونه به یه هدف دو بار آسیب بزنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -635,13 +998,13 @@
     },
     {
      "name": {
-      "en": "Frag Grenade",
-      "fa": "Frag Grenade"
+      "en": "GE2 Frag Grenade",
+      "fa": "GE2 Frag Grenade"
      },
      "kind": "gadget",
      "description": {
-      "en": "A defensive grenade that deals area damage with shrapnel.",
-      "fa": "یه نارنجک دفاعی که با ترکش به همه‌ی اطراف آسیب می‌زنه."
+      "en": "A frag grenade designed to effectively damage ballistic vests and exposed limbs. Press: Press Fire to perform a quick throw. Hold: Hold Fire to prime. Release to throw.",
+      "fa": "یه نارنجک ترکش‌دار که برای آسیب زدن به جلیقه‌های بالستیک و اندام‌های بدون محافظ طراحی شده. فشار: دکمه‌ی شلیک رو بزن تا سریع پرت کنی. نگه داشتن: دکمه‌ی شلیک رو نگه دار تا آماده بشه. رها کن تا پرت بشه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -649,13 +1012,13 @@
     },
     {
      "name": {
-      "en": "Buffer Defense",
-      "fa": "Buffer Defense"
+      "en": "Sonic Defense",
+      "fa": "Sonic Defense"
      },
      "kind": "trait",
      "description": {
-      "en": "Uses a hand device to generate anti-phase sound waves that reduce damage from explosion shock.",
-      "fa": "با یه دستگاه دستی موج‌های صوتی می‌سازه که آسیب موج انفجار رو کم می‌کنه."
+      "en": "Generates anti-phase sound waves with his hand-mounted device, reducing the damage he takes from explosions.",
+      "fa": "با دستگاه دستی موج‌های صوتی ضدفاز درست می‌کنه که آسیبی که از انفجار می‌گیره رو کم می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -685,13 +1048,13 @@
    "abilities": [
     {
      "name": {
-      "en": "Total Armor",
-      "fa": "Total Armor"
+      "en": "EOD Set",
+      "fa": "EOD Set"
      },
      "kind": "tactical",
      "description": {
-      "en": "Equips a heavy EOD set and a full-body shield that greatly reduces all damage received. Shield attacks can knock down enemies or deflect throwables.",
-      "fa": "یه ست سنگین خنثی‌سازی و یه سپر تمام‌قد می‌پوشه که آسیب رو خیلی کم می‌کنه. با سپر می‌تونی دشمن رو زمین بزنی یا نارنجک‌ها رو برگردونی."
+      "en": "Equips a heavy EOD Set to reduce explosive and burn damage while increasing overall protection. When equipped, the operator can switch between a Blast Shield and other weapons, but weapon Handling and Accuracy are reduced. The view port of the Blast Shield can be damaged. Blast Shield attacks can knock down enemies or deflect throwables.",
+      "fa": "یه ست سنگین خنثی‌سازی می‌پوشه تا آسیب انفجار و سوختگی رو کم کنه و محافظت کلی رو بیشتر کنه. وقتی پوشیده باشه، اپراتور می‌تونه بین سپر انفجاری و بقیه‌ی سلاح‌ها عوض کنه، ولی هندلینگ و دقت سلاح کمتر می‌شه. دریچه‌ی دید سپر انفجاری می‌تونه آسیب ببینه. حمله‌های سپر انفجاری می‌تونن دشمن رو زمین بزنن یا پرتابی‌ها رو برگردونن."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -704,8 +1067,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Fires a grappling hook that pulls back enemies, downed squadmates, or gear crates on hit.",
-      "fa": "یه قلاب شلیک می‌کنه که دشمن، هم‌تیمی زمین‌خورده یا جعبه‌ی تجهیزات رو به سمت خودت می‌کشه."
+      "en": "Fires a grappling hook that pulls in enemies, downed squadmates, or gear crates on hit. Its rope can be damaged. Press: Fires the grappling hook in the reticle's direction. Hold: Enters lock-on mode after a brief delay, then fires the grappling hook at the locked target.",
+      "fa": "یه قلاب شلیک می‌کنه که به محض برخورد، دشمن‌ها، هم‌تیمی‌های زمین‌خورده یا جعبه‌های تجهیزات رو به سمت خودش می‌کشه. طنابش می‌تونه آسیب ببینه. فشار: قلاب رو به سمتی که نشونه‌ست شلیک می‌کنه. نگه داشتن: بعد از یه مکث کوتاه وارد حالت قفل می‌شه، بعد قلاب رو به سمت هدف قفل‌شده شلیک می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -718,8 +1081,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Deploys razor wire on impact. Enemies moving through it are slowed, damaged, and make noise.",
-      "fa": "به محض برخورد سیم خاردار پهن می‌کنه؛ دشمنی که از توش رد بشه کند می‌شه، آسیب می‌بینه و صدا می‌ده."
+      "en": "Upon landing, deploys Razor Wire that damages nearby enemies and applies a bleeding effect. Enemies will also be slowed and damaged when they move within the wire, causing noise. Can be destroyed by explosives and melee attacks.",
+      "fa": "به محض فرود، سیم خاردار پهن می‌کنه که به دشمن‌های نزدیک آسیب می‌زنه و خونریزی می‌ده. دشمن‌هایی هم که توی سیم حرکت کنن کند و آسیب می‌بینن و صدا می‌دن. با انفجار و حمله‌ی نزدیک می‌شه نابودش کرد."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -732,8 +1095,8 @@
      },
      "kind": "trait",
      "description": {
-      "en": "When not in use, the blast shield hangs on the operator's back, blocking bullets from behind.",
-      "fa": "وقتی از سپر استفاده نمی‌کنی، سپر پشتت آویزونه و گلوله‌های از پشت رو می‌گیره."
+      "en": "When not in use, his Blast Shield remains on his back, blocking bullets from behind. During rescues, he deploys it in front for protection.",
+      "fa": "وقتی ازش استفاده نمی‌کنه، سپر انفجاریش روی کمرش می‌مونه و گلوله‌های از پشت رو می‌گیره. موقع نجات دادن، سپر رو جلو می‌ذاره تا محافظت کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -768,8 +1131,8 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Fires an image-guided missile; when aimed, it splits into four bombs on impact. Hip-fired, it follows preset guidance.",
-      "fa": "یه موشک هدایت‌شونده شلیک می‌کنه؛ اگه نشونه بگیری، به محض برخورد به چهار تا بمب تقسیم می‌شه. بدون نشونه هم مسیر از پیش تعیین‌شده رو می‌ره."
+      "en": "Fires a camera-guided loitering munition after aiming. Upon exploding, it splits into 4 bombs. When hip-fired, it follows a preset trajectory.",
+      "fa": "بعد از نشونه گرفتن، یه مهمات سرگردان با هدایت دوربین شلیک می‌کنه. موقع انفجار به ۴ تا بمب تقسیم می‌شه. اگه بدون نشونه شلیک بشه، مسیر از پیش تعیین‌شده رو می‌ره."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -782,8 +1145,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Tosses a quick-setting concrete sprayer that creates a waist-high, destructible barrier to block sightlines and damage.",
-      "fa": "یه پاشنده‌ی بتنی پرت می‌کنه که یه مانع تا کمر درست می‌کنه؛ جلوی دید و آسیب رو می‌گیره و قابل تخریبه."
+      "en": "Tosses a rapid-setting concrete sprayer that creates cover to protect against incoming damage.",
+      "fa": "یه پاشنده‌ی بتنی سریع‌گیر پرت می‌کنه که یه پوشش درست می‌کنه تا جلوی آسیب‌های ورودی رو بگیره."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -796,8 +1159,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Throws an incendiary grenade that detonates on landing, igniting the area to restrict enemy movement.",
-      "fa": "یه نارنجک آتش‌زا پرت می‌کنه که به محض فرود منفجر می‌شه و منطقه رو آتیش می‌زنه تا دشمن نتونه راحت حرکت کنه."
+      "en": "Tosses an incendiary grenade that explodes upon impact. Quickly burns down Quickset Covers.",
+      "fa": "یه نارنجک آتش‌زا پرت می‌کنه که به محض برخورد منفجر می‌شه. پوشش‌های سریع‌گیر رو سریع می‌سوزونه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -810,8 +1173,8 @@
      },
      "kind": "passive",
      "description": {
-      "en": "Reduces the impact of slowing effects from fractures and class gear, keeping Uluru mobile and stable.",
-      "fa": "اثر کندشدن از شکستگی و تجهیزات کلاس رو کمتر می‌کنه، تا اولورو سرحال و پایدار بمونه."
+      "en": "Has stronger resistance against slow effects from fractures and class gear.",
+      "fa": "مقاومت بیشتری در برابر اثرهای کندشدن از شکستگی و تجهیزات کلاس داره."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -850,8 +1213,8 @@
      },
      "kind": "tactical",
      "description": {
-      "en": "Periodically scans up to 6 enemy electronic signals in a 60-metre, 60-degree cone ahead and shows their movement in her contact lenses. The closest signal is highlighted in red.",
-      "fa": "به‌صورت دوره‌ای تا ۶ تا سیگنال الکترونیکی دشمن رو توی ۶۰ متر جلو و زاویه‌ی ۶۰ درجه اسکن می‌کنه و حرکتشون رو توی لنز نشون می‌ده. نزدیک‌ترین سیگنال قرمز می‌شه."
+      "en": "Activates her decoder to periodically scan up to 6 enemy signals within 60m ahead, displaying their movement trails through her contact lenses. The closest signal is highlighted in red, and the enemy's alert level increases as Hackclaw gets closer.",
+      "fa": "دیکودرش رو فعال می‌کنه تا به‌صورت دوره‌ای تا ۶ تا سیگنال دشمن توی ۶۰ متر جلو رو اسکن کنه و رد حرکتشون رو از طریق لنزهاش نشون بده. نزدیک‌ترین سیگنال قرمز می‌شه، و سطح هوشیاری دشمن هرچی هک‌کلاو نزدیک‌تر بشه بیشتر می‌شه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -864,8 +1227,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Releases a drone forward that emits a blinding flash against enemies.",
-      "fa": "یه پهپاد به جلو می‌فرسته که با فلش دشمن رو کور می‌کنه."
+      "en": "Deploys a drone forward that flashes enemies within range. When aimed at her decoder, the drone's trajectory turns yellow and will follow this trajectory after holding and releasing the key.",
+      "fa": "یه پهپاد به جلو می‌فرسته که دشمن‌های توی محدوده رو با فلش کور می‌کنه. وقتی به سمت دیکودرش نشونه بگیری، مسیر پهپاد زرد می‌شه و بعد از نگه داشتن و رها کردن کلید، همون مسیر رو دنبال می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -878,8 +1241,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Throws a knife that hacks nearby electronic devices on impact, briefly disabling them. Direct hits deal significant damage.",
-      "fa": "یه چاقو پرت می‌کنه که به محض برخورد دستگاه‌های الکترونیکی نزدیک رو هک و برای مدت کوتاهی از کار می‌ندازه. برخورد مستقیم آسیب زیادی می‌زنه."
+      "en": "Throws her Data Knife to hack nearby electronic devices within 10m upon impact and briefly disables them. Reduces cooldown when knocking down an enemy. When hitting an enemy, it marks nearby squadmates within 30m of the target.",
+      "fa": "چاقوی دیتاش رو پرت می‌کنه تا به محض برخورد دستگاه‌های الکترونیکی نزدیک توی ۱۰ متری رو هک کنه و برای مدت کوتاهی از کار بندازه. اگه دشمن رو زمین بزنی، کول‌داونش کمتر می‌شه. وقتی به یه دشمن بخوره، هم‌تیمی‌های نزدیک توی ۳۰ متری هدف رو علامت‌گذاری می‌کنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -892,8 +1255,8 @@
      },
      "kind": "passive",
      "description": {
-      "en": "Increases movement speed while walking or crouching, with quieter footsteps that are harder to detect.",
-      "fa": "موقع راه رفتن یا خمیده حرکت کردن سرعتت بیشتر می‌شه و صدای قدم‌ها کمتره، پس سخت‌تر پیدات می‌کنن."
+      "en": "Has increased movement speed when walking silently or crouching, and also makes less noise.",
+      "fa": "وقتی بی‌صدا راه می‌ره یا خمیده حرکت می‌کنه سرعتش بیشتره و صدای کمتری هم می‌ده."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -927,13 +1290,13 @@
    "abilities": [
     {
      "name": {
-      "en": "Recon Arrow",
-      "fa": "Recon Arrow"
+      "en": "Detection Arrow",
+      "fa": "Detection Arrow"
      },
      "kind": "tactical",
      "description": {
-      "en": "Fires a Detection Arrow that exposes enemies below and leaves micro-sensors along its trajectory to detect moving targets.",
-      "fa": "یه تیر شناسایی شلیک می‌کنه که دشمن‌های پایین رو لو می‌ده و سنسورهای ریز توی مسیرش می‌ذاره تا هدف‌های در حال حرکت رو پیدا کنه."
+      "en": "Fires a Detection Arrow that exposes enemies below and leaves micro-sensors along its trajectory to detect moving targets. The arrow's detection radius increases with height, reaching a maximum of 40m when fired from a height of 10m.",
+      "fa": "یه تیر شناسایی شلیک می‌کنه که دشمن‌های پایین رو لو می‌ده و سنسورهای ریز توی مسیرش می‌ذاره تا هدف‌های در حال حرکت رو پیدا کنه. شعاع شناسایی تیر با ارتفاع بیشتر می‌شه و وقتی از ارتفاع ۱۰ متری شلیک بشه به حداکثر ۴۰ متر می‌رسه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -946,8 +1309,8 @@
      },
      "kind": "gadget",
      "description": {
-      "en": "Fires a Volt Arrow with a bow. Its arrowhead generates electric currents that deal damage over time.",
-      "fa": "با کمان یه تیر ولت شلیک می‌کنه؛ سر تیر جریان برق درست می‌کنه و به مرور آسیب می‌زنه."
+      "en": "Fires a Volt Arrow that generates electric currents, dealing damage over time.",
+      "fa": "یه تیر ولت شلیک می‌کنه که جریان برق درست می‌کنه و به مرور آسیب می‌زنه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -955,13 +1318,13 @@
     },
     {
      "name": {
-      "en": "Frag Grenade",
-      "fa": "Frag Grenade"
+      "en": "GE2 Frag Grenade",
+      "fa": "GE2 Frag Grenade"
      },
      "kind": "gadget",
      "description": {
-      "en": "A defensive grenade that deals area damage with shrapnel.",
-      "fa": "یه نارنجک دفاعی که با ترکش به همه‌ی اطراف آسیب می‌زنه."
+      "en": "An improved frag grenade that's effective at damaging ballistic vests and exposed limbs. Press: Press Fire to perform a quick throw. Hold: Hold Fire to prime. Release to throw.",
+      "fa": "یه نارنجک ترکش‌دار بهبودیافته که برای آسیب زدن به جلیقه‌های بالستیک و اندام‌های بدون محافظ خوبه. فشار: دکمه‌ی شلیک رو بزن تا سریع پرت کنی. نگه داشتن: دکمه‌ی شلیک رو نگه دار تا آماده بشه. رها کن تا پرت بشه."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -969,13 +1332,13 @@
     },
     {
      "name": {
-      "en": "Hunter's Mark",
-      "fa": "Hunter's Mark"
+      "en": "Enemy Analysis",
+      "fa": "Enemy Analysis"
      },
      "kind": "trait",
      "description": {
-      "en": "Luna's damage marks enemies hit for a short duration.",
-      "fa": "آسیبی که لونا می‌زنه، دشمن رو برای مدت کوتاهی علامت‌گذاری می‌کنه."
+      "en": "Enemies damaged by Luna are briefly marked.",
+      "fa": "دشمن‌هایی که لونا بهشون آسیب می‌زنه برای مدت کوتاهی علامت‌گذاری می‌شن."
      },
      "cooldown_s": null,
      "duration_s": null,
@@ -1002,7 +1365,64 @@
    "height_cm": 180,
    "weight_kg": 83.0,
    "thgl_id": "op_88000000046",
-   "abilities": []
+   "abilities": [
+    {
+     "name": {
+      "en": "Advanced Sonar Device",
+      "fa": "Advanced Sonar Device"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Deploy a detector that periodically scans the designated area, detecting the number of enemies within and precisely marking enemies that made sound.",
+      "fa": "یه ردیاب مستقر می‌کنه که به‌صورت دوره‌ای منطقه‌ی مشخص‌شده رو اسکن می‌کنه؛ تعداد دشمن‌های توش رو پیدا می‌کنه و دشمن‌هایی که صدا دادن رو دقیق علامت‌گذاری می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Throwable Jammer",
+      "fa": "Throwable Jammer"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throw a resonant disruptor that interferes with enemies within range, causing slow, blurred vision, difficulty turning, reduced hearing, and continuous noise.",
+      "fa": "یه مختل‌کننده‌ی رزونانسی پرت می‌کنه که توی کار دشمن‌های توی محدوده اختلال می‌ندازه؛ کندی، تاری دید، سختی در چرخیدن، کاهش شنوایی و صدای مداوم ایجاد می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Delayed Flashbang",
+      "fa": "Delayed Flashbang"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throw a flashbang that explodes after a delay, causing flash blindness to enemies facing the flashbang.",
+      "fa": "یه نارنجک فلش پرت می‌کنه که با تأخیر منفجر می‌شه و دشمن‌هایی که به سمت فلش نگاه می‌کنن رو کور می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Sonic Sense",
+      "fa": "Sonic Sense"
+     },
+     "kind": "passive",
+     "description": {
+      "en": "Enhance your hearing perception range, and when enemies fire nearby, they will be roughly marked on the map.",
+      "fa": "محدوده‌ی شنوایی رو بیشتر می‌کنه، و وقتی دشمن‌ها نزدیک شلیک می‌کنن، به‌صورت تقریبی روی نقشه علامت‌گذاری می‌شن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    }
+   ]
   },
   {
    "slug": "raptor",
@@ -1026,13 +1446,55 @@
    "abilities": [
     {
      "name": {
+      "en": "Wing Cam",
+      "fa": "Wing Cam"
+     },
+     "kind": "tactical",
+     "description": {
+      "en": "Deploys a spy camera onto a targeted enemy or their tracks. The camera marks enemy positions at regular intervals, up to 5 times. You can switch to the camera's view while it is active. After a certain duration, enemies can destroy the camera, exposing the deployer's position.",
+      "fa": "یه دوربین جاسوسی روی یه دشمن هدف یا رد پاش می‌ذاره. دوربین به‌صورت منظم جای دشمن رو علامت‌گذاری می‌کنه، تا ۵ بار. وقتی فعاله می‌تونی به دید دوربین عوض کنی. بعد از یه مدت، دشمن‌ها می‌تونن دوربین رو نابود کنن و جای کسی که گذاشته رو لو بدن."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
       "en": "Silver Wing",
       "fa": "Silver Wing"
      },
      "kind": "gadget",
      "description": {
-      "en": "A scouting gadget that watches from above, detects enemies instantly, and can drop an EMP grenade.",
-      "fa": "یه گجت شناسایی که از بالا دیده‌بانی می‌کنه، دشمن رو فوری پیدا می‌کنه و می‌تونه نارنجک EMP بندازه."
+      "en": "Deploys a manually controlled drone that marks enemies within its field of view up to 90m. It can carry and deploy an EMP grenade, activate Wing Cam when targeting enemies, and self-destruct to deal light damage while detonating its EMP grenade.",
+      "fa": "یه پهپاد با کنترل دستی مستقر می‌کنه که دشمن‌های توی دیدش رو تا ۹۰ متر علامت‌گذاری می‌کنه. می‌تونه نارنجک EMP حمل و مستقر کنه، وقتی دشمن رو هدف می‌گیره وینگ‌کم رو فعال کنه، و خودش رو منفجر کنه تا آسیب کمی بزنه و هم‌زمان نارنجک EMPش رو منفجر کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "EMP Grenade",
+      "fa": "EMP Grenade"
+     },
+     "kind": "gadget",
+     "description": {
+      "en": "Throws an EMP grenade that disables enemy operators' electronic equipment, electronic weapon attachments, and sights. The grenade also destroys nearby electronic class gadgets.",
+      "fa": "یه نارنجک EMP پرت می‌کنه که تجهیزات الکترونیکی اپراتورهای دشمن، اتصالات الکترونیکی سلاح و نشونه‌ها رو از کار می‌ندازه. نارنجک گجت‌های الکترونیکی کلاس نزدیک رو هم نابود می‌کنه."
+     },
+     "cooldown_s": null,
+     "duration_s": null,
+     "charges": null
+    },
+    {
+     "name": {
+      "en": "Trace Tracker",
+      "fa": "Trace Tracker"
+     },
+     "kind": "trait",
+     "description": {
+      "en": "Can detect the recent footprints left behind by enemies. Aim at enemy footprints or opened containers to scan and reveal intel of the enemy operator, including their identity, gear, and location.",
+      "fa": "می‌تونه رد پاهای تازه‌ی دشمن رو پیدا کنه. به رد پای دشمن یا جعبه‌های بازشده نشونه بگیر تا اسکن کنی و اطلاعات اپراتور دشمن رو ببینی؛ هویت، تجهیزات و مکانش."
      },
      "cooldown_s": null,
      "duration_s": null,

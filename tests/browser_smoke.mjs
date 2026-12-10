@@ -21,8 +21,9 @@
  *  - offline: after a first load, reload with the network cut — the
  *    home page still shows the last saved codes (SW + localStorage)
  *  - no horizontal overflow at 390px on any page
- *  - Fixes2: operator abilities (D-Wolf's 4, Stinger 45 s, Nox 25 s,
- *    Martelo's honest empty state), own SVG icons on the 7 Database
+ *  - Fixes2: operator abilities (D-Wolf's 4, Stinger 45 s, Nox 25 s),
+ *    Fixes4: Martelo lists all 4 abilities (no operator is empty any
+ *    more), own SVG icons on the 7 Database
  *    pages (every thumb resolves in the sprite, no <img>), music
  *    toggle (off by default with no iframe; enabling creates the
  *    youtube-nocookie iframe, choice persists, close turns it off,
@@ -469,8 +470,9 @@ try {
     abilities.stinger.includes("۴۵ ثانیه"), abilities.stinger.slice(0, 120));
   check("operators abilities: Nox Silent Assault duration ۲۵ ثانیه",
     abilities.nox.includes("۲۵ ثانیه"), abilities.nox.slice(0, 120));
-  check("operators abilities: Martelo shows the honest empty state",
-    abilities.martelo.includes("هنوز توانایی‌ای منتشر نشده"), abilities.martelo.slice(0, 120));
+  check("operators abilities: Martelo lists all 4 abilities",
+    ["Ariete", "Smoke Halo", "HE Grenade", "Guerreira"]
+      .every((n) => abilities.martelo.includes(n)), abilities.martelo.slice(0, 120));
   await page.evaluate(() => document.querySelector("#class-chips .filter-chip:nth-child(2)").click());
   await new Promise((r) => setTimeout(r, 500));
   const assaultOps = await page.evaluate(() => document.querySelectorAll("#operators .card").length);
