@@ -153,6 +153,32 @@ class TestRegistry(unittest.TestCase):
         self.assertIn("count=50", url)  # v0 fetched 50, kept 20 official
 
 
+# ------------------------------------------------------- workflows (bug 26)
+class TestWorkflowConcurrency(unittest.TestCase):
+    """BUG 26 (launch day, 2026-12-10): the four data workflows all
+    push data commits to main. With a per-workflow concurrency group
+    they ran at the same time — the weapons run pushed first and the
+    room-codes + news pushes were rejected with "[rejected] main ->
+    main (fetch first)". They must share one group so GitHub Actions
+    serializes them instead."""
+
+    DATA_WORKFLOWS = ("update-room-codes.yml", "update-news-feed.yml",
+                      "update-weapons-feed.yml", "health-check.yml")
+
+    def test_data_workflows_share_one_concurrency_group(self):
+        # Small targeted parse (no PyYAML in the repo): the concurrency
+        # block, allowing comment lines between the key and the group.
+        pattern = re.compile(
+            r"concurrency:\s*\n(?:[ \t]*#[^\n]*\n)*\s+group:\s*(\S+)\s*\n"
+            r"\s+cancel-in-progress:\s*(false|true)")
+        for name in self.DATA_WORKFLOWS:
+            text = (ROOT / ".github" / "workflows" / name).read_text()
+            match = pattern.search(text)
+            self.assertIsNotNone(match, f"{name} has no concurrency block")
+            self.assertEqual(match.group(1), "data-push", name)
+            self.assertEqual(match.group(2), "false", name)
+
+
 # ------------------------------------------------------------- door parsers
 class TestDoorCodeParsers(unittest.TestCase):
     def test_deltaforcetools(self):

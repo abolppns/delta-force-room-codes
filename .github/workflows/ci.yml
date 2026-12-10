@@ -53,7 +53,12 @@ jobs:
       - name: Install Chrome for Testing
         run: |
           npx --yes @puppeteer/browsers install chrome@stable
-          echo "CHROME_PATH=$(find ~/.cache/puppeteer -name chrome -type f | head -1)" >> "$GITHUB_ENV"
+          # BUG 27b: the old one-liner wrote an empty CHROME_PATH when
+          # find matched nothing, and the browser tests then tried to
+          # spawn "." (EACCES). Fail fast here instead.
+          CHROME_BIN=$(find ~/.cache/puppeteer -name chrome -type f | head -1)
+          test -n "$CHROME_BIN" || { echo "Chrome binary not found under ~/.cache/puppeteer"; exit 1; }
+          echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
 
       - name: Run all tests
         run: python3 -W error::ResourceWarning -m unittest tests.test_pipeline tests.test_design tests.test_frontend -v

@@ -31,6 +31,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -40,9 +41,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
-CHROME = Path(os.environ.get(
-    "CHROME_PATH",
-    "/home/hatch/.agent-browser/browsers/chrome-158.0.8127.107/chrome"))
+CHROME = Path(os.environ.get("CHROME_PATH") or
+              "/home/hatch/.agent-browser/browsers/chrome-158.0.8127.107/chrome")
+
+
+def _png_size(path):
+    """Width/height of a PNG, read from its IHDR chunk (stdlib only).
+
+    PNG layout: 8-byte signature, then the IHDR chunk — 4-byte length,
+    4-byte type "IHDR", then width and height as big-endian uint32 at
+    file offsets 16-24. BUG 27a: the old code used Pillow here, which
+    the ubuntu-latest CI runner does not have (ModuleNotFoundError).
+    """
+    data = path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise ValueError(f"{path} is not a PNG")
+    width, height = struct.unpack(">II", data[16:24])
+    return (width, height)
 
 PAGES = ["index.html", "builds.html", "weapons.html", "news.html",
          "history.html", "about.html"]
@@ -139,10 +154,8 @@ class TestPwa(unittest.TestCase):
         for icon in manifest["icons"]:
             path = WEB / icon["src"]
             self.assertTrue(path.exists(), f"missing icon {icon['src']}")
-            from PIL import Image
-            with Image.open(path) as img:
-                size = int(icon["sizes"].split("x")[0])
-                self.assertEqual(img.size, (size, size), icon["src"])
+            size = int(icon["sizes"].split("x")[0])
+            self.assertEqual(_png_size(path), (size, size), icon["src"])
 
     def test_service_worker_precache_exists(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
@@ -197,7 +210,10 @@ class TestDeployStaging(unittest.TestCase):
 
 
 class TestBrowserSmoke(unittest.TestCase):
-    @unittest.skipUnless(CHROME.exists(),
+    # BUG 27b: exists() is True for a directory — an empty CHROME_PATH
+    # used to become Path(".") and the test tried to spawn "." (EACCES)
+    # instead of skipping. is_file() skips unless it is a real binary.
+    @unittest.skipUnless(CHROME.is_file(),
                          "Chrome for Testing not installed — browser smoke skipped")
     def test_browser_smoke(self):
         proc = subprocess.run(
@@ -210,7 +226,8 @@ class TestBrowserSmoke(unittest.TestCase):
 
 
 class TestRenderStates(unittest.TestCase):
-    @unittest.skipUnless(CHROME.exists(),
+    # BUG 27b: see TestBrowserSmoke — is_file(), not exists().
+    @unittest.skipUnless(CHROME.is_file(),
                          "Chrome for Testing not installed — state tests skipped")
     def test_render_states(self):
         proc = subprocess.run(

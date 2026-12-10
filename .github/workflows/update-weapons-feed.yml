@@ -29,7 +29,12 @@ permissions:
   issues: write
 
 concurrency:
-  group: weapons-feed
+  # Shared with the other data workflows (update-room-codes,
+  # update-news-feed, health-check): they all push data commits to
+  # main, so they must serialize. With a per-workflow group they ran
+  # concurrently on launch day and two pushes were rejected with
+  # "[rejected] main -> main (fetch first)" — bug 26.
+  group: data-push
   cancel-in-progress: false
 
 jobs:

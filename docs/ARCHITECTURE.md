@@ -281,10 +281,13 @@ runner has not run at all).
 | news | every 6 h | News appears a few times a week. |
 | weapons | daily 03:00 UTC | Builds change with seasons/patches. |
 
-All workflows: `concurrency` group per feed, minimal permissions
-(`contents: write` + `issues: write`), checkout + setup-python 3.12 +
-run + `tests/validate.py --all` + commit step with `if: always()` +
-reporter step with `if: always()`. **The live repo's room-codes
+The four data workflows share one `concurrency` group (`data-push`,
+`cancel-in-progress: false`) so they serialize instead of racing on
+push to main (bug 26, launch day — two pushes were rejected with
+"[rejected] main -> main (fetch first)"). CI keeps its own per-ref
+group. Minimal permissions (`contents: write` + `issues: write`),
+checkout + setup-python 3.12 + run + `tests/validate.py --all` +
+commit step with `if: always()` + reporter step with `if: always()`. **The live repo's room-codes
 workflow is `.github/workflows/main.yml` (created by hand in the
 Actions tab), not `update-room-codes.yml` — it must be deleted when
 the new file is uploaded, or both will run and fight over

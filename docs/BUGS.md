@@ -250,6 +250,56 @@ all 5 files OK.
 
 ---
 
+## Launch day — 2026-12-10 (after the v1 push)
+
+### 26. Concurrent data workflows raced on push — high
+Spider pushed the tree from his phone and ran the workflows by hand.
+The "Update room codes" run (48506491901) and "Update news feed" run
+(48506527830) both failed at `git push` with `! [rejected] main ->
+main (fetch first)`. The "Update weapons feed" run had pushed commit
+`a398488` at 08:38:37Z while the other two were mid-run; their pushes
+(08:38:39 and 08:38:43) were rejected. The pipelines themselves
+worked — both built correct commits that were never pushed.
+**Cause:** each data workflow had its own concurrency group
+(`room-codes` / `news-feed` / `weapons-feed` / `health-check`), so
+nothing stopped them running at the same time. Scheduled runs could
+collide the same way (room codes every 30 min, news + health check
+every 6 h, weapons daily 03:00 UTC).
+**Fix:** all four share `concurrency: group: data-push,
+cancel-in-progress: false`, so GitHub Actions serializes them
+(queued, not cancelled). `ci.yml` keeps its own per-ref group;
+`deploy-pages.yml` pushes nothing to main and is untouched.
+**Regression test:** `tests/test_pipeline.py` —
+`TestWorkflowConcurrency` asserts all four files declare group
+`data-push` with `cancel-in-progress: false`.
+
+### 27. CI failed 3 of 91 tests on environment issues — medium (test/CI only, no product bug)
+CI run 48505776982 (first run, on the v1 push) failed three tests,
+all setup/environment, none in the site or pipeline:
+(a) `TestPwa.test_manifest` ERROR — `ModuleNotFoundError: No module
+named 'PIL'`. The ubuntu-latest runner has no Pillow and CI never
+installed it.
+(b) `TestBrowserSmoke.test_browser_smoke` and
+`TestRenderStates.test_render_states` FAIL — `Failed to launch the
+browser process: spawn . EACCES`. The CI step wrote an empty
+`CHROME_PATH` (`find` matched nothing); `Path(os.environ.get(
+"CHROME_PATH", <default>))` returned `Path("")` == `Path(".")`, and
+`CHROME.exists()` is True for a directory, so the skip did not
+trigger — the test passed `CHROME_PATH="."` to node and puppeteer
+tried to spawn ".".
+**Fix:** (a) `tests/test_frontend.py` reads PNG width/height from
+the IHDR chunk with stdlib `struct` (offsets 16-24); same
+assertions, no Pillow anywhere now. (b) `CHROME = Path(
+os.environ.get("CHROME_PATH") or <VM default>)`, both browser-test
+skipUnless use `CHROME.is_file()`; both `.mjs` scripts fail fast
+with a clear message when the resolved Chrome is not a file; the
+CI "Install Chrome for Testing" step fails fast when the binary is
+not found instead of writing an empty `CHROME_PATH`.
+**Regression test:** the three tests themselves — they pass in this
+VM (the VM Chrome path exists) and skip cleanly where it does not.
+
+---
+
 ## Known, not fixed (deliberate)
 
 - **G18's `why` text disagrees with its code.** The feed's `why`
@@ -292,8 +342,9 @@ all 5 files OK.
 - **CSP:** strict meta on all 6 pages (`default-src 'self'`, no inline
   scripts/styles); zero console errors in the browser tests.
 - **Dependencies:** shipped Python is stdlib-only (verified by AST
-  scan of all scripts; PIL appears only in the manifest test).
-  Shipped JS has zero dependencies (puppeteer-core is test-only).
+  scan of all scripts); the tests are stdlib-only too since bug 27a
+  (the manifest test reads PNG sizes from the IHDR chunk instead of
+  Pillow). Shipped JS has zero dependencies (puppeteer-core is test-only).
 - **Workflows:** CI `contents: read`; data workflows `contents: write`
   + `issues: write` (the minimum for committing data and filing
   failure Issues); deploy `contents: read` + `pages: write` +

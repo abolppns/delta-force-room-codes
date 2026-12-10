@@ -18,6 +18,7 @@
  * Exits non-zero on any failure. Prints a PASS/FAIL line per check.
  */
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import http from "node:http";
 import { createRequire } from "node:module";
 
@@ -37,6 +38,14 @@ const portIdx = args.indexOf("--port");
 const PORT = portIdx >= 0 ? Number(args[portIdx + 1]) : 8123;
 const CHROME = process.env.CHROME_PATH ||
   "/home/hatch/.agent-browser/browsers/chrome-158.0.8127.107/chrome";
+
+// BUG 27b: a CHROME_PATH that is not a file (e.g. "." from an empty CI
+// variable) made puppeteer fail with a cryptic EACCES. Fail fast with
+// a clear message instead of a spawn error.
+if (!fs.existsSync(CHROME) || !fs.statSync(CHROME).isFile()) {
+  console.error(`Chrome binary not found: ${CHROME} (set CHROME_PATH to a chrome executable)`);
+  process.exit(1);
+}
 
 let failures = 0;
 function check(name, ok, extra = "") {

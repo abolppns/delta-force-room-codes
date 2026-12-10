@@ -326,3 +326,34 @@ The parent agent re-ran the deliverables after the coordinator finished, before 
 
 ### Next step
 - Deliver the final report + the staged-tree download to Spider; his launch steps are in `docs/RELEASE.md`.
+
+## 2026-12-10 — Launch-day fixes (bugs 26–27)
+
+Spider pushed the v1 tree from his phone (Termux + `gh`), enabled
+Pages, and ran the workflows by hand. The site went live, but two
+manual runs and the first CI run failed — all diagnosed from the run
+logs the same day; none was a product bug.
+
+- **Bug 26 (high): concurrent data workflows raced on push.** The
+  weapons run pushed commit `a398488` at 08:38:37Z while the
+  room-codes and news runs were mid-run; their pushes (08:38:39 and
+  08:38:43) were rejected with `[rejected] main -> main (fetch
+  first)`. Fix: the four data workflows share one concurrency group
+  (`data-push`, `cancel-in-progress: false`) so they serialize.
+  Regression test: `TestWorkflowConcurrency` in
+  `tests/test_pipeline.py`. Recorded as bug 26 in `docs/BUGS.md`.
+- **Bug 27 (medium, test/CI only): 3 of 91 CI tests failed on
+  environment issues.** (a) `test_manifest` needed Pillow, which the
+  runner does not have — PNG sizes now come from the IHDR chunk
+  (stdlib `struct`). (b) The browser tests tried to spawn "." because
+  an empty `CHROME_PATH` became `Path(".")` and `exists()` is True
+  for a directory — the tests now use an `or` fallback + `is_file()`
+  skip, the `.mjs` scripts fail fast with a clear message, and the
+  CI Chrome-install step fails fast when the binary is not found.
+  Recorded as bug 27 in `docs/BUGS.md`.
+- **Verification after the fixes: 92 tests, OK** (pipeline 64,
+  design 14, frontend 14) + `tests/validate.py --all` passes. The
+  changed files are packaged as `delta-force-tracker-fix1.zip` for
+  Spider to push from Termux (the room-codes and news workflows must
+  be re-run one at a time after the fix lands, so their missed
+  commits go through).

@@ -5,8 +5,21 @@ All notable changes to Delta Force Tracker. Format follows
 
 ## [Unreleased]
 
-- Nothing yet — this section collects changes after the v1.0.0 release,
-  from soft-launch feedback.
+### Fixed
+
+- **Concurrent data workflows no longer race on push (bug 26).** The
+  four workflows that push data commits (room codes, news, weapons,
+  health check) share one concurrency group (`data-push`), so GitHub
+  Actions serializes them. On launch day the weapons run pushed first
+  and the room-codes + news pushes were rejected with "[rejected]
+  main -> main (fetch first)".
+- **CI is green again (bug 27).** Three environment-only failures in
+  the first CI run: the manifest test used Pillow (not installed on
+  the runner) — it now reads PNG sizes from the IHDR chunk with
+  stdlib `struct`; the browser tests tried to spawn "." when
+  `CHROME_PATH` was empty — the tests now fall back to the default
+  Chrome and skip unless it is a real file, and the CI Chrome-install
+  step fails fast when the binary is not found.
 
 ## [0.9.0] — 2026-12-10 (soft launch)
 
