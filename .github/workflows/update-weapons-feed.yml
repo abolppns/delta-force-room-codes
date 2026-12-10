@@ -1,0 +1,47 @@
+name: Update weapons feed
+
+# Reads the Delta Force weapon catalogue and top Gunsmith builds from the
+# public senseos.gg pages (server-rendered HTML, no login, no API key) and
+# commits weapons-feed.json when it changes. New weapons are detected by
+# comparing slugs with the previous feed file (the first run is the
+# baseline, so it flags nothing as new). No secrets are needed.
+# The page reads weapons-feed.json from the raw.githubusercontent.com URL
+# of this repo. On any failure the script exits non-zero and the old file
+# stays in place (the workflow then fails without committing).
+
+on:
+  schedule:
+    # Once a day. Weapons and builds change with seasons and patches, not
+    # hourly, so daily is enough and keeps Actions minutes low.
+    - cron: "0 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weapons-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch weapons and builds
+        run: python3 scripts/fetch_weapons_feed.py --out weapons-feed.json
+
+      - name: Commit updated weapons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add weapons-feed.json
+          git diff --cached --quiet || git commit -m "Update weapons feed [skip ci]"
+          git push

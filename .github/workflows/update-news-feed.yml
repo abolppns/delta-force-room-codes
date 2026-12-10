@@ -1,0 +1,45 @@
+name: Update news feed
+
+# Reads official Delta Force news from the public Steam News API (no key,
+# no login), keeps only official Community Announcements, and commits
+# news-feed.json when it changes. No secrets are needed.
+# The page reads news-feed.json from the raw.githubusercontent.com URL of
+# this repo. On any failure the script exits non-zero and the old file
+# stays in place (the workflow then fails without committing).
+
+on:
+  schedule:
+    # Every 6 hours. Official news appears a few times a week, so this is
+    # more than frequent enough and keeps Actions minutes low.
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch news
+        run: python3 scripts/fetch_news_feed.py --out news-feed.json
+
+      - name: Commit updated news
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add news-feed.json
+          git diff --cached --quiet || git commit -m "Update news feed [skip ci]"
+          git push
