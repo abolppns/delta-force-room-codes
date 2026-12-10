@@ -53,11 +53,13 @@ jobs:
       - name: Install Chrome for Testing
         run: |
           npx --yes @puppeteer/browsers install chrome@stable
-          # BUG 27b: the old one-liner wrote an empty CHROME_PATH when
-          # find matched nothing, and the browser tests then tried to
-          # spawn "." (EACCES). Fail fast here instead.
-          CHROME_BIN=$(find ~/.cache/puppeteer -name chrome -type f | head -1)
-          test -n "$CHROME_BIN" || { echo "Chrome binary not found under ~/.cache/puppeteer"; exit 1; }
+          # BUG 29: the installer puts Chrome in the step's working
+          # directory ($GITHUB_WORKSPACE/chrome/...) — NOT under
+          # ~/.cache/puppeteer, which is only puppeteer's own default.
+          # The old find looked in the wrong place, so the fail-fast
+          # check tripped on every run. Search both locations.
+          CHROME_BIN=$(find "$GITHUB_WORKSPACE/chrome" "$HOME/.cache/puppeteer" -name chrome -type f 2>/dev/null | head -1 || true)
+          test -n "$CHROME_BIN" || { echo "Chrome binary not found (looked in \$GITHUB_WORKSPACE/chrome and ~/.cache/puppeteer)"; exit 1; }
           echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
 
       - name: Run all tests

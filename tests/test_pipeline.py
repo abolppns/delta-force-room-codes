@@ -179,6 +179,24 @@ class TestWorkflowConcurrency(unittest.TestCase):
             self.assertEqual(match.group(2), "false", name)
 
 
+class TestCiChromePath(unittest.TestCase):
+    """BUG 29 (launch day, 2026-12-10): @puppeteer/browsers installs
+    Chrome into the step's working directory
+    ($GITHUB_WORKSPACE/chrome/linux-<ver>/chrome-linux64/chrome), not
+    under ~/.cache/puppeteer. The old CI step searched only the
+    cache dir, so its fail-fast check tripped on every run (16-19 s).
+    The step must search the install location (keeping the cache dir
+    as a fallback)."""
+
+    def test_chrome_install_searches_install_location(self):
+        ci = (ROOT / ".github" / "workflows" / "ci.yml"
+              ).read_text(encoding="utf-8")
+        self.assertIn("$GITHUB_WORKSPACE/chrome", ci)
+        self.assertIn(".cache/puppeteer", ci)
+        # No bare cache-only find may remain.
+        self.assertNotIn("find ~/.cache/puppeteer", ci)
+
+
 # ------------------------------------------------------------- door parsers
 class TestDoorCodeParsers(unittest.TestCase):
     def test_deltaforcetools(self):

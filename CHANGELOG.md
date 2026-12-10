@@ -24,6 +24,11 @@ All notable changes to Delta Force Tracker. Format follows
   `a:visited` rule outranked `.nav-link`, so every tab Spider had
   visited kept the accent color and the current tab looked less
   active; the visited rule now excludes the nav and brand links.
+- **CI Chrome path fixed (bug 29).** `@puppeteer/browsers` installs
+  Chrome into the working directory, not `~/.cache/puppeteer`, so
+  the fail-fast check tripped on every run; the CI step now searches
+  both locations. `.gitignore` also ignores `*.zip` and `chrome/` so
+  the accidentally committed fix1 zip cannot happen again.
 
 ## [0.9.0] — 2026-12-10 (soft launch)
 

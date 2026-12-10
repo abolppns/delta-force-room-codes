@@ -316,6 +316,31 @@ own colors.
 no bare `a:visited` rule in `web/assets/css/app.css` and that the
 visited selector excludes `.nav-link` and `.brand`.
 
+### 29. CI still red: Chrome installed to the working directory, not the cache — medium (test/CI only, found from the CI #3 log, 2026-12-10)
+After the bug-27 fix, CI runs #2 (95e6a34) and #3 (9bbf4fe) failed
+in 16-19 s at the "Install Chrome for Testing" step, before any test
+ran. The log showed the installer reporting
+`chrome@160.0.8195.19 /home/runner/work/delta-force-room-codes/
+delta-force-room-codes/chrome/linux-160.0.8195.19/chrome-linux64/
+chrome` and then `find: '/home/runner/.cache/puppeteer': No such
+file or directory`.
+**Cause:** `@puppeteer/browsers install` puts Chrome in the step's
+working directory (`$GITHUB_WORKSPACE/chrome/...`); `~/.cache/
+puppeteer` is only puppeteer's own default cache dir, not the CLI's.
+The fail-fast check from bug 27 worked as designed — it just looked
+in the wrong place.
+**Fix:** the CI step now searches both locations —
+`find "$GITHUB_WORKSPACE/chrome" "$HOME/.cache/puppeteer" -name
+chrome -type f` — keeping the fail-fast check. `.gitignore` also
+gains `*.zip` and `chrome/`: the fix1 zip was downloaded inside the
+repo checkout and `git add -A` committed it (it is not deployed by
+Pages, but it does not belong in the repo); remove it with `rm
+fix1.zip` on the next push.
+**Regression test:** `tests/test_pipeline.py` —
+`TestCiChromePath.test_chrome_install_searches_install_location`
+asserts `ci.yml` searches `$GITHUB_WORKSPACE/chrome`, keeps
+`.cache/puppeteer` as fallback, and has no bare cache-only find.
+
 ---
 
 ## Known, not fixed (deliberate)
