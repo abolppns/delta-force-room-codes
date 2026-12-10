@@ -1,50 +1,50 @@
 {
   "codes": [
     {
-      "code": "9669",
-      "fetched_at": "2026-12-09T21:06:00Z",
+      "code": "0713",
+      "fetched_at": "2026-12-10T08:46:35.598203Z",
       "map": "Zero Dam",
-      "source": "official HQ + AimSector + Delta Force Tools",
+      "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "4095",
-      "fetched_at": "2026-12-09T21:06:00Z",
+      "code": "0402",
+      "fetched_at": "2026-12-10T08:46:35.598203Z",
       "map": "Layali Grove",
-      "source": "official HQ + AimSector + Delta Force Tools",
+      "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "6775",
-      "fetched_at": "2026-12-09T21:06:00Z",
+      "code": "0841",
+      "fetched_at": "2026-12-10T08:46:35.598203Z",
       "map": "Brakkesh",
-      "source": "official HQ + AimSector + Delta Force Tools",
+      "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "8189",
-      "fetched_at": "2026-12-09T21:06:00Z",
+      "code": "0239",
+      "fetched_at": "2026-12-10T08:46:35.598203Z",
       "map": "Space City",
-      "source": "official HQ + AimSector + Delta Force Tools",
+      "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "6886",
-      "fetched_at": "2026-12-09T21:06:00Z",
+      "code": "0535",
+      "fetched_at": "2026-12-10T08:46:35.598203Z",
       "map": "Tide Prison",
-      "source": "official HQ + AimSector + Delta Force Tools",
+      "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "2193",
-      "fetched_at": "2026-12-09T21:06:00Z",
+      "code": "0020",
+      "fetched_at": "2026-12-10T08:46:35.598203Z",
       "map": "AZ3",
-      "source": "official HQ + AimSector + Delta Force Tools",
+      "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     }
   ],
-  "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC).",
-  "source": "official HQ + AimSector + Delta Force Tools",
+  "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC). Never treat a reset hour as fact.",
+  "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
   "status": "verified",
-  "updated_at": "2026-12-09T21:06:00Z"
+  "updated_at": "2026-12-10T08:46:35.598203Z"
 }
