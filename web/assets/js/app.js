@@ -231,6 +231,30 @@
     return { h: Math.floor(mins / 60), m: mins % 60 };
   }
 
+  /* Persian digits for counts shown in the fa UI (BUG 36/37: feed
+     counts such as "6 changes" or "25,542 times" must not render as
+     bare Latin fragments inside Persian sentences — the bidi
+     algorithm scrambles them). Commas become the Persian separator. */
+  var FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+  function faNum(value) {
+    return String(value).replace(/\d/g, function (d) { return FA_DIGITS[+d]; })
+      .replace(/,/g, "٬");
+  }
+
+  /* Weapon class -> own line-art icon (BUG 38). The feed's SenseOS
+     image URLs are never rendered; these placeholders are the weapon
+     pictures. Unknown classes fall back to the rifle. */
+  var CLASS_ICONS = {
+    assault: "icon-rifle",
+    smg: "icon-smg",
+    lmg: "icon-lmg",
+    marksman: "icon-marksman",
+    sniper: "icon-sniper",
+    shotgun: "icon-shotgun",
+    pistol: "icon-pistol"
+  };
+  function classIcon(cls) { return CLASS_ICONS[cls] || "icon-rifle"; }
+
   /* ---------- status ---------- */
 
   var STATUS_ICONS = {
@@ -410,6 +434,8 @@
   window.DFT = {
     el: el,
     icon: icon,
+    faNum: faNum,
+    classIcon: classIcon,
     t: t,
     setLang: setLang,
     storedLang: storedLang,

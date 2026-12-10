@@ -16,12 +16,15 @@ body {
 }
 
 a { color: var(--accent-text); }
-/* Visited links stay amber — except the header chrome. A bare
-   `a:visited` rule outranks `.nav-link` (0,1,1 vs 0,1,0), so every
+/* Visited links stay amber — except the header chrome and buttons. A
+   bare `a:visited` rule outranks `.nav-link` (0,1,1 vs 0,1,0), so every
    visited nav tab stayed amber forever and the real current tab
    (text color + amber underline) looked less active than the rest
-   (BUG 28). The brand link had the same problem. */
-a:not(.nav-link):not(.brand):visited { color: var(--accent-text); }
+   (BUG 28). The brand link had the same problem. Buttons had it worse:
+   a visited `.btn-primary` link got amber text on the amber button
+   fill, so the wiki home's "today's codes" button looked empty once
+   codes.html had been visited (BUG 35). */
+a:not(.nav-link):not(.brand):not(.btn):visited { color: var(--accent-text); }
 
 button { font-family: inherit; cursor: pointer; }
 input { font-family: inherit; }
@@ -317,6 +320,9 @@ main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
 .health-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .health-table th, .health-table td { text-align: start; padding: 8px; border-bottom: 1px solid var(--border); }
 .health-table th { color: var(--text-muted); }
+/* Ammo chart: 10 columns cannot fit a 390px phone — scroll the table
+   inside its container instead of letting the page overflow. */
+#ammo-table { overflow-x: auto; }
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 16px; text-align: center;

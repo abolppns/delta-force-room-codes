@@ -1,0 +1,2261 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-10T15:00:38Z",
+ "last_success_at": "2026-12-10T15:00:38Z",
+ "status": "verified",
+ "sources": [
+  {
+   "id": "th-gl-upgrade-calculator",
+   "url": "https://deltaforce.th.gl/upgrade-calculator",
+   "fetched_at": "2026-12-10T15:00:38Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Per-facility, per-level material lists, Tekniq Alloy costs, requirements and effects, plus per-material Reference Prices, from the th.gl Black Site upgrade planner (checked 2026-12-10). Correction to the survey: Central Command HQ Lv1 to Lv2 costs 3,000 Tekniq Alloy, not 93,000 — 93,000 is the Lv1 to Lv6 total. Effects shown are per level, not cumulative."
+  },
+  {
+   "id": "th-gl-blacksite",
+   "url": "https://deltaforce.th.gl/db/blacksite",
+   "fetched_at": "2026-12-10T15:00:38Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Facility descriptions from the 11 th.gl Black Site facility pages (checked 2026-12-10). Persian facility/effect names are the tracker's own translations."
+  }
+ ],
+ "data_note": "Static Black Site upgrade reference data from th.gl (checked 2026-12-10). Material guide prices are th.gl Reference Prices in game currency, not live market prices. The interactive planner stays on th.gl; this page shows static tables only.",
+ "facilities": [
+  {
+   "slug": "central-command-hq",
+   "thgl_id": "bs_1001",
+   "name": {
+    "en": "Central Command HQ",
+    "fa": "ستاد فرماندهی مرکزی"
+   },
+   "description": {
+    "en": "Upgrade the Central Command HQ to gain Operations EXP bonuses and increase your number of pending order slots in the Auction House.",
+    "fa": "ستاد فرماندهی مرکزی را ارتقا دهید تا پاداش تجربهٔ عملیات بگیرید و تعداد جایگاه‌های سفارش در انتظار در حراج را افزایش دهید."
+   },
+   "max_level": 6,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.7",
+     "materials": [
+      {
+       "id": "item_15070050002",
+       "name": "Data: Military Intel",
+       "count": 2,
+       "guide_price": 16942
+      },
+      {
+       "id": "item_15020050008",
+       "name": "Relay",
+       "count": 3,
+       "guide_price": 8511
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 3000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Operations EXP",
+        "fa": "تجربهٔ عملیات"
+       },
+       "change": "0 → +1%"
+      },
+      {
+       "effect": {
+        "en": "Auction House Listing Slots",
+        "fa": "جایگاه‌های فروش حراج"
+       },
+       "change": "0 → +2"
+      }
+     ]
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.12",
+     "materials": [
+      {
+       "id": "item_15030040006",
+       "name": "RAM",
+       "count": 1,
+       "guide_price": 35456
+      },
+      {
+       "id": "item_15090010041",
+       "name": "Medical UAV",
+       "count": 2,
+       "guide_price": 26070
+      },
+      {
+       "id": "item_15030040010",
+       "name": "LCD Screen",
+       "count": 1,
+       "guide_price": 19554
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 6000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Auction House Listing Slots",
+        "fa": "جایگاه‌های فروش حراج"
+       },
+       "change": "+2 → +4"
+      }
+     ]
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.22, Assault Battalion Reputation Lv.2",
+     "materials": [
+      {
+       "id": "item_15030040007",
+       "name": "ASOS Motherboard",
+       "count": 2,
+       "guide_price": 50656
+      },
+      {
+       "id": "item_15030050011",
+       "name": "GS5 Controller",
+       "count": 2,
+       "guide_price": 38684
+      },
+      {
+       "id": "item_15040010015",
+       "name": "Spy Pen",
+       "count": 1,
+       "guide_price": 28456
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 12000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Operations EXP",
+        "fa": "تجربهٔ عملیات"
+       },
+       "change": "+1% → +2%"
+      },
+      {
+       "effect": {
+        "en": "Auction House Listing Slots",
+        "fa": "جایگاه‌های فروش حراج"
+       },
+       "change": "+4 → +6"
+      }
+     ]
+    },
+    {
+     "to_level": 5,
+     "requires": "Operations Lv.30",
+     "materials": [
+      {
+       "id": "item_15080050034",
+       "name": "SLR Camera",
+       "count": 2,
+       "guide_price": 132355
+      },
+      {
+       "id": "item_15030050006",
+       "name": "Digital Camera",
+       "count": 1,
+       "guide_price": 74682
+      },
+      {
+       "id": "item_15080050045",
+       "name": "Encrypted Router",
+       "count": 1,
+       "guide_price": 48388
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 24000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Auction House Listing Slots",
+        "fa": "جایگاه‌های فروش حراج"
+       },
+       "change": "+6 → +8"
+      }
+     ]
+    },
+    {
+     "to_level": 6,
+     "requires": "Operations Lv.44, Workbench Lv.3, Assault Battalion Reputation Lv.3",
+     "materials": [
+      {
+       "id": "item_15070050001",
+       "name": "Quantum Storage",
+       "count": 1,
+       "guide_price": 291888
+      },
+      {
+       "id": "item_15080050004",
+       "name": "Merit Medal",
+       "count": 2,
+       "guide_price": 86543
+      },
+      {
+       "id": "item_15030040005",
+       "name": "SSD",
+       "count": 2,
+       "guide_price": 45648
+      },
+      {
+       "id": "item_15030040012",
+       "name": "Radio",
+       "count": 4,
+       "guide_price": 32560
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 48000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Operations EXP",
+        "fa": "تجربهٔ عملیات"
+       },
+       "change": "+2% → +4%"
+      },
+      {
+       "effect": {
+        "en": "Auction House Listing Slots",
+        "fa": "جایگاه‌های فروش حراج"
+       },
+       "change": "+8 → +10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cyber-warfare-division",
+   "thgl_id": "bs_1002",
+   "name": {
+    "en": "Cyber Warfare Division",
+    "fa": "بخش جنگ سایبری"
+   },
+   "description": {
+    "en": "Upgrade the Cyber Warfare Division to produce premium firearms and attachments.",
+    "fa": "بخش جنگ سایبری را ارتقا دهید تا سلاح‌های گرم و ضمیمه‌های ویژه تولید کنید."
+   },
+   "max_level": 4,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.13",
+     "materials": [
+      {
+       "id": "item_15030050011",
+       "name": "GS5 Controller",
+       "count": 1,
+       "guide_price": 38684
+      },
+      {
+       "id": "item_15090010041",
+       "name": "Medical UAV",
+       "count": 1,
+       "guide_price": 26070
+      },
+      {
+       "id": "item_15020050008",
+       "name": "Relay",
+       "count": 1,
+       "guide_price": 8511
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 3500,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.25",
+     "materials": [
+      {
+       "id": "item_15030040007",
+       "name": "ASOS Motherboard",
+       "count": 2,
+       "guide_price": 50656
+      },
+      {
+       "id": "item_15030050005",
+       "name": "HiFi Sound Card",
+       "count": 2,
+       "guide_price": 33900
+      },
+      {
+       "id": "item_15040010022",
+       "name": "Socket Adapter",
+       "count": 1,
+       "guide_price": 9697
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 9800,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.37",
+     "materials": [
+      {
+       "id": "item_15030050001",
+       "name": "Graphics Card",
+       "count": 1,
+       "guide_price": 352858
+      },
+      {
+       "id": "item_15030040007",
+       "name": "ASOS Motherboard",
+       "count": 2,
+       "guide_price": 50656
+      },
+      {
+       "id": "item_15030040010",
+       "name": "LCD Screen",
+       "count": 1,
+       "guide_price": 19554
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 27400,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    }
+   ]
+  },
+  {
+   "slug": "csd",
+   "thgl_id": "bs_1004",
+   "name": {
+    "en": "CSD",
+    "fa": "سی‌اس‌دی"
+   },
+   "description": {
+    "en": "Upgrade the CSD to increase Operators' Max Stamina, Stamina recovery speed, and movement speed when Downed.",
+    "fa": "سی‌اس‌دی را ارتقا دهید تا حداکثر استقامت، سرعت بازیابی استقامت و سرعت حرکت اپراتورها در حالت زمین‌گیر افزایش یابد."
+   },
+   "max_level": 8,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.16",
+     "materials": [
+      {
+       "id": "item_15080050027",
+       "name": "Delta Force: Task Force Dagger",
+       "count": 1,
+       "guide_price": 12145
+      },
+      {
+       "id": "item_15080050072",
+       "name": "Mocha Coffee Pot",
+       "count": 1,
+       "guide_price": 13254
+      },
+      {
+       "id": "item_15040010022",
+       "name": "Socket Adapter",
+       "count": 1,
+       "guide_price": 9697
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 4000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Downed MSPD",
+        "fa": "سرعت حرکت در حالت زمین‌گیر"
+       },
+       "change": "0 → +1%"
+      },
+      {
+       "effect": {
+        "en": "Max Stamina",
+        "fa": "حداکثر استقامت"
+       },
+       "change": "0 → +5"
+      },
+      {
+       "effect": {
+        "en": "Stamina Recovery",
+        "fa": "بازیابی استقامت"
+       },
+       "change": "0 → +5%"
+      }
+     ]
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.24",
+     "materials": [
+      {
+       "id": "item_15080050037",
+       "name": "Wide-Angle Lens",
+       "count": 1,
+       "guide_price": 55437
+      },
+      {
+       "id": "item_15030050005",
+       "name": "HiFi Sound Card",
+       "count": 2,
+       "guide_price": 33900
+      },
+      {
+       "id": "item_15080050096",
+       "name": "Intel Recorder",
+       "count": 1,
+       "guide_price": 22025
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 8000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Stamina",
+        "fa": "حداکثر استقامت"
+       },
+       "change": "+5 → +10"
+      },
+      {
+       "effect": {
+        "en": "Stamina Recovery",
+        "fa": "بازیابی استقامت"
+       },
+       "change": "+5% → +10%"
+      }
+     ]
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.32",
+     "materials": [
+      {
+       "id": "item_15060080014",
+       "name": "Coffee",
+       "count": 1,
+       "guide_price": 72533
+      },
+      {
+       "id": "item_15030040013",
+       "name": "Cell Phone",
+       "count": 1,
+       "guide_price": 65064
+      },
+      {
+       "id": "item_15080050018",
+       "name": "Gold Crest",
+       "count": 5,
+       "guide_price": 27580
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 16000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Downed MSPD",
+        "fa": "سرعت حرکت در حالت زمین‌گیر"
+       },
+       "change": "+1% → +3%"
+      },
+      {
+       "effect": {
+        "en": "Max Stamina",
+        "fa": "حداکثر استقامت"
+       },
+       "change": "+10 → +16"
+      },
+      {
+       "effect": {
+        "en": "Stamina Recovery",
+        "fa": "بازیابی استقامت"
+       },
+       "change": "+10% → +16%"
+      }
+     ]
+    },
+    {
+     "to_level": 5,
+     "requires": "Operations Lv.38",
+     "materials": [
+      {
+       "id": "item_15030050019",
+       "name": "Military Explosive",
+       "count": 2,
+       "guide_price": 135122
+      },
+      {
+       "id": "item_15030050006",
+       "name": "Digital Camera",
+       "count": 2,
+       "guide_price": 74682
+      },
+      {
+       "id": "item_15080050065",
+       "name": "Bone Saw",
+       "count": 5,
+       "guide_price": 15426
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 32000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Stamina",
+        "fa": "حداکثر استقامت"
+       },
+       "change": "+16 → +22"
+      },
+      {
+       "effect": {
+        "en": "Stamina Recovery",
+        "fa": "بازیابی استقامت"
+       },
+       "change": "+16% → +22%"
+      }
+     ]
+    },
+    {
+     "to_level": 6,
+     "requires": "Operations Lv.46, Medical Bay Reputation Lv.2",
+     "materials": [
+      {
+       "id": "item_15020010036",
+       "name": "Fuel Cell",
+       "count": 1,
+       "guide_price": 389546
+      },
+      {
+       "id": "item_15080050035",
+       "name": "Military Binoculars",
+       "count": 3,
+       "guide_price": 99546
+      },
+      {
+       "id": "item_15080050043",
+       "name": "Ceremony Dagger",
+       "count": 2,
+       "guide_price": 124554
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 64000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Downed MSPD",
+        "fa": "سرعت حرکت در حالت زمین‌گیر"
+       },
+       "change": "+3% → +6%"
+      },
+      {
+       "effect": {
+        "en": "Max Stamina",
+        "fa": "حداکثر استقامت"
+       },
+       "change": "+22 → +30"
+      },
+      {
+       "effect": {
+        "en": "Stamina Recovery",
+        "fa": "بازیابی استقامت"
+       },
+       "change": "+22% → +30%"
+      }
+     ]
+    },
+    {
+     "to_level": 7,
+     "requires": "Operations Lv.50",
+     "materials": [
+      {
+       "id": "item_15060040004",
+       "name": "Ventilator",
+       "count": 1,
+       "guide_price": 471166
+      },
+      {
+       "id": "item_15030050001",
+       "name": "Graphics Card",
+       "count": 1,
+       "guide_price": 352858
+      },
+      {
+       "id": "item_15080050002",
+       "name": "Pure Gold Lighter",
+       "count": 4,
+       "guide_price": 65430
+      },
+      {
+       "id": "item_15040040007",
+       "name": "EV Battery",
+       "count": 7,
+       "guide_price": 90083
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 128000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Stamina",
+        "fa": "حداکثر استقامت"
+       },
+       "change": "+30 → +38"
+      },
+      {
+       "effect": {
+        "en": "Stamina Recovery",
+        "fa": "بازیابی استقامت"
+       },
+       "change": "+30% → +38%"
+      }
+     ]
+    },
+    {
+     "to_level": 8,
+     "requires": "Operations Lv.56, Pharmacy Lv.3, Medical Bay Reputation Lv.3",
+     "materials": [
+      {
+       "id": "item_15030050007",
+       "name": "Laptop",
+       "count": 1,
+       "guide_price": 1115461
+      },
+      {
+       "id": "item_15030050013",
+       "name": "G.T.I. SATCOM Antenna",
+       "count": 1,
+       "guide_price": 471504
+      },
+      {
+       "id": "item_15080050015",
+       "name": "Ahsarah Specialty Wine Cup",
+       "count": 10,
+       "guide_price": 66631
+      },
+      {
+       "id": "item_15030050019",
+       "name": "Military Explosive",
+       "count": 7,
+       "guide_price": 135122
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 256000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Downed MSPD",
+        "fa": "سرعت حرکت در حالت زمین‌گیر"
+       },
+       "change": "+6% → +10%"
+      },
+      {
+       "effect": {
+        "en": "Max Stamina",
+        "fa": "حداکثر استقامت"
+       },
+       "change": "+38 → +50"
+      },
+      {
+       "effect": {
+        "en": "Stamina Recovery",
+        "fa": "بازیابی استقامت"
+       },
+       "change": "+38% → +50%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "armor-bench",
+   "thgl_id": "bs_1005",
+   "name": {
+    "en": "Armor Bench",
+    "fa": "میز زره"
+   },
+   "description": {
+    "en": "Upgrade the Armor Bench to produce premium helmets, ballistic vests, chest rigs, and backpacks.",
+    "fa": "میز زره را ارتقا دهید تا کلاه، جلیقهٔ ضدگلوله، جلیقهٔ تاکتیکی و کوله‌پشتی ویژه تولید کنید."
+   },
+   "max_level": 4,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.9",
+     "materials": [
+      {
+       "id": "item_15070050002",
+       "name": "Data: Military Intel",
+       "count": 2,
+       "guide_price": 16942
+      },
+      {
+       "id": "item_15030040010",
+       "name": "LCD Screen",
+       "count": 1,
+       "guide_price": 19554
+      },
+      {
+       "id": "item_15040010015",
+       "name": "Spy Pen",
+       "count": 1,
+       "guide_price": 28456
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 4000,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.21",
+     "materials": [
+      {
+       "id": "item_15040040007",
+       "name": "EV Battery",
+       "count": 1,
+       "guide_price": 90083
+      },
+      {
+       "id": "item_15080050018",
+       "name": "Gold Crest",
+       "count": 2,
+       "guide_price": 27580
+      },
+      {
+       "id": "item_15090010041",
+       "name": "Medical UAV",
+       "count": 2,
+       "guide_price": 26070
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 11200,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.33",
+     "materials": [
+      {
+       "id": "item_15020010036",
+       "name": "Fuel Cell",
+       "count": 1,
+       "guide_price": 389546
+      },
+      {
+       "id": "item_15040040007",
+       "name": "EV Battery",
+       "count": 1,
+       "guide_price": 90083
+      },
+      {
+       "id": "item_15080050045",
+       "name": "Encrypted Router",
+       "count": 1,
+       "guide_price": 48388
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 31300,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    }
+   ]
+  },
+  {
+   "slug": "pharmacy",
+   "thgl_id": "bs_1006",
+   "name": {
+    "en": "Pharmacy",
+    "fa": "داروخانه"
+   },
+   "description": {
+    "en": "Upgrade the Pharmacy to produce premium meds, repair kits, and syringes.",
+    "fa": "داروخانه را ارتقا دهید تا دارو، کیت تعمیر و سرنگ ویژه تولید کنید."
+   },
+   "max_level": 4,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.11",
+     "materials": [
+      {
+       "id": "item_15060040002",
+       "name": "Blood Pressure Meter",
+       "count": 1,
+       "guide_price": 48941
+      },
+      {
+       "id": "item_15040010022",
+       "name": "Socket Adapter",
+       "count": 1,
+       "guide_price": 9697
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 3000,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.23",
+     "materials": [
+      {
+       "id": "item_15060040001",
+       "name": "LEDX",
+       "count": 1,
+       "guide_price": 82856
+      },
+      {
+       "id": "item_15080050065",
+       "name": "Bone Saw",
+       "count": 3,
+       "guide_price": 15426
+      },
+      {
+       "id": "item_15090010041",
+       "name": "Medical UAV",
+       "count": 1,
+       "guide_price": 26070
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 8400,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.35",
+     "materials": [
+      {
+       "id": "item_15070040003",
+       "name": "Experimental Data",
+       "count": 1,
+       "guide_price": 240258
+      },
+      {
+       "id": "item_15060040001",
+       "name": "LEDX",
+       "count": 1,
+       "guide_price": 82856
+      },
+      {
+       "id": "item_15060040003",
+       "name": "Oximeter",
+       "count": 1,
+       "guide_price": 63279
+      },
+      {
+       "id": "item_15080050065",
+       "name": "Bone Saw",
+       "count": 1,
+       "guide_price": 15426
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 23500,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    }
+   ]
+  },
+  {
+   "slug": "workbench",
+   "thgl_id": "bs_1007",
+   "name": {
+    "en": "Workbench",
+    "fa": "میز کار"
+   },
+   "description": {
+    "en": "Upgrade the Workbench to produce premium ammo.",
+    "fa": "میز کار را ارتقا دهید تا مهمات ویژه تولید کنید."
+   },
+   "max_level": 4,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.15",
+     "materials": [
+      {
+       "id": "item_15080050096",
+       "name": "Intel Recorder",
+       "count": 1,
+       "guide_price": 22025
+      },
+      {
+       "id": "item_15030040010",
+       "name": "LCD Screen",
+       "count": 1,
+       "guide_price": 19554
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 4000,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.27",
+     "materials": [
+      {
+       "id": "item_15080050037",
+       "name": "Wide-Angle Lens",
+       "count": 2,
+       "guide_price": 55437
+      },
+      {
+       "id": "item_15020010015",
+       "name": "Pack of Cement",
+       "count": 2,
+       "guide_price": 39217
+      },
+      {
+       "id": "item_15040010022",
+       "name": "Socket Adapter",
+       "count": 2,
+       "guide_price": 9697
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 11200,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.39",
+     "materials": [
+      {
+       "id": "item_15080050033",
+       "name": "Military Satellite Communication Device",
+       "count": 1,
+       "guide_price": 198062
+      },
+      {
+       "id": "item_15030040007",
+       "name": "ASOS Motherboard",
+       "count": 3,
+       "guide_price": 50656
+      },
+      {
+       "id": "item_15020010015",
+       "name": "Pack of Cement",
+       "count": 5,
+       "guide_price": 39217
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 31300,
+       "guide_price": null
+      }
+     ],
+     "effects": []
+    }
+   ]
+  },
+  {
+   "slug": "stash",
+   "thgl_id": "bs_1010",
+   "name": {
+    "en": "Stash",
+    "fa": "انبار"
+   },
+   "description": {
+    "en": "Upgrade the Stash to increase stash capacity and unlock expansion slots.",
+    "fa": "انبار را ارتقا دهید تا ظرفیت انبار افزایش یابد و جایگاه‌های توسعه باز شود."
+   },
+   "max_level": 10,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.4",
+     "materials": [
+      {
+       "id": "item_15090010041",
+       "name": "Medical UAV",
+       "count": 2,
+       "guide_price": 26070
+      },
+      {
+       "id": "item_15080050096",
+       "name": "Intel Recorder",
+       "count": 1,
+       "guide_price": 22025
+      },
+      {
+       "id": "item_15020050008",
+       "name": "Relay",
+       "count": 3,
+       "guide_price": 8511
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 5000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Space",
+        "fa": "فضای انبار"
+       },
+       "change": "0 → +18"
+      },
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "0 → +1"
+      }
+     ]
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.10",
+     "materials": [
+      {
+       "id": "item_15080050037",
+       "name": "Wide-Angle Lens",
+       "count": 2,
+       "guide_price": 55437
+      },
+      {
+       "id": "item_15020010016",
+       "name": "Bucket of Paint",
+       "count": 1,
+       "guide_price": 21894
+      },
+      {
+       "id": "item_15040010022",
+       "name": "Socket Adapter",
+       "count": 2,
+       "guide_price": 9697
+      },
+      {
+       "id": "item_15080050075",
+       "name": "Wooden Carved Pipe",
+       "count": 3,
+       "guide_price": 13152
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 10000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+1 → +2"
+      }
+     ]
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.14",
+     "materials": [
+      {
+       "id": "item_15080050037",
+       "name": "Wide-Angle Lens",
+       "count": 2,
+       "guide_price": 55437
+      },
+      {
+       "id": "item_15080050045",
+       "name": "Encrypted Router",
+       "count": 2,
+       "guide_price": 48388
+      },
+      {
+       "id": "item_15060080005",
+       "name": "Lemon Tea",
+       "count": 4,
+       "guide_price": 20199
+      },
+      {
+       "id": "item_15020050008",
+       "name": "Relay",
+       "count": 6,
+       "guide_price": 8511
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 20000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Space",
+        "fa": "فضای انبار"
+       },
+       "change": "+18 → +45"
+      },
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+2 → +3"
+      }
+     ]
+    },
+    {
+     "to_level": 5,
+     "requires": "Operations Lv.20",
+     "materials": [
+      {
+       "id": "item_15080050004",
+       "name": "Merit Medal",
+       "count": 1,
+       "guide_price": 86543
+      },
+      {
+       "id": "item_15060040003",
+       "name": "Oximeter",
+       "count": 2,
+       "guide_price": 63279
+      },
+      {
+       "id": "item_15080050045",
+       "name": "Encrypted Router",
+       "count": 3,
+       "guide_price": 48388
+      },
+      {
+       "id": "item_15030040005",
+       "name": "SSD",
+       "count": 6,
+       "guide_price": 45648
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 40000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+3 → +4"
+      }
+     ]
+    },
+    {
+     "to_level": 6,
+     "requires": "Operations Lv.28, Tactical Warfare Unit Reputation Lv.2",
+     "materials": [
+      {
+       "id": "item_15080050083",
+       "name": "Mantel Clock",
+       "count": 1,
+       "guide_price": 210497
+      },
+      {
+       "id": "item_15080050090",
+       "name": "High-Speed SSD",
+       "count": 4,
+       "guide_price": 79548
+      },
+      {
+       "id": "item_15030040007",
+       "name": "ASOS Motherboard",
+       "count": 6,
+       "guide_price": 50656
+      },
+      {
+       "id": "item_15030040006",
+       "name": "RAM",
+       "count": 10,
+       "guide_price": 35456
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 80000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Space",
+        "fa": "فضای انبار"
+       },
+       "change": "+45 → +72"
+      },
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+4 → +5"
+      }
+     ]
+    },
+    {
+     "to_level": 7,
+     "requires": "Operations Lv.36",
+     "materials": [
+      {
+       "id": "item_15080050062",
+       "name": "Array Server",
+       "count": 1,
+       "guide_price": 589425
+      },
+      {
+       "id": "item_15080050033",
+       "name": "Military Satellite Communication Device",
+       "count": 3,
+       "guide_price": 198062
+      },
+      {
+       "id": "item_15080050037",
+       "name": "Wide-Angle Lens",
+       "count": 10,
+       "guide_price": 55437
+      },
+      {
+       "id": "item_15030040005",
+       "name": "SSD",
+       "count": 10,
+       "guide_price": 45648
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 160000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+5 → +6"
+      }
+     ]
+    },
+    {
+     "to_level": 8,
+     "requires": "Operations Lv.42, Cyber Warfare Division Lv.3, Tactical Warfare Unit Reputation Lv.3",
+     "materials": [
+      {
+       "id": "item_15020010033",
+       "name": "Rocket Fuel",
+       "count": 1,
+       "guide_price": 1498562
+      },
+      {
+       "id": "item_15010050001",
+       "name": "Golden Gazelle",
+       "count": 2,
+       "guide_price": 455560
+      },
+      {
+       "id": "item_15080050010",
+       "name": "999.9 Gold Bar",
+       "count": 3,
+       "guide_price": 351478
+      },
+      {
+       "id": "item_15080050089",
+       "name": "Military Ballistic Computer",
+       "count": 5,
+       "guide_price": 97196
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 320000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Space",
+        "fa": "فضای انبار"
+       },
+       "change": "+72 → +108"
+      },
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+6 → +7"
+      }
+     ]
+    },
+    {
+     "to_level": 9,
+     "requires": "Operations Lv.52",
+     "materials": [
+      {
+       "id": "item_15080050097",
+       "name": "Medical Ventilator",
+       "count": 1,
+       "guide_price": 2205486
+      },
+      {
+       "id": "item_15020010031",
+       "name": "Reinforced Carbon Fiberboard",
+       "count": 1,
+       "guide_price": 2156486
+      },
+      {
+       "id": "item_15030050012",
+       "name": "High-Speed Disk Array",
+       "count": 1,
+       "guide_price": 1559329
+      },
+      {
+       "id": "item_15080050067",
+       "name": "High-Power Vacuum Cleaner",
+       "count": 1,
+       "guide_price": 1452358
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 640000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+7 → +8"
+      }
+     ]
+    },
+    {
+     "to_level": 10,
+     "requires": "Operations Lv.60, Assault Battalion Reputation Lv.4, Medical Bay Reputation Lv.4, Base Support Battalion Reputation Lv.4, Tactical Warfare Unit Reputation Lv.4, T&E Lab Reputation Lv.4",
+     "materials": [
+      {
+       "id": "item_15080050006",
+       "name": "Heart of Africa",
+       "count": 1,
+       "guide_price": 13141314
+      },
+      {
+       "id": "item_15060080015",
+       "name": "Olivia Champagne",
+       "count": 1,
+       "guide_price": 358645
+      },
+      {
+       "id": "item_15060040003",
+       "name": "Oximeter",
+       "count": 1,
+       "guide_price": 63279
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 1280000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Stash Space",
+        "fa": "فضای انبار"
+       },
+       "change": "+108 → +144"
+      },
+      {
+       "effect": {
+        "en": "Stash Expansion Crate Slots",
+        "fa": "جایگاه‌های صندوق توسعهٔ انبار"
+       },
+       "change": "+8 → +9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "firing-range",
+   "thgl_id": "bs_1011",
+   "name": {
+    "en": "Firing Range",
+    "fa": "میدان تیر"
+   },
+   "description": {
+    "en": "Upgrade the Firing Range to increase your Max Load.",
+    "fa": "میدان تیر را ارتقا دهید تا حداکثر بار شما افزایش یابد."
+   },
+   "max_level": 8,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.18",
+     "materials": [
+      {
+       "id": "item_15080050072",
+       "name": "Mocha Coffee Pot",
+       "count": 1,
+       "guide_price": 13254
+      },
+      {
+       "id": "item_15040010022",
+       "name": "Socket Adapter",
+       "count": 1,
+       "guide_price": 9697
+      },
+      {
+       "id": "item_15020050008",
+       "name": "Relay",
+       "count": 1,
+       "guide_price": 8511
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 3500,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Load",
+        "fa": "حداکثر بار"
+       },
+       "change": "0 → +3%"
+      }
+     ]
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.26",
+     "materials": [
+      {
+       "id": "item_15080050036",
+       "name": "Military Thermal Imaging Device",
+       "count": 1,
+       "guide_price": 80151
+      },
+      {
+       "id": "item_15030040010",
+       "name": "LCD Screen",
+       "count": 1,
+       "guide_price": 19554
+      },
+      {
+       "id": "item_15080050072",
+       "name": "Mocha Coffee Pot",
+       "count": 2,
+       "guide_price": 13254
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 7000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Load",
+        "fa": "حداکثر بار"
+       },
+       "change": "+3% → +6%"
+      },
+      {
+       "effect": {
+        "en": "Gear Repair",
+        "fa": "تعمیر تجهیزات"
+       },
+       "change": "Basic → Intermediate"
+      }
+     ]
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.34",
+     "materials": [
+      {
+       "id": "item_15080050037",
+       "name": "Wide-Angle Lens",
+       "count": 2,
+       "guide_price": 55437
+      },
+      {
+       "id": "item_15030040006",
+       "name": "RAM",
+       "count": 2,
+       "guide_price": 35456
+      },
+      {
+       "id": "item_15080050096",
+       "name": "Intel Recorder",
+       "count": 2,
+       "guide_price": 22025
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 14000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Load",
+        "fa": "حداکثر بار"
+       },
+       "change": "+6% → +9%"
+      }
+     ]
+    },
+    {
+     "to_level": 5,
+     "requires": "Operations Lv.40",
+     "materials": [
+      {
+       "id": "item_15060080014",
+       "name": "Coffee",
+       "count": 3,
+       "guide_price": 72533
+      },
+      {
+       "id": "item_15060040003",
+       "name": "Oximeter",
+       "count": 2,
+       "guide_price": 63279
+      },
+      {
+       "id": "item_15060040002",
+       "name": "Blood Pressure Meter",
+       "count": 1,
+       "guide_price": 48941
+      },
+      {
+       "id": "item_15020010037",
+       "name": "Gas Tank",
+       "count": 2,
+       "guide_price": 22200
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 28000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Load",
+        "fa": "حداکثر بار"
+       },
+       "change": "+9% → +12%"
+      }
+     ]
+    },
+    {
+     "to_level": 6,
+     "requires": "Operations Lv.48, Base Support Battalion Reputation Lv.2",
+     "materials": [
+      {
+       "id": "item_15080050034",
+       "name": "SLR Camera",
+       "count": 2,
+       "guide_price": 132355
+      },
+      {
+       "id": "item_15030050006",
+       "name": "Digital Camera",
+       "count": 3,
+       "guide_price": 74682
+      },
+      {
+       "id": "item_15030040013",
+       "name": "Cell Phone",
+       "count": 3,
+       "guide_price": 65064
+      },
+      {
+       "id": "item_15080050096",
+       "name": "Intel Recorder",
+       "count": 6,
+       "guide_price": 22025
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 56000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Load",
+        "fa": "حداکثر بار"
+       },
+       "change": "+12% → +15%"
+      }
+     ]
+    },
+    {
+     "to_level": 7,
+     "requires": "Operations Lv.54",
+     "materials": [
+      {
+       "id": "item_15080050003",
+       "name": "Smoothbore Gun Exhibit",
+       "count": 1,
+       "guide_price": 669130
+      },
+      {
+       "id": "item_15080050033",
+       "name": "Military Satellite Communication Device",
+       "count": 3,
+       "guide_price": 198062
+      },
+      {
+       "id": "item_15030040003",
+       "name": "CPU",
+       "count": 2,
+       "guide_price": 68146
+      },
+      {
+       "id": "item_15020010015",
+       "name": "Pack of Cement",
+       "count": 3,
+       "guide_price": 39217
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 112000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Load",
+        "fa": "حداکثر بار"
+       },
+       "change": "+15% → +20%"
+      }
+     ]
+    },
+    {
+     "to_level": 8,
+     "requires": "Operations Lv.58, Armor Bench Lv.3, Base Support Battalion Reputation Lv.3",
+     "materials": [
+      {
+       "id": "item_15030050014",
+       "name": "Flight Recorder",
+       "count": 1,
+       "guide_price": 1456215
+      },
+      {
+       "id": "item_15030050004",
+       "name": "Military Radio",
+       "count": 1,
+       "guide_price": 759856
+      },
+      {
+       "id": "item_15080050033",
+       "name": "Military Satellite Communication Device",
+       "count": 3,
+       "guide_price": 198062
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 224000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Max Load",
+        "fa": "حداکثر بار"
+       },
+       "change": "+20% → +25%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "diving-center",
+   "thgl_id": "bs_1020",
+   "name": {
+    "en": "Diving Center",
+    "fa": "مرکز غواصی"
+   },
+   "description": {
+    "en": "Upgrade the Diving Center to improve Lung Capacity, Breath Recovery and consumption rate.",
+    "fa": "مرکز غواصی را ارتقا دهید تا ظرفیت ریه، بازیابی نفس و نرخ مصرف بهبود یابد."
+   },
+   "max_level": 4,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.33",
+     "materials": [
+      {
+       "id": "item_15060040001",
+       "name": "LEDX",
+       "count": 1,
+       "guide_price": 82856
+      },
+      {
+       "id": "item_15080050118",
+       "name": "Ultraviolet Lamp",
+       "count": 1,
+       "guide_price": 97634
+      },
+      {
+       "id": "item_15080050134",
+       "name": "Mosaic Lamp",
+       "count": 1,
+       "guide_price": 152023
+      },
+      {
+       "id": "item_15060040002",
+       "name": "Blood Pressure Meter",
+       "count": 1,
+       "guide_price": 48941
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 40000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Lung Capacity",
+        "fa": "ظرفیت ریه"
+       },
+       "change": "0 → +30%"
+      }
+     ]
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.41",
+     "materials": [
+      {
+       "id": "item_15080050058",
+       "name": "Automated External Defibrillator",
+       "count": 1,
+       "guide_price": 1401546
+      },
+      {
+       "id": "item_15030050002",
+       "name": "Military UAV",
+       "count": 1,
+       "guide_price": 551235
+      },
+      {
+       "id": "item_15080050083",
+       "name": "Mantel Clock",
+       "count": 2,
+       "guide_price": 210497
+      },
+      {
+       "id": "item_15060040003",
+       "name": "Oximeter",
+       "count": 4,
+       "guide_price": 63279
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 320000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Lung Capacity",
+        "fa": "ظرفیت ریه"
+       },
+       "change": "+30% → +60%"
+      },
+      {
+       "effect": {
+        "en": "Breath Recovery",
+        "fa": "بازیابی نفس"
+       },
+       "change": "0 → +10%"
+      }
+     ]
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.49",
+     "materials": [
+      {
+       "id": "item_15080050100",
+       "name": "Power Battery Pack",
+       "count": 1,
+       "guide_price": 1502846
+      },
+      {
+       "id": "item_15080050144",
+       "name": "Buoyancy Control Device",
+       "count": 1,
+       "guide_price": 1500000
+      },
+      {
+       "id": "item_15080050031",
+       "name": "Portable Military Radar",
+       "count": 1,
+       "guide_price": 2154765
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 550000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Lung Capacity",
+        "fa": "ظرفیت ریه"
+       },
+       "change": "+60% → +100%"
+      },
+      {
+       "effect": {
+        "en": "Breath Recovery",
+        "fa": "بازیابی نفس"
+       },
+       "change": "+10% → +20%"
+      },
+      {
+       "effect": {
+        "en": "Fast Swim Stamina Extra Consumption",
+        "fa": "مصرف اضافی استقامت در شنای سریع"
+       },
+       "change": "0 → -10%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "collection-room",
+   "thgl_id": "bs_1021",
+   "name": {
+    "en": "Collection Room",
+    "fa": "اتاق کلکسیون"
+   },
+   "description": {
+    "en": "Upgrade the Collection Room to unlock Collection Cabinets and Weapon Racks to display your favorite collectibles and weapons.",
+    "fa": "اتاق کلکسیون را ارتقا دهید تا کابینت‌های کلکسیون و قفسه‌های سلاح برای نمایش کلکسیون‌ها و سلاح‌های محبوبتان باز شود."
+   },
+   "max_level": 3,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.43, Stash Lv.7",
+     "materials": [
+      {
+       "id": "item_15080050099",
+       "name": "Armored Vehicle Battery",
+       "count": 1,
+       "guide_price": 1426482
+      },
+      {
+       "id": "item_15080050032",
+       "name": "Military Information Terminal",
+       "count": 1,
+       "guide_price": 905135
+      },
+      {
+       "id": "item_15080050003",
+       "name": "Smoothbore Gun Exhibit",
+       "count": 1,
+       "guide_price": 669130
+      },
+      {
+       "id": "item_15080050088",
+       "name": "Large Radio Station",
+       "count": 2,
+       "guide_price": 420452
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 420000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Collection Cabinet Space",
+        "fa": "فضای کابینت کلکسیون"
+       },
+       "change": "0 → +75"
+      },
+      {
+       "effect": {
+        "en": "Showcase Display Space",
+        "fa": "فضای ویترین نمایش"
+       },
+       "change": "0 → +20"
+      },
+      {
+       "effect": {
+        "en": "Weapon Rack Space",
+        "fa": "فضای قفسهٔ سلاح"
+       },
+       "change": "0 → +2"
+      }
+     ]
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.53",
+     "materials": [
+      {
+       "id": "item_15080050040",
+       "name": "Battle Tank Model",
+       "count": 1,
+       "guide_price": 2254864
+      },
+      {
+       "id": "item_15080050098",
+       "name": "Micro Reactor",
+       "count": 1,
+       "guide_price": 2254624
+      },
+      {
+       "id": "item_15080050128",
+       "name": "ECMO",
+       "count": 1,
+       "guide_price": 2157502
+      },
+      {
+       "id": "item_15020010031",
+       "name": "Reinforced Carbon Fiberboard",
+       "count": 1,
+       "guide_price": 2156486
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 990000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Trophy Cabinet Space",
+        "fa": "فضای کابینت جام"
+       },
+       "change": "0 → +2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "decon-chamber",
+   "thgl_id": "bs_1022",
+   "name": {
+    "en": "Decon Chamber",
+    "fa": "اتاق ضدعفونی"
+   },
+   "description": {
+    "en": "Upgrade the Decon Chamber to improve radiation resistance.",
+    "fa": "اتاق ضدعفونی را ارتقا دهید تا مقاومت در برابر تشعشع بهبود یابد."
+   },
+   "max_level": 4,
+   "levels": [
+    {
+     "to_level": 2,
+     "requires": "Operations Lv.9",
+     "materials": [
+      {
+       "id": "item_15080050225",
+       "name": "Portable Isotope Identifier",
+       "count": 1,
+       "guide_price": 183854
+      },
+      {
+       "id": "item_15080050118",
+       "name": "Ultraviolet Lamp",
+       "count": 1,
+       "guide_price": 97634
+      },
+      {
+       "id": "item_15080050216",
+       "name": "Encrypted Note",
+       "count": 2,
+       "guide_price": 26835
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 30000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Radiation Resistance",
+        "fa": "مقاومت در برابر تشعشع"
+       },
+       "change": "Weak → Light"
+      },
+      {
+       "effect": {
+        "en": "Radiation Recovery Delay",
+        "fa": "تأخیر بازیابی تشعشع"
+       },
+       "change": "15s → 10s"
+      }
+     ]
+    },
+    {
+     "to_level": 3,
+     "requires": "Operations Lv.14",
+     "materials": [
+      {
+       "id": "item_15080050225",
+       "name": "Portable Isotope Identifier",
+       "count": 4,
+       "guide_price": 183854
+      },
+      {
+       "id": "item_15030050007",
+       "name": "Laptop",
+       "count": 1,
+       "guide_price": 1115461
+      },
+      {
+       "id": "item_15080050190",
+       "name": "Electronic Fluorinated Liquid",
+       "count": 1,
+       "guide_price": 225683
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 200000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Radiation Resistance",
+        "fa": "مقاومت در برابر تشعشع"
+       },
+       "change": "Light → Strong"
+      },
+      {
+       "effect": {
+        "en": "Radiation Recovery Rate",
+        "fa": "نرخ بازیابی تشعشع"
+       },
+       "change": "+0 → +20%"
+      }
+     ]
+    },
+    {
+     "to_level": 4,
+     "requires": "Operations Lv.27",
+     "materials": [
+      {
+       "id": "item_15080050225",
+       "name": "Portable Isotope Identifier",
+       "count": 6,
+       "guide_price": 183854
+      },
+      {
+       "id": "item_15080050176",
+       "name": "Prototype Fusion Power Unit",
+       "count": 1,
+       "guide_price": 2238921
+      },
+      {
+       "id": "item_15080050188",
+       "name": "Aerospace Test Data",
+       "count": 1,
+       "guide_price": 79053
+      },
+      {
+       "id": "tekniq_alloy",
+       "name": "Tekniq Alloy",
+       "count": 330000,
+       "guide_price": null
+      }
+     ],
+     "effects": [
+      {
+       "effect": {
+        "en": "Radiation Resistance",
+        "fa": "مقاومت در برابر تشعشع"
+       },
+       "change": "Strong → Very Strong"
+      },
+      {
+       "effect": {
+        "en": "Radiation Recovery Delay",
+        "fa": "تأخیر بازیابی تشعشع"
+       },
+       "change": "10s → 5s"
+      },
+      {
+       "effect": {
+        "en": "Radiation Recovery Rate",
+        "fa": "نرخ بازیابی تشعشع"
+       },
+       "change": "+20% → +50%"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

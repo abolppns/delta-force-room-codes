@@ -80,6 +80,58 @@
     }
   }
 
+  /* BUG 37: the feed's build notes are verbatim English source text
+     ("Ranked number 1 for Long Range in Warfare at its source",
+     "Copied 25,542 times at its source", "67 votes at its source").
+     The three patterns are fully regular, so they render through
+     i18n templates with Persian digits and translated roles/modes.
+     Anything matching no pattern is shown unchanged — never hidden,
+     never guessed. The tag ("Long Range", "Budget", ...) is a closed
+     set and is translated the same way. */
+  var ROLE_KEYS = {
+    "Long Range": "long_range",
+    "Close Range": "close_range",
+    "Sniper": "sniper",
+    "Secondary": "secondary"
+  };
+
+  function roleText(role) {
+    var key = ROLE_KEYS[role];
+    return key ? DFT.t("builds.roles." + key) : role;
+  }
+
+  function tagText(tag) {
+    if (!tag) return "";
+    var key = tag.toLowerCase().replace(/-/g, "_").replace(/ /g, "_");
+    var s = DFT.t("builds.tags." + key);
+    return s === "builds.tags." + key ? tag : s;
+  }
+
+  function whyText(why) {
+    if (!why) return "";
+    var m = why.match(/^Ranked number (\d+) for (.+) in (Warfare|Operations|Detonation) at its source$/);
+    if (m) {
+      return DFT.t("builds.why_ranked", {
+        n: DFT.lang === "fa" ? DFT.faNum(m[1]) : m[1],
+        role: roleText(m[2]),
+        mode: DFT.t("builds.modes." + m[3].toLowerCase())
+      });
+    }
+    m = why.match(/^Copied ([\d,]+) times at its source$/);
+    if (m) {
+      return DFT.t("builds.why_copied", {
+        n: DFT.lang === "fa" ? DFT.faNum(m[1]) : m[1]
+      });
+    }
+    m = why.match(/^(\d+) votes? at its source$/);
+    if (m) {
+      return DFT.t("builds.why_votes", {
+        n: DFT.lang === "fa" ? DFT.faNum(m[1]) : m[1]
+      });
+    }
+    return why;
+  }
+
   function renderBuilds(builds) {
     var container = document.getElementById("builds");
     container.textContent = "";
@@ -92,7 +144,7 @@
       var card = DFT.el("article", "card");
 
       var top = DFT.el("div", "code-card-top");
-      top.appendChild(DFT.icon("icon-rifle", "icon icon-lg map-icon"));
+      top.appendChild(DFT.icon(DFT.classIcon(weaponClass(build)), "icon icon-lg map-icon"));
       top.appendChild(DFT.el("h2", null, build.weapon));
       var badge = DFT.el("span", "mode-badge", DFT.t("builds.modes." + build.mode));
       top.appendChild(badge);
@@ -100,7 +152,7 @@
 
       var meta = DFT.el("p", "muted",
         DFT.t("builds.classes." + weaponClass(build)) +
-        (build.tag ? " · " + build.tag : ""));
+        (build.tag ? " · " + tagText(build.tag) : ""));
       card.appendChild(meta);
 
       var code = DFT.el("div", "build-code", build.code);
@@ -128,9 +180,9 @@
       }
 
       if (build.why) {
-        var why = DFT.el("p", "muted");
+        var why = DFT.el("p", "muted why");
         why.appendChild(DFT.el("strong", null, DFT.t("builds.why_label") + ": "));
-        why.appendChild(document.createTextNode(build.why));
+        why.appendChild(document.createTextNode(whyText(build.why)));
         card.appendChild(why);
       }
 

@@ -390,6 +390,164 @@ a drawer link, Esc closes it and focus returns to the button).
 
 ---
 
+## Bugfix 1 — phone check, 2026-12-10
+
+Spider checked the live Phase 9A site on his phone and found 7 bugs
+(screenshots 1–5). All fixed below; the zip is
+`delta-force-tracker-bugfix1.zip`.
+
+### 32. Map: floor-switcher panel opens over the category panel — medium
+
+At 390px the `.leaflet-control-layers` panel (category toggles) grew
+to the full map width, so the `.floorctl` panel sat on top of it and
+the right side of the category rows (technology, military, medical,
+tools/boxes, bags/clothing loot) was hidden and unreadable.
+**Fix:** `web/assets/css/map.css` caps the layers panel at
+`min(50vw, 300px)`, lets long label rows wrap (`min-width: 0` on the
+spans), caps the list height with its own scroll
+(`min(40vh, 380px)`), and caps `.floorctl` at `34vw`. The fa
+`map.floors.ground` string was shortened to "همکف" to save width.
+**Regression test:** `tests/browser_smoke.mjs` — the map overlap
+checks (layers panel vs floor panel bounding boxes must not
+intersect).
+
+### 33. Map: help text covers the Leaflet zoom buttons — medium
+
+The `.map-topbar` help card sat over the `+` / `−` zoom control at
+390px. The first fix (moving the whole bar `left: 64px`) was reverted:
+it narrowed the bar so its buttons wrapped to two rows, the bar grew
+to 244px tall, and the smoke test's route click landed on a button
+instead of the map. **Fix:** in the `≤480px` media query the
+`.map-card` gets `margin-left: 54px` (44px zoom strip + 10px gap);
+desktop needs no change (the card is max-width 72%, its left edge is
+always past the zoom strip). The revert reason is recorded in a
+comment in `map.css`.
+**Regression test:** `tests/browser_smoke.mjs` — the map overlap
+checks (help card vs zoom control must not intersect) plus the route
+check, which caught the first fix's regression.
+
+### 34. Map tiles never render — only markers on a dark background — high
+
+The map showed markers and the icon sprite but no tile imagery on any
+screen size, since the standalone viewer — never caught because the
+headless tests excuse tile loads in the offline VM (see bug 30) and
+only assert Leaflet init. The tile URLs are valid (`0/0/0` → 200,
+`4/8/8` → 200, all six maps) and the tile layer requests the right
+tiles, so this was not a CRS or URL problem. **Root cause:**
+cdn.th.gl hotlink-protects `/map-tiles/`: a tile request whose
+`Referer` is our site (or any non-th.gl host) is answered **403**,
+while the same URL with no `Referer` is **200** (verified with curl,
+with and without the live site's `Referer` and a mobile Chrome
+user-agent; the sprite path is not protected the same way, which is
+why markers always loaded). A wrong turn was taken and reverted
+during diagnosis: dividing the transformation by 256 (on the
+assumption that `CRS.Simple` scales by `256 · 2^zoom`) shrinks the
+map to a 32px speck at zoom 4 — the vendored Leaflet 1.9.4's
+`CRS.Simple` scale is `2^zoom`, so the th.gl transformation is passed
+verbatim on purpose, and a comment in `map-engine.js` now records
+why. The same 403 also hit the indoor floor-plan overlays
+(`layer_*.webp` under `/map-tiles/`).
+**Fix:** `web/assets/js/map-engine.js` — the tile layer gets
+`referrerPolicy: "no-referrer"` (a Leaflet 1.9.4 option), so the
+browser sends no `Referer` and the CDN serves the tiles. Leaflet's
+`ImageOverlay` has no such option, so floor plans are built from an
+`<img>` whose `referrerPolicy` is set before `src` (Leaflet uses a
+supplied `<img>` element as-is).
+**Regression test:** `tests/browser_smoke.mjs` — "map: tile requests
+send no Referer (bug 34)" records every `/map-tiles/` request's
+`Referer` header and asserts none was sent (30 requests in the run).
+The header is what decides 403 vs 200 on a real network; the VM
+proxy still fails the requests themselves, so no response assertion
+is possible here. Verified separately: with the fix, all tile and
+overlay requests carry no `Referer`; curl confirms a Referer-free
+tile URL is 200 and a github.io-Referer one is 403.
+
+### 35. Wiki home: amber "today's codes" button renders empty — medium
+
+The button in the «کد درهای امروز» card showed as a large empty amber
+rectangle. The label key existed and the text was present — the text
+was invisible: `app.css` had `a:not(.nav-link):not(.brand):visited
+{ color: var(--accent-text); }` (specificity 0,3,1), which outranks
+`.btn-primary` (0,1,0), and in the dark theme `--accent` and
+`--accent-text` are both `#f5a524`, so a visited button got amber text
+on an amber button. Spider had visited `codes.html`, so the wiki
+button looked empty.
+**Fix:** the visited rule is now
+`a:not(.nav-link):not(.brand):not(.btn):visited` — buttons keep their
+own colors.
+**Regression test:** `tests/test_design.py` —
+`test_visited_links_do_not_recolor_buttons`, and
+`tests/browser_smoke.mjs` — the wiki visited-button check (revisits
+the home page after visiting the codes page in dark theme and asserts
+the link has text and its computed color differs from its
+background).
+
+### 36. Weapons page: season / changes text in English and scrambled — medium
+
+`weapons.js` rendered the raw feed `season` + `note` inside a Persian
+RTL sentence, so the two Latin runs scrambled under the bidi
+algorithm ("فصل: 6 · Genesis changes", "فصل: No changes yet" on
+AKS-74). The feed data itself is correct (season names only;
+notes are "No changes yet" or "N change(s)").
+**Fix:** `web/assets/js/weapons.js` renders both fields through
+`seasonText()` / `noteText()` ("Not stated" → a translated string,
+"No changes yet" → «بدون تغییر», "N change(s)" → a Persian-plural
+template with Persian digits); new i18n keys
+`weapons.season_not_stated`, `weapons.changes_none`,
+`weapons.changes_one`, `weapons.changes_count` in both `en.json`
+and `fa.json`.
+**Regression test:** `tests/test_frontend.py` —
+`test_bugfix1_translations_and_class_icons` (no raw `+ weapon.season`
+/ `+ weapon.note` in `weapons.js`), and `tests/browser_smoke.mjs` —
+the fa re-visit check asserts all 70 weapon rows show the translated
+season/note in Persian.
+
+### 37. Builds page: "why this build" and tags in English — medium
+
+The feed's `top_builds[].why` strings are English source text in
+exactly three patterns ("Ranked number N for {role} in {mode} at its
+source", "Copied N times at its source", "N votes at its source"),
+and the tags are a closed English set; both were rendered verbatim
+into the Persian UI.
+**Fix:** `web/assets/js/builds.js` renders them through `whyText()`
+/ `tagText()` with translated templates, roles, and tags (Persian
+digits; attachment part names stay English by design, as proper
+names); new i18n keys `builds.why_ranked`, `builds.why_copied`,
+`builds.why_votes`, `builds.roles.*`, `builds.tags.*` in both
+`en.json` and `fa.json`. The why paragraph now has class `muted why`
+for testability.
+**Regression test:** `tests/test_frontend.py` —
+`test_bugfix1_translations_and_class_icons` (no raw
+`createTextNode(build.why)` / `+ build.tag` in `builds.js`), and
+`tests/browser_smoke.mjs` — the fa re-visit check asserts all 39
+builds show a translated why and tags.
+
+### 38. Weapon images missing — not a code breakage; class icons added — low
+
+Spider said weapon pictures used to show and now none do. Diagnosis:
+nothing broke — `weapons.js` never read a per-weapon image; every
+card always rendered the same `icon-rifle` symbol from `icons.svg`
+in a 64×64 box, and `weapons.js` / `icons.svg` are byte-identical
+between the pre-9A tree and staging. The old single-file page had no
+weapon `<img>` tags either. Spider was most likely comparing against
+the keycards page (81 real local WebP images in Phase 9A) or SenseOS
+itself. Real per-weapon art needs the un-done Phase 4 localization
+(blocked on the SenseOS permission question); hotlinking is forbidden.
+**Fix (improvement, not a restore):** six new line-art class symbols
+in `icons.svg` (`icon-smg`, `icon-lmg`, `icon-marksman`,
+`icon-sniper`, `icon-shotgun`, `icon-pistol`, same stroke style as
+`icon-rifle`), a `DFT.classIcon(cls)` helper in `app.js` (fallback
+`icon-rifle`), and `weapons.js` / `builds.js` now show the icon for
+the weapon's class instead of the same rifle everywhere; `DFT.faNum()`
+added for Persian digits. No real weapon art was invented or
+hotlinked.
+**Regression test:** `tests/test_design.py` — `TestIcons` needs the
+6 new icon ids; `tests/browser_smoke.mjs` — the fa re-visit check
+asserts all 70 `.weapon-thumb svg use` hrefs resolve in `icons.svg`
+with ≥6 distinct icons.
+
+---
+
 ## Known, not fixed (deliberate)
 
 - **G18's `why` text disagrees with its code.** The feed's `why`

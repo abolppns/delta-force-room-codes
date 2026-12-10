@@ -74,6 +74,27 @@
   <symbol id="icon-rifle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M2.5 9.5h13l1.5-2.5h4.5"/><path d="M6 9.5V7M9.5 9.5l-1 3.5h3l1-3.5"/><path d="M15.5 9.5V13l3 1.5V9.5"/><path d="M2.5 9.5L4 13h2.5"/>
   </symbol>
+  <!-- BUG 38: one rifle glyph for every class read as a missing
+       picture. Each weapon class gets its own line-art placeholder
+       (own SVG, same stroke style as icon-rifle). -->
+  <symbol id="icon-smg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 10h10l1.5-2h3.5"/><path d="M7 10l-1 4h2.5l1-4"/><path d="M2.5 10L4 13.5h2.5"/><path d="M13 10v3l2.5 1"/>
+  </symbol>
+  <symbol id="icon-lmg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 10h15l1.5-2h3"/><path d="M8 10v3.5h4V10"/><path d="M2 10l2 3.5h2.5"/><path d="M15 10l1.5 5M18.5 10l1 5"/>
+  </symbol>
+  <symbol id="icon-marksman" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 10h12l1.5-2h4.5"/><path d="M9 7.5h4v2H9z"/><path d="M7 10l-1 3.5h2.5l1-3.5"/><path d="M2.5 10L4 13.5h2.5"/>
+  </symbol>
+  <symbol id="icon-sniper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 11h16.5l1.5-2h2"/><path d="M8 8h4.5v2H8z"/><path d="M6.5 11l-1 3h2.5l1-3"/><path d="M2 11l2 3.5h2"/><path d="M16 11l1.5 5M19.5 11l1 5"/>
+  </symbol>
+  <symbol id="icon-shotgun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 9.5h15"/><path d="M2.5 12.5h15"/><path d="M10 9.5v3"/><path d="M2.5 9.5L4 13h2.5"/><path d="M7 12.5l-1 3h2.5l1-3"/>
+  </symbol>
+  <symbol id="icon-pistol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 7.5h12a1.5 1.5 0 0 1 1.5 1.5v1.5H9"/><path d="M9 10.5l-1 6h3l1-6"/><path d="M13 10.5V13"/>
+  </symbol>
   <symbol id="icon-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v15.5H5.5A1.5 1.5 0 0 0 4 21V5.5z"/><path d="M4 19.5V21h16"/><path d="M8.5 8.5H16M8.5 12H16M8.5 15.5h6"/>
   </symbol>

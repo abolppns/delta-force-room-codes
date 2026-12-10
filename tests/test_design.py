@@ -108,6 +108,8 @@ class TestIcons(unittest.TestCase):
                   "icon-moon", "icon-globe", "icon-menu", "icon-close",
                   "icon-chevron-down", "icon-external", "icon-refresh",
                   "icon-home", "icon-key", "icon-wrench", "icon-rifle",
+                  "icon-smg", "icon-lmg", "icon-marksman", "icon-sniper",
+                  "icon-shotgun", "icon-pistol",
                   "icon-news", "icon-shield", "icon-arrow-left",
                   "map-zero-dam", "map-layali", "map-brakkesh",
                   "map-space-city", "map-tide-prison", "map-az3"}
@@ -210,9 +212,18 @@ class TestAppCss(unittest.TestCase):
         # BUG 28: a bare visited-link rule outranks `.nav-link`
         # (specificity 0,1,1 vs 0,1,0), so every visited nav tab stayed
         # amber and the current tab stopped looking current. The visited
-        # rule must exclude the nav and brand links.
+        # rule must exclude the nav and brand links (and buttons, BUG 35).
         self.assertNotRegex(css, r"(?m)^a:visited\s*\{")
-        self.assertIn("a:not(.nav-link):not(.brand):visited", css)
+        self.assertIn("a:not(.nav-link):not(.brand):not(.btn):visited", css)
+
+    def test_visited_links_do_not_recolor_buttons(self):
+        css = (ROOT / "web" / "assets" / "css" / "app.css"
+               ).read_text(encoding="utf-8")
+        # BUG 35: the same visited rule recolored visited `.btn-primary`
+        # links amber-on-amber — the wiki home's "today's codes" button
+        # looked empty once codes.html had been visited. Buttons must
+        # keep their own text color.
+        self.assertIn(":not(.btn):visited", css)
 
 
 if __name__ == "__main__":

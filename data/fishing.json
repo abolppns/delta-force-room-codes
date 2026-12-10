@@ -1,0 +1,2835 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-10T15:00:38Z",
+ "last_success_at": "2026-12-10T15:00:38Z",
+ "status": "verified",
+ "sources": [
+  {
+   "id": "th-gl-fishing",
+   "url": "https://deltaforce.th.gl/db/fishing",
+   "fetched_at": "2026-12-10T15:00:38Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "All 27 fish pages fetched individually from the th.gl fishing database and transcribed on 2026-12-10. Static reference data; tiers, spots, bait, rods and ecology records as published by th.gl. Persian fish/spot names are the tracker's own translations (the game has no official Persian names); ecology lore is kept in English, the source language."
+  }
+ ],
+ "data_note": "Static fishing reference data from th.gl (checked 2026-12-10). Fishing exists on Zero Dam, Layali Grove and AZ3 only. No live data; nothing here is re-fetched daily.",
+ "fish": [
+  {
+   "slug": "tilapia",
+   "thgl_id": "fish_5001",
+   "name": {
+    "en": "Tilapia",
+    "fa": "تیلاپیا"
+   },
+   "description": {
+    "en": "A common warm-water fish that grows quickly and adapts well to both freshwater and brackish habitats.",
+    "fa": "ماهی رایج آب گرم که سریع رشد می‌کند و هم در آب شیرین و هم در آب لب‌شور سازگار است."
+   },
+   "tiers": [
+    {
+     "rarity": "white",
+     "weight_kg": 1.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "green",
+     "weight_kg": 3.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 7.0,
+     "size": "1×2"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Offshore Waters",
+      "fa": "آب‌های ساحلی نیروگاه هسته‌ای"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 4.5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 0.45kg"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Unskippable Tutorial",
+     "text": "The Tilapia is a member of the cichlid family, highly adaptable to its environment, preferring warm water and tolerating low oxygen levels. It reproduces prolifically and easily establishes populations in still or slow-moving waters like reservoirs and lakes. Due to its wide distribution and abundance, it's often the first fish many rookie anglers ever catch. Of course, it'll keep showing up on future fishing trips too.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Why You Again",
+     "text": "The Tilapia is highly adaptable and widely distributed, able to survive in still water, near-shore areas, and environments with average oxygen levels. As anglers rack up more catches, they'll come to realize: whether rookie or veteran, Tilapia is always by your side. It's not a rare encounter, but a permanent regular.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Basic Fish, Not-so-basic Weapon",
+     "text": "Besides the teeth in their mouths, cichlids usually have a set of pharyngeal jaws in their throat for processing food. Tilapia may look unremarkable, but their weapon is quite sophisticated.",
+     "task": "Catch this fish with the Metal Lure Rod."
+    }
+   ],
+   "bait": [
+    "High-Contrast Spinner"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    },
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pale-chub",
+   "thgl_id": "fish_5002",
+   "name": {
+    "en": "Pale Chub",
+    "fa": "چاب رنگ‌پریده"
+   },
+   "description": {
+    "en": "A small bottom-dwelling freshwater fish commonly found in gently flowing water over gravel, sand, or silt.",
+    "fa": "ماهی کوچک کف‌زی آب شیرین که معمولاً در آب‌های آرام با بستر شن، ماسه یا گل‌ولای دیده می‌شود."
+   },
+   "tiers": [
+    {
+     "rarity": "white",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    },
+    {
+     "rarity": "green",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 90g"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 20g"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Pale Fishing Season",
+     "text": "The Pale Chub is a small freshwater fish with a silvery-gray body; some populations prefer to move in schools. When a school swims near the surface, it looks like a ribbon of silver. This little fish can be caught year-round in Ahsarah's streams.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Pale Chub Master",
+     "text": "Small as it is, the Pale Chub makes quite an impression when it shows up in numbers. One flash of silver and there's a whole school of them. After reeling in a few in a row, you might start to wonder if you're fishing, or just taking a crash course in Pale Chub 101.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Big School",
+     "text": "Pale Chub often gather in schools near the water's surface. When they scramble for food, the surface ripples in quick, scattered patterns. Looks like quite the commotion, but on closer look, they are just a bunch of palm-sized little fish.",
+     "task": "Catch this fish at Nuclear Plant Waterway."
+    },
+    {
+     "title": "Who's More Nimble",
+     "text": "A record from Hackclaw. \"This is a nimble one, tried to bolt after taking the bait, but it still ended up in my hands.\"",
+     "task": "Catch this fish as Hackclaw."
+    }
+   ],
+   "bait": [
+    "General Bait Fishing"
+   ],
+   "rods": [
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "striped-barb",
+   "thgl_id": "fish_5003",
+   "name": {
+    "en": "Striped Barb",
+    "fa": "بارب راه‌راه"
+   },
+   "description": {
+    "en": "A fish commonly found in rivers, lakes, and slow-moving waters, mostly omnivorous.",
+    "fa": "ماهی‌ای که معمولاً در رودخانه‌ها، دریاچه‌ها و آب‌های آرام یافت می‌شود و بیشتر همه‌چیزخوار است."
+   },
+   "tiers": [
+    {
+     "rarity": "green",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 25g"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 8g"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "King of Ahsarah Dam",
+     "text": "Widely distributed across Ahsarah's rivers, lakes and dams, this fish has highly recognizable stripes and lives at the bottom or in mid-to-upper water layers. It's omnivorous, highly adaptable, and tolerant of low oxygen levels.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "The Look of Ahsarah",
+     "text": "The Striped Barb found in the Ahsarah region appears more red in coloration compared to those from other regions, a distinctly Ahsarahn trait. As for other behavioral traits, there isn't yet enough data to determine whether they differ from the same species elsewhere.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Fish of the Dam",
+     "text": "Fishing at Zero Dam, you're bound to run into it eventually. Striped Barbs often forage for insect larvae and plant debris near sand and gravel. Understanding its habitat helps plan your next cast.",
+     "task": "Catch this fish at Dam River Bank."
+    },
+    {
+     "title": "Ahsarah, My Home",
+     "text": "A record from Gizmo \"Used to catch these with friends in the river as a kid, don't see them much anymore, guess it's also been a while since I've touched a fish myself.\"",
+     "task": "Catch this fish as Gizmo."
+    }
+   ],
+   "bait": [
+    "General Bait Fishing"
+   ],
+   "rods": [
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "redtail-fish",
+   "thgl_id": "fish_5004",
+   "name": {
+    "en": "Redtail Fish",
+    "fa": "ماهی دم‌قرمز"
+   },
+   "description": {
+    "en": "A fast-swimming predator found in open water. Adults feed mainly on small fish and shrimp.",
+    "fa": "شکارچی سریع در آب‌های باز. بزرگسالان عمدتاً از ماهی‌های کوچک و میگو تغذیه می‌کنند."
+   },
+   "tiers": [
+    {
+     "rarity": "green",
+     "weight_kg": 0.9,
+     "size": "1×2"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 2.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 5.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 0.7kg"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Red, Not Reckless",
+     "text": "The pectoral, pelvic, and anal fins are pale yellow with a reddish tint, while the upper and lower lobes of the tail fin are bright red. It's a mid-to-upper water species, often found in larger river bends, lakes, or slow-moving river sections. Aggressive by nature and fast-swimming, it often chases schools of fish along open waters.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Version Update",
+     "text": "The Redtail Fish's diet shifts as it grows. Smaller individuals mainly feed on plankton, but as they mature, fish make up a noticeably larger share of their diet: bigger body, different menu.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Watch for the Red Light",
+     "text": "Occasionally, a series of short, neat ripples appear on the surface, followed by a flash of red tail fin. Ahsarah anglers watch for this \"red taillight\" to pinpoint their target's location.",
+     "task": "Catch this fish with the Fiberglass Lure Rod."
+    }
+   ],
+   "bait": [
+    "Enhanced Attractant Dough Bait",
+    "High-Contrast Spinner"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    },
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bighead-carp",
+   "thgl_id": "fish_5005",
+   "name": {
+    "en": "Bighead Carp",
+    "fa": "کپور سرگنده"
+   },
+   "description": {
+    "en": "A large, fast-growing freshwater filter feeder commonly used to control plankton populations.",
+    "fa": "کپور بزرگ و سریع‌الرشد، فیلترخوار آب شیرین که معمولاً برای کنترل جمعیت پلانکتون استفاده می‌شود."
+   },
+   "tiers": [
+    {
+     "rarity": "green",
+     "weight_kg": 3.5,
+     "size": "1×2"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 7.0,
+     "size": "1×2"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 6.5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 2.5kg"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Bighead Carp",
+     "text": "With its extremely large head, wide at the front, this fish is commonly known as the \"bighead.\" Gentle in temperament and fast-growing, it mainly feeds on zooplankton but also consumes some algae. It's often introduced into reservoirs, lakes, and ponds to help regulate plankton populations.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Stomachless",
+     "text": "The Bighead Carp doesn't have a stomach; food doesn't pass through a typical stomach chamber but goes directly into the intestine for digestion. It mainly filter-feeds on plankton using its gill rakers, and will continue feeding activity under suitable conditions.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Odd Default Settings",
+     "text": "The Bighead Carp's eyes sit lower on its head, as if shifted down a notch during installation. Luckily, it feeds mainly through its gill rakers, so it doesn't need to eyeball every bite, low positioning doesn't stop chow time.",
+     "task": "Catch this fish at Nuclear Plant Waterway."
+    },
+    {
+     "title": "Hey There, I'll Have a Bite",
+     "text": "A record from Stinger. \"This thing's got quite the mouth on it, probably eats whatever it can get. Then again, makes sense, gotta not be picky to survive out here.\"",
+     "task": "Catch this fish as Stinger."
+    }
+   ],
+   "bait": [
+    "Enhanced Attractant Dough Bait"
+   ],
+   "rods": [
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "black-carp",
+   "thgl_id": "fish_5006",
+   "name": {
+    "en": "Black Carp",
+    "fa": "کپور سیاه"
+   },
+   "description": {
+    "en": "A large bottom-dwelling freshwater fish with powerful pharyngeal teeth, mainly feeding on hard-shelled mollusks such as snails and mussels.",
+    "fa": "ماهی بزرگ کف‌زی آب شیرین با دندان‌های حلقی قوی که عمدتاً از نرم‌تنان سخت‌پوست مانند حلزون و صدف تغذیه می‌کند."
+   },
+   "tiers": [
+    {
+     "rarity": "green",
+     "weight_kg": 5.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 8.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 10.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 39kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 6.8kg"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Black Carp in Black",
+     "text": "The Black Carp has a dark gray coloration. Its most distinctive feature is its powerful pharyngeal teeth, capable of crushing hard-shelled mollusks such as snails and mussels.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Black is Normal",
+     "text": "At the Ahsarah Bazaar, a woman holding up a Black Carp told a passerby, \"This one's fresh, buy it!\" The passerby frowned. \"Why is it black? Isn't it supposed to be greenish?\" The woman shot him a look. \"Black Carp are black, that's normal. Auntie wouldn't lie to you, Auntie's been fishing professionally for twenty years.\" Seems like there are plenty of Black Carp experts among Ahsarah's folk.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Advantage Secured!",
+     "text": "With a premium rod in hand, landing a giant should be easy. But the black carp seems to disagree, it keeps dropping by uninvited.",
+     "task": "Catch this fish with the High-Carbon Lure Rod."
+    }
+   ],
+   "bait": [
+    "High-Contrast Spinner",
+    "Fluorescent Vibrating Spinner"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "striped-bass",
+   "thgl_id": "fish_5007",
+   "name": {
+    "en": "Striped Bass",
+    "fa": "باس راه‌راه"
+   },
+   "description": {
+    "en": "A migratory fish that tolerates a wide range of salinity. It is commonly found in schools in estuaries, bays, and coastal waters.",
+    "fa": "ماهی مهاجر که دامنهٔ وسیعی از شوری را تحمل می‌کند. معمولاً به‌صورت دسته‌جمعی در مصب‌ها، خلیج‌ها و آب‌های ساحلی دیده می‌شود."
+   },
+   "tiers": [
+    {
+     "rarity": "green",
+     "weight_kg": 6.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 9.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 11.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Offshore Waters",
+      "fa": "آب‌های ساحلی نیروگاه هسته‌ای"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 28kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 4kg"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "It's Zander!",
+     "text": "The Striped Bass is a euryhaline migratory fish. Many coastal populations move into estuaries and rivers each spring to spawn, though landlocked freshwater populations also exist. Haavk once deployed a sonar barrier in an estuarine channel, only for the fish's echoes to jam the system, setting off the alarm all night long.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "\"Donwanna Graduateeeee\"",
+     "text": "After hatching in their spawning rivers, juvenile Striped Bass drift downstream into estuaries and other nursery habitats. In some populations, juveniles remain there for 2 to 4 years before moving out into open sea waters.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Formatting Misaligned",
+     "text": "Striped Bass typically have several dark longitudinal stripes along their sides, some continuous, some broken partway. It looks like they're wearing a pinstripe uniform.",
+     "task": "Catch this fish with the Fiberglass Lure Rod."
+    },
+    {
+     "title": "That's Funny",
+     "text": "A record from Morse. \"So these little things are what wrecked Haavk's acoustic equipment? That's funny.\"",
+     "task": "Catch this fish as Morse."
+    }
+   ],
+   "bait": [
+    "High-Contrast Spinner"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mullet",
+   "thgl_id": "fish_5008",
+   "name": {
+    "en": "Mullet",
+    "fa": "کفال"
+   },
+   "description": {
+    "en": "Common in coastal and estuarine waters, this salt-tolerant fish travels in schools and often leaps from the water.",
+    "fa": "در آب‌های ساحلی و مصب‌ها رایج است؛ این ماهی مقاوم به شوری به‌صورت دسته‌جمعی حرکت می‌کند و اغلب از آب بیرون می‌پرد."
+   },
+   "tiers": [
+    {
+     "rarity": "green",
+     "weight_kg": 2.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 4.5,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 7.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Offshore Waters",
+      "fa": "آب‌های ساحلی نیروگاه هسته‌ای"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 10kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 1kg"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Salinity Freedom",
+     "text": "The Mullet is a classic euryhaline fish, commonly found along coasts and in estuaries, and can also swim upriver. It's lively and skilled at jumping.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Dirt Eater",
+     "text": "Mullet feed on microalgae, detritus, and tiny organisms on the surface of the mud, often swallowing sediment along with their food. Their digestive tract even has a thick-walled, gizzard-like structure to help grind up these fine particles.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Goggles",
+     "text": "Many Mullet have well-developed adipose eyelids around their eyes, like a layer of transparent goggles, protecting their eyes in murky water and bright light.",
+     "task": "Catch this fish at Dam River Bank."
+    }
+   ],
+   "bait": [
+    "General Bait Fishing"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "zander",
+   "thgl_id": "fish_5009",
+   "name": {
+    "en": "Zander",
+    "fa": "زاندر"
+   },
+   "description": {
+    "en": "A medium-to-large predator that favors open, well-oxygenated rivers and lakes. It usually hunts in low light.",
+    "fa": "شکارچی متوسط تا بزرگ که آب‌های باز و پراکسیژن رودخانه‌ها و دریاچه‌ها را ترجیح می‌دهد و معمولاً در نور کم شکار می‌کند."
+   },
+   "tiers": [
+    {
+     "rarity": "green",
+     "weight_kg": 2.5,
+     "size": "1×2"
+    },
+    {
+     "rarity": "blue",
+     "weight_kg": 6.5,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 10.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 8kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 1.5kg"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Pointy Head",
+     "text": "The Zander is a slender fish, named for its body shape resembling a shuttle. As a predatory perch-like fish, its eyes are adapted to low light, allowing it to hunt small fish at dusk, at night, or in murky water.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Built-in Night Vision",
+     "text": "Zander have a reflective layer behind the retina that bounces light passing through the photoreceptor cells back through them again, boosting visual sensitivity in low-light conditions. It's like secretly turning up the environment's brightness by one notch, letting them see clearly even after dark.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Nest Guarding",
+     "text": "During spawning season, male Zander guard the nest, fanning water with their fins to oxygenate the eggs, reduce silt buildup, and drive off any fish that get too close, until the eggs hatch.",
+     "task": "Catch this fish with the Precision Predator Lure."
+    },
+    {
+     "title": "Silent Reckoning",
+     "text": "A record from Nox. \"Zander love murky water, using light and cover to ambush their prey. Great hunters always share the same traits. But right now, you're the prey, and I'm the hunter.\"",
+     "task": "Catch this fish as Nox."
+    }
+   ],
+   "bait": [
+    "High-Contrast Spinner",
+    "Fluorescent Vibrating Spinner",
+    "Precision Predator Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ruby-fish",
+   "thgl_id": "fish_5010",
+   "name": {
+    "en": "Ruby Fish",
+    "fa": "ماهی یاقوتی"
+   },
+   "description": {
+    "en": "A small, brightly colored cichlid with a highly territorial nature. During the breeding season, it fiercely guards both its eggs and young.",
+    "fa": "سیکلید کوچک و بسیار رنگارنگ با طبیعتی بسیار قلمروطلب. در فصل تولیدمثل به‌شدت از تخم‌ها و بچه‌هایش محافظت می‌کند."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 90g"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 40g"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 15cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Legend of the Gem",
+     "text": "The Ruby Fish is a brightly colored African cichlid. Local Ahsarah legends say this fish was formed from the blood drops spilled by the god of war, its vivid red and blue spots said to be the frozen blood and fragments of sky.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Red Means Power",
+     "text": "Many Ruby Fish guard their territory during the breeding season, watching over their eggs and fry. In waters where they're found, you might catch a Ruby Fish putting up quite a fight to chase off any neighbor that gets too close to its nest.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Gem Pigment",
+     "text": "The blue highlights on a Ruby Fish shift with viewing angle, a result of reflective structures contributing to its coloration. As beautiful as gemstone pigment.",
+     "task": "Catch this fish with the Refined Competition Dough Bait."
+    }
+   ],
+   "bait": [
+    "Refined Competition Dough Bait (Purple)"
+   ],
+   "rods": [
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "shortnose-bichir",
+   "thgl_id": "fish_5011",
+   "name": {
+    "en": "Shortnose Bichir",
+    "fa": "بیشیر بینی‌کوتاه"
+   },
+   "description": {
+    "en": "An ancient bichir capable of breathing air, allowing it to survive in oxygen-poor water.",
+    "fa": "بیشیر باستانی که می‌تواند از هوا تنفس کند و به همین دلیل در آب‌های کم‌اکسیژن زنده می‌ماند."
+   },
+   "tiers": [
+    {
+     "rarity": "blue",
+     "weight_kg": 0.7,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 2.0,
+     "size": "1×2"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 1.9kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 0.45kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 50cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Legend of Old",
+     "text": "The Shortnose Bichir: seeing the row of small fins along its back, you might think you've caught something that just returned from a business trip to the Triassic period. Bichirs have true lungs and can breathe air directly; research has also confirmed they're capable of moving on land.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Double Insurance",
+     "text": "Bichirs also retain a pair of \"spiracle-like\" structures on their heads. Studies have found that some bichirs can not only gulp air at the surface, but also breathe by drawing air in through these openings.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "What Tier of Armor is This?",
+     "text": "The bichir's diamond-shaped ganoid scales interlock like small armor plates, coated with a hard enamel-like layer. This armor design has been in continuous use since ancient times.",
+     "task": "Catch this fish with the Intermediate Float Rod."
+    }
+   ],
+   "bait": [
+    "Enhanced Attractant Dough Bait",
+    "High-Contrast Spinner",
+    "Fluorescent Vibrating Spinner",
+    "Deep Water Probe Lure",
+    "High-Frequency Tail-Wag Soft Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    },
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "longnose-elephantfish",
+   "thgl_id": "fish_5012",
+   "name": {
+    "en": "Longnose Elephantfish",
+    "fa": "فیل‌ماهی بینی‌دراز"
+   },
+   "description": {
+    "en": "A weakly electric bottom-dwelling fish that uses electrical pulses to navigate its surroundings and communicate with others of its kind.",
+    "fa": "ماهی کف‌زی با برق ضعیف که با پالس‌های الکتریکی محیط اطرافش را کاوش می‌کند و با هم‌نوعانش ارتباط برقرار می‌کند."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 100g"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 35g"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 20cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "\"The Scout Apprentice\"",
+     "text": "They stay close to the bottom, emitting weak electrical pulses and detecting nearby objects and prey through changes in the electric field, while also using electrical signals to communicate with others of their kind.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Charge",
+     "text": "The Longnose Elephantfish's brain accounts for about 3% of its body weight, and studies have measured that its brain consumes roughly 60% of the fish's total oxygen use. Its electrosensory system may look power-efficient, but the \"processor\" keeping it running certainly isn't.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "That Nose Isn't for Lie Detecting",
+     "text": "An elephantfish's most eye-catching feature, its long \"nose,\" isn't actually a nose at all, it's an elongated lower jaw. People are often misled by its ID photo.",
+     "task": "Catch this fish with the Refined Competition Dough Bait."
+    },
+    {
+     "title": "Objective Locked",
+     "text": "A record from Luna. \"Apparently this fish can sense its surroundings through weak electric signals, seeing the whole picture even in the dark. Kind of a neat little fish.\"",
+     "task": "Catch this fish as Luna."
+    }
+   ],
+   "bait": [
+    "Refined Competition Dough Bait (Purple)"
+   ],
+   "rods": [
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "topmouth-culter",
+   "thgl_id": "fish_5013",
+   "name": {
+    "en": "Topmouth Culter",
+    "fa": "کولتر دهان‌بالایی"
+   },
+   "description": {
+    "en": "A fast-swimming freshwater predator that hunts small fish in open water and is known for its powerful leaps.",
+    "fa": "شکارچی سریع آب شیرین که در آب‌های باز ماهی‌های کوچک را شکار می‌کند و به پرش‌های قدرتمندش معروف است."
+   },
+   "tiers": [
+    {
+     "rarity": "blue",
+     "weight_kg": 2.5,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 8.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 6.5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 1.3kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 90cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Hard to Keep a Straight Face",
+     "text": "With an upward-facing mouth and a thick, sharply upturned lower jaw, it's commonly known as the \"pointy mouth.\" Juveniles feed on algae and aquatic insects, while adults hunt small fish. Often found chasing small fish in the mid-to-upper water column, it's a fast swimmer and skilled jumper.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Suppressive Power",
+     "text": "The Topmouth Culter's upward-tilted mouth isn't for making expressions. It matches its habit of striking prey from below, giving it the perfect setup to snatch small fish near the surface.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Quite the Racket",
+     "text": "A record from Vyron. \"I remember my dad used to catch this kind of fish a lot as a kid. He said it loved to jump and had a lot of fight in it, you could hear the commotion across the whole lake. Man... really brings back memories.\"",
+     "task": "Catch this fish as Vyron."
+    }
+   ],
+   "bait": [
+    "High-Contrast Spinner",
+    "Precision Predator Lure",
+    "High-Frequency Tail-Wag Soft Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "giraffe-catfish",
+   "thgl_id": "fish_5014",
+   "name": {
+    "en": "Giraffe Catfish",
+    "fa": "گربه‌ماهی زرافه‌ای"
+   },
+   "description": {
+    "en": "A large bottom-dwelling catfish that inhabits murky or dim waters and uses its barbels to locate food.",
+    "fa": "گربه‌ماهی بزرگ کف‌زی که در آب‌های گل‌آلود یا کم‌نور زندگی می‌کند و با سبیل‌هایش غذا را پیدا می‌کند."
+   },
+   "tiers": [
+    {
+     "rarity": "blue",
+     "weight_kg": 1.3,
+     "size": "1×2"
+    },
+    {
+     "rarity": "purple",
+     "weight_kg": 5.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 4.4kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 0.75kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 50cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Giraffe of the Water",
+     "text": "The Giraffe Catfish gets its name from the mottled pattern on its body. It's often found in the shallow, muddy-bottomed areas of lakes and large rivers, a quiet, low-key resident of the riverbed.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Take a Whiff",
+     "text": "The Giraffe Catfish has a highly specialized sense of smell. Some research suggests it may actively direct water flow over its olfactory organs to pick up scent information in the water.",
+     "task": "Catch this fish 10 times."
+    },
+    {
+     "title": "Whiskers Aren't Just for Show",
+     "text": "Catfish barbels are covered with abundant sensory cells, helping them judge water currents and food cues. In dim waters, the Giraffe Catfish uses its \"whisker radar\" to scan its surroundings.",
+     "task": "Catch this fish with the High-Carbon Lure Rod."
+    }
+   ],
+   "bait": [
+    "Deep Water Probe Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ansorges-bichir",
+   "thgl_id": "fish_5015",
+   "name": {
+    "en": "Ansorge's Bichir",
+    "fa": "بیشیر آنسورگ"
+   },
+   "description": {
+    "en": "A large bichir that favors slow-moving or still water and the bottoms of swamps. It is also capable of breathing air.",
+    "fa": "بیشیر بزرگی که آب‌های آرام یا راکد و کف باتلاق‌ها را ترجیح می‌دهد و می‌تواند از هوا تنفس کند."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 0.8,
+     "size": "1×2"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 2.5,
+     "size": "1×2"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 2.2kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 0.65kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 45cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Old-timer",
+     "text": "Bichirs are often called living fossils of the water. Ansorge's Bichir has paddle-like pectoral fins, tough diamond-shaped scales, and the ability to breathe air. Bichirs can also use their bodies and pectoral fins to move short distances out of water across shallow, damp surfaces.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Water Dragon",
+     "text": "The bichir has a row of small dorsal finlets along its back, each supported by a hard spine, looking like a line of tiny flags planted along its spine. The design of ancient fishes really are hardcore.",
+     "task": "Catch this fish 8 times."
+    },
+    {
+     "title": "Skip Tutorial",
+     "text": "Current research has found that Tilapia are one of the prey species of Ansorge's Bichir. Some fish handle the angler's tutorial, others handle finishing it.",
+     "task": "Catch this fish with the Deep Water Probe Lure."
+    },
+    {
+     "title": "Old-School Showdown",
+     "text": "A record from Sineva. \"Ansorge's Bichir, its body covered in hard scales, with a long evolutionary history. Dealing with this living fossil, you need to strike decisively when setting the hook, hesitate and it'll slip free.\"",
+     "task": "Catch this fish as Sineva."
+    }
+   ],
+   "bait": [
+    "Refined Competition Dough Bait (Purple)",
+    "Deep Water Probe Lure",
+    "Territorial Aggression Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    },
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mirror-carp",
+   "thgl_id": "fish_5016",
+   "name": {
+    "en": "Mirror Carp",
+    "fa": "کپور آینه‌ای"
+   },
+   "description": {
+    "en": "A selectively bred common carp with fewer but larger scales. It grows quickly and adapts well to a wide range of environments.",
+    "fa": "کپور معمولی اصلاح‌نژادشده با فلس‌های کمتر ولی بزرگ‌تر. سریع رشد می‌کند و با محیط‌های گوناگون سازگار است."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 7.5,
+     "size": "1×2"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 13.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 30kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 3kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 60cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Minimalist style",
+     "text": "The Mirror Carp is a sparsely-scaled variant of the common carp. Its scales are few but large, scattered across the body like patches of mirror glass. This trait comes from a genetic mutation related to scale development, not from being a separate species. Minimalist fashion, written right into its genes.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Less is more",
+     "text": "The Mirror Carp's sparse-scale appearance comes from genes related to scale development, but \"sparse\" doesn't mean every individual looks the same. Scale position and count vary greatly between fish, making nearly every Mirror Carp look like it has its own unique design.",
+     "task": "Catch this fish 8 times."
+    },
+    {
+     "title": "Core Loadout",
+     "text": "Mirror Carp inherited the two pairs of barbels from common carp. When foraging near the bottom, these short barbels provide tactile and chemical sensory information. Scales go minimalist, but sensory gear is fully equipped.",
+     "task": "Catch this fish with the High-Frequency Tail-Wag Soft Lure."
+    }
+   ],
+   "bait": [
+    "High-Frequency Tail-Wag Soft Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pike",
+   "thgl_id": "fish_5017",
+   "name": {
+    "en": "Pike",
+    "fa": "پایک"
+   },
+   "description": {
+    "en": "A freshwater predator native to cool temperate waters. It hides along the edges of aquatic vegetation and ambushes passing prey.",
+    "fa": "شکارچی آب شیرین بومی آب‌های خنک معتدل. کنار گیاهان آبزی کمین می‌کند و به طعمه‌های عبوری حمله می‌کند."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 7.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 15.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 32kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 2.2kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 70cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Ambush? Or a Takeover?",
+     "text": "The Pike is a classic ambush predator, often hiding among aquatic plants and structures, relying on short bursts of speed to catch fish. A few records also show it attacking small waterfowl.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Swift Extraction",
+     "text": "Pike enter shallow, vegetated areas to breed in early spring. Their eggs scatter and stick to plants; there's no nest and no parental care. Once the adults finish the job, they leave.",
+     "task": "Catch this fish 8 times."
+    },
+    {
+     "title": "Duckbill",
+     "text": "Pike have a broad, elongated snout that looks like a duckbill from the side. The difference is, their mouths are lined with rows of inward-slanting teeth, similar shape outside, completely different design inside.",
+     "task": "Catch this fish with the Steel Ball Rattle Lure."
+    },
+    {
+     "title": "Come to Me, Fish",
+     "text": "A record from D-wolf. \"I hear this fish is an ambush expert, but unlucky for it, I'm more patient than it is. Just get on the hook already.\"",
+     "task": "Catch this fish as D-wolf."
+    }
+   ],
+   "bait": [
+    "Precision Predator Lure",
+    "High-Frequency Tail-Wag Soft Lure",
+    "Territorial Aggression Lure",
+    "Steel Ball Rattle Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "african-butterflyfish",
+   "thgl_id": "fish_5018",
+   "name": {
+    "en": "African Butterflyfish",
+    "fa": "پروانه‌ماهی آفریقایی"
+   },
+   "description": {
+    "en": "A small, ancient fish that lives near the surface. Its broad pectoral fins help it leap from the water to catch insects.",
+    "fa": "ماهی کوچک و باستانی که نزدیک سطح آب زندگی می‌کند. باله‌های سینه‌ای پهنش کمک می‌کنند برای شکار حشرات از آب بیرون بپرد."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 0.1,
+     "size": "1×1"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 25g"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 6g"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 10cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Can Ahsarah Fish Fly?",
+     "text": "The African Butterflyfish often stays close to the water's surface, and when startled, it will leap suddenly out of the water, using its broad pectoral fins to help with the jump and control its posture. Strictly speaking, this is closer to a \"ballistic leap\" than true flight.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Does the Sky Belong to the Butterflyfish?",
+     "text": "The African Butterflyfish lives its life close to the surface, and its visual system is highly adapted to this, allowing it to watch both above and below the water at once. It may already have spotted and locked onto an insect before it even falls.",
+     "task": "Catch this fish 8 times."
+    },
+    {
+     "title": "Top Floor Residents",
+     "text": "African Butterflyfish eggs float near the water's surface, and after hatching, the fry continue living in the upper layers for a long time.",
+     "task": "Catch this fish with the \"Red Worm\" Secret Bait."
+    },
+    {
+     "title": "Butterfly of the Water",
+     "text": "A record from Vlinder. \"True to its name, this fish can leap out of the water and spread its pectoral fins to escape danger. Butterfly of the water, do you also wish you didn't have to entrust your life to just one path?\"",
+     "task": "Catch this fish as Vlinder."
+    }
+   ],
+   "bait": [
+    "\"Red Worm\" Secret Bait"
+   ],
+   "rods": [
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "north-african-catfish",
+   "thgl_id": "fish_5019",
+   "name": {
+    "en": "North African Catfish",
+    "fa": "گربه‌ماهی شمال آفریقا"
+   },
+   "description": {
+    "en": "An extremely resilient walking catfish that can survive in oxygen-poor water and remain out of water for short periods.",
+    "fa": "گربه‌ماهی راه‌روندهٔ بسیار مقاوم که در آب کم‌اکسیژن زنده می‌ماند و مدت کوتاهی بیرون از آب دوام می‌آورد."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 6.5,
+     "size": "1×3"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 13.0,
+     "size": "1×4"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 30kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 3kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 85cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Need for Oxygen",
+     "text": "The North African Catfish has an accessory breathing organ above its gills, letting it actively gulp air at the surface, allowing it to tolerate low-oxygen waters that many other fish can't survive in. If kept moist after leaving the water, it can survive for a while and even move short distances.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Raining! New Map!",
+     "text": "North African Catfish breeding is often tied to the rainy season floods. Heavy rain raises water levels and floods the shoreline, and they move into these newly formed shallows to spawn. For them, a rainstorm isn't just a change in weather, it's a limited-time nursery map opening up.",
+     "task": "Catch this fish 8 times."
+    },
+    {
+     "title": "Strong Signal",
+     "text": "North African Catfish usually have four pairs of barbels, helping them find food in murky water and at night. With eight \"antennas\" working together, they can patrol normally even in low-visibility conditions.",
+     "task": "Catch this fish with the High-Carbon Lure Rod."
+    },
+    {
+     "title": "Healthy Ecosystem Here",
+     "text": "A record from Uluru. \"North African Catfish, this thing's a real unit. Wherever this fish lives, the crocodiles definitely aren't small either. As long as the food chain's still running, that's a good sign.\"",
+     "task": "Catch this fish as Uluru."
+    }
+   ],
+   "bait": [
+    "Fluorescent Vibrating Spinner",
+    "Deep Water Probe Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "radiation-grouper",
+   "thgl_id": "fish_5020",
+   "name": {
+    "en": "Radiation Grouper",
+    "fa": "هامور پرتوزا"
+   },
+   "description": {
+    "en": "An unusual fish discovered in the waters around the nuclear plant. Its body is marked with steady glowing spots, and it has been documented for environmental monitoring.",
+    "fa": "ماهی غیرمعمولی که در آب‌های اطراف نیروگاه هسته‌ای کشف شده است. بدنش لکه‌های درخشان ثابتی دارد و برای پایش محیط زیست ثبت شده است."
+   },
+   "tiers": [
+    {
+     "rarity": "purple",
+     "weight_kg": 3.5,
+     "size": "2×3"
+    },
+    {
+     "rarity": "gold",
+     "weight_kg": 8.0,
+     "size": "2×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Offshore Waters",
+      "fa": "آب‌های ساحلی نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 9.5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 1.6kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 75cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Radiation and Shelter",
+     "text": "A unique fish species found only in AZ3 waters, dwelling in rocky crevices more than 80 meters below the open sea. Its stable radioactive markings aren't natural. They're a \"legacy\" left behind by Haavk dumping low-level radioactive waste in nearby waters.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Nuclear Breath?",
+     "text": "The Radiation Grouper carries radionuclides due to environmental exposure. It's not a mutant monster out of a tokusatsu film, but a living record of a catastrophe. The abnormalities on its body may say more about what happened in those waters than any warning sign ever could.",
+     "task": "Catch this fish 8 times."
+    },
+    {
+     "title": "Ecological Crisis",
+     "text": "The ecological state of the waters near AZ3 is still under investigation. Fortunately, this fish is still interested in bait, and hasn't turned into a monster that bites us.",
+     "task": "Catch this fish with the Fluorescent Vibrating Spinner."
+    },
+    {
+     "title": "Alive",
+     "text": "A record from N-Two. \"Looks like this is also a product of that incident. Loose scale structure, abnormal growths on the body surface. Living like this must be painful for it.\"",
+     "task": "Catch this fish as N-Two."
+    }
+   ],
+   "bait": [
+    "Fluorescent Vibrating Spinner",
+    "Deep Dive Giant Vibration Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sapphire-snakehead",
+   "thgl_id": "fish_5021",
+   "name": {
+    "en": "Sapphire Snakehead",
+    "fa": "سرماری یاقوت کبود"
+   },
+   "description": {
+    "en": "A small, agile snakehead capable of breathing air. It is commonly found in clear, fast-flowing water.",
+    "fa": "سرماری کوچک و چابک که می‌تواند از هوا تنفس کند و معمولاً در آب‌های شفاف و سریع یافت می‌شود."
+   },
+   "tiers": [
+    {
+     "rarity": "red",
+     "weight_kg": 0.1,
+     "size": "1×2"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Storage Center Dock",
+      "fa": "اسکلهٔ مرکز انبار"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 85g"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 45g"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 20cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Breath of the Thunder Fish?",
+     "text": "Lives in shaded, clear, fast-flowing streams. Capable of breathing air, it moves quickly. Field research data is limited.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "The Dragon is the Symbol of Rarity",
+     "text": "It typically has large black spots on its cheeks, with distinct markings near the front of its dorsal fin. With its complex coloring and striking appearance, research on this species remains limited. Some folk researchers in Ahsarah are always fond of saying, \"The dragon is truly a symbol of rarity.\"",
+     "task": "Catch this fish 5 times."
+    },
+    {
+     "title": "Miniature Dragon",
+     "text": "Compared to many large Snakeheads, the Sapphire Snakehead is relatively small. Gold-orange lips, red-edged gill covers, blue-gray scales, and black spots together give it a highly distinctive look.",
+     "task": "Catch this fish with the \"Red Worm\" Secret Bait."
+    }
+   ],
+   "bait": [
+    "\"Red Worm\" Secret Bait"
+   ],
+   "rods": [
+    {
+     "type": "float",
+     "rods": [
+      "Intermediate Float Rod",
+      "Grandmaster Bamboo Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "platinum-arowana",
+   "thgl_id": "fish_5022",
+   "name": {
+    "en": "Platinum Arowana",
+    "fa": "آروانای پلاتینی"
+   },
+   "description": {
+    "en": "A rare ornamental variety of silver arowana. It stays near the surface and can leap from the water to catch prey.",
+    "fa": "گونهٔ زینتی نادر از آروانای نقره‌ای. نزدیک سطح آب می‌ماند و می‌تواند برای شکار طعمه از آب بیرون بپرد."
+   },
+   "tiers": [
+    {
+     "rarity": "red",
+     "weight_kg": 2.5,
+     "size": "1×2"
+    },
+    {
+     "rarity": "red",
+     "weight_kg": 7.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Cavern",
+      "fa": "غار گروو"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 1.5kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 75cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Silver Flash",
+     "text": "The Platinum Arowana refers to extremely pale-colored individuals or color morphs of the silver arowana. Fast-moving, it often patrols near the water's surface and can leap out of the water to catch insects on overhanging branches.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Star of Platinum",
+     "text": "When the Platinum Arowana leaps, time seems to stand still, and the angler's attention is drawn in completely. Its platinum sheen makes the word \"rare\" feel immediate and real. When hunting in the air, its body movement is noticeably faster and more dramatic than when hunting underwater.",
+     "task": "Catch this fish 5 times."
+    },
+    {
+     "title": "Platinum Service",
+     "text": "Male Arowana are responsible for mouth brooding, the eggs and newly hatched fry stay temporarily inside the male's mouth. The male provides a safe nursery service.",
+     "task": "Catch this fish with Gilded Competition-Grade Lure."
+    },
+    {
+     "title": "Sir, This Is Worth Quite a Bit",
+     "text": "A record from Raptor. \"Caught a fish out of boredom, sent a photo to an informant to ask the price, and turns out this thing's worth a ton. If you ask me, why bother taking bounties anymore, this makes money way faster, doesn't it?\"",
+     "task": "Catch this fish as Raptor."
+    }
+   ],
+   "bait": [
+    "Gilded Competition-Grade Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "giant-brown-trout",
+   "thgl_id": "fish_5023",
+   "name": {
+    "en": "Giant Brown Trout",
+    "fa": "قزل‌آلای قهوه‌ای غول‌پیکر"
+   },
+   "description": {
+    "en": "A large cold-water game fish that favors clean, well-oxygenated streams and deep pools.",
+    "fa": "ماهی بزرگ بازی آب سرد که جویبارهای تمیز و پراکسیژن و حوضچه‌های عمیق را ترجیح می‌دهد."
+   },
+   "tiers": [
+    {
+     "rarity": "gold",
+     "weight_kg": 1.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "red",
+     "weight_kg": 4.5,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 3.5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 0.7kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 60cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Rise of the Giants",
+     "text": "Brown Trouts vary greatly in size, influenced by factors like age, food availability, and habitat. In some waters, truly massive individuals can be found. As they grow larger, some individuals increasingly prey on smaller fish.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "River of the Heart",
+     "text": "Some Brown Trout stay in rivers or lakes their entire lives, while others migrate to the ocean to grow before returning to fresh water to spawn. Even fish can choose different paths in life.",
+     "task": "Catch this fish 5 times."
+    },
+    {
+     "title": "Non-Duplicate Design",
+     "text": "Brown Trout have dark and reddish-brown spots along their sides, some spots ringed with a pale halo. Each fish's pattern is slightly different, like wearing a custom-made star chart.",
+     "task": "Catch this fish at Dam River Bank."
+    },
+    {
+     "title": "What the Dog Doin'?",
+     "text": "A record from Rover. \"Guys, check this out, this fish is huge! I can't pull it in alone, Clover, come help me! Clover? Where did that dog run off to?\"",
+     "task": "Catch this fish as Rover."
+    }
+   ],
+   "bait": [
+    "Precision Predator Lure",
+    "Deep Dive Giant Vibration Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "baby-shark",
+   "thgl_id": "fish_5024",
+   "name": {
+    "en": "Baby Shark",
+    "fa": "بچه کوسه"
+   },
+   "description": {
+    "en": "A juvenile bull shark capable of tolerating a wide range of salinity, allowing it to enter estuaries and freshwater rivers.",
+    "fa": "کوسهٔ گاوی جوان که دامنهٔ وسیعی از شوری را تحمل می‌کند و می‌تواند وارد مصب‌ها و رودخانه‌های آب شیرین شود."
+   },
+   "tiers": [
+    {
+     "rarity": "gold",
+     "weight_kg": 8.0,
+     "size": "1×4"
+    },
+    {
+     "rarity": "red",
+     "weight_kg": 10.0,
+     "size": "1×5"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "zero-dam",
+     "spot": {
+      "en": "Dam River Bank",
+      "fa": "کرانهٔ رود سد"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Waterway",
+      "fa": "آبراه گروو"
+     }
+    },
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Offshore Waters",
+      "fa": "آب‌های ساحلی نیروگاه هسته‌ای"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Waterway",
+      "fa": "آبراه نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 26kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 6kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 110cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Your Name",
+     "text": "The bull shark is one of the few shark species capable of living deep in freshwater rivers. Juveniles are often found in shallow nursery habitats such as estuaries, lagoons, and lower river sections. Adults are widespread across AZ3 and Space City; finding an adult is easy: just enter the water with a fresh wound. Folklore claims that defeating these sharks causes supply crates marked with strange names to appear near the water.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Legend of the Ahsarah Shark",
+     "text": "Legends say dangerous sharks always lurk in the sea, but this species of shark can be found in rivers. A phrase like \"watch out for sharks in the river,\" which sounds like urban legend elsewhere, is no joke in Ahsarah. Still, plenty of other shark tales circulate among Ahsarah's folk, like sharks with five or six heads that can conjure whirlwinds. Those, on the other hand, hold no credibility at all.",
+     "task": "Catch this fish 5 times."
+    },
+    {
+     "title": "Please Don't Come Closer",
+     "text": "This shark has a broad, short snout and a sturdy build. It used to be commonly seen in the waters around AZ3. Hopefully we don't run into a full-grown one in these waters.",
+     "task": "Catch this fish at Dam River Bank."
+    },
+    {
+     "title": "Old Rivals Meet Again",
+     "text": "A record from Stinger. \"Your kind's been chasing me around the sea for ages, guess I finally got one back! Ha ha!\"",
+     "task": "Catch this fish as Stinger."
+    }
+   ],
+   "bait": [
+    "Deep Dive Giant Vibration Lure",
+    "Steel Ball Rattle Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "atlantic-salmon",
+   "thgl_id": "fish_5025",
+   "name": {
+    "en": "Atlantic Salmon",
+    "fa": "سالمون اطلس"
+   },
+   "description": {
+    "en": "A well-known migratory fish. Juveniles live in freshwater before returning to suitable spawning grounds once mature.",
+    "fa": "ماهی مهاجر شناخته‌شده. جوان‌ها در آب شیرین زندگی می‌کنند و پس از بلوغ به محل‌های تخم‌ریزی مناسب بازمی‌گردند."
+   },
+   "tiers": [
+    {
+     "rarity": "gold",
+     "weight_kg": 8.0,
+     "size": "2×3"
+    },
+    {
+     "rarity": "red",
+     "weight_kg": 15.0,
+     "size": "2×4"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Offshore Waters",
+      "fa": "آب‌های ساحلی نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 28kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 5.5kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 95cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "The \"Lure\" of Homecoming",
+     "text": "A well-known migratory fish. Juveniles grow up in clean, cold, oxygen-rich freshwater rivers, then migrate to the sea to feed for several years. Upon maturity, they use scent and geomagnetic cues to return to their birth river to spawn. Some landlocked populations also exist in certain lakes.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Love, Death, Life",
+     "text": "Many have heard the story of salmon dying after spawning. Atlantic Salmon don't necessarily die after spawning. Survivors may return to the sea to recover their strength, and later come back to the river to spawn again. After one clear, there's a chance to unlock a second playthrough.",
+     "task": "Catch this fish 5 times."
+    },
+    {
+     "title": "Auto Outfit Switch",
+     "text": "Atlantic Salmon are typically bright silver during their ocean phase, and their color gradually darkens once they begin their spawning migration. Its appearance automatically switches depending on the waters.",
+     "task": "Catch this fish with the Deep Dive Giant Vibration Lure."
+    }
+   ],
+   "bait": [
+    "High-Frequency Tail-Wag Soft Lure",
+    "Gilded Competition-Grade Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tigerfish",
+   "thgl_id": "fish_5026",
+   "name": {
+    "en": "Tigerfish",
+    "fa": "ماهی ببری"
+   },
+   "description": {
+    "en": "A large, aggressive African predator armed with sharp teeth. Its strength and ferocity make it a challenging catch.",
+    "fa": "شکارچی بزرگ و تهاجمی آفریقایی با دندان‌های تیز. قدرت و خشونتش آن را به صیدی چالش‌برانگیز تبدیل می‌کند."
+   },
+   "tiers": [
+    {
+     "rarity": "gold",
+     "weight_kg": 2.0,
+     "size": "1×2"
+    },
+    {
+     "rarity": "red",
+     "weight_kg": 6.0,
+     "size": "1×3"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Bay",
+      "fa": "خلیج گروو"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 5.5kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 1.3kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 60cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "Bite, the Hunt Begins",
+     "text": "Equipped with prominent, tooth-like fangs, this highly aggressive fish primarily preys on other fish as an adult, with recorded instances of it leaping out of the water to catch waterfowl. It's a prized target for anglers, often called the strongest fighter in freshwater.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Solo Queue",
+     "text": "Smaller Tiger Fish often move in schools, while larger individuals tend to act alone. When small, they rely on the group to boost survival odds; once their size and combat power increase, they start clearing the battlefield solo.",
+     "task": "Catch this fish 5 times."
+    },
+    {
+     "title": "Simple Tool, Master's Proof",
+     "text": "Tiger Fish have a strong forked tail fin, letting them keep swimming and chasing fast even in turbulent stretches of river. Using a Carbon Fiber Lure Rod to land this high-difficulty target is proof of a true angling master.",
+     "task": "Catch this fish with the Metal Lure Rod."
+    },
+    {
+     "title": "No Fear of Bites",
+     "text": "A record from Tempest. \"A mouth full of sharp teeth, clearly built for biting. Better be careful, whatever you do, don't let it bite you.\"",
+     "task": "Catch this fish as Tempest."
+    }
+   ],
+   "bait": [
+    "Territorial Aggression Lure",
+    "Steel Ball Rattle Lure"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "indo-pacific-tarpon",
+   "thgl_id": "fish_5027",
+   "name": {
+    "en": "Indo-Pacific Tarpon",
+    "fa": "تارپون هند-اقیانوس آرام"
+   },
+   "description": {
+    "en": "A large fish capable of tolerating a wide range of salinity. It is commonly found in coastal, estuarine, and mangrove waters, and puts up a fierce fight when hooked.",
+    "fa": "ماهی بزرگی که دامنهٔ وسیعی از شوری را تحمل می‌کند. معمولاً در آب‌های ساحلی، مصب‌ها و جنگل‌های مانگرو دیده می‌شود و هنگام قلاب‌شدن به‌شدت می‌جنگد."
+   },
+   "tiers": [
+    {
+     "rarity": "red",
+     "weight_kg": 16.0,
+     "size": "2×4"
+    },
+    {
+     "rarity": "red",
+     "weight_kg": 20.0,
+     "size": "2×5"
+    }
+   ],
+   "distribution": [
+    {
+     "map": "layali-grove",
+     "spot": {
+      "en": "Grove Canal",
+      "fa": "کانال گروو"
+     }
+    },
+    {
+     "map": "az3",
+     "spot": {
+      "en": "Nuclear Plant Offshore Waters",
+      "fa": "آب‌های ساحلی نیروگاه هسته‌ای"
+     }
+    }
+   ],
+   "special_tags": [
+    {
+     "tag": "large_certificate",
+     "condition": "> 100kg"
+    },
+    {
+     "tag": "small_certificate",
+     "condition": "< 19kg"
+    },
+    {
+     "tag": "leaderboard_medal",
+     "condition": "Awarded for earning a place on the size leaderboard for this species. Fish size must be greater than or equal to 150cm to be ranked"
+    },
+    {
+     "tag": "expert_medal",
+     "condition": "Awarded for unlocking every ecological record for this species."
+    }
+   ],
+   "ecology": [
+    {
+     "title": "That's a Strong One",
+     "text": "Found in coastal shallow waters, bays, and near estuaries, sometimes venturing into freshwater areas. Adults grow to a massive size, and they put up an extremely strong fight when hooked, even leaping out of the water, making them a challenge sought after by experienced anglers. Catching one is the best proof of an angler's skill.",
+     "task": "Catch this fish."
+    },
+    {
+     "title": "Gigantify",
+     "text": "During its juvenile stage, the Tarpon passes through a transparent, leaf-shaped larval phase. During metamorphosis, it even shrinks before it begins growing again. Growth isn't always about adding more.",
+     "task": "Catch this fish 5 times."
+    },
+    {
+     "title": "Silver King",
+     "text": "The Indo-Pacific Tarpon's body is covered in large, bright silver scales, earning it the nickname \"Silver King.\" Swimming through sunlit shallows, it looks like it's wearing a full suit of reflective silver armor.",
+     "task": "Catch this fish with Gilded Competition-Grade Lure."
+    },
+    {
+     "title": "Full of Fight",
+     "text": "A record from Shepherd. \"Once this fish is hooked, it won't give up easily, it'll put everything into the struggle. But no matter how strong the fish is, one good tug once it's on shore and it settles right down.\"",
+     "task": "Catch this fish as Shepherd."
+    }
+   ],
+   "bait": [
+    "General Bait Fishing"
+   ],
+   "rods": [
+    {
+     "type": "lure",
+     "rods": [
+      "Fiberglass Lure Rod",
+      "Metal Lure Rod",
+      "High-Carbon Lure Rod"
+     ]
+    }
+   ]
+  }
+ ]
+}

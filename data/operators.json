@@ -1,0 +1,408 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-10T14:58:46Z",
+ "last_success_at": "2026-12-10T14:58:46Z",
+ "status": "verified",
+ "sources": [
+  {
+   "id": "th-gl-operators-guide",
+   "url": "https://deltaforce.th.gl/guides/all-operators",
+   "fetched_at": "2026-12-10T14:58:46Z",
+   "source_date": "2026-11-30",
+   "status": "ok",
+   "note": "Guide updated 2026-11-30; lists all 18 operators by class with real name, division and in-game description quotes."
+  },
+  {
+   "id": "th-gl-operators-db",
+   "url": "https://deltaforce.th.gl/db/operators",
+   "fetched_at": "2026-12-10T14:58:46Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "All 18 operator pages fetched (one per operator, thgl_id in each entry); class, real name, date of birth, height, weight and division. Cross-checked against Spider's 17 in-game screenshot profiles — names and divisions match."
+  }
+ ],
+ "data_note": "Static reference data from the game's operator profiles, transcribed from th.gl. Portraits are official game art and are not copied or hotlinked — this page is text only. 12 of the 18 operators have no in-game description on th.gl, so those entries carry no description field. Hackclaw's weight is listed as Redacted in the game; Nox has no division listed.",
+ "operators": [
+  {
+   "slug": "d-wolf",
+   "name": {
+    "en": "D-Wolf",
+    "fa": "D-Wolf"
+   },
+   "real_name": {
+    "en": "Kai Silva",
+    "fa": "کای سیلوا"
+   },
+   "class": "assault",
+   "division": {
+    "en": "G.T.I. North America Division",
+    "fa": "شاخه آمریکای شمالی G.T.I."
+   },
+   "dob": "2006-04-29",
+   "height_cm": 183,
+   "weight_kg": 82.0,
+   "thgl_id": "op_88000000030",
+   "description": {
+    "en": "Kai Silva, a sergeant major in Delta Force, spent his childhood traveling to military bases worldwide with his parents. This global upbringing made him quick to adapt and skilled in multiple languages.",
+    "fa": "کای سیلوا، گروهبان ارشد دلتا فورس، بچه‌گی‌ش رو با پدر و مادرش از یه پایگاه نظامی به پایگاه دیگه سفر کرده. همین بزرگ شدن توی جاهای مختلف باعث شده زود خودش رو وفق بده و چند زبان بلد باشه."
+   }
+  },
+  {
+   "slug": "martelo",
+   "name": {
+    "en": "Martelo",
+    "fa": "Martelo"
+   },
+   "real_name": {
+    "en": "Veronica Cardozo",
+    "fa": "ورونیکا کاردوزو"
+   },
+   "class": "assault",
+   "division": {
+    "en": "G.T.I. South America Division",
+    "fa": "شاخه آمریکای جنوبی G.T.I."
+   },
+   "dob": "2008-11-27",
+   "height_cm": 176,
+   "weight_kg": 69.0,
+   "thgl_id": "op_88000000052"
+  },
+  {
+   "slug": "nox",
+   "name": {
+    "en": "Nox",
+    "fa": "Nox"
+   },
+   "real_name": {
+    "en": "Hélie de Montbel",
+    "fa": "هلی دو مونبل"
+   },
+   "class": "assault",
+   "division": null,
+   "dob": "2010-10-30",
+   "height_cm": 178,
+   "weight_kg": 79.0,
+   "thgl_id": "op_88000000038"
+  },
+  {
+   "slug": "tempest",
+   "name": {
+    "en": "Tempest",
+    "fa": "Tempest"
+   },
+   "real_name": {
+    "en": "Claire Ann Byers",
+    "fa": "کلر آن بایرز"
+   },
+   "class": "assault",
+   "division": {
+    "en": "Haavk Security Department",
+    "fa": "اداره امنیت هاوک"
+   },
+   "dob": "2006-03-27",
+   "height_cm": 174,
+   "weight_kg": 68.0,
+   "thgl_id": "op_88000000039"
+  },
+  {
+   "slug": "vyron",
+   "name": {
+    "en": "Vyron",
+    "fa": "Vyron"
+   },
+   "real_name": {
+    "en": "Wang Yuhao",
+    "fa": "وانگ یوهاو"
+   },
+   "class": "assault",
+   "division": {
+    "en": "G.T.I. Asia Division",
+    "fa": "شاخه آسیا G.T.I."
+   },
+   "dob": "2008-05-11",
+   "height_cm": 178,
+   "weight_kg": 74.0,
+   "thgl_id": "op_88000000025",
+   "description": {
+    "en": "He believes action speaks louder than words, confidence is neither arrogance nor bombast, but peace, humility, and focus.",
+    "fa": "معتقده عمل بلندتر از حرف حرف می‌زنه؛ اعتمادبه‌نفس نه غروره نه لاف‌زنی، بلکه آرامش، فروتنی و تمرکزه."
+   }
+  },
+  {
+   "slug": "rover",
+   "name": {
+    "en": "Rover",
+    "fa": "Rover"
+   },
+   "real_name": {
+    "en": "Rowan Walsh",
+    "fa": "روآن والش"
+   },
+   "class": "support",
+   "division": {
+    "en": "G.T.I. Europe Division",
+    "fa": "شاخه اروپا G.T.I."
+   },
+   "dob": "2012-07-26",
+   "height_cm": 178,
+   "weight_kg": 78.0,
+   "thgl_id": "op_88000000051"
+  },
+  {
+   "slug": "stinger",
+   "name": {
+    "en": "Stinger",
+    "fa": "Stinger"
+   },
+   "real_name": {
+    "en": "Roy Smee",
+    "fa": "روی اسمی"
+   },
+   "class": "support",
+   "division": {
+    "en": "G.T.I. Europe Division",
+    "fa": "شاخه اروپا G.T.I."
+   },
+   "dob": "2008-02-23",
+   "height_cm": 176,
+   "weight_kg": 75.0,
+   "thgl_id": "op_88000000027",
+   "description": {
+    "en": "A violent temper combined with frequent outbursts tends to get Roy into all sorts of trouble, but his will to save lives at all costs always supersedes everything—one of the traits that has endeared him to his squadmates.",
+    "fa": "خلق تند و جوش‌های مکرر معمولاً روی رو به دردسر می‌ندازه، ولی اراده‌ش برای نجات جون‌ها به هر قیمتی همیشه بالاتر از همه‌چیزه — یکی از همون ویژگی‌هایی که اون رو بین هم‌تیمی‌هاش محبوب کرده."
+   }
+  },
+  {
+   "slug": "toxik",
+   "name": {
+    "en": "Toxik",
+    "fa": "Toxik"
+   },
+   "real_name": {
+    "en": "Zoya Pomchenkova",
+    "fa": "زویا پومچنکوا"
+   },
+   "class": "support",
+   "division": {
+    "en": "G.T.I. Europe Division",
+    "fa": "شاخه اروپا G.T.I."
+   },
+   "dob": "2002-08-08",
+   "height_cm": 171,
+   "weight_kg": 62.0,
+   "thgl_id": "op_88000000036"
+  },
+  {
+   "slug": "vlinder",
+   "name": {
+    "en": "Vlinder",
+    "fa": "Vlinder"
+   },
+   "real_name": {
+    "en": "Lina van der Meer",
+    "fa": "لینا فان در میر"
+   },
+   "class": "support",
+   "division": {
+    "en": "G.T.I. Europe Division",
+    "fa": "شاخه اروپا G.T.I."
+   },
+   "dob": "2008-03-04",
+   "height_cm": 167,
+   "weight_kg": 57.0,
+   "thgl_id": "op_88000000045"
+  },
+  {
+   "slug": "gizmo",
+   "name": {
+    "en": "Gizmo",
+    "fa": "Gizmo"
+   },
+   "real_name": {
+    "en": "Rashid Rahal",
+    "fa": "رشید رحال"
+   },
+   "class": "engineer",
+   "division": {
+    "en": "G.T.I. Africa Division",
+    "fa": "شاخه آفریقا G.T.I."
+   },
+   "dob": "2009-04-06",
+   "height_cm": 187,
+   "weight_kg": 90.0,
+   "thgl_id": "op_88000000041"
+  },
+  {
+   "slug": "n-two",
+   "name": {
+    "en": "N-Two",
+    "fa": "N-Two"
+   },
+   "real_name": {
+    "en": "Gabriel Mercier",
+    "fa": "گابریل مرسیه"
+   },
+   "class": "engineer",
+   "division": {
+    "en": "G.T.I. North America Division",
+    "fa": "شاخه آمریکای شمالی G.T.I."
+   },
+   "dob": "2002-05-29",
+   "height_cm": 187,
+   "weight_kg": 82.0,
+   "thgl_id": "op_88000000047"
+  },
+  {
+   "slug": "shepherd",
+   "name": {
+    "en": "Shepherd",
+    "fa": "Shepherd"
+   },
+   "real_name": {
+    "en": "Terry Musa",
+    "fa": "تری موسا"
+   },
+   "class": "engineer",
+   "division": {
+    "en": "G.T.I. North America Division",
+    "fa": "شاخه آمریکای شمالی G.T.I."
+   },
+   "dob": "2001-09-02",
+   "height_cm": 193,
+   "weight_kg": 115.7,
+   "thgl_id": "op_88000000029",
+   "description": {
+    "en": "Terry Musa, a former Delta Force sergeant specializing in heavy weapons, grew up in a religious family. A quiet and introspective kid, he loved to take things apart to see how they worked.",
+    "fa": "تری موسا، گروهبان سابق دلتا فورس، متخصص سلاح‌های سنگین."
+   }
+  },
+  {
+   "slug": "sineva",
+   "name": {
+    "en": "Sineva",
+    "fa": "Sineva"
+   },
+   "real_name": {
+    "en": "Alexei Petrov",
+    "fa": "آلکسی پتروف"
+   },
+   "class": "engineer",
+   "division": {
+    "en": "G.T.I. Europe Division",
+    "fa": "شاخه اروپا G.T.I."
+   },
+   "dob": "1990-07-22",
+   "height_cm": 198,
+   "weight_kg": 125.0,
+   "thgl_id": "op_88000000037"
+  },
+  {
+   "slug": "uluru",
+   "name": {
+    "en": "Uluru",
+    "fa": "Uluru"
+   },
+   "real_name": {
+    "en": "David Fletcher",
+    "fa": "دیوید فلچر"
+   },
+   "class": "engineer",
+   "division": {
+    "en": "G.T.I. Oceania Division",
+    "fa": "شاخه اقیانوسیه G.T.I."
+   },
+   "dob": "1995-04-25",
+   "height_cm": 191,
+   "weight_kg": 118.0,
+   "thgl_id": "op_88000000035"
+  },
+  {
+   "slug": "hackclaw",
+   "name": {
+    "en": "Hackclaw",
+    "fa": "Hackclaw"
+   },
+   "real_name": {
+    "en": "Mai Xiaowen",
+    "fa": "مای شیاوون"
+   },
+   "class": "recon",
+   "division": {
+    "en": "G.T.I. Asia Division",
+    "fa": "شاخه آسیا G.T.I."
+   },
+   "dob": "2013-11-16",
+   "height_cm": 164,
+   "weight_kg": null,
+   "thgl_id": "op_88000000026",
+   "description": {
+    "en": "A vengeful girl struggling against fate, a mysterious hacker, an expert in deception, and a pro internet surfer.",
+    "fa": "دختری انتقام‌جو که با سرنوشتش می‌جنگه؛ هکری مرموز، استاد فریب و یه حرفه‌ای اینترنت."
+   }
+  },
+  {
+   "slug": "luna",
+   "name": {
+    "en": "Luna",
+    "fa": "Luna"
+   },
+   "real_name": {
+    "en": "Luna Kim",
+    "fa": "لونا کیم"
+   },
+   "class": "recon",
+   "division": {
+    "en": "G.T.I. North America Division",
+    "fa": "شاخه آمریکای شمالی G.T.I."
+   },
+   "dob": "2005-09-12",
+   "height_cm": 170,
+   "weight_kg": 63.0,
+   "thgl_id": "op_88000000028",
+   "description": {
+    "en": "From experience, Luna knows that behind every great programmer is a greater hacker. An intruder only needs one loophole, though the true crime is not breaking into the system, but what we do with it.",
+    "fa": "لونا از تجربه می‌دونه که پشت هر برنامه‌نویس بزرگی، یه هکر بزرگ‌تره. نفوذی فقط به یه روزنه نیاز داره؛ ولی جرم واقعی شکستن سیستم نیست، کاریه که باهاش می‌کنیم."
+   }
+  },
+  {
+   "slug": "morse",
+   "name": {
+    "en": "Morse",
+    "fa": "Morse"
+   },
+   "real_name": {
+    "en": "Luke Everley",
+    "fa": "لوک اورلی"
+   },
+   "class": "recon",
+   "division": {
+    "en": "G.T.I. Europe Division",
+    "fa": "شاخه اروپا G.T.I."
+   },
+   "dob": "2003-06-15",
+   "height_cm": 180,
+   "weight_kg": 83.0,
+   "thgl_id": "op_88000000046"
+  },
+  {
+   "slug": "raptor",
+   "name": {
+    "en": "Raptor",
+    "fa": "Raptor"
+   },
+   "real_name": {
+    "en": "Landon Harrison",
+    "fa": "لندن هریسون"
+   },
+   "class": "recon",
+   "division": {
+    "en": "(Former) G.T.I. North America Division",
+    "fa": "(سابق) شاخه آمریکای شمالی G.T.I."
+   },
+   "dob": "1974-10-13",
+   "height_cm": 181,
+   "weight_kg": 80.0,
+   "thgl_id": "op_88000000040"
+  }
+ ]
+}

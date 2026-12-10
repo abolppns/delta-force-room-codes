@@ -194,7 +194,15 @@
     switchingFloor = false;
     planLayer.clearLayers();
     (OVERLAYS[f] || []).forEach(function (o) {
-      L.imageOverlay(o.url,
+      // Same hotlink protection as the tiles (bug 34): the floor-plan
+      // images live under /map-tiles/ and 403 with our Referer. Leaflet
+      // 1.9.4 ImageOverlay has no referrerPolicy option, so hand it an
+      // <img> whose policy is already set — it uses the element as-is
+      // and does not reassign src — instead of a URL string.
+      var planImg = document.createElement("img");
+      planImg.referrerPolicy = "no-referrer";
+      planImg.src = o.url;
+      L.imageOverlay(planImg,
         [[o.bounds[0][0], o.bounds[0][1]], [o.bounds[1][0], o.bounds[1][1]]],
         { opacity: 0.9 }).addTo(planLayer);
     });
@@ -482,6 +490,13 @@
   function initMap() {
     GROUPS.forEach(function (g) { groupOn[g] = true; });
 
+    // NOTE (bug 34 investigation): th.gl's transformation maps game
+    // coordinates to pixels in a 512px-wide world at zoom 0 (one 512px
+    // tile per map) and is passed verbatim on purpose — Leaflet's
+    // CRS.Simple scale is 2^zoom (NOT 256 * 2^zoom; that is the base
+    // CRS), so no division is needed. Dividing the coefficients by 256
+    // was tried and reverted: it shrinks the map to a 32px speck at
+    // zoom 4 and the tile layer then loads only the north-west corner.
     var crs = L.extend({}, L.CRS.Simple, {
       transformation: new L.Transformation(TRANS[0], TRANS[1], TRANS[2], TRANS[3])
     });
@@ -494,6 +509,14 @@
       zoomControl: true,
       attributionControl: false
     });
+    // Bug 34: cdn.th.gl hotlink-protects /map-tiles/ — a tile request
+    // whose Referer is our site (or any non-th.gl host) is answered 403,
+    // while the same URL with no Referer is 200 (verified with curl).
+    // Leaflet sets the img referrerPolicy from this option, so the
+    // browser sends no Referer and the CDN serves the tiles. The icon
+    // sprite is not protected the same way (200 with our Referer), so
+    // markers always loaded while the map stayed empty. Do not remove
+    // this option: without it every tile 403s in a real browser.
     L.tileLayer(TILE, {
       tileSize: TILE_OPTS.tileSize,
       minZoom: MIN_ZOOM,
@@ -501,7 +524,8 @@
       minNativeZoom: TILE_OPTS.minNativeZoom,
       maxNativeZoom: TILE_OPTS.maxNativeZoom,
       bounds: BOUNDS,
-      noWrap: true
+      noWrap: true,
+      referrerPolicy: "no-referrer"
     }).addTo(map);
     map.fitBounds(BOUNDS);
 

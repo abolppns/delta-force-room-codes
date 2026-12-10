@@ -5,7 +5,7 @@
 
 "use strict";
 
-var CACHE = "dft-v4";
+var CACHE = "dft-v6";
 
 var SHELL = [
   "./",
@@ -25,6 +25,14 @@ var SHELL = [
   "./ops-brakkesh.html",
   "./ops-az3.html",
   "./market.html",
+  "./operators.html",
+  "./ammo-chart.html",
+  "./fishing.html",
+  "./blacksite.html",
+  "./collectibles.html",
+  "./crafting.html",
+  "./gear.html",
+  "./consumables.html",
   "./manifest.webmanifest",
   "./assets/css/tokens.css",
   "./assets/css/app.css",
@@ -40,6 +48,14 @@ var SHELL = [
   "./assets/js/ops.js",
   "./assets/js/market.js",
   "./assets/js/map-engine.js",
+  "./assets/js/operators.js",
+  "./assets/js/ammo-chart.js",
+  "./assets/js/fishing.js",
+  "./assets/js/blacksite.js",
+  "./assets/js/collectibles.js",
+  "./assets/js/crafting.js",
+  "./assets/js/gear.js",
+  "./assets/js/consumables.js",
   "./assets/css/map.css",
   "./assets/leaflet/leaflet.js",
   "./assets/leaflet/leaflet.css",
@@ -149,6 +165,7 @@ var SHELL = [
   "./assets/img/keycards/kc-az3-tokamak.webp",
   "./assets/img/keycards/kc-az3-turbine.webp",
   "./assets/img/keycards/kc-master.webp",
+  "./assets/img/keycards/kc-emergency-access.webp",
   "./assets/icons/icons.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

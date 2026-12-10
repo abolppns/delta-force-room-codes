@@ -1,0 +1,2747 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-10T17:15:52Z",
+ "last_success_at": "2026-12-10T17:15:52Z",
+ "status": "verified",
+ "sources": [
+  {
+   "id": "th-gl-gear",
+   "url": "https://deltaforce.th.gl/db/gear",
+   "fetched_at": "2026-12-10T17:15:52Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "All 115 gear pages fetched individually from the th.gl gear database on 2026-12-10 and transcribed. Static reference data; stats and Reference Prices as published by th.gl. Persian gear names are the tracker's own translations (the game has no official Persian names); descriptions are kept in English, the source language."
+  }
+ ],
+ "data_note": "Static gear reference data from th.gl (checked 2026-12-10). Helmets, vests, rigs and backpacks with protection, durability, weight, size and th.gl Reference Price (guide value, not a live market price). No live data; nothing here is re-fetched daily.",
+ "gear": [
+  {
+   "slug": "steel-helmet",
+   "thgl_id": "item_11010001001",
+   "name": {
+    "en": "Steel Helmet",
+    "fa": "کلاه فولادی"
+   },
+   "description": {
+    "en": "Made from thin steel that offers limited protection.",
+    "fa": "Made from thin steel that offers limited protection."
+   },
+   "rarity": "white",
+   "weight_kg": 1.01,
+   "size": "2×2",
+   "reference_price": 1481,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 1,
+   "durability": 10,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "security-helmet",
+   "thgl_id": "item_11010001002",
+   "name": {
+    "en": "Security Helmet",
+    "fa": "کلاه امنیتی"
+   },
+   "description": {
+    "en": "Offers limited protection.",
+    "fa": "Offers limited protection."
+   },
+   "rarity": "white",
+   "weight_kg": 0.55,
+   "size": "2×2",
+   "reference_price": 1768,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 1,
+   "durability": 10,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "boonie-hat",
+   "thgl_id": "item_11010001003",
+   "name": {
+    "en": "Boonie Hat",
+    "fa": "کلاه بونی"
+   },
+   "description": {
+    "en": "Provides stealth and sunshade.",
+    "fa": "Provides stealth and sunshade."
+   },
+   "rarity": "white",
+   "weight_kg": 0.37,
+   "size": "2×2",
+   "reference_price": 2062,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 1,
+   "durability": 10,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "outdoor-baseball-cap",
+   "thgl_id": "item_11010001004",
+   "name": {
+    "en": "Outdoor Baseball Cap",
+    "fa": "کلاه بیسبالی فضای باز"
+   },
+   "description": {
+    "en": "Offers integrated monitor headphones that slightly enhance hearing and reduce noise.",
+    "fa": "Offers integrated monitor headphones that slightly enhance hearing and reduce noise."
+   },
+   "rarity": "white",
+   "weight_kg": 0.41,
+   "size": "2×2",
+   "reference_price": 9190,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 1,
+   "durability": 12,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "retro-motorcycle-helmet",
+   "thgl_id": "item_11010002001",
+   "name": {
+    "en": "Retro Motorcycle Helmet",
+    "fa": "کلاه موتورسواری کلاسیک"
+   },
+   "description": {
+    "en": "Ahsarah Guard Recruit's favorite helmet. Slightly reduces hearing.",
+    "fa": "Ahsarah Guard Recruit's favorite helmet. Slightly reduces hearing."
+   },
+   "rarity": "green",
+   "weight_kg": 1.63,
+   "size": "2×2",
+   "reference_price": 8349,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 2,
+   "durability": 18,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "h01-tactical-helmet",
+   "thgl_id": "item_11010002002",
+   "name": {
+    "en": "H01 Tactical Helmet",
+    "fa": "کلاه تاکتیکی H01"
+   },
+   "description": {
+    "en": "Lighter than standard-issue helmets.",
+    "fa": "Lighter than standard-issue helmets."
+   },
+   "rarity": "green",
+   "weight_kg": 0.75,
+   "size": "2×2",
+   "reference_price": 6627,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 2,
+   "durability": 12,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "dro-tactical-helmet",
+   "thgl_id": "item_11010002003",
+   "name": {
+    "en": "DRO Tactical Helmet",
+    "fa": "کلاه تاکتیکی DRO"
+   },
+   "description": {
+    "en": "Improved from military helmets, it fits snugly and blocks Ammo Lv.1.",
+    "fa": "Improved from military helmets, it fits snugly and blocks Ammo Lv.1."
+   },
+   "rarity": "green",
+   "weight_kg": 1.54,
+   "size": "2×2",
+   "reference_price": 7592,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 2,
+   "durability": 15,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "mc-helmet",
+   "thgl_id": "item_11010002004",
+   "name": {
+    "en": "MC Helmet",
+    "fa": "کلاه MC"
+   },
+   "description": {
+    "en": "Blocks Ammo Lv.1.",
+    "fa": "Blocks Ammo Lv.1."
+   },
+   "rarity": "green",
+   "weight_kg": 1.69,
+   "size": "2×2",
+   "reference_price": 9998,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 2,
+   "durability": 20,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "anti-riot-helmet",
+   "thgl_id": "item_11010003001",
+   "name": {
+    "en": "Anti-Riot Helmet",
+    "fa": "کلاه ضدشورش"
+   },
+   "description": {
+    "en": "Ahsarah Guard's product for assault operations. Slightly affects handling and reduces hearing.",
+    "fa": "Ahsarah Guard's product for assault operations. Slightly affects handling and reduces hearing."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.88,
+   "size": "2×2",
+   "reference_price": 17377,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 3,
+   "durability": 28,
+   "protected_parts": "Head/Ears"
+  },
+  {
+   "slug": "h07-tactical-helmet",
+   "thgl_id": "item_11010003002",
+   "name": {
+    "en": "H07 Tactical Helmet",
+    "fa": "کلاه تاکتیکی H07"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.3. Slightly affects movement speed.",
+    "fa": "Meets ballistic standards Lv.3. Slightly affects movement speed."
+   },
+   "rarity": "blue",
+   "weight_kg": 0.9,
+   "size": "2×2",
+   "reference_price": 17892,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 3,
+   "durability": 20,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "das-helmet",
+   "thgl_id": "item_11010003003",
+   "name": {
+    "en": "DAS Helmet",
+    "fa": "کلاه DAS"
+   },
+   "description": {
+    "en": "DF Squad's standard helmet developed for lightweight needs. Meets ballistic standards Lv.3, but slightly affects movement speed and handling.",
+    "fa": "DF Squad's standard helmet developed for lightweight needs. Meets ballistic standards Lv.3, but slightly affects movement speed and handling."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.38,
+   "size": "2×2",
+   "reference_price": 28221,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 3,
+   "durability": 40,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "mc201-helmet",
+   "thgl_id": "item_11010003004",
+   "name": {
+    "en": "MC201 Helmet",
+    "fa": "کلاه MC201"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.3. The attached headphones slightly enhance hearing and noise reduction.",
+    "fa": "Meets ballistic standards Lv.3. The attached headphones slightly enhance hearing and noise reduction."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.32,
+   "size": "2×2",
+   "reference_price": 29741,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 3,
+   "durability": 34,
+   "protected_parts": "Head/Ears"
+  },
+  {
+   "slug": "d6-tactical-helmet",
+   "thgl_id": "item_11010004001",
+   "name": {
+    "en": "D6 Tactical Helmet",
+    "fa": "کلاه تاکتیکی D6"
+   },
+   "description": {
+    "en": "A tactical helmet that meets ballistic standards Lv.4. Significantly affects handling and greatly reduces hearing and field of view.",
+    "fa": "A tactical helmet that meets ballistic standards Lv.4. Significantly affects handling and greatly reduces hearing and field of view."
+   },
+   "rarity": "purple",
+   "weight_kg": 3.59,
+   "size": "2×2",
+   "reference_price": 37273,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 4,
+   "durability": 55,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "mhs-tactical-helmet",
+   "thgl_id": "item_11010004002",
+   "name": {
+    "en": "MHS Tactical Helmet",
+    "fa": "کلاه تاکتیکی MHS"
+   },
+   "description": {
+    "en": "A premium helmet designed for Haavk elites. Equipped with tactical headphones that provide good hearing and noise reduction. Heavy overall, significantly reducing mobility and handling. Meets ballistic standards Lv.4.",
+    "fa": "A premium helmet designed for Haavk elites. Equipped with tactical headphones that provide good hearing and noise reduction. Heavy overall, significantly reducing mobility and handling. Meets ballistic standards Lv.4."
+   },
+   "rarity": "purple",
+   "weight_kg": 2.24,
+   "size": "2×2",
+   "reference_price": 50323,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 4,
+   "durability": 30,
+   "protected_parts": "Head/Ears"
+  },
+  {
+   "slug": "dich-training-helmet",
+   "thgl_id": "item_11010004003",
+   "name": {
+    "en": "DICH Training Helmet",
+    "fa": "کلاه آموزشی DICH"
+   },
+   "description": {
+    "en": "Delta Force's latest technology. Meets ballistic standards Lv.4. The attached tactical headphones significantly enhance noise reduction and hearing, while slightly affecting mobility and handling.",
+    "fa": "Delta Force's latest technology. Meets ballistic standards Lv.4. The attached tactical headphones significantly enhance noise reduction and hearing, while slightly affecting mobility and handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.13,
+   "size": "2×2",
+   "reference_price": 63744,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 4,
+   "durability": 35,
+   "protected_parts": "Head/Ears"
+  },
+  {
+   "slug": "gt1-tactical-helmet",
+   "thgl_id": "item_11010004004",
+   "name": {
+    "en": "GT1 Tactical Helmet",
+    "fa": "کلاه تاکتیکی GT1"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.4. The attached headphones slightly reduce noise and enhance hearing, but significantly affect movement speed and handling.",
+    "fa": "Meets ballistic standards Lv.4. The attached headphones slightly reduce noise and enhance hearing, but significantly affect movement speed and handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 4.05,
+   "size": "2×2",
+   "reference_price": 62451,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 4,
+   "durability": 48,
+   "protected_parts": "Head/Ears/Upper Face"
+  },
+  {
+   "slug": "operation-hadal-tactical-helmet",
+   "thgl_id": "item_11010004005",
+   "name": {
+    "en": "Operation Hadal - Tactical Helmet",
+    "fa": "کلاه تاکتیکی عملیات هادال"
+   },
+   "description": {
+    "en": "A tactical helmet made of ultra-high molecular materials. The sloped design effectively increases equivalent defense thickness while remaining lightweight. Meets ballistic standards Lv.4.",
+    "fa": "A tactical helmet made of ultra-high molecular materials. The sloped design effectively increases equivalent defense thickness while remaining lightweight. Meets ballistic standards Lv.4."
+   },
+   "rarity": "purple",
+   "weight_kg": 4.05,
+   "size": "2×2",
+   "reference_price": 62451,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 4,
+   "durability": 48,
+   "protected_parts": "Head/Ears/Upper Face"
+  },
+  {
+   "slug": "mask-1-iron-helmet",
+   "thgl_id": "item_11010005001",
+   "name": {
+    "en": "Mask-1 Iron Helmet",
+    "fa": "کلاه آهنی Mask-1"
+   },
+   "description": {
+    "en": "An iteration of the Guardian Helmet with improved materials and added facial protection. Meets ballistic standards Lv.5, but significantly reduces hearing.",
+    "fa": "An iteration of the Guardian Helmet with improved materials and added facial protection. Meets ballistic standards Lv.5, but significantly reduces hearing."
+   },
+   "rarity": "gold",
+   "weight_kg": 3.89,
+   "size": "2×2",
+   "reference_price": 94389,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 75,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "h09-anti-riot-helmet",
+   "thgl_id": "item_11010005002",
+   "name": {
+    "en": "H09 Anti-Riot Helmet",
+    "fa": "کلاه ضدشورش H09"
+   },
+   "description": {
+    "en": "Its large mask and extra neck protection give it a significant advantage in combat. Meets ballistic standards Lv.5. The headphones slightly enhance hearing and noise reduction, but severely impair movement speed and field of view.",
+    "fa": "Its large mask and extra neck protection give it a significant advantage in combat. Meets ballistic standards Lv.5. The headphones slightly enhance hearing and noise reduction, but severely impair movement speed and field of view."
+   },
+   "rarity": "gold",
+   "weight_kg": 2.3,
+   "size": "2×2",
+   "reference_price": 118801,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 45,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "dich-1-tactical-helmet",
+   "thgl_id": "item_11010005003",
+   "name": {
+    "en": "DICH-1 Tactical Helmet",
+    "fa": "کلاه تاکتیکی DICH-1"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.5. Equipped with headphones for better noise reduction and hearing, but significantly affects movement speed and handling. The added goggles limit its field of view.",
+    "fa": "Meets ballistic standards Lv.5. Equipped with headphones for better noise reduction and hearing, but significantly affects movement speed and handling. The added goggles limit its field of view."
+   },
+   "rarity": "gold",
+   "weight_kg": 1.71,
+   "size": "2×2",
+   "reference_price": 140031,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 40,
+   "protected_parts": "Head/Ears/Upper Face"
+  },
+  {
+   "slug": "gn-heavy-helmet",
+   "thgl_id": "item_11010005004",
+   "name": {
+    "en": "GN Heavy Helmet",
+    "fa": "کلاه سنگین GN"
+   },
+   "description": {
+    "en": "A product designed based on the highest level of protection. Meets ballistic standards Lv.5, but severely affects movement speed and handling. Additional facial protection affects field of view, while attached headphones slightly enhance hearing and noise reduction.",
+    "fa": "A product designed based on the highest level of protection. Meets ballistic standards Lv.5, but severely affects movement speed and handling. Additional facial protection affects field of view, while attached headphones slightly enhance hearing and noise reduction."
+   },
+   "rarity": "gold",
+   "weight_kg": 3.63,
+   "size": "2×2",
+   "reference_price": 130660,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 50,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "h70-elite-helmet",
+   "thgl_id": "item_11010006002",
+   "name": {
+    "en": "H70 Elite Helmet",
+    "fa": "کلاه ویژه H70"
+   },
+   "description": {
+    "en": "An iteration of the Anti-Riot Helmet with material and facial armor upgrades. Meets ballistic standards Lv.6. The attached headphones slightly enhance hearing and noise reduction, but the helmet has reduced field of view and mobility due to its design and added facial protection.",
+    "fa": "An iteration of the Anti-Riot Helmet with material and facial armor upgrades. Meets ballistic standards Lv.6. The attached headphones slightly enhance hearing and noise reduction, but the helmet has reduced field of view and mobility due to its design and added facial protection."
+   },
+   "rarity": "red",
+   "weight_kg": 3.58,
+   "size": "2×2",
+   "reference_price": 265981,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 6,
+   "durability": 55,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "dich-9-heavy-helmet",
+   "thgl_id": "item_11010006003",
+   "name": {
+    "en": "DICH-9 Heavy Helmet",
+    "fa": "کلاه سنگین DICH-9"
+   },
+   "description": {
+    "en": "DF Squad replaced facial armor with the latest DICH series technology on the tactical helmet and boosted the ballistic material on the top. Meets ballistic standards Lv.6. Slightly improves handling and noise reduction, but significantly affects movement speed. Additional facial protection affects field of view, while attached headphones well enhance hearing and noise reduction.",
+    "fa": "DF Squad replaced facial armor with the latest DICH series technology on the tactical helmet and boosted the ballistic material on the top. Meets ballistic standards Lv.6. Slightly improves handling and noise reduction, but significantly affects movement speed. Additional facial protection affects field of view, while attached headphones well enhance hearing and noise reduction."
+   },
+   "rarity": "red",
+   "weight_kg": 2.06,
+   "size": "2×2",
+   "reference_price": 340706,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 6,
+   "durability": 50,
+   "protected_parts": "Head/Ears/Lower Face"
+  },
+  {
+   "slug": "gt5-commander-helmet",
+   "thgl_id": "item_11010006004",
+   "name": {
+    "en": "GT5 Commander Helmet",
+    "fa": "کلاه فرماندهی GT5"
+   },
+   "description": {
+    "en": "Utilizes lighter goggles and blocks Ammo Lv.5. The attached headphones provide some noise reduction and hearing enhancement, while the added goggles limit the field of view.",
+    "fa": "Utilizes lighter goggles and blocks Ammo Lv.5. The attached headphones provide some noise reduction and hearing enhancement, while the added goggles limit the field of view."
+   },
+   "rarity": "red",
+   "weight_kg": 3.63,
+   "size": "2×2",
+   "reference_price": 327935,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 6,
+   "durability": 60,
+   "protected_parts": "Head/Ears/Upper Face"
+  },
+  {
+   "slug": "not-included",
+   "thgl_id": "item_11010006001",
+   "name": {
+    "en": "Not Included",
+    "fa": "Not Included"
+   },
+   "description": {
+    "en": "Offers poor visibility and limited mobility.",
+    "fa": "Offers poor visibility and limited mobility."
+   },
+   "rarity": "red",
+   "weight_kg": 3.58,
+   "size": "2×2",
+   "reference_price": 223011,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet"
+  },
+  {
+   "slug": "lucky-helmet",
+   "thgl_id": "item_11010006005",
+   "name": {
+    "en": "Lucky Helmet",
+    "fa": "کلاه خوش‌شانس"
+   },
+   "description": {
+    "en": "Good luck!",
+    "fa": "Good luck!"
+   },
+   "rarity": "red",
+   "weight_kg": 3.6,
+   "size": "2×2",
+   "reference_price": null,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 6,
+   "durability": 6,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "mc-nv-helmet",
+   "thgl_id": "item_11010002005",
+   "name": {
+    "en": "MC NV Helmet",
+    "fa": "کلاه دید در شب MC"
+   },
+   "description": {
+    "en": "MC Helmet equipped with night vision. Blocks Ammo Lv.1.",
+    "fa": "MC Helmet equipped with night vision. Blocks Ammo Lv.1."
+   },
+   "rarity": "green",
+   "weight_kg": 1.9,
+   "size": "2×2",
+   "reference_price": null,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 2,
+   "durability": 20,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "mc201-nv-helmet",
+   "thgl_id": "item_11010003006",
+   "name": {
+    "en": "MC201 NV Helmet",
+    "fa": "کلاه دید در شب MC201"
+   },
+   "description": {
+    "en": "MC201 Helmet equipped with night vision. Meets ballistic standards Lv.3. The attached headphones slightly enhance hearing and noise reduction.",
+    "fa": "MC201 Helmet equipped with night vision. Meets ballistic standards Lv.3. The attached headphones slightly enhance hearing and noise reduction."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.9,
+   "size": "2×2",
+   "reference_price": null,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 3,
+   "durability": 34,
+   "protected_parts": "Head/Ears"
+  },
+  {
+   "slug": "dich-nv-training-helmet",
+   "thgl_id": "item_11010004007",
+   "name": {
+    "en": "DICH NV Training Helmet",
+    "fa": "کلاه آموزشی دید در شب DICH"
+   },
+   "description": {
+    "en": "Delta Force's latest technology. Equipped with night vision. Meets ballistic standards Lv.4. The attached tactical headphones significantly enhance noise reduction and hearing, slightly affecting mobility and handling.",
+    "fa": "Delta Force's latest technology. Equipped with night vision. Meets ballistic standards Lv.4. The attached tactical headphones significantly enhance noise reduction and hearing, slightly affecting mobility and handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 4.2,
+   "size": "2×2",
+   "reference_price": null,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 4,
+   "durability": 35,
+   "protected_parts": "Head/Ears"
+  },
+  {
+   "slug": "gn-heavy-nv-helmet",
+   "thgl_id": "item_11010005009",
+   "name": {
+    "en": "GN Heavy NV Helmet",
+    "fa": "کلاه سنگین دید در شب GN"
+   },
+   "description": {
+    "en": "A product designed based on the highest level of protection. Equipped with night vision. Meets ballistic standards Lv.5, but severely affects movement speed and handling. Its added facial protection reduces its field of view, while its attached headphones slightly enhance hearing and noise reduction.",
+    "fa": "A product designed based on the highest level of protection. Equipped with night vision. Meets ballistic standards Lv.5, but severely affects movement speed and handling. Its added facial protection reduces its field of view, while its attached headphones slightly enhance hearing and noise reduction."
+   },
+   "rarity": "gold",
+   "weight_kg": 3.8,
+   "size": "2×2",
+   "reference_price": 261320,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 50,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "h70-nv-elite-helmet",
+   "thgl_id": "item_11010006007",
+   "name": {
+    "en": "H70 NV Elite Helmet",
+    "fa": "کلاه ویژه دید در شب H70"
+   },
+   "description": {
+    "en": "An iteration of the Anti-Riot Helmet with material and facial armor upgrades. Equipped with night vision. Meets ballistic standards Lv.6. Attached headphones slightly enhance hearing and noise reduction, with poor field of view and mobility.",
+    "fa": "An iteration of the Anti-Riot Helmet with material and facial armor upgrades. Equipped with night vision. Meets ballistic standards Lv.6. Attached headphones slightly enhance hearing and noise reduction, with poor field of view and mobility."
+   },
+   "rarity": "red",
+   "weight_kg": 3.8,
+   "size": "2×2",
+   "reference_price": 531962,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 6,
+   "durability": 55,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "gn-endurance-heavy-nv-helmet",
+   "thgl_id": "item_11010005010",
+   "name": {
+    "en": "GN Endurance Heavy NV Helmet",
+    "fa": "کلاه سنگین استقامتی دید در شب GN"
+   },
+   "description": {
+    "en": "A product designed based on medium-level protection. Equipped with night vision. Meets ballistic standards Lv.5, but severely affects movement speed and handling. Its added facial protection reduces its field of view, while its attached headphones slightly enhance hearing and noise reduction.",
+    "fa": "A product designed based on medium-level protection. Equipped with night vision. Meets ballistic standards Lv.5, but severely affects movement speed and handling. Its added facial protection reduces its field of view, while its attached headphones slightly enhance hearing and noise reduction."
+   },
+   "rarity": "gold",
+   "weight_kg": 3.6,
+   "size": "2×2",
+   "reference_price": 104528,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 20,
+   "protected_parts": "Head/Ears/Face"
+  },
+  {
+   "slug": "fiery-owl-ballistic-mask",
+   "thgl_id": "item_11010005011",
+   "name": {
+    "en": "Fiery Owl Ballistic Mask",
+    "fa": "ماسک بالستیک جغد آتشین"
+   },
+   "description": {
+    "en": "This ballistic face mask provides excellent facial protection for the wearer while also featuring integrated headphones for improved noise reduction and hearing capabilities, but will slightly affect the wearer's movement speed and weapon handling. Note that this mask provides no rear or side protection.",
+    "fa": "This ballistic face mask provides excellent facial protection for the wearer while also featuring integrated headphones for improved noise reduction and hearing capabilities, but will slightly affect the wearer's movement speed and weapon handling. Note that this mask provides no rear or side protection."
+   },
+   "rarity": "gold",
+   "weight_kg": 3.0,
+   "size": "2×2",
+   "reference_price": 162384,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 75,
+   "protected_parts": "Face Only"
+  },
+  {
+   "slug": "gt1-operations-tactical-helmet",
+   "thgl_id": "item_11010004008",
+   "name": {
+    "en": "GT1 Operations Tactical Helmet",
+    "fa": "کلاه تاکتیکی عملیاتی GT1"
+   },
+   "description": {
+    "en": "Delta Force's latest technology. Meets ballistic standards Lv.4. The attached tactical headphones significantly enhance noise reduction and hearing, while slightly affecting mobility and handling.",
+    "fa": "Delta Force's latest technology. Meets ballistic standards Lv.4. The attached tactical headphones significantly enhance noise reduction and hearing, while slightly affecting mobility and handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.13,
+   "size": "2×2",
+   "reference_price": 63744,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 4,
+   "durability": 35,
+   "protected_parts": "Head/Ears"
+  },
+  {
+   "slug": "dich-1-operations-tactical-helmet",
+   "thgl_id": "item_11010005012",
+   "name": {
+    "en": "DICH-1 Operations Tactical Helmet",
+    "fa": "کلاه تاکتیکی عملیاتی DICH-1"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.5. Equipped with headphones for better noise reduction and hearing, but significantly affects movement speed and handling. The added goggles limit its field of view.",
+    "fa": "Meets ballistic standards Lv.5. Equipped with headphones for better noise reduction and hearing, but significantly affects movement speed and handling. The added goggles limit its field of view."
+   },
+   "rarity": "gold",
+   "weight_kg": 1.71,
+   "size": "2×2",
+   "reference_price": 140031,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 5,
+   "durability": 40,
+   "protected_parts": "Head/Ears/Upper Face"
+  },
+  {
+   "slug": "taj-s-lucky-hat",
+   "thgl_id": "item_11010001006",
+   "name": {
+    "en": "Taj's Lucky Hat",
+    "fa": "کلاه خوش‌شانس تاج"
+   },
+   "description": {
+    "en": "This helmet's so thin that bullets can barely be bothered to ricochet off it, but at least it'll block a bit of bad luck. Taj says it's a special New Year edition. I can't tell what's so new about it. Still, it does feel a bit warmer on my head, probably because it's stuffed full of blessings.",
+    "fa": "This helmet's so thin that bullets can barely be bothered to ricochet off it, but at least it'll block a bit of bad luck. Taj says it's a special New Year edition. I can't tell what's so new about it. Still, it does feel a bit warmer on my head, probably because it's stuffed full of blessings."
+   },
+   "rarity": "white",
+   "weight_kg": 1.01,
+   "size": "2×2",
+   "reference_price": 1481,
+   "source": [],
+   "slot": "helmet",
+   "type": "Helmet",
+   "protection_level": 1,
+   "durability": 10,
+   "protected_parts": "Head"
+  },
+  {
+   "slug": "motorcycle-vest",
+   "thgl_id": "item_11050001001",
+   "name": {
+    "en": "Motorcycle Vest",
+    "fa": "جلیقه موتورسواری"
+   },
+   "description": {
+    "en": "A light and comfy vest that offers limited protection.",
+    "fa": "A light and comfy vest that offers limited protection."
+   },
+   "rarity": "white",
+   "weight_kg": 2.44,
+   "size": "3×3",
+   "reference_price": 1830,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 1,
+   "durability": 20,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "security-vest",
+   "thgl_id": "item_11050001002",
+   "name": {
+    "en": "Security Vest",
+    "fa": "جلیقه امنیتی"
+   },
+   "description": {
+    "en": "Made of composite materials. The lightweight favorite of Haavk soldiers.",
+    "fa": "Made of composite materials. The lightweight favorite of Haavk soldiers."
+   },
+   "rarity": "white",
+   "weight_kg": 2.44,
+   "size": "3×3",
+   "reference_price": 2170,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 1,
+   "durability": 20,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "nylon-vest",
+   "thgl_id": "item_11050001003",
+   "name": {
+    "en": "Nylon Vest",
+    "fa": "جلیقه نایلونی"
+   },
+   "description": {
+    "en": "A soft bulletproof vest worn by DF Squad rookies in the last century. Light and breathable but offers very little protection.",
+    "fa": "A soft bulletproof vest worn by DF Squad rookies in the last century. Light and breathable but offers very little protection."
+   },
+   "rarity": "white",
+   "weight_kg": 1.7,
+   "size": "3×3",
+   "reference_price": 2805,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 1,
+   "durability": 25,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "light-vest",
+   "thgl_id": "item_11050001004",
+   "name": {
+    "en": "Light Vest",
+    "fa": "جلیقه سبک"
+   },
+   "description": {
+    "en": "G.T.I. recruits' training gear.",
+    "fa": "G.T.I. recruits' training gear."
+   },
+   "rarity": "white",
+   "weight_kg": 3.07,
+   "size": "3×3",
+   "reference_price": 3520,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 1,
+   "durability": 30,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "basic-stab-vest",
+   "thgl_id": "item_11050002001",
+   "name": {
+    "en": "Basic Stab Vest",
+    "fa": "جلیقه ضدچاقوی ساده"
+   },
+   "description": {
+    "en": "Ahsarah standard-issue. Blocks Ammo Lv.1.",
+    "fa": "Ahsarah standard-issue. Blocks Ammo Lv.1."
+   },
+   "rarity": "green",
+   "weight_kg": 2.74,
+   "size": "3×3",
+   "reference_price": 5766,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 2,
+   "durability": 30,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "ht-tactical-vest",
+   "thgl_id": "item_11050002002",
+   "name": {
+    "en": "HT Tactical Vest",
+    "fa": "جلیقه تاکتیکی HT"
+   },
+   "description": {
+    "en": "A Haavk standard-issue vest that meets ballistic standards Lv.2.",
+    "fa": "A Haavk standard-issue vest that meets ballistic standards Lv.2."
+   },
+   "rarity": "green",
+   "weight_kg": 3.38,
+   "size": "3×3",
+   "reference_price": 7296,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 2,
+   "durability": 35,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "tg-tactical-vest",
+   "thgl_id": "item_11050002003",
+   "name": {
+    "en": "TG Tactical Vest",
+    "fa": "جلیقه تاکتیکی TG"
+   },
+   "description": {
+    "en": "A ballistic vest developed by DF Squad for flexible operations and better comfort. Its high expandability allows it to be equipped with various tactical gear. Meets ballistic standards Lv.2.",
+    "fa": "A ballistic vest developed by DF Squad for flexible operations and better comfort. Its high expandability allows it to be equipped with various tactical gear. Meets ballistic standards Lv.2."
+   },
+   "rarity": "green",
+   "weight_kg": 4.04,
+   "size": "3×3",
+   "reference_price": 9509,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 2,
+   "durability": 40,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "universal-tactical-vest",
+   "thgl_id": "item_11050002004",
+   "name": {
+    "en": "Universal Tactical Vest",
+    "fa": "جلیقه تاکتیکی همه‌کاره"
+   },
+   "description": {
+    "en": "Protective gear designed by the G.T.I.'s T&E Lab. Its quick-release design allows the wearer to react quickly in confined spaces. A G.T.I. standard-issue that meets ballistic standards Lv.2.",
+    "fa": "Protective gear designed by the G.T.I.'s T&E Lab. Its quick-release design allows the wearer to react quickly in confined spaces. A G.T.I. standard-issue that meets ballistic standards Lv.2."
+   },
+   "rarity": "green",
+   "weight_kg": 4.19,
+   "size": "3×3",
+   "reference_price": 12686,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 2,
+   "durability": 50,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "standard-issue-vest",
+   "thgl_id": "item_11050003001",
+   "name": {
+    "en": "Standard Issue Vest",
+    "fa": "جلیقه سازمانی استاندارد"
+   },
+   "description": {
+    "en": "A high-quality ballistic vest reserved for Ahsarah's elite soldiers. Meets ballistic standards Lv.3.",
+    "fa": "A high-quality ballistic vest reserved for Ahsarah's elite soldiers. Meets ballistic standards Lv.3."
+   },
+   "rarity": "blue",
+   "weight_kg": 2.45,
+   "size": "3×3",
+   "reference_price": 22379,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 3,
+   "durability": 50,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "hvk-qr-vest",
+   "thgl_id": "item_11050003002",
+   "name": {
+    "en": "Hvk QR Vest",
+    "fa": "جلیقه QR هاوک"
+   },
+   "description": {
+    "en": "Haavk standard issue with front and back bulletproof plates. Meets ballistic standards Lv.3, significantly affecting movement speed and handling.",
+    "fa": "Haavk standard issue with front and back bulletproof plates. Meets ballistic standards Lv.3, significantly affecting movement speed and handling."
+   },
+   "rarity": "blue",
+   "weight_kg": 3.23,
+   "size": "3×3",
+   "reference_price": 25115,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 3,
+   "durability": 60,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "tg-h-vest",
+   "thgl_id": "item_11050003003",
+   "name": {
+    "en": "TG-H Vest",
+    "fa": "جلیقه TG-H"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.3 with additional abdominal protection. The increased coverage significantly affects movement speed and handling due to the added weight.",
+    "fa": "Meets ballistic standards Lv.3 with additional abdominal protection. The increased coverage significantly affects movement speed and handling due to the added weight."
+   },
+   "rarity": "blue",
+   "weight_kg": 4.5,
+   "size": "4×3",
+   "reference_price": 33359,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 3,
+   "durability": 75,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "marksman-tac-vest",
+   "thgl_id": "item_11050003004",
+   "name": {
+    "en": "Marksman TAC Vest",
+    "fa": "جلیقه تک‌تیرانداز TAC"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.3 with additional abdominal protection. The increased coverage drastically affects movement speed and handling due to the added weight.",
+    "fa": "Meets ballistic standards Lv.3 with additional abdominal protection. The increased coverage drastically affects movement speed and handling due to the added weight."
+   },
+   "rarity": "blue",
+   "weight_kg": 6.43,
+   "size": "4×3",
+   "reference_price": 38267,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 3,
+   "durability": 85,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "warrior-vest",
+   "thgl_id": "item_11050004001",
+   "name": {
+    "en": "Warrior Vest",
+    "fa": "جلیقه جنگجو"
+   },
+   "description": {
+    "en": "A slightly stylized ballistic vest that seems to be favored by Ahsarah forces. Meets ballistic standards Lv.4.",
+    "fa": "A slightly stylized ballistic vest that seems to be favored by Ahsarah forces. Meets ballistic standards Lv.4."
+   },
+   "rarity": "purple",
+   "weight_kg": 7.12,
+   "size": "3×3",
+   "reference_price": 54492,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 4,
+   "durability": 80,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "assault-vest",
+   "thgl_id": "item_11050004002",
+   "name": {
+    "en": "Assault Vest",
+    "fa": "جلیقه تهاجمی"
+   },
+   "description": {
+    "en": "Fitted with Haavk's new bulletproof technology, it meets ballistic standards Lv.4 but drastically reduces movement speed while slightly affecting handling.",
+    "fa": "Fitted with Haavk's new bulletproof technology, it meets ballistic standards Lv.4 but drastically reduces movement speed while slightly affecting handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 5.64,
+   "size": "4×3",
+   "reference_price": 70920,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 4,
+   "durability": 90,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "dt-avs-vest",
+   "thgl_id": "item_11050004003",
+   "name": {
+    "en": "DT-AVS Vest",
+    "fa": "جلیقه DT-AVS"
+   },
+   "description": {
+    "en": "DF Squad's new ballistic vest. It keeps the abdominal protection design and meets ballistic standards Lv.4, but its heavy weight significantly affects movement speed and handling.",
+    "fa": "DF Squad's new ballistic vest. It keeps the abdominal protection design and meets ballistic standards Lv.4, but its heavy weight significantly affects movement speed and handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 8.34,
+   "size": "4×3",
+   "reference_price": 78391,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 4,
+   "durability": 100,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "mk-2-tactical-vest",
+   "thgl_id": "item_11050004004",
+   "name": {
+    "en": "MK-2 Tactical Vest",
+    "fa": "جلیقه تاکتیکی MK-2"
+   },
+   "description": {
+    "en": "The G.T.I. T&E Lab's new design that meets ballistic standards Lv.4, but its increased weight severely impairs movement speed and handling.",
+    "fa": "The G.T.I. T&E Lab's new design that meets ballistic standards Lv.4, but its increased weight severely impairs movement speed and handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 9.84,
+   "size": "4×3",
+   "reference_price": 84491,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 4,
+   "durability": 110,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "hmp-special-ops-vest",
+   "thgl_id": "item_11050004007",
+   "name": {
+    "en": "HMP Special Ops Vest",
+    "fa": "جلیقه عملیات ویژه HMP"
+   },
+   "description": {
+    "en": "A ballistic vest made from the Haavk security department's latest material. Meets ballistic standards Lv.4.",
+    "fa": "A ballistic vest made from the Haavk security department's latest material. Meets ballistic standards Lv.4."
+   },
+   "rarity": "purple",
+   "weight_kg": 3.88,
+   "size": "4×3",
+   "reference_price": 52176,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 4,
+   "durability": 80,
+   "protected_parts": "Chest"
+  },
+  {
+   "slug": "operation-hadal-tactical-vest",
+   "thgl_id": "item_11050004008",
+   "name": {
+    "en": "Operation Hadal - Tactical Vest",
+    "fa": "جلیقه تاکتیکی عملیات هادال"
+   },
+   "description": {
+    "en": "A ballistic vest made from the Haavk security department's latest material. Meets ballistic standards Lv.4.",
+    "fa": "A ballistic vest made from the Haavk security department's latest material. Meets ballistic standards Lv.4."
+   },
+   "rarity": "purple",
+   "weight_kg": 3.88,
+   "size": "4×3",
+   "reference_price": 84491,
+   "source": [],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 4,
+   "durability": 110,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "elite-vest",
+   "thgl_id": "item_11050005001",
+   "name": {
+    "en": "Elite Vest",
+    "fa": "جلیقه ویژه"
+   },
+   "description": {
+    "en": "First-rate armor for elite Ahsarah soldiers. Meets ballistic standards Lv.5 but slightly reduces movement speed and handling.",
+    "fa": "First-rate armor for elite Ahsarah soldiers. Meets ballistic standards Lv.5 but slightly reduces movement speed and handling."
+   },
+   "rarity": "gold",
+   "weight_kg": 4.85,
+   "size": "4×3",
+   "reference_price": 143170,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 5,
+   "durability": 95,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "hvk-2-vest",
+   "thgl_id": "item_11050005002",
+   "name": {
+    "en": "Hvk-2 Vest",
+    "fa": "جلیقه Hvk-2"
+   },
+   "description": {
+    "en": "The first premium Haavk vest offering top-rated protection. Meets ballistic standards Lv.5, but its incredible weight significantly impairs movement speed and handling.",
+    "fa": "The first premium Haavk vest offering top-rated protection. Meets ballistic standards Lv.5, but its incredible weight significantly impairs movement speed and handling."
+   },
+   "rarity": "gold",
+   "weight_kg": 10.33,
+   "size": "4×4",
+   "reference_price": 185249,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 5,
+   "durability": 115,
+   "protected_parts": "Chest/Abdomen/Shoulders"
+  },
+  {
+   "slug": "fs-composite-vest",
+   "thgl_id": "item_11050005003",
+   "name": {
+    "en": "FS Composite Vest",
+    "fa": "جلیقه کامپوزیت FS"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.5. The modular design reduces some weight, but the premium bulletproof plates still significantly reduce movement speed and handling.",
+    "fa": "Meets ballistic standards Lv.5. The modular design reduces some weight, but the premium bulletproof plates still significantly reduce movement speed and handling."
+   },
+   "rarity": "gold",
+   "weight_kg": 7.12,
+   "size": "4×3",
+   "reference_price": 186313,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 5,
+   "durability": 105,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "heavy-assault-vest",
+   "thgl_id": "item_11050005004",
+   "name": {
+    "en": "Heavy Assault Vest",
+    "fa": "جلیقه تهاجمی سنگین"
+   },
+   "description": {
+    "en": "G.T.I. T&E Lab's initial experimental product for full-coverage armor. Meets ballistic standards Lv.5, but severely affects movement speed and handling.",
+    "fa": "G.T.I. T&E Lab's initial experimental product for full-coverage armor. Meets ballistic standards Lv.5, but severely affects movement speed and handling."
+   },
+   "rarity": "gold",
+   "weight_kg": 9.83,
+   "size": "4×4",
+   "reference_price": 210606,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 5,
+   "durability": 125,
+   "protected_parts": "Chest/Abdomen/Shoulders"
+  },
+  {
+   "slug": "adamantine-vest",
+   "thgl_id": "item_11050006001",
+   "name": {
+    "en": "Adamantine Vest",
+    "fa": "جلیقه آدامانتین"
+   },
+   "description": {
+    "en": "Ahsarah's strongest armor. Meets ballistic standards Lv.6, but severely affects movement speed and handling.",
+    "fa": "Ahsarah's strongest armor. Meets ballistic standards Lv.6, but severely affects movement speed and handling."
+   },
+   "rarity": "red",
+   "weight_kg": 13.68,
+   "size": "4×4",
+   "reference_price": 382878,
+   "source": [],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 6,
+   "durability": 140,
+   "protected_parts": "Chest/Abdomen/Shoulders"
+  },
+  {
+   "slug": "ha-2-heavy-vest",
+   "thgl_id": "item_11050006002",
+   "name": {
+    "en": "HA-2 Heavy Vest",
+    "fa": "جلیقه سنگین HA-2"
+   },
+   "description": {
+    "en": "An iteration of the Hvk-2 Heavy Vest. Meets ballistic standards Lv.6, but severely affects movement speed and handling.",
+    "fa": "An iteration of the Hvk-2 Heavy Vest. Meets ballistic standards Lv.6, but severely affects movement speed and handling."
+   },
+   "rarity": "red",
+   "weight_kg": 6.86,
+   "size": "4×4",
+   "reference_price": 337936,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy (Operations Lv.12)"
+   ],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 6,
+   "durability": 115,
+   "protected_parts": "Chest/Abdomen/Shoulders"
+  },
+  {
+   "slug": "trek-mas2-0-vest",
+   "thgl_id": "item_11050006003",
+   "name": {
+    "en": "Trek MAS2.0 Vest",
+    "fa": "جلیقه Trek MAS2.0"
+   },
+   "description": {
+    "en": "Developed by DF Squad, the Trek Modular Armor System (MAS2.0) offers full upper-body protection. It meets ballistic standards Lv.6, but also affects movement speed and handling.",
+    "fa": "Developed by DF Squad, the Trek Modular Armor System (MAS2.0) offers full upper-body protection. It meets ballistic standards Lv.6, but also affects movement speed and handling."
+   },
+   "rarity": "red",
+   "weight_kg": 9.39,
+   "size": "4×4",
+   "reference_price": 381582,
+   "source": [],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 6,
+   "durability": 125,
+   "protected_parts": "Chest/Abdomen/Shoulders"
+  },
+  {
+   "slug": "titan-vest",
+   "thgl_id": "item_11050006004",
+   "name": {
+    "en": "Titan Vest",
+    "fa": "جلیقه تیتان"
+   },
+   "description": {
+    "en": "G.T.I. T&E Lab's high-performance ballistic vest designed for large-area, full-coverage protection. Features the modular load system, meets ballistic standards Lv.6, but also affects movement speed and handling.",
+    "fa": "G.T.I. T&E Lab's high-performance ballistic vest designed for large-area, full-coverage protection. Features the modular load system, meets ballistic standards Lv.6, but also affects movement speed and handling."
+   },
+   "rarity": "red",
+   "weight_kg": 12.04,
+   "size": "4×4",
+   "reference_price": 426002,
+   "source": [],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 6,
+   "durability": 150,
+   "protected_parts": "Chest/Abdomen/Shoulders"
+  },
+  {
+   "slug": "fiery-owl-heavy-assault-vest",
+   "thgl_id": "item_11050005007",
+   "name": {
+    "en": "Fiery Owl Heavy Assault Vest",
+    "fa": "جلیقه تهاجمی سنگین جغد آتشین"
+   },
+   "description": {
+    "en": "A combat vest designed by the Ahsarah forces for special operations. Issued only to elite personnel and meets ballistic standards Lv.5. Its fitted design ensures mobility during long-distance operations, but comes with a significant penalty to weapon handling.",
+    "fa": "A combat vest designed by the Ahsarah forces for special operations. Issued only to elite personnel and meets ballistic standards Lv.5. Its fitted design ensures mobility during long-distance operations, but comes with a significant penalty to weapon handling."
+   },
+   "rarity": "gold",
+   "weight_kg": 8.5,
+   "size": "4×4",
+   "reference_price": 179343,
+   "source": [],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 5,
+   "durability": 105,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "dt-avs-operations-vest",
+   "thgl_id": "item_11050004009",
+   "name": {
+    "en": "DT-AVS Operations Vest",
+    "fa": "جلیقه عملیاتی DT-AVS"
+   },
+   "description": {
+    "en": "DF Squad's new ballistic vest. It keeps the abdominal protection design and meets ballistic standards Lv.4, but its heavy weight significantly affects movement speed and handling.",
+    "fa": "DF Squad's new ballistic vest. It keeps the abdominal protection design and meets ballistic standards Lv.4, but its heavy weight significantly affects movement speed and handling."
+   },
+   "rarity": "purple",
+   "weight_kg": 8.34,
+   "size": "4×3",
+   "reference_price": 78391,
+   "source": [],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 4,
+   "durability": 100,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "fs-operations-composite-vest",
+   "thgl_id": "item_11050005008",
+   "name": {
+    "en": "FS Operations Composite Vest",
+    "fa": "جلیقه کامپوزیت عملیاتی FS"
+   },
+   "description": {
+    "en": "Meets ballistic standards Lv.5. The modular design reduces some weight, but the premium bulletproof plates still significantly reduce movement speed and handling.",
+    "fa": "Meets ballistic standards Lv.5. The modular design reduces some weight, but the premium bulletproof plates still significantly reduce movement speed and handling."
+   },
+   "rarity": "gold",
+   "weight_kg": 7.12,
+   "size": "4×3",
+   "reference_price": 186313,
+   "source": [],
+   "slot": "vest",
+   "type": "Ballistic Vest",
+   "protection_level": 5,
+   "durability": 105,
+   "protected_parts": "Chest/Abdomen"
+  },
+  {
+   "slug": "portable-chest-rig",
+   "thgl_id": "item_11070001001",
+   "name": {
+    "en": "Portable Chest Rig",
+    "fa": "ریگ سینه‌ای قابل‌حمل"
+   },
+   "description": {
+    "en": "Lightweight and compact, ideal for short missions. Stores a small amount of ammo and med kits for quick access. Offers 6 quick-use slots.",
+    "fa": "Lightweight and compact, ideal for short missions. Stores a small amount of ammo and med kits for quick access. Offers 6 quick-use slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.74,
+   "size": "2×1",
+   "reference_price": 1750,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 6,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "quick-recon-chest-rig",
+   "thgl_id": "item_11070001002",
+   "name": {
+    "en": "Quick Recon Chest Rig",
+    "fa": "ریگ سینه‌ای شناسایی سریع"
+   },
+   "description": {
+    "en": "Designed for flexibility, featuring multiple quick-access slots, perfect for carrying basic combat supplies during recon missions. Offers 6 quick-use slots.",
+    "fa": "Designed for flexibility, featuring multiple quick-access slots, perfect for carrying basic combat supplies during recon missions. Offers 6 quick-use slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.74,
+   "size": "2×1",
+   "reference_price": 1750,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 6,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "light-tactical-chest-rig",
+   "thgl_id": "item_11070001003",
+   "name": {
+    "en": "Light Tactical Chest Rig",
+    "fa": "ریگ سینه‌ای تاکتیکی سبک"
+   },
+   "description": {
+    "en": "Lightweight with multifunctional ammo holders and modular attachments for flexibility. Suitable for long missions. Offers 6 quick-use slots.",
+    "fa": "Lightweight with multifunctional ammo holders and modular attachments for flexibility. Suitable for long missions. Offers 6 quick-use slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.73,
+   "size": "2×1",
+   "reference_price": 1875,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 6,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "basic-chest-rig",
+   "thgl_id": "item_11070001004",
+   "name": {
+    "en": "Basic Chest Rig",
+    "fa": "ریگ سینه‌ای ساده"
+   },
+   "description": {
+    "en": "A minimalist design focused on carrying ammo and first aid supplies. Suitable for short missions or emergencies. Offers 6 quick-use slots.",
+    "fa": "A minimalist design focused on carrying ammo and first aid supplies. Suitable for short missions or emergencies. Offers 6 quick-use slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.73,
+   "size": "2×1",
+   "reference_price": 1875,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 6,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "nylon-chest-rig",
+   "thgl_id": "item_11070002001",
+   "name": {
+    "en": "Nylon Chest Rig",
+    "fa": "ریگ سینه‌ای نایلونی"
+   },
+   "description": {
+    "en": "Made of durable nylon material, lightweight and water-resistant, suitable for carrying basic supplies during outdoor operations. Offers 8 quick-use slots.",
+    "fa": "Made of durable nylon material, lightweight and water-resistant, suitable for carrying basic supplies during outdoor operations. Offers 8 quick-use slots."
+   },
+   "rarity": "green",
+   "weight_kg": 0.87,
+   "size": "2×1",
+   "reference_price": 2875,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 8,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "hk3-portable-chest-rig",
+   "thgl_id": "item_11070002002",
+   "name": {
+    "en": "HK3 Portable Chest Rig",
+    "fa": "ریگ سینه‌ای قابل‌حمل HK3"
+   },
+   "description": {
+    "en": "A classic chest rig with versatile slots, suitable for various missions, especially designed for quick access in assault missions. Offers 8 quick-use slots.",
+    "fa": "A classic chest rig with versatile slots, suitable for various missions, especially designed for quick access in assault missions. Offers 8 quick-use slots."
+   },
+   "rarity": "green",
+   "weight_kg": 0.86,
+   "size": "2×1",
+   "reference_price": 3000,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 8,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "d01-light-chest-rig",
+   "thgl_id": "item_11070002003",
+   "name": {
+    "en": "D01 Light Chest Rig",
+    "fa": "ریگ سینه‌ای سبک D01"
+   },
+   "description": {
+    "en": "A modular design with excellent durability, suitable for fast raids or light combat. Comfortable and practical. Offers 8 quick-use slots.",
+    "fa": "A modular design with excellent durability, suitable for fast raids or light combat. Comfortable and practical. Offers 8 quick-use slots."
+   },
+   "rarity": "green",
+   "weight_kg": 0.82,
+   "size": "2×1",
+   "reference_price": 3125,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 8,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "universal-tactical-chest-rig",
+   "thgl_id": "item_11070002004",
+   "name": {
+    "en": "Universal Tactical Chest Rig",
+    "fa": "ریگ سینه‌ای تاکتیکی همه‌کاره"
+   },
+   "description": {
+    "en": "A versatile chest rig compatible with various gear modules, perfect for carrying ammo and survival tools. An ideal choice for tactical operations. Offers 9 quick-use slots.",
+    "fa": "A versatile chest rig compatible with various gear modules, perfect for carrying ammo and survival tools. An ideal choice for tactical operations. Offers 9 quick-use slots."
+   },
+   "rarity": "green",
+   "weight_kg": 0.91,
+   "size": "2×1",
+   "reference_price": 3750,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 9,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "basic-portable-chest-rig",
+   "thgl_id": "item_11070003001",
+   "name": {
+    "en": "Basic Portable Chest Rig",
+    "fa": "ریگ سینه‌ای قابل‌حمل ساده"
+   },
+   "description": {
+    "en": "A lightweight ammo carrying system designed to hold multiple mags for fast reloads, perfect for high-intensity combat missions. Offers 10 quick-use slots.",
+    "fa": "A lightweight ammo carrying system designed to hold multiple mags for fast reloads, perfect for high-intensity combat missions. Offers 10 quick-use slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.0,
+   "size": "2×2",
+   "reference_price": 4125,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 10,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "hd3-tactical-chest-rig",
+   "thgl_id": "item_11070003002",
+   "name": {
+    "en": "HD3 Tactical Chest Rig",
+    "fa": "ریگ سینه‌ای تاکتیکی HD3"
+   },
+   "description": {
+    "en": "Built tough for harsh environments, with plenty of space for ammo and gear, ideal for extended battles. Offers 12 quick-use slots.",
+    "fa": "Built tough for harsh environments, with plenty of space for ammo and gear, ideal for extended battles. Offers 12 quick-use slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.0,
+   "size": "2×2",
+   "reference_price": 4629,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 12,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "dsa-tactical-chest-rig",
+   "thgl_id": "item_11070003003",
+   "name": {
+    "en": "DSA Tactical Chest Rig",
+    "fa": "ریگ سینه‌ای تاکتیکی DSA"
+   },
+   "description": {
+    "en": "A highly mobile chest rig optimized for ammo distribution and tactical gear storage, ideal for quick response troops. Offers 12 quick-use slots.",
+    "fa": "A highly mobile chest rig optimized for ammo distribution and tactical gear storage, ideal for quick response troops. Offers 12 quick-use slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.13,
+   "size": "2×2",
+   "reference_price": 5257,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 12,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "g01-tactical-chest-rig",
+   "thgl_id": "item_11070003004",
+   "name": {
+    "en": "G01 Tactical Chest Rig",
+    "fa": "ریگ سینه‌ای تاکتیکی G01"
+   },
+   "description": {
+    "en": "Designed for heavy gear carriers, with multiple ammo mounting slots. Compatible with additional tactical attachments, ideal for complex missions. Offers 13 quick-use slots.",
+    "fa": "Designed for heavy gear carriers, with multiple ammo mounting slots. Compatible with additional tactical attachments, ideal for complex missions. Offers 13 quick-use slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.21,
+   "size": "2×2",
+   "reference_price": 6757,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 13,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "assault-tactical-vest",
+   "thgl_id": "item_11070004001",
+   "name": {
+    "en": "Assault Tactical Vest",
+    "fa": "جلیقه تاکتیکی تهاجمی"
+   },
+   "description": {
+    "en": "Provides full-body protection and a versatile mounting system, with exceptional ammo carrying capacity. A must-have for assault and combat missions. Offers 14 quick-use slots.",
+    "fa": "Provides full-body protection and a versatile mounting system, with exceptional ammo carrying capacity. A must-have for assault and combat missions. Offers 14 quick-use slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.32,
+   "size": "2×2",
+   "reference_price": 8600,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 14,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "raider-tactical-vest",
+   "thgl_id": "item_11070004002",
+   "name": {
+    "en": "Raider Tactical Vest",
+    "fa": "جلیقه تاکتیکی مهاجم"
+   },
+   "description": {
+    "en": "Provides high-level protection and tactical support, with ample space for gear. Ideal for frontline assaults during high-risk operations. Offers 16 quick-use slots.",
+    "fa": "Provides high-level protection and tactical support, with ample space for gear. Ideal for frontline assaults during high-risk operations. Offers 16 quick-use slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.47,
+   "size": "2×2",
+   "reference_price": 20436,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 16,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "drc-advanced-recon-chest-rig",
+   "thgl_id": "item_11070004003",
+   "name": {
+    "en": "DRC Advanced Recon Chest Rig",
+    "fa": "ریگ سینه‌ای شناسایی پیشرفته DRC"
+   },
+   "description": {
+    "en": "Designed for recon missions. Lightweight with a high degree of concealment, capable of carrying ammo and survival tools. Offers 17 quick-use slots.",
+    "fa": "Designed for recon missions. Lightweight with a high degree of concealment, capable of carrying ammo and survival tools. Offers 17 quick-use slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.34,
+   "size": "2×2",
+   "reference_price": 32300,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 17,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "gir-field-chest-rig",
+   "thgl_id": "item_11070004004",
+   "name": {
+    "en": "GIR Field Chest Rig",
+    "fa": "ریگ سینه‌ای میدانی GIR"
+   },
+   "description": {
+    "en": "Designed for field combat. Waterproof and durable, capable of carrying large quantities of ammo and basic survival tools during extended operations. Offers 20 quick-use slots.",
+    "fa": "Designed for field combat. Waterproof and durable, capable of carrying large quantities of ammo and basic survival tools during extended operations. Offers 20 quick-use slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.61,
+   "size": "2×2",
+   "reference_price": 51733,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 20,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "operation-hadal-tactical-chest-rig",
+   "thgl_id": "item_11070004005",
+   "name": {
+    "en": "Operation Hadal - Tactical Chest Rig",
+    "fa": "ریگ سینه‌ای تاکتیکی عملیات هادال"
+   },
+   "description": {
+    "en": "Designed for field combat. Waterproof and durable, capable of carrying large quantities of ammo and basic survival tools during extended operations. Offers 20 quick-use slots.",
+    "fa": "Designed for field combat. Waterproof and durable, capable of carrying large quantities of ammo and basic survival tools during extended operations. Offers 20 quick-use slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.61,
+   "size": "2×2",
+   "reference_price": 51733,
+   "source": [],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 20,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "hurricane-tactical-chest-rig",
+   "thgl_id": "item_11070005001",
+   "name": {
+    "en": "Hurricane Tactical Chest Rig",
+    "fa": "ریگ سینه‌ای تاکتیکی هاریکن"
+   },
+   "description": {
+    "en": "Designed for high-speed combat operations, with a high capacity for ammo and supplies, ideal for airborne or rapid assault missions. Offers 22 quick-use slots.",
+    "fa": "Designed for high-speed combat operations, with a high capacity for ammo and supplies, ideal for airborne or rapid assault missions. Offers 22 quick-use slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 2.03,
+   "size": "2×2",
+   "reference_price": 60667,
+   "source": [],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 22,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "commander-tactical-vest",
+   "thgl_id": "item_11070005002",
+   "name": {
+    "en": "Commander Tactical Vest",
+    "fa": "جلیقه تاکتیکی فرمانده"
+   },
+   "description": {
+    "en": "Offers 22 quick-use slots.",
+    "fa": "Offers 22 quick-use slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 2.27,
+   "size": "2×2",
+   "reference_price": 24520,
+   "source": [],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 22,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "black-hawk-field-chest-rig",
+   "thgl_id": "item_11070005003",
+   "name": {
+    "en": "Black Hawk Field Chest Rig",
+    "fa": "ریگ سینه‌ای میدانی بلک هاوک"
+   },
+   "description": {
+    "en": "A lightweight and durable design that's ideal for field operations, with ample storage space and modular mounting options for easy access to supplies. Offers 22 quick-use slots.",
+    "fa": "A lightweight and durable design that's ideal for field operations, with ample storage space and modular mounting options for easy access to supplies. Offers 22 quick-use slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 2.03,
+   "size": "2×2",
+   "reference_price": 77228,
+   "source": [],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 22,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "dar-assault-chest-rig",
+   "thgl_id": "item_11070005004",
+   "name": {
+    "en": "DAR Assault Chest Rig",
+    "fa": "ریگ سینه‌ای تهاجمی DAR"
+   },
+   "description": {
+    "en": "Designed for assaults, with multiple ammo storage slots and space for tactical gear, ideal for high-intensity combat and close-combat missions. Offers 24 quick-use slots.",
+    "fa": "Designed for assaults, with multiple ammo storage slots and space for tactical gear, ideal for high-intensity combat and close-combat missions. Offers 24 quick-use slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 2.28,
+   "size": "2×2",
+   "reference_price": 118318,
+   "source": [],
+   "slot": "rig",
+   "type": "Chest Rig",
+   "slots": 24,
+   "slots_kind": "quick_use"
+  },
+  {
+   "slug": "sling-bag",
+   "thgl_id": "item_11080001001",
+   "name": {
+    "en": "Sling Bag",
+    "fa": "کیف تک‌بند"
+   },
+   "description": {
+    "en": "A lightweight and portable backpack, ideal for quick operations and short missions, capable of storing basic medical supplies and ammo. Offers 6 storage slots.",
+    "fa": "A lightweight and portable backpack, ideal for quick operations and short missions, capable of storing basic medical supplies and ammo. Offers 6 storage slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.75,
+   "size": "2×1",
+   "reference_price": 2500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 6,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "sports-backpack",
+   "thgl_id": "item_11080001002",
+   "name": {
+    "en": "Sports Backpack",
+    "fa": "کوله‌پشتی ورزشی"
+   },
+   "description": {
+    "en": "A durable, medium-capacity backpack, ideal for long-distance raids. It's waterproof and can store food and water supplies. Offers 8 storage slots.",
+    "fa": "A durable, medium-capacity backpack, ideal for long-distance raids. It's waterproof and can store food and water supplies. Offers 8 storage slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.81,
+   "size": "2×2",
+   "reference_price": 3611,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 8,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "travel-backpack",
+   "thgl_id": "item_11080001003",
+   "name": {
+    "en": "Travel Backpack",
+    "fa": "کوله‌پشتی مسافرتی"
+   },
+   "description": {
+    "en": "A large backpack designed for long-distance marches. It has multiple compartments and is suitable for storing clothes and survival tools. Offers 10 storage slots.",
+    "fa": "A large backpack designed for long-distance marches. It has multiple compartments and is suitable for storing clothes and survival tools. Offers 10 storage slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.88,
+   "size": "2×2",
+   "reference_price": 4722,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 10,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "dg-sports-backpack",
+   "thgl_id": "item_11080001004",
+   "name": {
+    "en": "DG Sports Backpack",
+    "fa": "کوله‌پشتی ورزشی DG"
+   },
+   "description": {
+    "en": "A backpack designed for high-mobility missions, featuring extra ammo slots and balanced weight distribution for long-distance running. Offers 12 storage slots.",
+    "fa": "A backpack designed for high-mobility missions, featuring extra ammo slots and balanced weight distribution for long-distance running. Offers 12 storage slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.95,
+   "size": "2×2",
+   "reference_price": 5833,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 12,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "rucksack",
+   "thgl_id": "item_11080001005",
+   "name": {
+    "en": "Rucksack",
+    "fa": "کوله‌پشتی"
+   },
+   "description": {
+    "en": "A classic backpack with high durability, suitable for storing heavy equipment and tools. Offers 10 storage slots.",
+    "fa": "A classic backpack with high durability, suitable for storing heavy equipment and tools. Offers 10 storage slots."
+   },
+   "rarity": "white",
+   "weight_kg": 0.88,
+   "size": "2×2",
+   "reference_price": 4722,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 10,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "light-outdoor-backpack",
+   "thgl_id": "item_11080002001",
+   "name": {
+    "en": "Light Outdoor Backpack",
+    "fa": "کوله‌پشتی سبک فضای باز"
+   },
+   "description": {
+    "en": "A lightweight design that's perfect for recon and rapid assault missions. Limited in capacity but very comfortable to use. Offers 12 storage slots.",
+    "fa": "A lightweight design that's perfect for recon and rapid assault missions. Limited in capacity but very comfortable to use. Offers 12 storage slots."
+   },
+   "rarity": "green",
+   "weight_kg": 0.95,
+   "size": "2×2",
+   "reference_price": 5833,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 12,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "tactical-qr-backpack",
+   "thgl_id": "item_11080002002",
+   "name": {
+    "en": "Tactical QR Backpack",
+    "fa": "کوله‌پشتی تاکتیکی QR"
+   },
+   "description": {
+    "en": "A tactical backpack designed for emergencies, equipped with a quick-release system for rapid gear adjustments during combat. Offers 15 storage slots.",
+    "fa": "A tactical backpack designed for emergencies, equipped with a quick-release system for rapid gear adjustments during combat. Offers 15 storage slots."
+   },
+   "rarity": "green",
+   "weight_kg": 1.06,
+   "size": "2×2",
+   "reference_price": 7500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 15,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "assault-tactical-backpack",
+   "thgl_id": "item_11080002003",
+   "name": {
+    "en": "Assault Tactical Backpack",
+    "fa": "کوله‌پشتی تاکتیکی تهاجمی"
+   },
+   "description": {
+    "en": "A large backpack designed for assault missions, made from bulletproof materials with extra storage for weapons. Offers 15 storage slots.",
+    "fa": "A large backpack designed for assault missions, made from bulletproof materials with extra storage for weapons. Offers 15 storage slots."
+   },
+   "rarity": "green",
+   "weight_kg": 1.06,
+   "size": "2×2",
+   "reference_price": 7500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 15,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "camping-backpack",
+   "thgl_id": "item_11080002004",
+   "name": {
+    "en": "Camping Backpack",
+    "fa": "کوله‌پشتی کمپینگ"
+   },
+   "description": {
+    "en": "A backpack designed for long missions, capable of carrying tents and camping gear, ideal for wilderness survival operations. Offers 15 storage slots.",
+    "fa": "A backpack designed for long missions, capable of carrying tents and camping gear, ideal for wilderness survival operations. Offers 15 storage slots."
+   },
+   "rarity": "green",
+   "weight_kg": 1.06,
+   "size": "2×2",
+   "reference_price": 7500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 15,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "large-climbing-bag",
+   "thgl_id": "item_11080003001",
+   "name": {
+    "en": "Large Climbing Bag",
+    "fa": "کیف کوهنوردی بزرگ"
+   },
+   "description": {
+    "en": "A climbing backpack with enormous capacity and load-bearing strength, designed for long missions in difficult terrain. Offers 16 storage slots.",
+    "fa": "A climbing backpack with enormous capacity and load-bearing strength, designed for long missions in difficult terrain. Offers 16 storage slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.14,
+   "size": "2×2",
+   "reference_price": 7720,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 16,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "3h-tactical-backpack",
+   "thgl_id": "item_11080003002",
+   "name": {
+    "en": "3H Tactical Backpack",
+    "fa": "کوله‌پشتی تاکتیکی 3H"
+   },
+   "description": {
+    "en": "A modular design providing flexible storage, ideal for complex tactical missions. Offers 18 storage slots.",
+    "fa": "A modular design providing flexible storage, ideal for complex tactical missions. Offers 18 storage slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.28,
+   "size": "2×2",
+   "reference_price": 11400,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 18,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "dash-tactical-backpack",
+   "thgl_id": "item_11080003003",
+   "name": {
+    "en": "DASH Tactical Backpack",
+    "fa": "کوله‌پشتی تاکتیکی DASH"
+   },
+   "description": {
+    "en": "The ideal choice for high-intensity missions, specifically designed for quick access, perfect for raids and assaults. Offers 20 storage slots.",
+    "fa": "The ideal choice for high-intensity missions, specifically designed for quick access, perfect for raids and assaults. Offers 20 storage slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.28,
+   "size": "2×2",
+   "reference_price": 13176,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 20,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "ga-field-backpack",
+   "thgl_id": "item_11080003004",
+   "name": {
+    "en": "GA Field Backpack",
+    "fa": "کوله‌پشتی میدانی GA"
+   },
+   "description": {
+    "en": "Designed for field operations, this durable and waterproof backpack performs reliably even in extreme weather conditions. Offers 20 storage slots.",
+    "fa": "Designed for field operations, this durable and waterproof backpack performs reliably even in extreme weather conditions. Offers 20 storage slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.28,
+   "size": "2×2",
+   "reference_price": 15000,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 20,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "rainforest-hunter-backpack",
+   "thgl_id": "item_11080003005",
+   "name": {
+    "en": "Rainforest Hunter Backpack",
+    "fa": "کوله‌پشتی شکارچی جنگل بارانی"
+   },
+   "description": {
+    "en": "A backpack specially designed for rainforests and humid environments, with excellent waterproofing. Ideal for extended hunting missions. Offers 21 storage slots.",
+    "fa": "A backpack specially designed for rainforests and humid environments, with excellent waterproofing. Ideal for extended hunting missions. Offers 21 storage slots."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.28,
+   "size": "2×2",
+   "reference_price": 17100,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 21,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "map-recon-backpack",
+   "thgl_id": "item_11080004001",
+   "name": {
+    "en": "MAP Recon Backpack",
+    "fa": "کوله‌پشتی شناسایی MAP"
+   },
+   "description": {
+    "en": "A compact recon backpack, highly durable and waterproof, ideal for covert operations. Offers 24 storage slots.",
+    "fa": "A compact recon backpack, highly durable and waterproof, ideal for covert operations. Offers 24 storage slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.55,
+   "size": "2×2",
+   "reference_price": 22008,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 24,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "field-hiking-backpack",
+   "thgl_id": "item_11080004002",
+   "name": {
+    "en": "Field Hiking Backpack",
+    "fa": "کوله‌پشتی کوهپیمایی میدانی"
+   },
+   "description": {
+    "en": "A field backpack designed for long-distance missions on foot, with excellent weight distribution and a comfortable load system. Offers 24 storage slots.",
+    "fa": "A field backpack designed for long-distance missions on foot, with excellent weight distribution and a comfortable load system. Offers 24 storage slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.55,
+   "size": "2×2",
+   "reference_price": 22440,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 24,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "d2-tactical-climbing-bag",
+   "thgl_id": "item_11080004003",
+   "name": {
+    "en": "D2 Tactical Climbing Bag",
+    "fa": "کیف کوهنوردی تاکتیکی D2"
+   },
+   "description": {
+    "en": "A climbing bag designed for tactical operations, featuring additional gear mounting options, ideal for navigating difficult terrain. Offers 24 storage slots.",
+    "fa": "A climbing bag designed for tactical operations, featuring additional gear mounting options, ideal for navigating difficult terrain. Offers 24 storage slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.49,
+   "size": "2×2",
+   "reference_price": 24600,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 24,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "gt1-outdoor-climbing-bag",
+   "thgl_id": "item_11080004004",
+   "name": {
+    "en": "GT1 Outdoor Climbing Bag",
+    "fa": "کیف کوهنوردی فضای باز GT1"
+   },
+   "description": {
+    "en": "A professional outdoor backpack designed to adapt to various weather conditions, ideal for long-distance climbing and hiking missions. Offers 25 storage slots.",
+    "fa": "A professional outdoor backpack designed to adapt to various weather conditions, ideal for long-distance climbing and hiking missions. Offers 25 storage slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.55,
+   "size": "2×2",
+   "reference_price": 27500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 25,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "survival-tactical-backpack",
+   "thgl_id": "item_11080004005",
+   "name": {
+    "en": "Survival Tactical Backpack",
+    "fa": "کوله‌پشتی تاکتیکی بقا"
+   },
+   "description": {
+    "en": "A combat backpack designed for high expandability with a well-organized sub-compartment layout, providing the largest capacity among backpacks of its class. Offers 28 storage slots.",
+    "fa": "A combat backpack designed for high expandability with a well-organized sub-compartment layout, providing the largest capacity among backpacks of its class. Offers 28 storage slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.55,
+   "size": "2×2",
+   "reference_price": 30680,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 28,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "operation-hadal-tactical-backpack",
+   "thgl_id": "item_11080004006",
+   "name": {
+    "en": "Operation Hadal - Tactical Backpack",
+    "fa": "کوله‌پشتی تاکتیکی عملیات هادال"
+   },
+   "description": {
+    "en": "A combat backpack designed for high expandability with a well-organized sub-compartment layout, providing the largest capacity among backpacks of its class. Offers 28 storage slots.",
+    "fa": "A combat backpack designed for high expandability with a well-organized sub-compartment layout, providing the largest capacity among backpacks of its class. Offers 28 storage slots."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.55,
+   "size": "2×2",
+   "reference_price": 30680,
+   "source": [],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 28,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "als-load-system",
+   "thgl_id": "item_11080005001",
+   "name": {
+    "en": "ALS Load System",
+    "fa": "سیستم حمل بار ALS"
+   },
+   "description": {
+    "en": "A brand-new load system that offers excellent weight distribution and comfort, ideal for long, high-intensity missions. Offers 28 storage slots.",
+    "fa": "A brand-new load system that offers excellent weight distribution and comfort, ideal for long, high-intensity missions. Offers 28 storage slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 1.88,
+   "size": "3×3",
+   "reference_price": 31800,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 28,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "hls-2-heavy-backpack",
+   "thgl_id": "item_11080005002",
+   "name": {
+    "en": "HLS-2 Heavy Backpack",
+    "fa": "کوله‌پشتی سنگین HLS-2"
+   },
+   "description": {
+    "en": "A heavy combat backpack with massive storage capacity and an excellent load-bearing design, ideal for multi-day missions. Offers 28 storage slots.",
+    "fa": "A heavy combat backpack with massive storage capacity and an excellent load-bearing design, ideal for multi-day missions. Offers 28 storage slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 1.86,
+   "size": "3×3",
+   "reference_price": 32150,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 28,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "d3-tactical-climbing-bag",
+   "thgl_id": "item_11080005003",
+   "name": {
+    "en": "D3 Tactical Climbing Bag",
+    "fa": "کیف کوهنوردی تاکتیکی D3"
+   },
+   "description": {
+    "en": "Features an advanced modular design, perfect for gear management and rapid deployment in complex missions. Offers 28 storage slots.",
+    "fa": "Features an advanced modular design, perfect for gear management and rapid deployment in complex missions. Offers 28 storage slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 1.74,
+   "size": "3×3",
+   "reference_price": 37400,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 28,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "gt5-field-backpack",
+   "thgl_id": "item_11080005004",
+   "name": {
+    "en": "GT5 Field Backpack",
+    "fa": "کوله‌پشتی میدانی GT5"
+   },
+   "description": {
+    "en": "A medium field backpack that provides excellent protection and ample storage capacity, ideal for combat missions. Offers 30 storage slots.",
+    "fa": "A medium field backpack that provides excellent protection and ample storage capacity, ideal for combat missions. Offers 30 storage slots."
+   },
+   "rarity": "gold",
+   "weight_kg": 2.27,
+   "size": "3×3",
+   "reference_price": 45000,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 30,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "heavy-climbing-bag",
+   "thgl_id": "item_11080006002",
+   "name": {
+    "en": "Heavy Climbing Bag",
+    "fa": "کیف کوهنوردی سنگین"
+   },
+   "description": {
+    "en": "A heavy backpack designed for extreme environments, with excellent load capacity and durability. Offers 40 storage slots.",
+    "fa": "A heavy backpack designed for extreme environments, with excellent load capacity and durability. Offers 40 storage slots."
+   },
+   "rarity": "red",
+   "weight_kg": 2.85,
+   "size": "3×3",
+   "reference_price": 85817,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 40,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "d7-tactical-backpack",
+   "thgl_id": "item_11080006003",
+   "name": {
+    "en": "D7 Tactical Backpack",
+    "fa": "کوله‌پشتی تاکتیکی D7"
+   },
+   "description": {
+    "en": "An advanced tactical backpack for multiple gear, ideal for operations requiring high flexibility. Offers 35 storage slots.",
+    "fa": "An advanced tactical backpack for multiple gear, ideal for operations requiring high flexibility. Offers 35 storage slots."
+   },
+   "rarity": "red",
+   "weight_kg": 2.27,
+   "size": "3×3",
+   "reference_price": 63429,
+   "source": [],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 35,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "gto-heavy-tactical-bag",
+   "thgl_id": "item_11080006004",
+   "name": {
+    "en": "GTO Heavy Tactical Bag",
+    "fa": "کیف تاکتیکی سنگین GTO"
+   },
+   "description": {
+    "en": "A high-strength tactical backpack with exceptional capacity, ideal for carrying large quantities of ammo and heavy gear. Offers 45 storage slots.",
+    "fa": "A high-strength tactical backpack with exceptional capacity, ideal for carrying large quantities of ammo and heavy gear. Offers 45 storage slots."
+   },
+   "rarity": "red",
+   "weight_kg": 3.32,
+   "size": "3×3",
+   "reference_price": 145286,
+   "source": [],
+   "slot": "backpack",
+   "type": "Backpack",
+   "slots": 45,
+   "slots_kind": "storage"
+  },
+  {
+   "slug": "not-deployed",
+   "thgl_id": "item_11080006001",
+   "name": {
+    "en": "Not Deployed",
+    "fa": "Not Deployed"
+   },
+   "description": {
+    "en": "",
+    "fa": ""
+   },
+   "rarity": "red",
+   "weight_kg": 2.0,
+   "size": "3×3",
+   "reference_price": 94272,
+   "source": [],
+   "slot": "backpack",
+   "type": "Backpack"
+  },
+  {
+   "slug": "pve-ai-rpg-backpack",
+   "thgl_id": "item_11080009001",
+   "name": {
+    "en": "PvE-AI - RPG Backpack",
+    "fa": "PvE-AI - RPG Backpack"
+   },
+   "description": {
+    "en": "Temporary Fix: To equip AI with this specified backpack, use the standard equipment configuration method before the AI loadout function is implemented.",
+    "fa": "Temporary Fix: To equip AI with this specified backpack, use the standard equipment configuration method before the AI loadout function is implemented."
+   },
+   "rarity": "white",
+   "weight_kg": 0.1,
+   "size": "2×2",
+   "reference_price": 3334,
+   "source": [],
+   "slot": "backpack",
+   "type": "Backpack"
+  }
+ ]
+}

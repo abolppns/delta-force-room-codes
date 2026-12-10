@@ -1,0 +1,236 @@
+{
+ "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/operators.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "All 18 Delta Force operators — static reference data transcribed from the th.gl operators guide (updated 2026-11-30) and the 18 th.gl operator database pages (checked 2026-12-10), cross-checked against Spider's 17 in-game screenshot profiles. Portraits are official game art and are not copied or hotlinked — text only. 12 of the 18 operators have no in-game description on th.gl, so description is optional. See docs/SOURCES.md.",
+ "properties": {
+  "data_note": {
+   "description": "Honest provenance note: static reference data; which fields are genuinely absent in the source.",
+   "type": "string"
+  },
+  "generated_at": {
+   "description": "UTC time this file was last written.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "last_success_at": {
+   "description": "UTC time of the last successful check against the th.gl operator pages.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "operators": {
+   "description": "All 18 operators, ordered by class (Assault 5, Support 4, Engineer 5, Recon 4), then codename.",
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "class": {
+      "description": "Operator class.",
+      "enum": [
+       "assault",
+       "support",
+       "engineer",
+       "recon"
+      ],
+      "type": "string"
+     },
+     "description": {
+      "additionalProperties": false,
+      "description": "In-game description from th.gl. Only 6 of the 18 operators have one there; absent otherwise, never invented.",
+      "properties": {
+       "en": {
+        "type": "string"
+       },
+       "fa": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "en",
+       "fa"
+      ],
+      "type": "object"
+     },
+     "division": {
+      "anyOf": [
+       {
+        "additionalProperties": false,
+        "description": "Affiliated division, e.g. G.T.I. Europe Division.",
+        "properties": {
+         "en": {
+          "type": "string"
+         },
+         "fa": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "en",
+         "fa"
+        ],
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Null for Nox — the game lists no division."
+     },
+     "dob": {
+      "description": "Date of birth, ISO date (converted from the th.gl M/D/YYYY listing).",
+      "format": "date",
+      "type": "string"
+     },
+     "height_cm": {
+      "description": "Height in centimetres.",
+      "maximum": 250,
+      "minimum": 100,
+      "type": "integer"
+     },
+     "name": {
+      "additionalProperties": false,
+      "description": "Codename. A proper noun, identical in both languages.",
+      "properties": {
+       "en": {
+        "type": "string"
+       },
+       "fa": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "en",
+       "fa"
+      ],
+      "type": "object"
+     },
+     "real_name": {
+      "additionalProperties": false,
+      "description": "Real name; fa is a Persian transliteration.",
+      "properties": {
+       "en": {
+        "type": "string"
+       },
+       "fa": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "en",
+       "fa"
+      ],
+      "type": "object"
+     },
+     "slug": {
+      "description": "URL-safe codename, lowercase.",
+      "pattern": "^[a-z0-9-]+$",
+      "type": "string"
+     },
+     "thgl_id": {
+      "description": "th.gl operator database id, e.g. op_88000000025 — the source page is /db/operators/<id>.",
+      "pattern": "^op_[0-9]+$",
+      "type": "string"
+     },
+     "weight_kg": {
+      "anyOf": [
+       {
+        "maximum": 200,
+        "minimum": 30,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Weight in kilograms. Null for Hackclaw — the game lists it as Redacted."
+     }
+    },
+    "required": [
+     "slug",
+     "name",
+     "real_name",
+     "class",
+     "division",
+     "dob",
+     "height_cm",
+     "weight_kg",
+     "thgl_id"
+    ],
+    "type": "object"
+   },
+   "maxItems": 18,
+   "minItems": 18,
+   "type": "array"
+  },
+  "schema_version": {
+   "enum": [
+    1
+   ],
+   "type": "integer"
+  },
+  "sources": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "fetched_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "source_date": {
+      "description": "The date the source's own content is dated (the guide's update date), or the check date for the database pages.",
+      "format": "date",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "stale",
+       "failed",
+       "disabled"
+      ],
+      "type": "string"
+     },
+     "url": {
+      "format": "uri",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "fetched_at",
+     "status"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "status": {
+   "description": "verified = the static data was checked against the th.gl operator pages (2026-12-10). This is NOT live voting — the profiles are static, so there is nothing to vote on.",
+   "enum": [
+    "verified",
+    "unverified",
+    "stale",
+    "conflict",
+    "paused"
+   ],
+   "type": "string"
+  }
+ },
+ "required": [
+  "schema_version",
+  "generated_at",
+  "last_success_at",
+  "status",
+  "sources",
+  "data_note",
+  "operators"
+ ],
+ "title": "Delta Force Tracker — operators, all 18 (v1)",
+ "type": "object"
+}

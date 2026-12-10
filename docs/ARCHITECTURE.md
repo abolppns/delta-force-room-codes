@@ -747,3 +747,37 @@ by keyboard until opened.
   `keycards.price_not_listed`, `keycards.rarities.none`,
   `market.boss_link_*`, `common.redirect_*`. Identical key sets in
   en/fa (enforced by `TestI18n` + `TestNewPagesI18n`).
+
+## 18. th.gl additions (2026-12-10)
+
+Nine new static feeds, same envelope as §3 (`schema_version`,
+`generated_at`, `last_success_at`, `status`, `sources`):
+`data/operators.json` (18), `data/weapon-stats.json` (70, 69 with
+stats), `data/ammo-chart.json` (124 rounds), `data/fishing.json`
+(27), `data/blacksite.json` (11 facilities), `data/collectibles.json`
+(816), `data/crafting.json` (232), `data/gear.json` (115),
+`data/consumables.json` (38) — each with a versioned schema under
+`schemas/` and registered in `tests/validate.py` SCHEMA_FOR (21
+feeds validate). Eight new pages (`web/operators.html`,
+`web/ammo-chart.html`, `web/fishing.html`, `web/blacksite.html`,
+`web/collectibles.html`, `web/crafting.html`, `web/gear.html`,
+`web/consumables.html`) + 8 JS modules, sharing the site shell
+(status bar, banner slot, offline bar, drawer, toast). Drawer nav
+gains a "Database" group on all 25 pages; `aria-current="page"` is
+now set per page (each page marks its own link), so drawer blocks
+differ by exactly that attribute — the verbatim-drawer tests
+normalize it before comparing. i18n 458 → 686 keys, identical sets.
+SW cache `dft-v6`; the precache list adds the 8 pages + 8 JS + the
+Emergency Access Card image (data files are not precached —
+stale-while-revalidate, as with the other feeds).
+`data/keycards.json` 99 → 100 (Emergency Access Card, `map`/`uses`
+null, schema allows null). Space City hub lists two bosses;
+Brakkesh keeps Blue Eagle with a disagreement note (see
+SOURCES.md §8). Tests: 204 total (112 baseline + 92 new: 11
+operators + 16 weapons + 20 fishing/blacksite + 16 collectibles +
+29 crafting/gear); browser smoke extended to the 8 new pages
+(counts + 390px overflow + collectibles pager + operators class
+filter + drawer Database links; one real layout bug found and
+fixed — the 10-column ammo table overflowed 390px, now scrolls
+inside its container) and render_states gained an operators empty
+state. Full record: `docs/SOURCES.md` §8, `docs/CHANGELOG.md`.

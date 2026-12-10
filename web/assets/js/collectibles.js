@@ -1,0 +1,235 @@
+/* Delta Force Tracker — Collectibles / loot price guide (th.gl additions).
+   All 816 collectibles: reference price, weight, size and source.
+   Static reference data from data/collectibles.json; search by name
+   (English or Persian), filter by category / rarity / map.
+   The list is paged at 50 cards: 816 rows are never dumped into the
+   DOM at once, so a phone does not freeze. Prices are th.gl Reference
+   Prices (guide values), never live market prices. */
+
+"use strict";
+
+(function () {
+  var DFT = window.DFT;
+  var PAGE_SIZE = 50;
+  var CATEGORIES = ["all", "household-item", "medical-item", "craftwork",
+    "tool-material", "energy-fuel", "electronic-product", "food-drink",
+    "intel", "dfg-109", "fish", "rare-fish"];
+  var RARITIES = ["all", "white", "green", "blue", "purple", "gold", "red"];
+  var MAPS = ["all", "zero-dam", "layali-grove", "space-city",
+    "tide-prison", "brakkesh", "az3"];
+  var MAP_KEY = {
+    "zero-dam": "zero_dam", "layali-grove": "layali",
+    "space-city": "space_city", "tide-prison": "tide_prison",
+    "brakkesh": "brakkesh", "az3": "az3"
+  };
+
+  var lastResult = null;
+  var categoryFilter = "all";
+  var rarityFilter = "all";
+  var mapFilter = "all";
+  var query = "";
+  var page = 1;
+
+  function fmt(n) {
+    var s = String(n);
+    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  }
+
+  function nameOf(item) {
+    return DFT.lang === "fa" ? item.name.fa : item.name.en;
+  }
+
+  function matches(item) {
+    if (categoryFilter !== "all" && item.category !== categoryFilter) return false;
+    if (rarityFilter !== "all" && item.rarity !== rarityFilter) return false;
+    if (mapFilter !== "all") {
+      var onMap = item.sources.some(function (s) { return s.map === mapFilter; });
+      if (!onMap) return false;
+    }
+    if (query) {
+      var hay = (item.name.en + " " + item.name.fa).toLowerCase();
+      if (hay.indexOf(query) === -1) return false;
+    }
+    return true;
+  }
+
+  function renderChips(containerId, values, current, labelFn, onPick) {
+    var container = document.getElementById(containerId);
+    container.textContent = "";
+    values.forEach(function (value) {
+      var btn = DFT.el("button", "filter-chip", labelFn(value));
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", value === current ? "true" : "false");
+      btn.addEventListener("click", function () { onPick(value); });
+      container.appendChild(btn);
+    });
+  }
+
+  function renderFilters() {
+    renderChips("category-chips", CATEGORIES, categoryFilter, function (value) {
+      return value === "all" ? DFT.t("collectibles.category_all")
+        : DFT.t("collectibles.category." + value);
+    }, function (value) { categoryFilter = value; page = 1; render(); });
+    renderChips("rarity-chips", RARITIES, rarityFilter, function (value) {
+      return value === "all" ? DFT.t("collectibles.rarity_all")
+        : DFT.t("collectibles.rarity." + value);
+    }, function (value) { rarityFilter = value; page = 1; render(); });
+    renderChips("map-chips", MAPS, mapFilter, function (value) {
+      return value === "all" ? DFT.t("collectibles.map_all")
+        : DFT.t("maps." + MAP_KEY[value]);
+    }, function (value) { mapFilter = value; page = 1; render(); });
+  }
+
+  function renderStatus(result) {
+    var data = result.data;
+    var bar = document.getElementById("statusbar");
+    bar.textContent = "";
+    bar.appendChild(DFT.statusChip(data.status));
+    bar.appendChild(DFT.el("span", "last-checked",
+      DFT.t("common.last_checked", { time: DFT.relativeTime(data.last_success_at || data.generated_at) })));
+    var slot = document.getElementById("banner-slot");
+    slot.textContent = "";
+    if (data.status === "stale") {
+      slot.appendChild(DFT.banner("warning", "status.stale", "status.stale_desc"));
+    }
+    var offline = document.getElementById("offline-bar");
+    if (result.fromCache || navigator.onLine === false) {
+      offline.textContent = "";
+      offline.appendChild(DFT.icon("icon-info"));
+      offline.appendChild(document.createTextNode(DFT.t("common.offline")));
+      offline.classList.add("show");
+    } else {
+      offline.classList.remove("show");
+    }
+  }
+
+  function sourceText(source) {
+    if (source.kind === "pickup") {
+      var area = DFT.lang === "fa" ? source.area.fa : source.area.en;
+      return DFT.t("collectibles.pickup") + " · " +
+        DFT.t("maps." + MAP_KEY[source.map]) + " · " + area;
+    }
+    if (source.kind === "auction_house") return DFT.t("collectibles.auction_house");
+    if (source.kind === "tekniq_alloy") return DFT.t("collectibles.tekniq_alloy");
+    return DFT.t("collectibles.fishing_source");
+  }
+
+  function itemCard(item) {
+    var card = DFT.el("article", "card");
+    card.appendChild(DFT.el("h2", null, nameOf(item)));
+    var meta = DFT.el("p", "muted",
+      DFT.t("collectibles.category." + item.category) +
+      " · " + (item.rarity ? DFT.t("collectibles.rarity." + item.rarity)
+        : DFT.t("collectibles.no_rarity")));
+    card.appendChild(meta);
+
+    var table = DFT.el("table", "health-table");
+    var body = DFT.el("tbody");
+    var rows = [
+      [DFT.t("collectibles.weight"),
+        item.weight_kg === null || item.weight_kg === undefined
+          ? DFT.t("collectibles.not_listed")
+          : fmt(item.weight_kg) + " kg"],
+      [DFT.t("collectibles.size"),
+        item.size === null || item.size === undefined
+          ? DFT.t("collectibles.not_listed") : item.size],
+      [DFT.t("collectibles.reference_price"),
+        item.reference_price === null || item.reference_price === undefined
+          ? DFT.t("collectibles.no_price")
+          : fmt(item.reference_price.toLocaleString("en-US"))]
+    ];
+    rows.forEach(function (r) {
+      var tr = DFT.el("tr");
+      tr.appendChild(DFT.el("th", null, r[0]));
+      tr.appendChild(DFT.el("td", null, r[1]));
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    card.appendChild(table);
+
+    card.appendChild(DFT.el("h3", null, DFT.t("collectibles.source")));
+    if (!item.sources || item.sources.length === 0) {
+      card.appendChild(DFT.el("p", "muted", DFT.t("collectibles.no_source")));
+    } else {
+      var list = DFT.el("ul");
+      item.sources.forEach(function (s) {
+        list.appendChild(DFT.el("li", null, sourceText(s)));
+      });
+      card.appendChild(list);
+    }
+    return card;
+  }
+
+  function renderPager(totalPages) {
+    var pager = document.getElementById("pager");
+    pager.textContent = "";
+    if (totalPages <= 1) return;
+    var prev = DFT.el("button", "btn btn-ghost", DFT.t("collectibles.prev"));
+    prev.type = "button";
+    prev.disabled = page <= 1;
+    prev.addEventListener("click", function () {
+      if (page > 1) { page -= 1; render(); }
+    });
+    pager.appendChild(prev);
+    pager.appendChild(DFT.el("span", "muted",
+      DFT.t("collectibles.page_label", { n: fmt(page), total: fmt(totalPages) })));
+    var next = DFT.el("button", "btn btn-ghost", DFT.t("collectibles.next"));
+    next.type = "button";
+    next.disabled = page >= totalPages;
+    next.addEventListener("click", function () {
+      if (page < totalPages) { page += 1; render(); }
+    });
+    pager.appendChild(next);
+  }
+
+  function render() {
+    renderFilters();
+    if (!lastResult || !lastResult.data) return;
+    renderStatus(lastResult);
+    var data = lastResult.data;
+    var shown = (data.items || []).filter(matches);
+    var total = (data.items || []).length;
+    var count = document.getElementById("count");
+    count.textContent = DFT.t("collectibles.count",
+      { n: fmt(shown.length), total: fmt(total) });
+    var totalPages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+    if (page > totalPages) page = totalPages;
+    var box = document.getElementById("items");
+    box.textContent = "";
+    if (shown.length === 0) {
+      box.appendChild(DFT.stateBox("empty", "collectibles.empty_title",
+        "collectibles.empty_body", false));
+    } else {
+      var start = (page - 1) * PAGE_SIZE;
+      shown.slice(start, start + PAGE_SIZE).forEach(function (item) {
+        box.appendChild(itemCard(item));
+      });
+    }
+    renderPager(totalPages);
+  }
+
+  function load() {
+    DFT.skeletonCards(document.getElementById("items"), 6);
+    DFT.fetchFeed("collectibles").then(function (result) {
+      lastResult = result;
+      if (!result.data) {
+        var box = document.getElementById("items");
+        box.textContent = "";
+        box.appendChild(DFT.stateBox("error", "collectibles.error_title", null, true));
+        return;
+      }
+      render();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var search = document.getElementById("search");
+    search.addEventListener("input", function () {
+      query = search.value.trim().toLowerCase();
+      page = 1;
+      render();
+    });
+    DFT.ready.then(load);
+    DFT.onLanguageChange = render;
+  });
+})();

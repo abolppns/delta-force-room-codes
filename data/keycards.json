@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-10T11:30:00Z",
- "last_success_at": "2026-12-10T11:30:00Z",
+ "generated_at": "2026-12-10T15:01:23Z",
+ "last_success_at": "2026-12-10T15:01:23Z",
  "status": "verified",
  "sources": [
   {
@@ -51,9 +51,17 @@
    "source_date": "2026-10-31",
    "status": "ok",
    "note": "Static reference data transcribed from the th.gl az3 keycard guide (guide date 2026-10-31, checked 2026-12-10). Prices are th.gl guide prices (reference values), not live market prices."
+  },
+  {
+   "id": "th-gl-emergency-card",
+   "url": "https://deltaforce.th.gl/db/keycards/item_15200000303",
+   "fetched_at": "2026-12-10T15:01:23Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "Emergency Access Card transcribed from its th.gl database page (checked 2026-12-10). It has no map or room (Uncategorized) and the page lists no use count, so map and uses are null. Price is the th.gl guide price (reference value), not a live market price."
   }
  ],
- "data_note": "Static reference data from the th.gl keycard guides for all six Operations maps (checked 2026-12-10; guide date 2026-10-31). Prices are guide prices, not live market prices. lat/lng are the source guide's map coordinates (Leaflet CRS.Simple pixel coordinates), not geographic latitude/longitude; only Zero Dam cards carry them.",
+ "data_note": "Static reference data from the th.gl keycard guides for all six Operations maps (checked 2026-12-10; guide date 2026-10-31), plus the Emergency Access Card from its th.gl database page (checked 2026-12-10; no map, no room, no use count listed). Prices are guide prices, not live market prices. lat/lng are the source guide's map coordinates (Leaflet CRS.Simple pixel coordinates), not geographic latitude/longitude; only Zero Dam cards carry them.",
  "cards": [
   {
    "slug": "east-mgr",
@@ -1734,6 +1742,26 @@
    "guide_price": 1139180,
    "image": "assets/img/keycards/kc-az3-turbine.webp",
    "map": "az3"
+  },
+  {
+   "slug": "emergency-access",
+   "name": {
+    "en": "Emergency Access Card",
+    "fa": "کارت دسترسی اضطراری"
+   },
+   "area": {
+    "en": "—",
+    "fa": "—"
+   },
+   "rarity": "gold",
+   "uses": null,
+   "guide_price": 8888,
+   "image": "assets/img/keycards/kc-emergency-access.webp",
+   "map": null,
+   "note": {
+    "en": "Unlocks doors in restricted areas in an emergency — not tied to one map or room.",
+    "fa": "در مواقع اضطراری درهای مناطق محدود رو باز می‌کنه — به یک نقشه یا اتاق خاص وصل نیست."
+   }
   }
  ]
 }

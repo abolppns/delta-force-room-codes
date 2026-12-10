@@ -1,0 +1,160 @@
+/* Delta Force Tracker — Black Site screen (th.gl additions).
+   All 11 facilities: per-level materials, Tekniq Alloy costs,
+   requirements and effects. Static tables only — the interactive
+   planner stays on th.gl (linked from blacksite.html). Material
+   prices are th.gl Reference Prices, not live market prices. */
+
+"use strict";
+
+(function () {
+  var DFT = window.DFT;
+
+  var lastResult = null;
+  var query = "";
+
+  function fmt(n) {
+    var s = Number(n).toLocaleString("en-US");
+    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  }
+
+  function nameOf(facility) {
+    return DFT.lang === "fa" ? facility.name.fa : facility.name.en;
+  }
+
+  function descOf(facility) {
+    return DFT.lang === "fa" ? facility.description.fa : facility.description.en;
+  }
+
+  function tekniqTotal(facility) {
+    var total = 0;
+    facility.levels.forEach(function (level) {
+      level.materials.forEach(function (m) {
+        if (m.id === "tekniq_alloy") total += m.count;
+      });
+    });
+    return total;
+  }
+
+  function matches(facility) {
+    if (!query) return true;
+    var hay = (facility.name.en + " " + facility.name.fa).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+
+  function renderStatus(result) {
+    var data = result.data;
+    var bar = document.getElementById("statusbar");
+    bar.textContent = "";
+    bar.appendChild(DFT.statusChip(data.status));
+    bar.appendChild(DFT.el("span", "last-checked",
+      DFT.t("common.last_checked", { time: DFT.relativeTime(data.last_success_at || data.generated_at) })));
+    var slot = document.getElementById("banner-slot");
+    slot.textContent = "";
+    if (data.status === "stale") {
+      slot.appendChild(DFT.banner("warning", "status.stale", "status.stale_desc"));
+    }
+    var offline = document.getElementById("offline-bar");
+    if (result.fromCache || navigator.onLine === false) {
+      offline.textContent = "";
+      offline.appendChild(DFT.icon("icon-info"));
+      offline.appendChild(document.createTextNode(DFT.t("common.offline")));
+      offline.classList.add("show");
+    } else {
+      offline.classList.remove("show");
+    }
+  }
+
+  function materialsTable(level) {
+    var table = DFT.el("table", "health-table");
+    var head = DFT.el("tr");
+    head.appendChild(DFT.el("th", null, DFT.t("blacksite.col_material")));
+    head.appendChild(DFT.el("th", null, DFT.t("blacksite.col_count")));
+    head.appendChild(DFT.el("th", null, DFT.t("blacksite.col_price")));
+    table.appendChild(head);
+    level.materials.forEach(function (m) {
+      var row = DFT.el("tr");
+      row.appendChild(DFT.el("td", null, m.name));
+      row.appendChild(DFT.el("td", null, "×" + fmt(m.count)));
+      row.appendChild(DFT.el("td", null,
+        m.guide_price === null ? "—" : fmt(m.guide_price)));
+      table.appendChild(row);
+    });
+    return table;
+  }
+
+  function levelBlock(level) {
+    var block = DFT.el("div");
+    block.appendChild(DFT.el("h3", null,
+      DFT.t("blacksite.level_label", { n: fmt(level.to_level) })));
+    block.appendChild(DFT.el("p", "muted",
+      DFT.t("blacksite.requires_label") + ": " + level.requires));
+    block.appendChild(DFT.el("p", null, DFT.t("blacksite.materials_label")));
+    block.appendChild(materialsTable(level));
+    block.appendChild(DFT.el("p", null, DFT.t("blacksite.effects_label")));
+    if (level.effects.length === 0) {
+      block.appendChild(DFT.el("p", "muted", DFT.t("blacksite.no_effects")));
+    } else {
+      var list = DFT.el("ul");
+      level.effects.forEach(function (eff) {
+        var effectName = DFT.lang === "fa" ? eff.effect.fa : eff.effect.en;
+        list.appendChild(DFT.el("li", null, effectName + ": " + eff.change));
+      });
+      block.appendChild(list);
+    }
+    return block;
+  }
+
+  function facilityCard(facility) {
+    var card = DFT.el("article", "card");
+    card.appendChild(DFT.el("h2", null, nameOf(facility)));
+    card.appendChild(DFT.el("p", "muted", descOf(facility)));
+    card.appendChild(DFT.el("p", null,
+      DFT.t("blacksite.max_level", { n: fmt(facility.max_level) }) +
+      " · " +
+      DFT.t("blacksite.tekniq_total", { n: fmt(tekniqTotal(facility)) })));
+    facility.levels.forEach(function (level) {
+      card.appendChild(levelBlock(level));
+    });
+    return card;
+  }
+
+  function render() {
+    if (!lastResult || !lastResult.data) return;
+    renderStatus(lastResult);
+    var data = lastResult.data;
+    var shown = (data.facilities || []).filter(matches);
+    var count = document.getElementById("count");
+    count.textContent = DFT.t("blacksite.count", { n: fmt(shown.length) });
+    var box = document.getElementById("facilities");
+    box.textContent = "";
+    if (shown.length === 0) {
+      box.appendChild(DFT.stateBox("empty", "blacksite.empty_title", "blacksite.empty_body", false));
+    } else {
+      shown.forEach(function (f) { box.appendChild(facilityCard(f)); });
+    }
+  }
+
+  function load() {
+    DFT.skeletonCards(document.getElementById("facilities"), 3);
+    DFT.fetchFeed("blacksite").then(function (result) {
+      lastResult = result;
+      if (!result.data) {
+        var box = document.getElementById("facilities");
+        box.textContent = "";
+        box.appendChild(DFT.stateBox("error", "blacksite.error_title", null, true));
+        return;
+      }
+      render();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var search = document.getElementById("search");
+    search.addEventListener("input", function () {
+      query = search.value.trim().toLowerCase();
+      render();
+    });
+    DFT.ready.then(load);
+    DFT.onLanguageChange = render;
+  });
+})();

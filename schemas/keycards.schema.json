@@ -2,10 +2,10 @@
  "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/keycards.schema.json",
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": false,
- "description": "All six Operations maps' keycards — static reference data transcribed from the th.gl keycard guides (checked 2026-12-10; guide date 2026-10-31). The keycard-to-room mapping never changes, so this feed is not voted on or re-fetched daily; prices are th.gl guide prices (reference values), never live market prices. Card images are local files under web/assets/img/keycards/ (th.gl-derived, credited on the keycard pages). See docs/SOURCES.md.",
+ "description": "All six Operations maps' keycards plus the map-less Emergency Access Card — static reference data transcribed from the th.gl keycard guides (checked 2026-12-10; guide date 2026-10-31) and the Emergency Access Card's th.gl database page (checked 2026-12-10). The keycard-to-room mapping never changes, so this feed is not voted on or re-fetched daily; prices are th.gl guide prices (reference values), never live market prices. Card images are local files under web/assets/img/keycards/ (th.gl-derived, credited on the keycard pages). See docs/SOURCES.md.",
  "properties": {
   "cards": {
-   "description": "All 99 keycards (Zero Dam 19, Layali Grove 22, Space City 15, Tide Prison 15, Brakkesh 19, AZ3 9), in guide order per map.",
+   "description": "All 100 keycards (Zero Dam 19, Layali Grove 22, Space City 15, Tide Prison 15, Brakkesh 19, AZ3 9, plus the map-less Emergency Access Card), in guide order per map.",
    "items": {
     "additionalProperties": false,
     "properties": {
@@ -51,16 +51,23 @@
       "type": "integer"
      },
      "map": {
-      "description": "The map this keycard belongs to.",
-      "enum": [
-       "zero-dam",
-       "layali-grove",
-       "space-city",
-       "tide-prison",
-       "brakkesh",
-       "az3"
+      "anyOf": [
+       {
+        "enum": [
+         "zero-dam",
+         "layali-grove",
+         "space-city",
+         "tide-prison",
+         "brakkesh",
+         "az3"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
       ],
-      "type": "string"
+      "description": "The map this keycard belongs to. Null for the Emergency Access Card, which has no map (Uncategorized)."
      },
      "name": {
       "additionalProperties": false,
@@ -118,9 +125,16 @@
       "type": "string"
      },
      "uses": {
-      "description": "How many times the card can open its room. 20/40 for room cards, 100 for the AZ3 Master Keycard and Prison Access Cards Lv.1-2, 80 for Lv.3, 1 for black/master/??? cards.",
-      "minimum": 1,
-      "type": "integer"
+      "anyOf": [
+       {
+        "minimum": 1,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "How many times the card can open its room. 20/40 for room cards, 100 for the AZ3 Master Keycard and Prison Access Cards Lv.1-2, 80 for Lv.3, 1 for black/master/??? cards. Null when the source lists no use count (Emergency Access Card)."
      }
     },
     "required": [
@@ -135,8 +149,8 @@
     ],
     "type": "object"
    },
-   "maxItems": 99,
-   "minItems": 99,
+   "maxItems": 100,
+   "minItems": 100,
    "type": "array"
   },
   "data_note": {

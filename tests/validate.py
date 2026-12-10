@@ -113,6 +113,15 @@ SCHEMA_FOR = {
     "weapons-feed.json": "weapons-feed.schema.json",
     "news-feed.json": "news-feed.schema.json",
     "keycards.json": "keycards.schema.json",
+    "operators.json": "operators.schema.json",
+    "weapon-stats.json": "weapon-stats.schema.json",
+    "ammo-chart.json": "ammo-chart.schema.json",
+    "fishing.json": "fishing.schema.json",
+    "blacksite.json": "blacksite.schema.json",
+    "collectibles.json": "collectibles.schema.json",
+    "crafting.json": "crafting.schema.json",
+    "gear.json": "gear.schema.json",
+    "consumables.json": "consumables.schema.json",
 }
 
 

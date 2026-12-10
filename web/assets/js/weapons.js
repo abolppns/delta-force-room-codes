@@ -10,6 +10,8 @@
   var CLASSES = ["all", "assault", "smg", "lmg", "marksman", "sniper", "shotgun", "pistol", "other"];
 
   var lastResult = null;
+  var lastStats = null;
+  var statsBySlug = {};
   var classFilter = "all";
   var query = "";
 
@@ -60,12 +62,79 @@
     }
   }
 
+  /* BUG 36: the feed's season/note are raw English fragments
+     ("Genesis", "6 changes", "No changes yet"). Rendered verbatim
+     inside a Persian RTL sentence, the bidi algorithm scrambled the
+     Latin runs — "فصل: 6 · Genesis changes", "فصل: No changes yet".
+     Season names are proper nouns and stay as-is ("Not stated" is the
+     one non-name); the changes count is translated, with Persian
+     digits, so the line keeps a single Latin run. Unknown note
+     formats are shown unchanged — never hidden, never guessed. */
+  function seasonText(season) {
+    if (!season) return "";
+    if (season === "Not stated") return DFT.t("weapons.season_not_stated");
+    return season;
+  }
+
+  function noteText(note) {
+    if (!note) return "";
+    if (note === "No changes yet") return DFT.t("weapons.changes_none");
+    var m = note.match(/^(\d+) changes?$/);
+    if (m) {
+      var n = parseInt(m[1], 10);
+      return DFT.t(n === 1 ? "weapons.changes_one" : "weapons.changes_count",
+        { n: DFT.lang === "fa" ? DFT.faNum(n) : String(n) });
+    }
+    return note;
+  }
+
+  function fmtNum(value) {
+    var s = String(value);
+    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  }
+
+  /* Base stats from data/weapon-stats.json (th.gl reference values).
+     Every catalogue weapon has an entry; only Tenglong has
+     stats_available false (no th.gl page). A weapon with no entry at
+     all renders no stats block — never a guessed number. */
+  function statsBlock(weapon) {
+    var s = statsBySlug[weapon.slug];
+    if (!s) return null;
+    if (!s.stats_available) {
+      return DFT.el("p", "muted", DFT.t("weapons.stats_unavailable"));
+    }
+    var wrap = DFT.el("div");
+    var table = DFT.el("table", "health-table");
+    var body = DFT.el("tbody");
+    var rows = [
+      ["weapons.stats_damage", fmtNum(s.damage)],
+      ["weapons.stats_armor_damage", fmtNum(s.armor_damage)],
+      ["weapons.stats_fire_rate", DFT.t("weapons.stats_rpm", { n: fmtNum(s.fire_rate_rpm) })],
+      ["weapons.stats_capacity", fmtNum(s.capacity)],
+      ["weapons.stats_ammo", s.ammo],
+      ["weapons.stats_weight", DFT.t("weapons.stats_kg", { n: fmtNum(s.weight_kg) })],
+      ["weapons.stats_reference_price", fmtNum(s.reference_price.toLocaleString("en-US"))]
+    ];
+    rows.forEach(function (r) {
+      var tr = DFT.el("tr");
+      tr.appendChild(DFT.el("th", null, DFT.t(r[0])));
+      tr.appendChild(DFT.el("td", null, r[1]));
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    wrap.appendChild(table);
+    wrap.appendChild(DFT.el("p", "muted", DFT.t("weapons.stats_guide_note")));
+    return wrap;
+  }
+
   function weaponCard(weapon, isNew) {
     var card = DFT.el("article", "card");
     var row = DFT.el("div", "weapon-row");
 
     var thumb = DFT.el("div", "weapon-thumb");
-    thumb.appendChild(DFT.icon("icon-rifle"));
+    /* BUG 38: one identical rifle glyph for all 70 weapons read as a
+       "missing picture". Each class now gets its own icon. */
+    thumb.appendChild(DFT.icon(DFT.classIcon(weapon.class)));
     thumb.setAttribute("role", "img");
     thumb.setAttribute("aria-label", weapon.name);
     row.appendChild(thumb);
@@ -78,11 +147,14 @@
     info.appendChild(title);
     var meta = DFT.el("p", "muted",
       DFT.t("builds.classes." + (weapon.class || "other")) +
-      (weapon.season ? " · " + DFT.t("weapons.season_label") + ": " + weapon.season : "") +
-      (weapon.note ? " · " + weapon.note : ""));
+      (weapon.season ? " · " + DFT.t("weapons.season_label") + ": " + seasonText(weapon.season) : "") +
+      (weapon.note ? " · " + noteText(weapon.note) : ""));
     info.appendChild(meta);
     row.appendChild(info);
     card.appendChild(row);
+
+    var stats = statsBlock(weapon);
+    if (stats) card.appendChild(stats);
 
     var link = DFT.el("a", "btn btn-ghost", DFT.t("weapons.view_build"));
     link.href = "builds.html#" + weapon.slug;
@@ -131,6 +203,15 @@
         document.getElementById("new-weapons").textContent = "";
         return;
       }
+      render();
+    });
+    /* Stats are a separate static feed; if it fails to load the page
+       still works, the cards just show no stats block. */
+    DFT.fetchFeed("weapon-stats").then(function (result) {
+      if (!result.data) return;
+      lastStats = result.data;
+      statsBySlug = {};
+      (result.data.weapons || []).forEach(function (s) { statsBySlug[s.slug] = s; });
       render();
     });
   }

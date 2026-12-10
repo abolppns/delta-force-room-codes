@@ -134,6 +134,22 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
   font-size: 13px;
 }
 
+/* BUG 32: on a 390px phone the expanded category panel and the floor
+   panel together are wider than the map, so the floor panel opens over
+   the category panel and the right side of the category rows is hidden
+   and unreadable. Cap the panel at half the viewport (300px on
+   desktop, where it already fit) and let long rows wrap instead of
+   stretching the panel; cap the list height too, so wrapped rows stay
+   reachable by scrolling instead of being clipped by .map-wrap. */
+.map-wrap .leaflet-control-layers {
+  max-width: min(50vw, 300px);
+}
+.map-wrap .leaflet-control-layers label span { min-width: 0; }
+.map-wrap .leaflet-control-layers-list {
+  max-height: min(40vh, 380px);
+  overflow-y: auto;
+}
+
 /* Leaflet's own controls are 30px by default; bring them up to the
    44px touch minimum. map.css loads after leaflet.css, and the
    .map-wrap prefix outranks Leaflet's selectors. */
@@ -150,6 +166,10 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
   gap: 6px;
 }
 
+/* BUG 32: keep the floor panel narrow so it can never grow into the
+   category panel, whatever a future floor label says. The ground
+   button's label is short ("همکف", not "همکف (نقشه اصلی)") for the
+   same reason — see map.floors.ground. */
 .floorctl {
   background: rgba(20, 26, 22, .88);
   border-radius: 10px;
@@ -158,6 +178,7 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
   color: #fff;
   font-family: var(--font-sans);
   min-width: 86px;
+  max-width: 34vw;
 }
 
 .floorctl .ft {
@@ -248,7 +269,14 @@ html[dir="rtl"] .map-routebar { direction: rtl; }
    search card so the top bar can never push the page sideways. The
    .map-wrap clips everything, so no horizontal overflow is possible. */
 @media (max-width: 480px) {
-  .map-card { flex: 1 1 100%; max-width: 100%; }
+  /* BUG 33: on narrow phones the search card is 100% wide and its
+     hint text covers Leaflet's top-left zoom buttons. The card is the
+     element that covers them, so it — not the whole bar — leaves the
+     44px zoom strip clear (margin-left: 54px = 44px button + 10px
+     gap). Moving the whole bar right was tried first: it narrowed the
+     bar enough that the side buttons wrapped to two rows and the
+     taller bar covered the map instead. */
+  .map-card { flex: 1 1 100%; max-width: 100%; margin-left: 54px; }
   .map-sidebtns { flex-direction: row; flex-wrap: wrap; width: 100%; }
   .map-sidebtns .map-sbtn { flex: 1 1 auto; }
 }

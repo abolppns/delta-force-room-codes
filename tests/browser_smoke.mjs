@@ -13,6 +13,11 @@
  *  - builds: class filter narrows the list; search narrows it
  *  - weapons: 70 rows render; news: 20 items render
  *  - about: feed-health table has 3 rows
+ *  - th.gl Database pages: operators 18, ammo chart 124 rounds,
+ *    fishing 27, Black Site 11, collectibles 50/page of 816 with a
+ *    working pager, crafting 232, gear 115, consumables 38; the
+ *    operators class filter narrows 18 -> 5; the drawer on a Database
+ *    page lists the other Database pages
  *  - offline: after a first load, reload with the network cut — the
  *    home page still shows the last saved codes (SW + localStorage)
  *  - no horizontal overflow at 390px on any page
@@ -77,6 +82,15 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844 });
   const errors = [];
+  // BUG 34: cdn.th.gl hotlink-protects /map-tiles/ — a tile request
+  // whose Referer is our site gets 403, the same URL with no Referer
+  // gets 200. The engine sets referrerPolicy "no-referrer" on the tile
+  // layer and the floor-plan overlays; record every /map-tiles/
+  // request's Referer so the map section can assert none was sent.
+  const tileReferers = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/map-tiles/")) tileReferers.push(r.headers()["referer"] || null);
+  });
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("requestfailed", (r) => errors.push("request failed: " + r.url()));
@@ -188,6 +202,18 @@ try {
   const theme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   check("theme toggle: dark", theme === "dark", theme);
 
+  // BUG 35: the wiki codes button is an <a class="btn btn-primary">.
+  // codes.html was visited above, so the link is :visited — the old
+  // visited rule recolored its text amber-on-amber (invisible in the
+  // dark theme). The label must stay readable.
+  await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+  const visitedBtn = await page.evaluate(() => {
+    const a = document.querySelector('main a[href="codes.html"]');
+    const cs = getComputedStyle(a);
+    return { text: a.textContent, color: cs.color, bg: cs.backgroundColor };
+  });
+  check("wiki: visited codes button label stays readable", visitedBtn.text.length > 0 && visitedBtn.color !== visitedBtn.bg, JSON.stringify(visitedBtn));
+
   // --- Builds ---
   await page.goto(base + "builds.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
@@ -215,6 +241,45 @@ try {
   check("weapons: 70 rows render", wCount === 70, `got ${wCount}`);
   const hotlink = await page.evaluate(() => [...document.querySelectorAll("img")].map((i) => i.src));
   check("weapons: no <img> hotlinks at all", hotlink.length === 0, hotlink.join(","));
+
+  // BUG 36/37/38: switch back to Persian and re-check the builds and
+  // weapons renderings — the feed's English fragments must render as
+  // Persian, and every weapon thumb must show its class icon.
+  await page.click("#lang-toggle");
+  await page.waitForFunction(() => document.documentElement.dir === "rtl", { timeout: 5000 });
+  await page.goto(base + "builds.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#builds .card").length === 39, { timeout: 10000 });
+  const faBuilds = await page.evaluate(() => ({
+    why: [...document.querySelectorAll("#builds p.why")].map((n) => n.textContent),
+    meta: [...document.querySelectorAll("#builds .card > p.muted:not(.why)")].map((n) => n.textContent),
+  }));
+  const EN_FRAGMENTS = ["at its source", "Ranked number", "Copied", "votes at",
+    "Long Range", "Close Range", "All-Rounder", "Best Value", "Semi Pro",
+    "Meta Build", "High Burst", "Sniper", "Secondary"];
+  const whyBad = faBuilds.why.filter((t) => EN_FRAGMENTS.some((f) => t.includes(f)));
+  const metaBad = faBuilds.meta.filter((t) => EN_FRAGMENTS.some((f) => t.includes(f)));
+  check("builds (fa): why notes render in Persian", faBuilds.why.length === 39 && whyBad.length === 0, `why=${faBuilds.why.length} bad=${whyBad.slice(0, 2).join(" | ")}`);
+  check("builds (fa): tags render in Persian", metaBad.length === 0, metaBad.slice(0, 2).join(" | "));
+
+  await page.goto(base + "weapons.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#weapons .card").length === 70, { timeout: 10000 });
+  const faWeapons = await page.evaluate(() => ({
+    meta: [...document.querySelectorAll("#weapons .card .muted")].map((n) => n.textContent),
+    translated: [...document.querySelectorAll("#weapons .card .muted")].filter((n) => n.textContent.includes("بار تغییر کرده") || n.textContent.includes("هنوز تغییری نکرده")).length,
+  }));
+  const wBad = faWeapons.meta.filter((t) => /changes|No changes yet|Not stated/.test(t));
+  check("weapons (fa): season/note render in Persian", wBad.length === 0 && faWeapons.translated > 0, `bad=${wBad.slice(0, 2).join(" | ")} translated=${faWeapons.translated}`);
+  const iconCheck = await page.evaluate(async () => {
+    const uses = [...document.querySelectorAll(".weapon-thumb svg use")].map((u) => u.getAttribute("href"));
+    const text = await fetch("assets/icons/icons.svg").then((r) => r.text());
+    const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+    const ids = new Set([...doc.querySelectorAll("symbol")].map((s) => s.getAttribute("id")));
+    const missing = uses.filter((h) => !h || !ids.has(h.split("#")[1]));
+    return { count: uses.length, distinct: new Set(uses).size, missing };
+  });
+  check("weapons: 70 class icons, all resolve in the sprite", iconCheck.count === 70 && iconCheck.missing.length === 0 && iconCheck.distinct >= 6, JSON.stringify(iconCheck));
 
   // --- News ---
   await page.goto(base + "news.html", { waitUntil: "networkidle0" });
@@ -265,7 +330,10 @@ try {
   const sc = await page.evaluate(() => ({
     cards: document.querySelectorAll("#hub-keycards .card").length,
     code: document.querySelector("#hub-code-box .code-value")?.textContent || "",
-    boss: document.querySelector("main").textContent.includes("Hudson"),
+    // The fa rendering spells the name هادسون; the check runs in fa
+    // since the Persian re-check above.
+    boss: document.querySelector("main").textContent.includes("Hudson") ||
+      document.querySelector("main").textContent.includes("هادسون"),
   }));
   check("hub space-city: 15 keycards + code 0239 + Hudson boss", sc.cards === 15 && sc.code === "0239" && sc.boss, JSON.stringify(sc));
 
@@ -285,6 +353,70 @@ try {
     hubLink: !!document.querySelector('main a[href="operations.html"]'),
   }));
   check("market: no boss section; links to the Operations hub instead", bossLink.noGroups && bossLink.hubLink, JSON.stringify(bossLink));
+
+  // --- th.gl additions: the 8 new Database pages ---
+  // Each must load with zero console errors (covered by the error gate
+  // below), render its full dataset, and fit 390px without overflow.
+  const NEW_PAGES = [
+    { file: "operators.html", sel: "#operators .card", count: 18 },
+    { file: "ammo-chart.html", sel: "#ammo-table tbody tr:has(td)", count: 124 },
+    { file: "fishing.html", sel: "#fish .card", count: 27 },
+    { file: "blacksite.html", sel: "#facilities .card", count: 11 },
+    { file: "collectibles.html", sel: "#items .card", count: 50 },
+    { file: "crafting.html", sel: "#recipes .card", count: 232 },
+    { file: "gear.html", sel: "#gear .card", count: 115 },
+    { file: "consumables.html", sel: "#consumables .card", count: 38 },
+  ];
+  for (const p of NEW_PAGES) {
+    await page.goto(base + p.file, { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      (sel, n) => document.querySelectorAll(sel).length === n,
+      { timeout: 15000 }, p.sel, p.count);
+    const got = await page.evaluate((sel) => ({
+      n: document.querySelectorAll(sel).length,
+      scrollW: document.documentElement.scrollWidth,
+      innerW: window.innerWidth,
+    }), p.sel);
+    check(`${p.file}: ${p.count} rows render`, got.n === p.count, `got ${got.n}`);
+    check(`${p.file}: no horizontal overflow at 390px`, got.scrollW === got.innerW, `scrollW=${got.scrollW}`);
+  }
+  // Collectibles: 816 items paginated at 50/page; the pager advances.
+  await page.goto(base + "collectibles.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#items .card").length === 50, { timeout: 15000 });
+  const colCount = await page.evaluate(() => document.getElementById("count").textContent);
+  check("collectibles: count says 816 items", /816|۸۱۶/.test(colCount), colCount);
+  const firstBefore = await page.evaluate(() => document.querySelector("#items .card").textContent.slice(0, 60));
+  await page.evaluate(() => document.querySelector("#pager button:last-child").click());
+  await new Promise((r) => setTimeout(r, 500));
+  const colPage2 = await page.evaluate(() => ({
+    first: document.querySelector("#items .card").textContent.slice(0, 60),
+    n: document.querySelectorAll("#items .card").length,
+  }));
+  check("collectibles: pager next shows page 2 (different first item)", colPage2.first !== firstBefore && colPage2.n === 50, `first=${colPage2.first.slice(0, 40)}`);
+  // Operators: the Assault class chip narrows 18 -> 5.
+  await page.goto(base + "operators.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#operators .card").length === 18, { timeout: 15000 });
+  await page.evaluate(() => document.querySelector("#class-chips .filter-chip:nth-child(2)").click());
+  await new Promise((r) => setTimeout(r, 500));
+  const assaultOps = await page.evaluate(() => document.querySelectorAll("#operators .card").length);
+  check("operators: Assault chip narrows to 5", assaultOps === 5, `got ${assaultOps}`);
+  // Drawer on a Database page lists the other Database pages.
+  await page.click("#nav-toggle");
+  await page.waitForFunction(
+    () => document.getElementById("drawer").classList.contains("open"),
+    { timeout: 5000 });
+  const dbLinks = await page.evaluate(() => ({
+    ammo: !!document.querySelector('#drawer a[href="ammo-chart.html"]'),
+    coll: !!document.querySelector('#drawer a[href="collectibles.html"]'),
+    ops: !!document.querySelector('#drawer a[href="operators.html"]'),
+  }));
+  check("drawer (Database page): Database group links present", dbLinks.ammo && dbLinks.coll && dbLinks.ops, JSON.stringify(dbLinks));
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(
+    () => !document.getElementById("drawer").classList.contains("open"),
+    { timeout: 5000 });
 
   // --- Offline: cut the network, reload home, codes must still show ---
   await page.setOfflineMode(true);
@@ -316,6 +448,28 @@ try {
   check("map: Leaflet initializes", mapOk.container && mapOk.panes > 0, JSON.stringify(mapOk));
   check("map: 5 floor buttons", mapOk.floors === 5, `got ${mapOk.floors}`);
   check("map: search box present", mapOk.search);
+
+  // BUG 32/33: at 390px the floor panel used to open over the category
+  // panel (right side of the rows hidden) and the help text covered
+  // the zoom buttons. Neither pair of boxes may intersect. (The
+  // topbar container spans the full width by design and is
+  // pointer-events:none — the card is the visible element, so the
+  // zoom check compares the card, not the container.)
+  const mapOverlap = await page.evaluate(() => {
+    const r = (sel) => {
+      const n = document.querySelector(sel);
+      if (!n) return null;
+      const b = n.getBoundingClientRect();
+      return { x: b.x, y: b.y, w: b.width, h: b.height };
+    };
+    const inter = (a, b) => a && b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    return {
+      layersFloor: inter(r(".leaflet-control-layers"), r(".floorctl")),
+      topbarZoom: inter(r(".map-card"), r(".leaflet-control-zoom")),
+    };
+  });
+  check("map: floor panel does not overlap category panel", mapOverlap.layersFloor === false, JSON.stringify(mapOverlap));
+  check("map: help topbar does not cover zoom buttons", mapOverlap.topbarZoom === false, JSON.stringify(mapOverlap));
 
   // Search "safe" -> results, click one -> popup opens.
   await page.type("#search", "safe");
@@ -367,6 +521,15 @@ try {
   }));
   check("map: route with 2 clicks gives 2 waypoints + distance", route.waypoints === 2 && route.bar === "block" && route.info.length > 0, JSON.stringify(route));
 
+  // BUG 34: the tile layer and plan overlays must send no Referer —
+  // cdn.th.gl answers 403 to /map-tiles/ requests whose Referer is
+  // our site, and 200 to the same URL with no Referer. In this offline
+  // VM the requests themselves fail at the proxy, but the header is
+  // what decides 403 vs 200 on a real network, so assert on it.
+  const badReferer = tileReferers.filter(Boolean);
+  check("map: tile requests send no Referer (bug 34)", tileReferers.length > 0 && badReferer.length === 0,
+    `${tileReferers.length} tile requests, ${badReferer.length} with a Referer`);
+
   // --- Redirects: old map/keycards pages land on the Zero Dam hub ---
   await page.goto(base + "map.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(() => location.pathname.endsWith("ops-zero-dam.html"), { timeout: 10000 });
@@ -379,7 +542,10 @@ try {
   await page.goto(base + "operations.html", { waitUntil: "networkidle0" });
   const opsHub = await page.evaluate(() => ({
     links: [...document.querySelectorAll('main a[href^="ops-"]')].map((a) => a.getAttribute("href")),
-    master: document.querySelector("main").textContent.includes("200,000"),
+    // The price renders as 200,000 in en and ۲۰۰٬۰۰۰ in fa; the
+    // check runs in fa since the Persian re-check above.
+    master: document.querySelector("main").textContent.includes("200,000") ||
+      document.querySelector("main").textContent.includes("۲۰۰٬۰۰۰"),
     explainers: !!document.getElementById("door-codes") && !!document.getElementById("keycards-explainer"),
   }));
   check("ops hub: 6 map links", opsHub.links.length === 6, opsHub.links.join(","));

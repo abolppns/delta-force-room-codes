@@ -1,0 +1,276 @@
+{
+ "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/weapon-stats.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "Base stats for the 70 weapons in the tracker catalogue, transcribed from the th.gl weapon pages (checked 2026-12-10). Damage and Armor Damage are base values; actual damage also depends on the round (see the ammo chart). Prices are th.gl Reference Prices (guide values), never live market prices. See docs/SOURCES.md.",
+ "properties": {
+  "data_note": {
+   "description": "Honest provenance note: static reference data, guide prices only.",
+   "type": "string"
+  },
+  "generated_at": {
+   "description": "UTC time this file was last written.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "last_success_at": {
+   "description": "UTC time of the last successful check against the th.gl weapon pages.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "schema_version": {
+   "enum": [
+    1
+   ],
+   "type": "integer"
+  },
+  "sources": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "fetched_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "description": "Source id. th-gl-weapons = the th.gl weapon database.",
+      "type": "string"
+     },
+     "note": {
+      "description": "Honesty note: static reference data, checked on the given date; no live voting.",
+      "type": "string"
+     },
+     "source_date": {
+      "description": "The date the source was checked.",
+      "format": "date",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "stale",
+       "failed",
+       "disabled"
+      ],
+      "type": "string"
+     },
+     "url": {
+      "format": "uri",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "fetched_at",
+     "status"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "status": {
+   "description": "verified = the static data was checked against the th.gl weapon pages (2026-12-10). This is NOT live voting — the stats are static, so there is nothing to vote on.",
+   "enum": [
+    "verified",
+    "unverified",
+    "stale",
+    "conflict",
+    "paused"
+   ],
+   "type": "string"
+  },
+  "weapons": {
+   "description": "The 70 weapons in the tracker catalogue, in catalogue order. 69 have base stats from th.gl; Tenglong has no th.gl page, so its stats are null and stats_available is false.",
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "ammo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Ammo type as listed by th.gl (e.g. 5.56x45mm Ammo). Null when stats are unavailable."
+     },
+     "armor_damage": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Base armor damage as listed by th.gl. Null when stats are unavailable."
+     },
+     "capacity": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Magazine capacity as listed by th.gl. Null when stats are unavailable."
+     },
+     "class": {
+      "description": "Weapon class, same values as the weapons feed.",
+      "enum": [
+       "assault",
+       "smg",
+       "lmg",
+       "marksman",
+       "sniper",
+       "shotgun",
+       "pistol",
+       "special",
+       "other"
+      ],
+      "type": "string"
+     },
+     "damage": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Base damage as listed by th.gl. Null when stats are unavailable."
+     },
+     "fire_rate_rpm": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Fire rate in rounds per minute as listed by th.gl. Null when stats are unavailable."
+     },
+     "firing_modes": {
+      "description": "Firing modes as listed by th.gl (e.g. Auto, Single, Burst). Empty when stats are unavailable.",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "name": {
+      "description": "Weapon name, same as the weapons feed.",
+      "type": "string"
+     },
+     "reference_price": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "th.gl Reference Price (guide value), in game currency. Not a live market price. Null when stats are unavailable."
+     },
+     "size": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Inventory size as listed by th.gl (e.g. 2×5). Null when stats are unavailable."
+     },
+     "slug": {
+      "description": "Weapon id, same as the weapons feed.",
+      "pattern": "^[a-z0-9-]+$",
+      "type": "string"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Acquisition source as listed by th.gl (Auction House for all player-usable weapons). Null when stats are unavailable."
+     },
+     "stats_available": {
+      "description": "False only for weapons with no th.gl page (Tenglong); their stat fields are null.",
+      "type": "boolean"
+     },
+     "thgl_item_id": {
+      "anyOf": [
+       {
+        "pattern": "^item_\\d+$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "th.gl database item id. Null when the weapon has no th.gl page (Tenglong)."
+     },
+     "weight_kg": {
+      "anyOf": [
+       {
+        "minimum": 0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Weight in kilograms as listed by th.gl. Null when stats are unavailable."
+     }
+    },
+    "required": [
+     "slug",
+     "name",
+     "thgl_item_id",
+     "class",
+     "stats_available",
+     "weight_kg",
+     "size",
+     "reference_price",
+     "fire_rate_rpm",
+     "capacity",
+     "firing_modes",
+     "ammo",
+     "damage",
+     "armor_damage",
+     "source"
+    ],
+    "type": "object"
+   },
+   "maxItems": 70,
+   "minItems": 70,
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "generated_at",
+  "last_success_at",
+  "status",
+  "sources",
+  "data_note",
+  "weapons"
+ ],
+ "title": "Delta Force Tracker — weapon base stats (v1)",
+ "type": "object"
+}

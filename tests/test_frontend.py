@@ -67,7 +67,10 @@ PAGES = ["index.html", "codes.html", "operations.html",
          "ops-zero-dam.html", "ops-layali-grove.html", "ops-space-city.html",
          "ops-tide-prison.html", "ops-brakkesh.html", "ops-az3.html",
          "builds.html", "weapons.html", "news.html",
-         "history.html", "about.html", "market.html"]
+         "history.html", "about.html", "market.html",
+         "operators.html", "ammo-chart.html", "fishing.html",
+         "blacksite.html", "collectibles.html", "crafting.html",
+         "gear.html", "consumables.html"]
 PAGE_JS = {
     "index.html": "wiki.js",
     "codes.html": "codes.js",
@@ -84,6 +87,14 @@ PAGE_JS = {
     "history.html": "history.js",
     "about.html": "about.js",
     "market.html": "market.js",
+    "operators.html": "operators.js",
+    "ammo-chart.html": "ammo-chart.js",
+    "fishing.html": "fishing.js",
+    "blacksite.html": "blacksite.js",
+    "collectibles.html": "collectibles.js",
+    "crafting.html": "crafting.js",
+    "gear.html": "gear.js",
+    "consumables.html": "consumables.js",
 }
 
 
@@ -115,6 +126,32 @@ class TestJavaScript(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertNotIn("document.write", text, str(path))
             self.assertNotIn("eval(", text, str(path))
+
+    def test_bugfix1_translations_and_class_icons(self):
+        # BUG 36/37/38: feed English fragments must be translated at
+        # render time (never rendered raw into the Persian UI), and
+        # weapon thumbs must use per-class icons.
+        app = (WEB / "assets" / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("function faNum", app)
+        self.assertIn("function classIcon", app)
+        for cls in ("assault", "smg", "lmg", "marksman", "sniper",
+                    "shotgun", "pistol"):
+            self.assertIn(f'{cls}: "icon-', app)
+        weapons = (WEB / "assets" / "js" / "weapons.js").read_text(encoding="utf-8")
+        self.assertIn("seasonText", weapons)
+        self.assertIn("noteText", weapons)
+        self.assertIn("DFT.classIcon", weapons)
+        self.assertNotIn("+ weapon.season", weapons)
+        self.assertNotIn("+ weapon.note", weapons)
+        builds = (WEB / "assets" / "js" / "builds.js").read_text(encoding="utf-8")
+        self.assertIn("whyText", builds)
+        self.assertIn("tagText", builds)
+        self.assertIn("DFT.classIcon", builds)
+        self.assertIn("builds.why_ranked", builds)
+        self.assertIn("builds.why_copied", builds)
+        self.assertIn("builds.why_votes", builds)
+        self.assertNotIn("createTextNode(build.why)", builds)
+        self.assertNotIn("+ build.tag", builds)
 
     def test_no_external_urls(self):
         # No third-party RESOURCE loads (scripts, styles, images, fetches).
@@ -180,9 +217,14 @@ class TestPwa(unittest.TestCase):
         # the history page, so the cache is dft-v2; the features1 port
         # (map, keycards, market) bumped it to dft-v3; Phase 9 Part 1
         # (wiki home, codes page, Operations hub, 6 map hubs, 81 new
-        # keycard images) bumped it to dft-v4.
+        # keycard images) bumped it to dft-v4; bugfix 1 (phone-check
+        # bugs 32-38: map panels, visited buttons, fa translations,
+        # per-class weapon icons) bumped it to dft-v5; th.gl additions
+        # (operators, weapon stats, ammo chart, fishing, Black Site,
+        # collectibles, crafting, gear, consumables, Emergency Access
+        # Card) bumped it to dft-v6.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v4"', sw)
+        self.assertIn('CACHE = "dft-v6"', sw)
         for match in re.findall(r'"(\./[^"]+)"', sw):
             rel = match[2:]  # strip "./"
             if rel == "":
@@ -224,6 +266,9 @@ class TestDeployStaging(unittest.TestCase):
                         "ops-brakkesh.html", "ops-az3.html",
                         "builds.html", "weapons.html",
                         "news.html", "about.html", "sw.js",
+                        "operators.html", "ammo-chart.html", "fishing.html",
+                        "blacksite.html", "collectibles.html", "crafting.html",
+                        "gear.html", "consumables.html",
                         "manifest.webmanifest",
                         "data/room-codes.json", "data/weapons-feed.json",
                         "data/news-feed.json", "feeds/news.xml",
@@ -280,15 +325,19 @@ class TestKeycards(unittest.TestCase):
     def test_feed_shape(self):
         feed = json.loads((ROOT / "data" / "keycards.json").read_text())
         self.assertEqual(feed["schema_version"], 1)
-        self.assertEqual(len(feed["cards"]), 99)
+        self.assertEqual(len(feed["cards"]), 100)
         counts = {"gold": 0, "purple": 0, "red": 0, "blue": 0, None: 0}
         per_map = {}
         slugs = set()
         for card in feed["cards"]:
             counts[card["rarity"]] += 1
             per_map[card["map"]] = per_map.get(card["map"], 0) + 1
-            self.assertIn(card["uses"], self.USES[card["map"]],
-                          f"{card['slug']} uses {card['uses']}")
+            if card["map"] is None:
+                # Emergency Access Card: no map, no fixed uses.
+                self.assertIsNone(card["uses"])
+            else:
+                self.assertIn(card["uses"], self.USES[card["map"]],
+                              f"{card['slug']} uses {card['uses']}")
             self.assertTrue(card["guide_price"] is None or
                             (isinstance(card["guide_price"], int) and
                              card["guide_price"] >= 0))
@@ -301,8 +350,9 @@ class TestKeycards(unittest.TestCase):
                             f"missing image {card['image']}")
             self.assertNotIn(card["slug"], slugs, f"duplicate {card['slug']}")
             slugs.add(card["slug"])
-        self.assertEqual(per_map, self.PER_MAP)
-        self.assertEqual(counts, {"gold": 36, "purple": 31, "red": 24,
+        # One map-less card: the Emergency Access Card (th.gl additions).
+        self.assertEqual(per_map, {**self.PER_MAP, None: 1})
+        self.assertEqual(counts, {"gold": 37, "purple": 31, "red": 24,
                                   "blue": 7, None: 1})
         # The two nulls are exactly the documented guide facts.
         null_rarity = [c["slug"] for c in feed["cards"] if c["rarity"] is None]
@@ -377,7 +427,10 @@ class TestNewPagesNav(unittest.TestCase):
                  "ops-space-city.html", "ops-tide-prison.html",
                  "ops-brakkesh.html", "ops-az3.html",
                  "builds.html", "weapons.html", "news.html",
-                 "history.html", "market.html", "about.html"]
+                 "history.html", "market.html", "about.html",
+                 "operators.html", "ammo-chart.html", "fishing.html",
+                 "blacksite.html", "collectibles.html", "crafting.html",
+                 "gear.html", "consumables.html"]
 
     def test_every_page_links_all_pages(self):
         for page in PAGES:
@@ -439,11 +492,32 @@ class TestNewPagesI18n(unittest.TestCase):
             # Only data-i18n* attributes are key references in HTML —
             # href="keycards.html" must not be mistaken for one.
             refs.update(re.findall(
-                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav|wiki|ops|hub|common|home|maps)\.[a-z0-9_.]+)"',
+                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav|wiki|ops|hub|common|home|maps|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables)\.[a-z0-9_.]+)"',
                 text))
         for path in (WEB / "assets" / "js").glob("*.js"):
             text = path.read_text(encoding="utf-8")
-            refs.update(re.findall(r'"((?:keycards|market|map|wiki|ops|hub|common|home|status)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
+            refs.update(re.findall(r'"((?:keycards|market|map|wiki|ops|hub|common|home|status|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
+        # Keys built dynamically in JS (prefix + data value) need
+        # explicit refs: the static regexes cannot see them.
+        refs.update("operators.classes." + c for c in
+                    ("assault", "support", "engineer", "recon"))
+        refs.update("fishing.rarity." + r for r in
+                    ("white", "green", "blue", "purple", "gold", "red"))
+        refs.update("fishing.rod_type." + r for r in ("lure", "float"))
+        refs.update("fishing.tag." + t for t in
+                    ("expert_medal", "large_certificate",
+                     "leaderboard_medal", "small_certificate"))
+        refs.update("collectibles.category." + c for c in
+                    ("household-item", "medical-item", "craftwork",
+                     "tool-material", "energy-fuel", "electronic-product",
+                     "food-drink", "intel", "dfg-109", "fish", "rare-fish"))
+        refs.update("collectibles.rarity." + r for r in
+                    ("white", "green", "blue", "purple", "gold", "red"))
+        refs.update("gear.rarity." + r for r in
+                    ("white", "green", "blue", "purple", "gold", "red"))
+        refs.update("gear.slot." + s for s in
+                    ("helmet", "vest", "rig", "backpack"))
+        refs.update("consumables.type." + t for t in ("meds", "repair"))
         # Rarity names are referenced dynamically ("keycards.rarities." + value).
         refs.update("keycards.rarities." + r for r in
                     ("gold", "purple", "red", "blue", "none"))
@@ -461,6 +535,12 @@ class TestNewPagesI18n(unittest.TestCase):
             refs.update("map.names." + r[0] for r in data["markers"])
             refs.update("map.groups." + g for g in data["groups"])
             refs.update("map.floors." + f for f in data["floors"])
+        # "ammo.outcome_" is a dynamic prefix, not a key: the JS builds
+        # "ammo.outcome_" + outcome ("full" / "partial" / "none"). Drop
+        # the prefix literal and assert the three real keys instead.
+        refs.discard("ammo.outcome_")
+        refs.update("ammo.outcome_" + o for o in
+                    ("full", "partial", "none"))
         self.assertTrue(refs, "no new-page i18n keys referenced")
         for key in sorted(refs):
             self.assertIn(key, en_keys, f"missing in en.json: {key}")

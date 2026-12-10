@@ -1,0 +1,793 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-10T17:15:52Z",
+ "last_success_at": "2026-12-10T17:15:52Z",
+ "status": "verified",
+ "sources": [
+  {
+   "id": "th-gl-consumables",
+   "url": "https://deltaforce.th.gl/db/consumables",
+   "fetched_at": "2026-12-10T17:15:52Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "All 38 consumable pages fetched individually from the th.gl consumables database on 2026-12-10 and transcribed. Static reference data; effects and Reference Prices as published by th.gl. Persian consumable names are the tracker's own translations (the game has no official Persian names); descriptions are kept in English, the source language."
+  }
+ ],
+ "data_note": "Static consumables reference data from th.gl (checked 2026-12-10). Meds and repair kits with effects, weight, size and th.gl Reference Price (guide value, not a live market price). No live data; nothing here is re-fetched daily.",
+ "consumables": [
+  {
+   "slug": "basic-injector",
+   "thgl_id": "item_14020000001",
+   "name": {
+    "en": "Basic Injector",
+    "fa": "تزریق‌کننده ساده"
+   },
+   "description": {
+    "en": "30 Durability. Recovers 5 HP per second. Activation Time: 3.5s.",
+    "fa": "30 Durability. Recovers 5 HP per second. Activation Time: 3.5s."
+   },
+   "rarity": "white",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 1513,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "vehicle-first-aid-kit",
+   "thgl_id": "item_14020000002",
+   "name": {
+    "en": "Vehicle First Aid Kit",
+    "fa": "کیف کمک‌های اولیه خودرو"
+   },
+   "description": {
+    "en": "90 Durability. Recovers 6 HP per second. Activation Time: 5s.",
+    "fa": "90 Durability. Recovers 6 HP per second. Activation Time: 5s."
+   },
+   "rarity": "white",
+   "weight_kg": 0.2,
+   "size": "1×1",
+   "reference_price": 2917,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "enhanced-injector",
+   "thgl_id": "item_14020000003",
+   "name": {
+    "en": "Enhanced Injector",
+    "fa": "تزریق‌کننده پیشرفته"
+   },
+   "description": {
+    "en": "60 Durability. Recovers 12 HP per second. Activation Time: 3s.",
+    "fa": "60 Durability. Recovers 12 HP per second. Activation Time: 3s."
+   },
+   "rarity": "green",
+   "weight_kg": 0.4,
+   "size": "1×1",
+   "reference_price": 5505,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "field-first-aid-kit",
+   "thgl_id": "item_14020000004",
+   "name": {
+    "en": "Field First Aid Kit",
+    "fa": "کیف کمک‌های اولیه میدانی"
+   },
+   "description": {
+    "en": "220 Durability. Recovers 20 HP per second. Activation Time: 6s.",
+    "fa": "220 Durability. Recovers 20 HP per second. Activation Time: 6s."
+   },
+   "rarity": "blue",
+   "weight_kg": 0.5,
+   "size": "1×2",
+   "reference_price": 8986,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "outdoor-med-crate",
+   "thgl_id": "item_14020000005",
+   "name": {
+    "en": "Outdoor Med Crate",
+    "fa": "جعبه پزشکی فضای باز"
+   },
+   "description": {
+    "en": "350 Durability. Recovers 20 HP per second. Activation Time: 4s. Heals 1 wound or relieves pain for 30s by consuming 25 Durability.",
+    "fa": "350 Durability. Recovers 20 HP per second. Activation Time: 4s. Heals 1 wound or relieves pain for 30s by consuming 25 Durability."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.7,
+   "size": "1×3",
+   "reference_price": 22905,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "field-med-crate",
+   "thgl_id": "item_14020000006",
+   "name": {
+    "en": "Field Med Crate",
+    "fa": "جعبه پزشکی میدانی"
+   },
+   "description": {
+    "en": "800 Durability. Recovers 30 HP per second. Activation Time: 3.5s. Heals 1 wound or relieves pain for 60s by consuming 25 Durability.",
+    "fa": "800 Durability. Recovers 30 HP per second. Activation Time: 3.5s. Heals 1 wound or relieves pain for 60s by consuming 25 Durability."
+   },
+   "rarity": "gold",
+   "weight_kg": 1.2,
+   "size": "2×2",
+   "reference_price": 56601,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "simple-surgical-kit",
+   "thgl_id": "item_14030000001",
+   "name": {
+    "en": "Simple Surgical Kit",
+    "fa": "کیت جراحی ساده"
+   },
+   "description": {
+    "en": "Removes all debuffs on 1 body part with up to 2 uses. Activation Time: 10s.",
+    "fa": "Removes all debuffs on 1 body part with up to 2 uses. Activation Time: 10s."
+   },
+   "rarity": "white",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 2250,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "tactical-quick-use-surgical-kit",
+   "thgl_id": "item_14030000002",
+   "name": {
+    "en": "Tactical Quick-Use Surgical Kit",
+    "fa": "کیت جراحی تاکتیکی سریع‌مصرف"
+   },
+   "description": {
+    "en": "Removes all debuffs on 1 body part with up to 4 uses. Activation Time: 7s.",
+    "fa": "Removes all debuffs on 1 body part with up to 4 uses. Activation Time: 7s."
+   },
+   "rarity": "green",
+   "weight_kg": 0.2,
+   "size": "1×2",
+   "reference_price": 7143,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "dek-field-surgical-kit",
+   "thgl_id": "item_14030000003",
+   "name": {
+    "en": "DEK Field Surgical Kit",
+    "fa": "کیت جراحی میدانی DEK"
+   },
+   "description": {
+    "en": "Removes all debuffs on 1 body part with up to 7 uses. Activation Time: 5s.",
+    "fa": "Removes all debuffs on 1 body part with up to 7 uses. Activation Time: 5s."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.7,
+   "size": "1×3",
+   "reference_price": 17500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "cat-tourniquet",
+   "thgl_id": "item_14040000001",
+   "name": {
+    "en": "CAT Tourniquet",
+    "fa": "تورنیکه CAT"
+   },
+   "description": {
+    "en": "Heals 1 wound upon use with up to 4 uses. Activation Time: 2.5s.",
+    "fa": "Heals 1 wound upon use with up to 4 uses. Activation Time: 2.5s."
+   },
+   "rarity": "white",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 2400,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "elastic-bandage",
+   "thgl_id": "item_14040000002",
+   "name": {
+    "en": "Elastic Bandage",
+    "fa": "باند کشی"
+   },
+   "description": {
+    "en": "Heals 1 wound upon use with up to 2 uses. Activation Time: 3s.",
+    "fa": "Heals 1 wound upon use with up to 2 uses. Activation Time: 3s."
+   },
+   "rarity": "white",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 1000,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "extended-release-painkiller",
+   "thgl_id": "item_14050000001",
+   "name": {
+    "en": "Extended-Release Painkiller",
+    "fa": "مسکن طولانی‌اثر"
+   },
+   "description": {
+    "en": "Relieves pain for 200s and removes the visual interference from pain and fractures. Up to 1 use. Activation Time: 4s.",
+    "fa": "Relieves pain for 200s and removes the visual interference from pain and fractures. Up to 1 use. Activation Time: 4s."
+   },
+   "rarity": "white",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 1875,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "bottled-antibiotics",
+   "thgl_id": "item_14050000002",
+   "name": {
+    "en": "Bottled Antibiotics",
+    "fa": "آنتی‌بیوتیک بطری‌ای"
+   },
+   "description": {
+    "en": "Relieves pain for 240s and removes the visual interference from pain and fractures. Up to 3 uses. Activation Time: 4s.",
+    "fa": "Relieves pain for 240s and removes the visual interference from pain and fractures. Up to 3 uses. Activation Time: 4s."
+   },
+   "rarity": "green",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 6070,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "dve-painkiller",
+   "thgl_id": "item_14050000003",
+   "name": {
+    "en": "DVE Painkiller",
+    "fa": "مسکن DVE"
+   },
+   "description": {
+    "en": "Relieves pain for 360s and removes the visual interference from pain and fractures. Up to 5 uses. Activation Time: 3s.",
+    "fa": "Relieves pain for 360s and removes the visual interference from pain and fractures. Up to 5 uses. Activation Time: 3s."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.3,
+   "size": "1×1",
+   "reference_price": 15691,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "m1-muscle-booster",
+   "thgl_id": "item_14070000001",
+   "name": {
+    "en": "M1 Muscle Booster",
+    "fa": "تقویت‌کننده عضلانی M1"
+   },
+   "description": {
+    "en": "Increases Load Capacity for 180s.",
+    "fa": "Increases Load Capacity for 180s."
+   },
+   "rarity": "blue",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 7500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "m2-muscle-injector",
+   "thgl_id": "item_14070000003",
+   "name": {
+    "en": "M2 Muscle Injector",
+    "fa": "تزریق‌کننده عضلانی M2"
+   },
+   "description": {
+    "en": "Increases Load Capacity for 300s.",
+    "fa": "Increases Load Capacity for 300s."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 12500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "perception-activator",
+   "thgl_id": "item_14070000004",
+   "name": {
+    "en": "Perception Activator",
+    "fa": "فعال‌کننده ادراک"
+   },
+   "description": {
+    "en": "Boosts hearing range by 10% for 180s.",
+    "fa": "Boosts hearing range by 10% for 180s."
+   },
+   "rarity": "blue",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 9000,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "perception-booster",
+   "thgl_id": "item_14070000005",
+   "name": {
+    "en": "Perception Booster",
+    "fa": "تقویت‌کننده ادراک"
+   },
+   "description": {
+    "en": "Boosts hearing range by 10% for 300s.",
+    "fa": "Boosts hearing range by 10% for 300s."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 15000,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "stamina-activator",
+   "thgl_id": "item_14070000006",
+   "name": {
+    "en": "Stamina Activator",
+    "fa": "فعال‌کننده استقامت"
+   },
+   "description": {
+    "en": "Increases Max Stamina and Stamina Recovery Speed for 180s.",
+    "fa": "Increases Max Stamina and Stamina Recovery Speed for 180s."
+   },
+   "rarity": "blue",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 11250,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "stamina-booster",
+   "thgl_id": "item_14070000007",
+   "name": {
+    "en": "Stamina Booster",
+    "fa": "تقویت‌کننده استقامت"
+   },
+   "description": {
+    "en": "Increases Max Stamina and Stamina Recovery Speed for 300s.",
+    "fa": "Increases Max Stamina and Stamina Recovery Speed for 300s."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 24375,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "oe2-combat-stimulant",
+   "thgl_id": "item_14070000008",
+   "name": {
+    "en": "OE2 Combat Stimulant",
+    "fa": "محرک جنگی OE2"
+   },
+   "description": {
+    "en": "A single-dose injector used in emergencies to quickly recover significant stamina.",
+    "fa": "A single-dose injector used in emergencies to quickly recover significant stamina."
+   },
+   "rarity": "blue",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 9563,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "norepinephrine",
+   "thgl_id": "item_14070000009",
+   "name": {
+    "en": "Norepinephrine",
+    "fa": "نوراپی‌نفرین"
+   },
+   "description": {
+    "en": "An injector that can effectively enhance muscular endurance and increase Max Stamina for 120s.",
+    "fa": "An injector that can effectively enhance muscular endurance and increase Max Stamina for 120s."
+   },
+   "rarity": "blue",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 5500,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "meds"
+  },
+  {
+   "slug": "mysterious-syringe",
+   "thgl_id": "item_14070000010",
+   "name": {
+    "en": "Mysterious Syringe",
+    "fa": "سرنگ مرموز"
+   },
+   "description": {
+    "en": "An injector that can effectively enhance muscular endurance and increase Max Stamina for 120s.",
+    "fa": "An injector that can effectively enhance muscular endurance and increase Max Stamina for 120s."
+   },
+   "rarity": "red",
+   "weight_kg": 0.1,
+   "size": "1×1",
+   "reference_price": 5500,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "experimental-aegis-neural-catalyst",
+   "thgl_id": "item_14070000013",
+   "name": {
+    "en": "Experimental Aegis Neural Catalyst",
+    "fa": "کاتالیزور عصبی آزمایشی ایجیس"
+   },
+   "description": {
+    "en": "Raven's experimental serum that enhances the human body but comes with severe side effects.",
+    "fa": "Raven's experimental serum that enhances the human body but comes with severe side effects."
+   },
+   "rarity": "gold",
+   "weight_kg": 0.25,
+   "size": "1×1",
+   "reference_price": 15000,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "raven-shadow-hybrid-extract",
+   "thgl_id": "item_14070000014",
+   "name": {
+    "en": "Raven Shadow Hybrid Extract",
+    "fa": "عصاره ترکیبی سایه ریون"
+   },
+   "description": {
+    "en": "Raven's experimental serum that enhances the human body but comes with severe side effects.",
+    "fa": "Raven's experimental serum that enhances the human body but comes with severe side effects."
+   },
+   "rarity": "gold",
+   "weight_kg": 0.25,
+   "size": "1×1",
+   "reference_price": 15000,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "experimental-berserker-compound",
+   "thgl_id": "item_14070000015",
+   "name": {
+    "en": "Experimental Berserker Compound",
+    "fa": "ترکیب برزرکر آزمایشی"
+   },
+   "description": {
+    "en": "Raven's experimental serum that enhances the human body but comes with severe side effects.",
+    "fa": "Raven's experimental serum that enhances the human body but comes with severe side effects."
+   },
+   "rarity": "gold",
+   "weight_kg": 0.25,
+   "size": "1×1",
+   "reference_price": 15000,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "proteus-jammer",
+   "thgl_id": "item_14070000016",
+   "name": {
+    "en": "Proteus Jammer",
+    "fa": "مختل‌کننده پروتئوس"
+   },
+   "description": {
+    "en": "The latest full-spectrum IFF signal jammer developed by G.T.I.'s technical department. When activated, this device automatically broadcasts communication signals with friendly characteristics, effectively disrupting specific targets' reconnaissance and search capabilities.",
+    "fa": "The latest full-spectrum IFF signal jammer developed by G.T.I.'s technical department. When activated, this device automatically broadcasts communication signals with friendly characteristics, effectively disrupting specific targets' reconnaissance and search capabilities."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.3,
+   "size": "1×1",
+   "reference_price": 24300,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "tactical-gear-supply",
+   "thgl_id": "item_14070000017",
+   "name": {
+    "en": "Tactical Gear Supply",
+    "fa": "تدارکات تجهیزات تاکتیکی"
+   },
+   "description": {
+    "en": "Type I battlefield field supply device, pre-packaged with various common materials according to each Operator's Tactical Gear characteristics. Once opened, it speeds up the Tactical Gear's recharge.",
+    "fa": "Type I battlefield field supply device, pre-packaged with various common materials according to each Operator's Tactical Gear characteristics. Once opened, it speeds up the Tactical Gear's recharge."
+   },
+   "rarity": "purple",
+   "weight_kg": 0.25,
+   "size": "1×2",
+   "reference_price": 90000,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "haavk-neurofluid-ultra-form",
+   "thgl_id": "item_14070000018",
+   "name": {
+    "en": "Haavk Neurofluid - Ultra Form",
+    "fa": "نوروفلوئید هاوک — فرم اولترا"
+   },
+   "description": {
+    "en": "An injector pen filled with Haavk experimental drugs, a new combat stimulant popular among select Haavk soldiers. During its active period, it is reported to greatly enhance crisis awareness, allowing the user to instantly determine the direction of incoming enemy fire within a certain range. G.T.I. Medical Bay assessment indicates that it may contain unknown components, including nanobots. Strict adherence to usage instructions and contraindications is required.",
+    "fa": "An injector pen filled with Haavk experimental drugs, a new combat stimulant popular among select Haavk soldiers. During its active period, it is reported to greatly enhance crisis awareness, allowing the user to instantly determine the direction of incoming enemy fire within a certain range. G.T.I. Medical Bay assessment indicates that it may contain unknown components, including nanobots. Strict adherence to usage instructions and contraindications is required."
+   },
+   "rarity": "gold",
+   "weight_kg": 0.25,
+   "size": "1×1",
+   "reference_price": 15000,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "haavk-neuro-analgesic",
+   "thgl_id": "item_14070000019",
+   "name": {
+    "en": "Haavk Neuro-Analgesic",
+    "fa": "ضددرد عصبی هاوک"
+   },
+   "description": {
+    "en": "An injector pen filled with Haavk experimental drugs, a new combat stimulant popular among select Haavk soldiers. Reportedly allows soldiers to ignore heavy combat efficiency losses from bodily injuries during its active period, maintaining full operational effectiveness. G.T.I. Medical Bay has expressed extreme concern regarding submitted samples, stating that the central nervous system analgesics contained may cause unpredictable subsequent symptoms in subjects.",
+    "fa": "An injector pen filled with Haavk experimental drugs, a new combat stimulant popular among select Haavk soldiers. Reportedly allows soldiers to ignore heavy combat efficiency losses from bodily injuries during its active period, maintaining full operational effectiveness. G.T.I. Medical Bay has expressed extreme concern regarding submitted samples, stating that the central nervous system analgesics contained may cause unpredictable subsequent symptoms in subjects."
+   },
+   "rarity": "gold",
+   "weight_kg": 0.25,
+   "size": "1×1",
+   "reference_price": 15000,
+   "source": [],
+   "type": "meds"
+  },
+  {
+   "slug": "precision-helmet-repair-kit",
+   "thgl_id": "item_14060000001",
+   "name": {
+    "en": "Precision Helmet Repair Kit",
+    "fa": "کیت تعمیر دقیق کلاه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.5 Gear that can quickly restore helmet durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.5 Gear that can quickly restore helmet durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "gold",
+   "weight_kg": 2.2,
+   "size": "1×3",
+   "reference_price": 65775,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  },
+  {
+   "slug": "precision-vest-repair-kit",
+   "thgl_id": "item_14060000002",
+   "name": {
+    "en": "Precision Vest Repair Kit",
+    "fa": "کیت تعمیر دقیق جلیقه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.5 Gear that can quickly restore vest durability. Each plate consumes 40 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.5 Gear that can quickly restore vest durability. Each plate consumes 40 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "gold",
+   "weight_kg": 3.0,
+   "size": "2×2",
+   "reference_price": 125280,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  },
+  {
+   "slug": "premium-helmet-repair-combo",
+   "thgl_id": "item_14060000003",
+   "name": {
+    "en": "Premium Helmet Repair Combo",
+    "fa": "پک تعمیر ویژه کلاه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.6 Gear that can quickly restore helmet durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.6 Gear that can quickly restore helmet durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "red",
+   "weight_kg": 3.0,
+   "size": "2×2",
+   "reference_price": 188200,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  },
+  {
+   "slug": "premium-vest-repair-combo",
+   "thgl_id": "item_14060000004",
+   "name": {
+    "en": "Premium Vest Repair Combo",
+    "fa": "پک تعمیر ویژه جلیقه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.6 Gear that can quickly restore vest durability. Each plate consumes 50 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.6 Gear that can quickly restore vest durability. Each plate consumes 50 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "red",
+   "weight_kg": 3.8,
+   "size": "2×2",
+   "reference_price": 226600,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  },
+  {
+   "slug": "standard-helmet-repair-kit",
+   "thgl_id": "item_14060000005",
+   "name": {
+    "en": "Standard Helmet Repair Kit",
+    "fa": "کیت تعمیر استاندارد کلاه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.4 Gear that can quickly restore helmet durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.4 Gear that can quickly restore helmet durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "purple",
+   "weight_kg": 1.7,
+   "size": "1×2",
+   "reference_price": 28900,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  },
+  {
+   "slug": "standard-vest-repair-kit",
+   "thgl_id": "item_14060000006",
+   "name": {
+    "en": "Standard Vest Repair Kit",
+    "fa": "کیت تعمیر استاندارد جلیقه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.4 Gear that can quickly restore vest durability. Each plate consumes 40 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.4 Gear that can quickly restore vest durability. Each plate consumes 40 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "purple",
+   "weight_kg": 2.3,
+   "size": "1×3",
+   "reference_price": 42375,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  },
+  {
+   "slug": "diy-helmet-repair-kit",
+   "thgl_id": "item_14060000007",
+   "name": {
+    "en": "DIY Helmet Repair Kit",
+    "fa": "کیت تعمیر دستی کلاه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.3 Gear that can quickly restore helmet durability. Each plate consumes 15 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.3 Gear that can quickly restore helmet durability. Each plate consumes 15 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.0,
+   "size": "1×2",
+   "reference_price": 14067,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  },
+  {
+   "slug": "diy-vest-repair-kit",
+   "thgl_id": "item_14060000008",
+   "name": {
+    "en": "DIY Vest Repair Kit",
+    "fa": "کیت تعمیر دستی جلیقه"
+   },
+   "description": {
+    "en": "An in-match repair tool for Lv.3 Gear that can quickly restore vest durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s.",
+    "fa": "An in-match repair tool for Lv.3 Gear that can quickly restore vest durability. Each plate consumes 25 durability of the tool kit. Activation Time: 4.5s."
+   },
+   "rarity": "blue",
+   "weight_kg": 1.3,
+   "size": "1×2",
+   "reference_price": 17730,
+   "source": [
+    "Auction House",
+    "Tekniq Alloy"
+   ],
+   "type": "repair"
+  }
+ ]
+}

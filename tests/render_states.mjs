@@ -14,6 +14,7 @@
  *   empty       — codes [] -> "No codes yet" empty state
  *   error       — feed file missing + fresh profile -> error box + retry
  *   builds-empty — top_builds [] -> "No builds match" empty state
+ *   operators-empty — operators [] -> empty state (th.gl additions)
  *   360px       — home at 360px wide: no horizontal overflow
  *   slow-3g     — Slow 3G emulation: skeletons first, 6 cards < 30 s
  *   keyboard    — Tab reaches nav links and copy buttons; Enter on a
@@ -70,6 +71,8 @@ const roomCodesPath = path.join(dataDir, "room-codes.json");
 const weaponsPath = path.join(dataDir, "weapons-feed.json");
 const roomCodesOrig = fs.readFileSync(roomCodesPath, "utf-8");
 const weaponsOrig = fs.readFileSync(weaponsPath, "utf-8");
+const operatorsPath = path.join(dataDir, "operators.json");
+const operatorsOrig = fs.readFileSync(operatorsPath, "utf-8");
 
 function writeRoomCodes(mutator) {
   const data = JSON.parse(roomCodesOrig);
@@ -79,6 +82,7 @@ function writeRoomCodes(mutator) {
 function restoreAll() {
   fs.writeFileSync(roomCodesPath, roomCodesOrig);
   fs.writeFileSync(weaponsPath, weaponsOrig);
+  fs.writeFileSync(operatorsPath, operatorsOrig);
 }
 
 const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1"], {
@@ -207,6 +211,21 @@ try {
       () => document.querySelector("#builds .state-box") !== null, { timeout: 10000 });
     const title = await page.evaluate(() => document.querySelector("#builds .state-box h2").textContent);
     check("builds empty: 'No builds match' shown", /No builds match|بیلد/.test(title), title);
+    await ctx.close();
+    restoreAll();
+  }
+
+  // --- operators empty (th.gl additions) ---
+  {
+    const data = JSON.parse(operatorsOrig);
+    data.operators = [];
+    fs.writeFileSync(operatorsPath, JSON.stringify(data));
+    const { page, ctx } = await freshPage();
+    await page.goto(base + "operators.html", { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      () => document.querySelector("#operators .state-box") !== null, { timeout: 10000 });
+    const title = await page.evaluate(() => document.querySelector("#operators .state-box h2").textContent);
+    check("operators empty: empty state shown", title.length > 0, title);
     await ctx.close();
     restoreAll();
   }

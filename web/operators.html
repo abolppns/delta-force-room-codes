@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Delta Force Tracker — every operator in the game, with class, real name, birthday, height, weight and division.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#0f141a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<title>Delta Force Tracker</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-name" data-i18n="app.name">Delta Force Tracker</span>
+    </a>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" data-i18n-aria="common.theme" aria-label="Theme"></button>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Language">EN</button>
+    </div>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Main">
+  <div class="drawer-inner">
+    <div class="drawer-group">
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
+      <a class="nav-link nav-sub" href="ops-zero-dam.html" data-i18n="maps.zero_dam">Zero Dam</a>
+      <a class="nav-link nav-sub" href="ops-layali-grove.html" data-i18n="maps.layali">Layali Grove</a>
+      <a class="nav-link nav-sub" href="ops-space-city.html" data-i18n="maps.space_city">Space City</a>
+      <a class="nav-link nav-sub" href="ops-tide-prison.html" data-i18n="maps.tide_prison">Tide Prison</a>
+      <a class="nav-link nav-sub" href="ops-brakkesh.html" data-i18n="maps.brakkesh">Brakkesh</a>
+      <a class="nav-link nav-sub" href="ops-az3.html" data-i18n="maps.az3">AZ3</a>
+    </div>
+    <div class="drawer-group">
+      <p class="drawer-heading" data-i18n="nav.warfare">Warfare</p>
+      <span class="nav-link nav-disabled" aria-disabled="true"><span data-i18n="nav.warfare">Warfare</span> <span class="coming-soon" data-i18n="nav.coming_soon">Coming soon</span></span>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="builds.html" data-i18n="nav.builds">Builds</a>
+      <a class="nav-link" href="weapons.html" data-i18n="nav.weapons">Weapons</a>
+      <a class="nav-link" href="news.html" data-i18n="nav.news">News</a>
+      <a class="nav-link" href="history.html" data-i18n="nav.history">History</a>
+      <a class="nav-link" href="market.html" data-i18n="nav.market">Market &amp; boss</a>
+      <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+    </div>
+    <div class="drawer-group">
+      <p class="drawer-heading" data-i18n="nav.database">Database</p>
+      <a class="nav-link" href="operators.html" aria-current="page" data-i18n="nav.operators">Operators</a>
+      <a class="nav-link" href="ammo-chart.html" data-i18n="nav.ammo_chart">Ammo chart</a>
+      <a class="nav-link" href="fishing.html" data-i18n="nav.fishing">Fishing</a>
+      <a class="nav-link" href="blacksite.html" data-i18n="nav.blacksite">Black Site</a>
+      <a class="nav-link" href="collectibles.html" data-i18n="nav.collectibles">Collectibles</a>
+      <a class="nav-link" href="crafting.html" data-i18n="nav.crafting">Crafting</a>
+      <a class="nav-link" href="gear.html" data-i18n="nav.gear">Gear</a>
+      <a class="nav-link" href="consumables.html" data-i18n="nav.consumables">Consumables</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="page-head">
+    <h1 data-i18n="operators.title">Operators</h1>
+    <p data-i18n="operators.subtitle">Every operator in the game — class, real name, birthday, height, weight and division.</p>
+  </div>
+
+  <p class="page-note" data-i18n="operators.source_note">Profiles from the game's data, via th.gl. Portraits are official game art, so this page is text only.</p>
+  <p class="page-note"><span data-i18n="keycards.source_label">Source:</span> <a href="https://deltaforce.th.gl/guides/all-operators" target="_blank" rel="noopener">deltaforce.th.gl/guides/all-operators</a></p>
+
+  <div id="offline-bar" class="offline-bar" role="status"></div>
+  <div id="statusbar" class="statusbar" aria-live="polite"></div>
+  <div id="banner-slot"></div>
+
+  <h2 class="section-title spaced" data-i18n="operators.all_title">All operators</h2>
+  <div class="toolbar">
+    <input id="search" class="search-box" type="search" data-i18n-placeholder="operators.search_placeholder" data-i18n-aria="operators.search_label" placeholder="Search operators…" aria-label="Search operators">
+    <div id="class-chips" class="chip-row" role="group" aria-label="Operator class"></div>
+  </div>
+  <div id="operators" class="cards cols-2" aria-live="polite"></div>
+</main>
+
+<footer class="site-footer">
+  <span data-i18n="about.disclaimer_title">Unofficial fan project</span> ·
+  <a href="about.html" data-i18n="nav.about">About</a>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/operators.js"></script>
+</body>
+</html>

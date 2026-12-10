@@ -1,0 +1,1392 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-10T15:00:44Z",
+ "last_success_at": "2026-12-10T15:00:44Z",
+ "status": "verified",
+ "sources": [
+  {
+   "id": "th-gl-weapons",
+   "url": "https://deltaforce.th.gl/db/weapons",
+   "fetched_at": "2026-12-10T15:00:44Z",
+   "source_date": "2026-12-10",
+   "status": "ok",
+   "note": "All 74 th.gl weapon pages fetched 2026-12-10. 69 weapons have Source: Auction House and are player-usable; 5 entries (M135 Minigun, RAID Machine Gun 02, M3 General Machine Gun, CS/LR5 (Boss Weapon), Laser Indicator) have no source and are not player-usable, so they are not listed as playable guns. Tenglong Assault Rifle has no th.gl page; its stats are unavailable. Prices are th.gl Reference Prices (guide values), not live market prices."
+  }
+ ],
+ "data_note": "Base stats for the 70 weapons in the tracker catalogue, transcribed from deltaforce.th.gl weapon pages (checked 2026-12-10). Damage and Armor Damage are the weapon's base values; actual damage also depends on the round (see the ammo chart). Prices are th.gl Reference Prices (guide values), never live market prices.",
+ "weapons": [
+  {
+   "slug": "ak-12",
+   "name": "AK-12 Assault Rifle",
+   "thgl_item_id": "item_18010000018",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 4.1,
+   "size": "2×5",
+   "reference_price": 60252,
+   "fire_rate_rpm": 735,
+   "capacity": 30,
+   "firing_modes": [
+    "Single",
+    "Burst",
+    "Auto"
+   ],
+   "ammo": "5.45x39mm Ammo",
+   "damage": 30,
+   "armor_damage": 42,
+   "source": "Auction House"
+  },
+  {
+   "slug": "akm",
+   "name": "AKM Assault Rifle",
+   "thgl_item_id": "item_18010000006",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.6,
+   "size": "2×5",
+   "reference_price": 60077,
+   "fire_rate_rpm": 600,
+   "capacity": 30,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "7.62x39mm Ammo",
+   "damage": 40,
+   "armor_damage": 42,
+   "source": "Auction House"
+  },
+  {
+   "slug": "aks-74",
+   "name": "AKS-74 Assault Rifle",
+   "thgl_item_id": "item_18010000010",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.89,
+   "size": "2×5",
+   "reference_price": 10048,
+   "fire_rate_rpm": 533,
+   "capacity": 30,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "5.45x39mm Ammo",
+   "damage": 34,
+   "armor_damage": 36,
+   "source": "Auction House"
+  },
+  {
+   "slug": "an-94",
+   "name": "AN-94 Assault Rifle",
+   "thgl_item_id": "item_18010000052",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.7,
+   "size": "2×5",
+   "reference_price": 60252,
+   "fire_rate_rpm": 600,
+   "capacity": 30,
+   "firing_modes": [
+    "Single",
+    "Burst",
+    "Auto"
+   ],
+   "ammo": "5.45x39mm Ammo",
+   "damage": 34,
+   "armor_damage": 42,
+   "source": "Auction House"
+  },
+  {
+   "slug": "ar57",
+   "name": "AR57 Assault Rifle",
+   "thgl_item_id": "item_18010000045",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.2,
+   "size": "2×5",
+   "reference_price": 106631,
+   "fire_rate_rpm": 900,
+   "capacity": 50,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "5.7x28mm Ammo",
+   "damage": 30,
+   "armor_damage": 32,
+   "source": "Auction House"
+  },
+  {
+   "slug": "as-val",
+   "name": "AS Val Assault Rifle",
+   "thgl_item_id": "item_18010000037",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 2.5,
+   "size": "2×5",
+   "reference_price": 104751,
+   "fire_rate_rpm": 972,
+   "capacity": 20,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "9x39mm Ammo",
+   "damage": 28,
+   "armor_damage": 44,
+   "source": "Auction House"
+  },
+  {
+   "slug": "ash-12",
+   "name": "ASh-12 Battle Rifle",
+   "thgl_item_id": "item_18010000012",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 6.0,
+   "size": "2×5",
+   "reference_price": 106631,
+   "fire_rate_rpm": 500,
+   "capacity": 20,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "12.7x55mm Ammo",
+   "damage": 56,
+   "armor_damage": 55,
+   "source": "Auction House"
+  },
+  {
+   "slug": "aug",
+   "name": "AUG Assault Rifle",
+   "thgl_item_id": "item_18010000015",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.6,
+   "size": "2×4",
+   "reference_price": 61114,
+   "fire_rate_rpm": 679,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 32,
+   "armor_damage": 35,
+   "source": "Auction House"
+  },
+  {
+   "slug": "car-15",
+   "name": "CAR-15 Assault Rifle",
+   "thgl_item_id": "item_18010000031",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 2.63,
+   "size": "2×5",
+   "reference_price": 10253,
+   "fire_rate_rpm": 632,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 27,
+   "armor_damage": 32,
+   "source": "Auction House"
+  },
+  {
+   "slug": "ci-19",
+   "name": "CI-19 Assault Rifle",
+   "thgl_item_id": "item_18010000038",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 2.6,
+   "size": "2×5",
+   "reference_price": 60077,
+   "fire_rate_rpm": 706,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "5.8x42mm Ammo",
+   "damage": 35,
+   "armor_damage": 38,
+   "source": "Auction House"
+  },
+  {
+   "slug": "g3",
+   "name": "G3 Battle Rifle",
+   "thgl_item_id": "item_18010000023",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 4.38,
+   "size": "2×5",
+   "reference_price": 31232,
+   "fire_rate_rpm": 533,
+   "capacity": 20,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 39,
+   "armor_damage": 42,
+   "source": "Auction House"
+  },
+  {
+   "slug": "k416",
+   "name": "K416 Assault Rifle",
+   "thgl_item_id": "item_18010000013",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 4.0,
+   "size": "2×5",
+   "reference_price": 106104,
+   "fire_rate_rpm": 880,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 32,
+   "armor_damage": 35,
+   "source": "Auction House"
+  },
+  {
+   "slug": "k437",
+   "name": "K437 Assault Rifle",
+   "thgl_item_id": "item_18010000040",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 4.0,
+   "size": "2×5",
+   "reference_price": 106804,
+   "fire_rate_rpm": 780,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": ".300BLK Ammo",
+   "damage": 36,
+   "armor_damage": 32,
+   "source": "Auction House"
+  },
+  {
+   "slug": "kc-17",
+   "name": "KC-17 Assault Rifle",
+   "thgl_item_id": "item_18010000042",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 4.0,
+   "size": "2×5",
+   "reference_price": 104751,
+   "fire_rate_rpm": 740,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "5.45x39mm Ammo",
+   "damage": 31,
+   "armor_damage": 48,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m4a1",
+   "name": "M4A1 Assault Rifle",
+   "thgl_item_id": "item_18010000001",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.88,
+   "size": "2×5",
+   "reference_price": 61863,
+   "fire_rate_rpm": 800,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 31,
+   "armor_damage": 33,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m7",
+   "name": "M7 Battle Rifle",
+   "thgl_item_id": "item_18010000016",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 4.3,
+   "size": "2×5",
+   "reference_price": 106804,
+   "fire_rate_rpm": 649,
+   "capacity": 20,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "6.8x51mm Ammo",
+   "damage": 37,
+   "armor_damage": 40,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m16a4",
+   "name": "M16A4 Assault Rifle",
+   "thgl_item_id": "item_18010000014",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.3,
+   "size": "2×5",
+   "reference_price": 10235,
+   "fire_rate_rpm": 600,
+   "capacity": 30,
+   "firing_modes": [
+    "Burst",
+    "Single"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 33,
+   "armor_damage": 39,
+   "source": "Auction House"
+  },
+  {
+   "slug": "mcx-lt",
+   "name": "MCX LT Assault Rifle",
+   "thgl_item_id": "item_18010000044",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 4.0,
+   "size": "2×5",
+   "reference_price": 61114,
+   "fire_rate_rpm": 840,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": ".300BLK Ammo",
+   "damage": 34,
+   "armor_damage": 26,
+   "source": "Auction House"
+  },
+  {
+   "slug": "mdr",
+   "name": "MDR Assault Rifle",
+   "thgl_item_id": "item_18010000051",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.7,
+   "size": "2×5",
+   "reference_price": 104063,
+   "fire_rate_rpm": 650,
+   "capacity": 20,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 41,
+   "armor_damage": 43,
+   "source": "Auction House"
+  },
+  {
+   "slug": "mk47",
+   "name": "MK47 Assault Rifle",
+   "thgl_item_id": "item_18010000043",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.5,
+   "size": "2×5",
+   "reference_price": 106631,
+   "fire_rate_rpm": 625,
+   "capacity": 30,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "7.62x39mm Ammo",
+   "damage": 42,
+   "armor_damage": 46,
+   "source": "Auction House"
+  },
+  {
+   "slug": "ptr-32",
+   "name": "PTR-32 Assault Rifle",
+   "thgl_item_id": "item_18010000024",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.29,
+   "size": "2×5",
+   "reference_price": 30578,
+   "fire_rate_rpm": 632,
+   "capacity": 20,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "7.62x39mm Ammo",
+   "damage": 36,
+   "armor_damage": 37,
+   "source": "Auction House"
+  },
+  {
+   "slug": "qbz95-1",
+   "name": "QBZ95-1 Assault Rifle",
+   "thgl_item_id": "item_18010000008",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 2.75,
+   "size": "2×5",
+   "reference_price": 31068,
+   "fire_rate_rpm": 679,
+   "capacity": 30,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "5.8x42mm Ammo",
+   "damage": 28,
+   "armor_damage": 42,
+   "source": "Auction House"
+  },
+  {
+   "slug": "rm277",
+   "name": "RM277 Assault Rifle",
+   "thgl_item_id": "item_18010000049",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.7,
+   "size": "2×5",
+   "reference_price": 60490,
+   "fire_rate_rpm": 550,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "6.8x51mm Ammo",
+   "damage": 41,
+   "armor_damage": 42,
+   "source": "Auction House"
+  },
+  {
+   "slug": "scar-h",
+   "name": "SCAR-H Battle Rifle",
+   "thgl_item_id": "item_18010000021",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 3.7,
+   "size": "2×5",
+   "reference_price": 60190,
+   "fire_rate_rpm": 585,
+   "capacity": 20,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 40,
+   "armor_damage": 41,
+   "source": "Auction House"
+  },
+  {
+   "slug": "sg552",
+   "name": "SG552 Assault Rifle",
+   "thgl_item_id": "item_18010000017",
+   "class": "assault",
+   "stats_available": true,
+   "weight_kg": 2.5,
+   "size": "2×5",
+   "reference_price": 31234,
+   "fire_rate_rpm": 906,
+   "capacity": 20,
+   "firing_modes": [
+    "Single",
+    "Auto",
+    "Burst"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 25,
+   "armor_damage": 34,
+   "source": "Auction House"
+  },
+  {
+   "slug": "tenglong",
+   "name": "Tenglong Assault Rifle",
+   "thgl_item_id": null,
+   "class": "assault",
+   "stats_available": false,
+   "weight_kg": null,
+   "size": null,
+   "reference_price": null,
+   "fire_rate_rpm": null,
+   "capacity": null,
+   "firing_modes": [],
+   "ammo": null,
+   "damage": null,
+   "armor_damage": null,
+   "source": null
+  },
+  {
+   "slug": "bizon",
+   "name": "Bizon Submachine Gun",
+   "thgl_item_id": "item_18020000005",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.1,
+   "size": "2×4",
+   "reference_price": 10084,
+   "fire_rate_rpm": 659,
+   "capacity": 32,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 32,
+   "armor_damage": 35,
+   "source": "Auction House"
+  },
+  {
+   "slug": "mk4",
+   "name": "MK4 Submachine Gun",
+   "thgl_item_id": "item_18020000012",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.5,
+   "size": "2×4",
+   "reference_price": 104063,
+   "fire_rate_rpm": 872,
+   "capacity": 24,
+   "firing_modes": [
+    "Single",
+    "Burst"
+   ],
+   "ammo": "4.6x30mm Ammo",
+   "damage": 34,
+   "armor_damage": 30,
+   "source": "Auction House"
+  },
+  {
+   "slug": "mp5",
+   "name": "MP5 Submachine Gun",
+   "thgl_item_id": "item_18020000001",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.7,
+   "size": "2×4",
+   "reference_price": 30732,
+   "fire_rate_rpm": 820,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single",
+    "Burst"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 30,
+   "armor_damage": 32,
+   "source": "Auction House"
+  },
+  {
+   "slug": "mp7",
+   "name": "MP7 Submachine Gun",
+   "thgl_item_id": "item_18020000010",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.7,
+   "size": "2×4",
+   "reference_price": 104290,
+   "fire_rate_rpm": 950,
+   "capacity": 20,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "4.6x30mm Ammo",
+   "damage": 32,
+   "armor_damage": 28,
+   "source": "Auction House"
+  },
+  {
+   "slug": "p90",
+   "name": "P90 Submachine Gun",
+   "thgl_item_id": "item_18020000002",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.87,
+   "size": "2×4",
+   "reference_price": 60955,
+   "fire_rate_rpm": 898,
+   "capacity": 50,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "5.7x28mm Ammo",
+   "damage": 32,
+   "armor_damage": 35,
+   "source": "Auction House"
+  },
+  {
+   "slug": "qcq171",
+   "name": "QCQ171 Submachine Gun",
+   "thgl_item_id": "item_18020000011",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.7,
+   "size": "2×4",
+   "reference_price": 60543,
+   "fire_rate_rpm": 763,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 36,
+   "armor_damage": 33,
+   "source": "Auction House"
+  },
+  {
+   "slug": "smg-45",
+   "name": "SMG-45 Submachine Gun",
+   "thgl_item_id": "item_18020000006",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.65,
+   "size": "2×4",
+   "reference_price": 30456,
+   "fire_rate_rpm": 605,
+   "capacity": 25,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": ".45 ACP Ammo",
+   "damage": 35,
+   "armor_damage": 40,
+   "source": "Auction House"
+  },
+  {
+   "slug": "sr-3m",
+   "name": "SR-3M Compact Assault Rifle",
+   "thgl_item_id": "item_18020000008",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 1.95,
+   "size": "2×4",
+   "reference_price": 60543,
+   "fire_rate_rpm": 747,
+   "capacity": 30,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "9x39mm Ammo",
+   "damage": 36,
+   "armor_damage": 48,
+   "source": "Auction House"
+  },
+  {
+   "slug": "thompson",
+   "name": "Thompson SMG",
+   "thgl_item_id": "item_18020000046",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 3.4,
+   "size": "2×4",
+   "reference_price": 30375,
+   "fire_rate_rpm": 900,
+   "capacity": 20,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": ".45 ACP Ammo",
+   "damage": 34,
+   "armor_damage": 36,
+   "source": "Auction House"
+  },
+  {
+   "slug": "uzi",
+   "name": "UZI Submachine Gun",
+   "thgl_item_id": "item_18020000004",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 3.5,
+   "size": "2×3",
+   "reference_price": 10046,
+   "fire_rate_rpm": 780,
+   "capacity": 32,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 28,
+   "armor_damage": 35,
+   "source": "Auction House"
+  },
+  {
+   "slug": "vector",
+   "name": "Vector Submachine Gun",
+   "thgl_item_id": "item_18020000003",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.9,
+   "size": "2×4",
+   "reference_price": 104290,
+   "fire_rate_rpm": 1091,
+   "capacity": 24,
+   "firing_modes": [
+    "Auto",
+    "Single",
+    "Burst"
+   ],
+   "ammo": ".45 ACP Ammo",
+   "damage": 32,
+   "armor_damage": 28,
+   "source": "Auction House"
+  },
+  {
+   "slug": "vityaz",
+   "name": "Vityaz Submachine Gun",
+   "thgl_item_id": "item_18020000009",
+   "class": "smg",
+   "stats_available": true,
+   "weight_kg": 2.3,
+   "size": "2×4",
+   "reference_price": 30410,
+   "fire_rate_rpm": 700,
+   "capacity": 30,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 36,
+   "armor_damage": 35,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m249",
+   "name": "M249 Light Machine Gun",
+   "thgl_item_id": "item_18040000002",
+   "class": "lmg",
+   "stats_available": true,
+   "weight_kg": 7.5,
+   "size": "2×5",
+   "reference_price": 60918,
+   "fire_rate_rpm": 858,
+   "capacity": 125,
+   "firing_modes": [
+    "Auto"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 30,
+   "armor_damage": 38,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m250",
+   "name": "M250 General Machine Gun",
+   "thgl_item_id": "item_18040000003",
+   "class": "lmg",
+   "stats_available": true,
+   "weight_kg": 6.8,
+   "size": "2×6",
+   "reference_price": 106804,
+   "fire_rate_rpm": 550,
+   "capacity": 125,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "6.8x51mm Ammo",
+   "damage": 55,
+   "armor_damage": 53,
+   "source": "Auction House"
+  },
+  {
+   "slug": "pkm",
+   "name": "PKM General Machine Gun",
+   "thgl_item_id": "item_18040000001",
+   "class": "lmg",
+   "stats_available": true,
+   "weight_kg": 7.8,
+   "size": "2×5",
+   "reference_price": 60793,
+   "fire_rate_rpm": 669,
+   "capacity": 75,
+   "firing_modes": [
+    "Auto"
+   ],
+   "ammo": "7.62x54R Ammo",
+   "damage": 45,
+   "armor_damage": 42,
+   "source": "Auction House"
+  },
+  {
+   "slug": "qjb201",
+   "name": "QJB201 Light Machine Gun",
+   "thgl_item_id": "item_18040000004",
+   "class": "lmg",
+   "stats_available": true,
+   "weight_kg": 6.8,
+   "size": "2×5",
+   "reference_price": 60793,
+   "fire_rate_rpm": 785,
+   "capacity": 125,
+   "firing_modes": [
+    "Auto"
+   ],
+   "ammo": "5.8x42mm Ammo",
+   "damage": 32,
+   "armor_damage": 38,
+   "source": "Auction House"
+  },
+  {
+   "slug": "725",
+   "name": "725 Double-Barrel Shotgun",
+   "thgl_item_id": "item_18030000005",
+   "class": "shotgun",
+   "stats_available": true,
+   "weight_kg": 4.0,
+   "size": "1×4",
+   "reference_price": 25515,
+   "fire_rate_rpm": 375,
+   "capacity": 2,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "12 Gauge Ammo",
+   "damage": 17,
+   "armor_damage": 18,
+   "source": "Auction House"
+  },
+  {
+   "slug": "fs-12",
+   "name": "FS-12 Shotgun",
+   "thgl_item_id": "item_18030000006",
+   "class": "shotgun",
+   "stats_available": true,
+   "weight_kg": 4.0,
+   "size": "2×4",
+   "reference_price": 37800,
+   "fire_rate_rpm": 300,
+   "capacity": 6,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "12 Gauge Ammo",
+   "damage": 14,
+   "armor_damage": 16,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m870",
+   "name": "M870 Shotgun",
+   "thgl_item_id": "item_18030000004",
+   "class": "shotgun",
+   "stats_available": true,
+   "weight_kg": 3.41,
+   "size": "1×5",
+   "reference_price": 4000,
+   "fire_rate_rpm": 74,
+   "capacity": 6,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "12 Gauge Ammo",
+   "damage": 17,
+   "armor_damage": 16,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m1014",
+   "name": "M1014 Shotgun",
+   "thgl_item_id": "item_18030000001",
+   "class": "shotgun",
+   "stats_available": true,
+   "weight_kg": 3.62,
+   "size": "2×5",
+   "reference_price": 21263,
+   "fire_rate_rpm": 261,
+   "capacity": 7,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "12 Gauge Ammo",
+   "damage": 14,
+   "armor_damage": 16,
+   "source": "Auction House"
+  },
+  {
+   "slug": "s12k",
+   "name": "S12K Shotgun",
+   "thgl_item_id": "item_18030000002",
+   "class": "shotgun",
+   "stats_available": true,
+   "weight_kg": 3.6,
+   "size": "2×5",
+   "reference_price": 25515,
+   "fire_rate_rpm": 300,
+   "capacity": 6,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "12 Gauge Ammo",
+   "damage": 13,
+   "armor_damage": 16,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m14",
+   "name": "M14 Marksman Rifle",
+   "thgl_item_id": "item_18050000005",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 4.5,
+   "size": "2×5",
+   "reference_price": 105475,
+   "fire_rate_rpm": 727,
+   "capacity": 10,
+   "firing_modes": [
+    "Auto",
+    "Single"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 39,
+   "armor_damage": 41,
+   "source": "Auction House"
+  },
+  {
+   "slug": "mini-14",
+   "name": "Mini-14 Marksman Rifle",
+   "thgl_item_id": "item_18050000002",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 3.0,
+   "size": "2×5",
+   "reference_price": 27338,
+   "fire_rate_rpm": 590,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "5.56x45mm Ammo",
+   "damage": 34,
+   "armor_damage": 38,
+   "source": "Auction House"
+  },
+  {
+   "slug": "psg-1",
+   "name": "PSG-1 Marksman Rifle",
+   "thgl_item_id": "item_18050000031",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 5.5,
+   "size": "2×5",
+   "reference_price": 54000,
+   "fire_rate_rpm": 300,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 50,
+   "armor_damage": 55,
+   "source": "Auction House"
+  },
+  {
+   "slug": "sks",
+   "name": "SKS Marksman Rifle",
+   "thgl_item_id": "item_18050000006",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 3.85,
+   "size": "2×5",
+   "reference_price": 19800,
+   "fire_rate_rpm": 510,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x39mm Ammo",
+   "damage": 48,
+   "armor_damage": 49,
+   "source": "Auction House"
+  },
+  {
+   "slug": "sr-25",
+   "name": "SR-25 Marksman Rifle",
+   "thgl_item_id": "item_18050000007",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 4.88,
+   "size": "2×6",
+   "reference_price": 104063,
+   "fire_rate_rpm": 364,
+   "capacity": 20,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 50,
+   "armor_damage": 55,
+   "source": "Auction House"
+  },
+  {
+   "slug": "sr9",
+   "name": "SR9 Marksman Rifle",
+   "thgl_item_id": "item_18050000008",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 4.0,
+   "size": "2×5",
+   "reference_price": 9000,
+   "fire_rate_rpm": 261,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 50,
+   "armor_damage": 55,
+   "source": "Auction House"
+  },
+  {
+   "slug": "svch",
+   "name": "SVCH Marksman Rifle",
+   "thgl_item_id": "item_18050000033",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 5.0,
+   "size": "2×5",
+   "reference_price": 104063,
+   "fire_rate_rpm": 600,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x54R Ammo",
+   "damage": 47,
+   "armor_damage": 46,
+   "source": "Auction House"
+  },
+  {
+   "slug": "svd",
+   "name": "SVD Sniper Rifle",
+   "thgl_item_id": "item_18050000004",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 5.3,
+   "size": "2×5",
+   "reference_price": 54000,
+   "fire_rate_rpm": 300,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x54R Ammo",
+   "damage": 56,
+   "armor_damage": 56,
+   "source": "Auction House"
+  },
+  {
+   "slug": "vss",
+   "name": "VSS Marksman Rifle",
+   "thgl_item_id": "item_18050000003",
+   "class": "marksman",
+   "stats_available": true,
+   "weight_kg": 3.6,
+   "size": "2×5",
+   "reference_price": 33413,
+   "fire_rate_rpm": 480,
+   "capacity": 10,
+   "firing_modes": [
+    "Single",
+    "Auto"
+   ],
+   "ammo": "9x39mm Ammo",
+   "damage": 40,
+   "armor_damage": 48,
+   "source": "Auction House"
+  },
+  {
+   "slug": "awm",
+   "name": "AWM Sniper Rifle",
+   "thgl_item_id": "item_18060000011",
+   "class": "sniper",
+   "stats_available": true,
+   "weight_kg": 6.9,
+   "size": "1×6",
+   "reference_price": 148359,
+   "fire_rate_rpm": 35,
+   "capacity": 5,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": ".338 Lap Mag Ammo",
+   "damage": 100,
+   "armor_damage": 10,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m82",
+   "name": "M82 Sniper Rifle",
+   "thgl_item_id": "item_18060000033",
+   "class": "sniper",
+   "stats_available": true,
+   "weight_kg": 9.1,
+   "size": "2×6",
+   "reference_price": 148359,
+   "fire_rate_rpm": 100,
+   "capacity": 5,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": ".50 BMG Ammo",
+   "damage": 100,
+   "armor_damage": 20,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m700",
+   "name": "M700 Sniper Rifle",
+   "thgl_item_id": "item_18060000009",
+   "class": "sniper",
+   "stats_available": true,
+   "weight_kg": 5.11,
+   "size": "1×5",
+   "reference_price": 60000,
+   "fire_rate_rpm": 48,
+   "capacity": 7,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 61,
+   "armor_damage": 58,
+   "source": "Auction House"
+  },
+  {
+   "slug": "r93",
+   "name": "R93 Sniper Rifle",
+   "thgl_item_id": "item_18060000008",
+   "class": "sniper",
+   "stats_available": true,
+   "weight_kg": 5.22,
+   "size": "1×5",
+   "reference_price": 60000,
+   "fire_rate_rpm": 56,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x51mm Ammo",
+   "damage": 61,
+   "armor_damage": 58,
+   "source": "Auction House"
+  },
+  {
+   "slug": "sv-98",
+   "name": "SV-98 Sniper Rifle",
+   "thgl_item_id": "item_18060000007",
+   "class": "sniper",
+   "stats_available": true,
+   "weight_kg": 7.8,
+   "size": "1×5",
+   "reference_price": 60000,
+   "fire_rate_rpm": 44,
+   "capacity": 7,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "7.62x54R Ammo",
+   "damage": 60,
+   "armor_damage": 58,
+   "source": "Auction House"
+  },
+  {
+   "slug": "357-revolver",
+   "name": ".357 Revolver",
+   "thgl_item_id": "item_18070000003",
+   "class": "pistol",
+   "stats_available": true,
+   "weight_kg": 1.18,
+   "size": "1×2",
+   "reference_price": 9720,
+   "fire_rate_rpm": 182,
+   "capacity": 6,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": ".357 Magnum Ammo",
+   "damage": 56,
+   "armor_damage": 39,
+   "source": "Auction House"
+  },
+  {
+   "slug": "93r",
+   "name": "93R Pistol",
+   "thgl_item_id": "item_18070000006",
+   "class": "pistol",
+   "stats_available": true,
+   "weight_kg": 1.17,
+   "size": "1×2",
+   "reference_price": 10935,
+   "fire_rate_rpm": 375,
+   "capacity": 12,
+   "firing_modes": [
+    "Burst"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 34,
+   "armor_damage": 32,
+   "source": "Auction House"
+  },
+  {
+   "slug": "desert-eagle",
+   "name": "Desert Eagle",
+   "thgl_item_id": "item_18070000004",
+   "class": "pistol",
+   "stats_available": true,
+   "weight_kg": 2.11,
+   "size": "1×2",
+   "reference_price": 12150,
+   "fire_rate_rpm": 207,
+   "capacity": 7,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": ".50 AE Ammo",
+   "damage": 56,
+   "armor_damage": 53,
+   "source": "Auction House"
+  },
+  {
+   "slug": "g17",
+   "name": "G17 Pistol",
+   "thgl_item_id": "item_18070000010",
+   "class": "pistol",
+   "stats_available": true,
+   "weight_kg": 0.8,
+   "size": "1×2",
+   "reference_price": 4000,
+   "fire_rate_rpm": 462,
+   "capacity": 17,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 27,
+   "armor_damage": 25,
+   "source": "Auction House"
+  },
+  {
+   "slug": "g18",
+   "name": "G18 Pistol",
+   "thgl_item_id": "item_18070000005",
+   "class": "pistol",
+   "stats_available": true,
+   "weight_kg": 1.3,
+   "size": "1×2",
+   "reference_price": 13365,
+   "fire_rate_rpm": 1172,
+   "capacity": 17,
+   "firing_modes": [
+    "Auto"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 23,
+   "armor_damage": 16,
+   "source": "Auction House"
+  },
+  {
+   "slug": "m1911",
+   "name": "M1911 Pistol",
+   "thgl_item_id": "item_18070000033",
+   "class": "pistol",
+   "stats_available": true,
+   "weight_kg": 1.0,
+   "size": "1×2",
+   "reference_price": 12150,
+   "fire_rate_rpm": 373,
+   "capacity": 7,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": ".45 ACP Ammo",
+   "damage": 40,
+   "armor_damage": 30,
+   "source": "Auction House"
+  },
+  {
+   "slug": "qsz-92g",
+   "name": "QSZ-92G Pistol",
+   "thgl_item_id": "item_18070000002",
+   "class": "pistol",
+   "stats_available": true,
+   "weight_kg": 0.92,
+   "size": "1×2",
+   "reference_price": 4000,
+   "fire_rate_rpm": 375,
+   "capacity": 15,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "9x19mm Ammo",
+   "damage": 34,
+   "armor_damage": 32,
+   "source": "Auction House"
+  },
+  {
+   "slug": "compound-bow",
+   "name": "Compound Bow",
+   "thgl_item_id": "item_18150000001",
+   "class": "special",
+   "stats_available": true,
+   "weight_kg": 3.0,
+   "size": "2×4",
+   "reference_price": 60000,
+   "fire_rate_rpm": 182,
+   "capacity": 1,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": "Compound Bow Arrows",
+   "damage": 90,
+   "armor_damage": 65,
+   "source": "Auction House"
+  },
+  {
+   "slug": "marlin",
+   "name": "Marlin Lever-action Rifle",
+   "thgl_item_id": "item_18050000032",
+   "class": "other",
+   "stats_available": true,
+   "weight_kg": 5.0,
+   "size": "1×5",
+   "reference_price": 30375,
+   "fire_rate_rpm": 100,
+   "capacity": 10,
+   "firing_modes": [
+    "Single"
+   ],
+   "ammo": ".45-70 Govt Ammo",
+   "damage": 70,
+   "armor_damage": 25,
+   "source": "Auction House"
+  }
+ ]
+}

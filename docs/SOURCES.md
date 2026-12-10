@@ -138,9 +138,10 @@ test were deleted (see `docs/CHANGELOG.md`).
 
 ### 6b. Keycards — static transcription of the th.gl guides (all six maps)
 
-The 99 keycards (`data/keycards.json` +
-`schemas/keycards.schema.json`, exactly 99 items) are transcribed from
-the six th.gl guides (all dated 2026-10-31, checked 2026-12-10):
+The 100 keycards (`data/keycards.json` +
+`schemas/keycards.schema.json`, exactly 100 items) are transcribed from
+the six th.gl guides (all dated 2026-10-31, checked 2026-12-10), plus
+one more from the th.gl keycard database (see below):
 Zero Dam 19 (`https://deltaforce.th.gl/guides/all-zero-dam-keycards`,
 checked 2026-12-09/10), Layali Grove 22
 (`…/all-layali-grove-keycards`), Space City 15
@@ -151,7 +152,7 @@ room-to-card mapping is static and effectively 1:1 by name; the feed
 is not re-fetched or voted on. `status: verified` means only that
 the transcription was checked — **the prices are th.gl
 guide/reference prices, not live market prices**, and the pages
-label them as guide prices. Rarity split: 36 Gold, 31 Purple,
+label them as guide prices. Rarity split: 37 Gold, 31 Purple,
 24 Red, 7 Blue, 1 with no rarity (Tide Prison Ghroth Judgment Card —
 the guide lists none, so the feed stores `null`, allowed by the
 schema). Uses: 54 × 20, 26 × 40, 15 × 1, 3 × 100 (AZ3 Master
@@ -161,7 +162,7 @@ stores `null`, never an invented number. The global Master Keycard
 (Red, 1 use, guide price 200,000) is described in every guide but
 counted in none of them; it is shown once on the Operations hub, not
 in the per-map totals.
-The 99 card images (+ the global Master icon) are th.gl-derived,
+The 100 card images (+ the global Master icon) are th.gl-derived,
 copied locally as 96×96 WebP under `web/assets/img/keycards/`,
 credited on the pages; nothing is hotlinked. Per-card image ids were
 read from each guide's HTML (`/db/keycards/item_<id>` links matched
@@ -175,6 +176,14 @@ unlocks the New Tower of Babel Access Gate without naming it in its
 table — its guide text names the New Tower of Babel Power Supply
 Access Card (`item_15050400014`) as the gate card, so that card now
 carries the note.
+**The 100th card (th.gl additions, 2026-12-10):** the Emergency
+Access Card (Gold, guide price 8,888) is the one keycard the six
+guides do not list — it comes from the th.gl keycard database
+(101 cards total), has no map and no room, so the feed stores
+`map: null` and `uses: null` (the schema allows both) and the
+Operations hub shows it in its own block, not under any map. Its
+image is a local 96×96 WebP (`kc-emergency-access.webp`), like the
+other 99.
 
 ### 6c. Market prices — no live prices, no public API
 
@@ -206,9 +215,11 @@ Dam, Saeed on Layali Grove for two weeks). The ~10-minute figure
 sometimes quoted is for H1000 on AZ3, not Saeed, and is omitted.
 Phase 9 Part 1 moved the Saeed section from the market page to the
 Zero Dam hub; the other five bosses (Reis — Layali Grove;
-Desmoulins or Hudson — Space City; Warden Ghroth, with Raven via
+Desmoulins AND Hudson — Space City, two separate bosses, confirmed
+by a second source, see §8; Warden Ghroth, with Raven via
 special operations — Tide Prison; the Blue Eagle HAAVK-64 helicopter
-— Brakkesh; H1000 — AZ3) live on their own hubs, from the same
+— Brakkesh, kept against th.gl's Rometheus claim, disagreement noted,
+see §8; H1000 — AZ3) live on their own hubs, from the same
 SenseOS bosses page (checked against Season 11, 30 Oct 2026) and
 timesaver.gg's bosses guide. No respawn timer is published for any
 boss; none is shown anywhere.
@@ -243,6 +254,101 @@ the UNVERIFIED list). Marker counts on the hub cards (581 / 96 /
 416 / 93 / 71 / 70) come from the verified `data/maps/*.json` files
 (built by `scripts/build_map_data.py` against `version.json`
 counts), not from the th.gl map pages, which are JS shells.
+
+## 8. th.gl additions — Database pages (2026-12-10)
+
+Spider asked for everything the site lacked from deltaforce.th.gl,
+in the survey's ranked order (survey:
+`thgl-survey-2026-12-10.md`). All datasets below are static
+reference data transcribed from public th.gl pages at a low rate
+(1–2 s between requests, User-Agent `DeltaForceTracker/1.0`),
+credited on each page; nothing is re-fetched by a workflow. th.gl
+has no Terms of Use page and no scraping ban (robots.txt allows
+generic crawling except `/nodes/` and `/archive`); a permission
+request is drafted in appendix F — not sent. Prices are th.gl
+reference/guide prices, never live. No images are hotlinked; the
+only th.gl-derived image added here is the Emergency Access Card
+(local WebP, see §6b).
+
+- **Operators** (`data/operators.json`, 18): codename, real name,
+  DOB, height, weight, division, class, description. Text-only —
+  operator portraits are official game art and are never copied.
+  Tempest (Claire Ann Byers, 3/27/2006, 174 cm, 68 kg, Assault,
+  Haavk Security Department) is the 18th operator; the game lists
+  her under Haavk, not G.T.I. Descriptions exist for only 6
+  operators — th.gl publishes none for the other 12, so the feed
+  stores `null`, never an invented line. Nox has no division,
+  Hackclaw's weight is Redacted (`null`). Spellings follow the game
+  / Spider's in-game screenshots over th.gl (D-Wolf,
+  "Lina van der Meer").
+- **Boss corrections (D5 second-source check):** Space City has TWO
+  bosses — Desmoulins AND Hudson — confirmed by a second source
+  (SenseOS citing Team Jade: two Haavk bosses, chance split evenly
+  since Season Echo; Hudson arrived with Space City 2.0/Morphosis,
+  Feb 2026, Dock area; Desmoulins drops AUG "Commander"). The Space
+  City hub now lists both. Brakkesh: th.gl says Dr. Rometheus
+  (drops M7 "Project Eden"), but three independent sources (SenseOS
+  citing Team Jade, deltaforcetools.gg, ntgame.com) say the in-raid
+  boss is the Blue Eagle HAAVK-64 helicopter and Rometheus is an
+  escort/story NPC — sources conflict, so the existing Blue Eagle
+  value is KEPT and the hub carries a disagreement note naming
+  Rometheus. No respawn timer is published for any boss; none is
+  shown.
+- **Weapon stats** (`data/weapon-stats.json`, 70 weapons, 69 with
+  stats): damage, armor damage, fire rate, capacity, ammo, weight,
+  reference price, rendered on the weapons page under each card.
+  Tenglong has no th.gl page — marked unavailable, kept.
+  Descriptions omitted: th.gl's SCAR-H page contains an unreplaced
+  `[Term#Term_10004_Name]` token, so no description field is
+  trusted. The 5 weapons the survey found missing (CS/LR5, Laser
+  Indicator, M135 Minigun, M3 General, RAID Machine Gun 02) are NOT
+  player-usable — receiver components / a targeting gadget /
+  boss-vehicle weapons with no source or price — and are excluded,
+  not added.
+- **Ammo chart** (`data/ammo-chart.json`, 124 rounds, 21 calibers):
+  penetration (0–7, not 1–6 as the survey assumed — 12 rounds at
+  0, 2 at 7), damage/armor-damage multipliers, and
+  per-protection-level outcomes. One static table.
+- **Fishing** (`data/fishing.json`, 27 fish): tiers, spots (fishing
+  exists on only 3 maps: Zero Dam 1, Layali Grove 5, AZ3 2), bait,
+  rods, ecology. Fish/facility/effect names are translated to
+  Persian; ecology lore is kept in English and labelled; bait/rod/
+  material names stay English (in-game item names).
+- **Black Site** (`data/blacksite.json`, 11 facilities, 48 levels):
+  per-level materials, costs, effects as static tables. Total
+  Tekniq Alloy to max everything: 6,649,100. Correction found while
+  transcribing: Central Command HQ Lv1→2 costs 3,000 Tekniq Alloy,
+  not 93,000 (that is the Lv1→Lv6 total); effects +1% EXP and +2
+  auction slots, not +4%/+10.
+- **Collectibles** (`data/collectibles.json`, 816 items): category,
+  rarity, reference price, source map + area. Per-category counts
+  match th.gl's own list-page totals (Household Item 129, Medical
+  Item 40, Craftwork 258, Tool & Material 62, Energy Fuel 38,
+  Electronic Product 89, Food & Drink 1, Intel 165, Dfg 109 6,
+  Fish 12, Rare Fish 16). 780 Persian names translated, 36 kept in
+  English (proper nouns, event/collab names, figurines) rather than
+  invented. Item descriptions were not collected (not in the field
+  list). "Dfg 109" is th.gl's own group label (meaning unknown).
+- **Crafting** (`data/crafting.json`, 232 recipes): station (Cyber
+  Warfare Division 103, Workbench 74, Armor Bench 42, Pharmacy 13),
+  materials, output. Reference only — no calculator interaction. No
+  craft time is published on any recipe page; no time field is
+  stored.
+- **Gear** (`data/gear.json`, 115: helmet 36, vest 29, rig 21,
+  backpack 29) and **Consumables** (`data/consumables.json`, 38:
+  meds 30, repair 8). Descriptions kept in English (fa = en);
+  150/153 Persian names translated, 3 exceptions keep English.
+  Genuine th.gl oddities are pinned in tests, not smoothed over: 4
+  helmets with no Reference Price; 30 gear + 8 consumables list no
+  Source; 3 placeholder rows are real DB rows ("Not Included"
+  helmet, "Not Deployed" backpack, "PvE-AI - RPG Backpack").
+- **Left out, deliberately:** attachments (975 — huge, low value,
+  excluded per the survey); the official map-embed iframe and the
+  item-tooltips script (both conflict with the offline-first PWA and
+  strict CSP); live prices; interactive tools as tools (TTK
+  calculator, production planner, crafting-calculator interaction,
+  checklists, map Live tracking); copyrighted art; `/archive` and
+  `/nodes/` (robots-disallowed).
 
 ## Appendix — draft permission requests (send from Spider's email)
 
@@ -315,3 +421,19 @@ Subject: Permission request: daily door codes for a free non-commercial fan tool
 > Thanks for the tool you built — and please let me know either way.
 >
 > Spider, Delta Force Tracker (github.com/abolppns/delta-force-room-codes)
+
+### F. deltaforce.th.gl — `leon@th.gl` (or Discord `th.gl/discord`)
+
+Subject: Permission request: republishing th.gl game data in a free non-commercial fan tool
+
+> Hi Leon / th.gl team,
+>
+> I run Delta Force Tracker, a free, unofficial, non-commercial community tool for Delta Force players (static site on GitHub Pages, no ads, no accounts, no login). Your site is the most complete Delta Force database we found, and we have transcribed reference data from its public pages into our tracker: operator profiles (18), weapon base stats (70), the ammo-vs-armor table (124 rounds), fishing (27 fish), Black Site upgrades (11 facilities), collectibles (816 items), crafting recipes (232), gear (115) and consumables (38), plus one keycard (Emergency Access Card) and boss facts. Prices are shown as your reference/guide prices, never as live prices. Every page credits deltaforce.th.gl with a link back, and we hotlink nothing — images are stored locally.
+>
+> We fetched the public pages once at a low rate (1–2 seconds between requests, User-Agent DeltaForceTracker/1.0) and do not re-fetch on a schedule; the data is static reference text. May we keep publishing this transcribed data with attribution and links back to th.gl? If you offer a data dump, export, or API we should use instead, we will happily switch to that — and we stop immediately if you ask.
+>
+> Thanks for the database you built — and please let me know either way.
+>
+> Spider, Delta Force Tracker (github.com/abolppns/delta-force-room-codes)
+
+Status: draft only, NOT sent (2026-12-10). Also saved as `thgl-additions/thgl-permission-email-draft.md` in the workspace.

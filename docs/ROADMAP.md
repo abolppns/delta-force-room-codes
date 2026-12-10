@@ -80,6 +80,26 @@ regression test (bug 31: drawer focus vs visibility transition).
 Shipped as a staging tree for the coordinator to zip (no push yet).
 See `docs/PROGRESS.md` and `docs/SOURCES.md` §6–§7 for the record.
 
+**Third loop, 2026-12-10 (th.gl additions).** Spider asked for
+everything the site lacked from deltaforce.th.gl, "add all in
+order": 8 new Database pages (operators 18, ammo chart 124 rounds,
+fishing 27, Black Site 11, collectibles 816, crafting 232, gear 115,
+consumables 38) + 9 new feeds with schemas, boss corrections (Space
+City has two bosses; Brakkesh keeps Blue Eagle with a disagreement
+note), weapon stats on the weapons page, keycards 99 → 100
+(Emergency Access Card). Drawer gains a Database group on all 25
+pages with per-page `aria-current`; i18n 458 → 686 keys; SW cache
+`dft-v6`. Left out deliberately: attachments (975), map-embed
+iframe, tooltips script, live prices, interactive tools,
+copyrighted art. 204 tests OK (was 112) + `tests/validate.py
+--all` 21 files OK + browser smoke 86 checks + render states pass.
+One layout bug found and fixed in integration (ammo table overflow
+at 390px). A th.gl permission request is drafted in
+`docs/SOURCES.md` appendix F (not sent). Shipped as a staging tree
+for the coordinator to zip (no push yet) — the zip also carries the
+unpushed Bugfix 1 files, so one push covers both. See
+`docs/PROGRESS.md` and `docs/SOURCES.md` §8 for the record.
+
 ## Working protocol
 
 - One phase at a time, in order. After each phase: short report (done / decisions / risks / next phase), docs updated, then continue to the next phase.
@@ -88,5 +108,5 @@ See `docs/PROGRESS.md` and `docs/SOURCES.md` §6–§7 for the record.
 
 ## Current phase
 
-**All 8 phases done — 2026-12-10, plus Phase 9 Part 1 in staging.**
-The rebuild is complete in staging; what remains is Spider's launch steps in `docs/RELEASE.md` (upload, delete old files, enable Pages, run workflows once, phone check, tag v0.9.0, fix + tag v1.0.0, announce) and the backlog in the section above (`docs/MAINTENANCE.md` §6). Phase 9 Part 1 (wiki home, Operations hub, 6 map hubs, drawer nav) is built and tested in staging, awaiting the coordinator's push zip and Spider's push; Parts 2–4 (Warfare, shared content, music) are not started.
+**All 8 phases done — 2026-12-10, plus Phase 9 Part 1 and the th.gl additions in staging.**
+The rebuild is complete in staging; what remains is Spider's launch steps in `docs/RELEASE.md` (upload, delete old files, enable Pages, run workflows once, phone check, tag v0.9.0, fix + tag v1.0.0, announce) and the backlog in the section above (`docs/MAINTENANCE.md` §6). Phase 9 Part 1 (wiki home, Operations hub, 6 map hubs, drawer nav), Bugfix 1 (bugs 32–38), and the th.gl additions (8 Database pages, 9 feeds) are built and tested in staging, awaiting the coordinator's push zip and Spider's push; Parts 2–4 (Warfare, shared content, music) are not started.

@@ -459,3 +459,15 @@ and wrote the tests + docs.
   `test_frontend` re-run failed once right after the full suite
   (port reuse), then passed twice in a row — not a product bug.
   No push zip built (coordinator's job); nothing pushed.
+
+## th.gl additions — Database pages (2026-12-10, in staging)
+
+- **Operators:** `data/operators.json` (18) + page + schema + 11 tests. Text-only (no portraits — official game art). Tempest is the 18th (Haavk, not G.T.I.); descriptions exist for only 6, the other 12 store `null`.
+- **Boss corrections (D5):** Space City has TWO bosses (Desmoulins AND Hudson) — confirmed by a second source (SenseOS citing Team Jade). Brakkesh keeps Blue Eagle HAAVK-64 — th.gl's Dr. Rometheus claim conflicts with three other sources; the hub notes the disagreement.
+- **Weapon stats:** `data/weapon-stats.json` (70 weapons, 69 with stats) rendered on the weapons page; Tenglong marked unavailable. The 5 missing weapons (CS/LR5, Laser Indicator, M135 Minigun, M3 General, RAID Machine Gun 02) are not player-usable and are excluded.
+- **Ammo chart:** `data/ammo-chart.json` (124 rounds, 21 calibers, penetration 0–7). One static table.
+- **Fishing:** `data/fishing.json` (27 fish); **Black Site:** `data/blacksite.json` (11 facilities, 48 levels, 6,649,100 Tekniq Alloy to max). Central Command HQ Lv1→2 is 3,000 Alloy, not 93,000 (survey correction).
+- **Collectibles:** `data/collectibles.json` (816 items, 780 Persian names translated, 36 kept in English). **Crafting:** `data/crafting.json` (232 recipes, no craft time published). **Gear:** 115; **Consumables:** 38.
+- **Keycards 99 → 100:** Emergency Access Card (Gold, 8,888, no map) + local WebP image; Operations hub shows it in its own block.
+- **Integration:** 9 feeds in `tests/validate.py` (21 files validate); drawer "Database" group on all 25 pages with per-page `aria-current`; i18n 458 → 686 keys; SW `dft-v6`. Left out: attachments (975), map-embed iframe, tooltips script, live prices, interactive tools, copyrighted art. Permission draft in `docs/SOURCES.md` appendix F (not sent).
+- **Verification: 204 tests, OK twice** (was 112) + `tests/validate.py --all` 21 files OK + browser smoke 86 checks (extended to the 8 new pages) + render states pass (new operators empty state). One layout bug found and fixed in integration (ammo table overflowed 390px — now scrolls inside its container). One misread corrected during integration: the i18n test regexes were thought to have a double backslash and match nothing — direct character counts proved they are correct single-backslash regexes; only the namespace extension was a real change. No push zip built yet (coordinator's job); nothing pushed.

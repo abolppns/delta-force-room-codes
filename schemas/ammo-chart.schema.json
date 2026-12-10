@@ -1,0 +1,196 @@
+{
+ "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/ammo-chart.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "Ammo vs armor chart: 124 rounds transcribed from the th.gl ammo chart (checked 2026-12-10). Damage and Armor Damage are multipliers on the weapon's base values. Per armor level the outcome is full (penetrates, 100% of the damage), partial (partially penetrates, 80% of the damage) or none (does not penetrate), plus the armor-damage multiplier. See docs/SOURCES.md.",
+ "properties": {
+  "data_note": {
+   "description": "Honest provenance note: static reference data from the th.gl ammo chart.",
+   "type": "string"
+  },
+  "generated_at": {
+   "description": "UTC time this file was last written.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "last_success_at": {
+   "description": "UTC time of the last successful check against the th.gl ammo chart.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "rounds": {
+   "description": "All 124 rounds from the th.gl ammo chart, grouped by caliber in chart order.",
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "armor_damage_mult": {
+      "description": "Armor damage multiplier (e.g. 1.15 means ×1.15 armor damage).",
+      "minimum": 0,
+      "type": "number"
+     },
+     "caliber": {
+      "description": "Caliber group as shown on the th.gl chart (e.g. 5.56x45mm Ammo).",
+      "type": "string"
+     },
+     "damage_mult": {
+      "description": "Damage multiplier (e.g. 1.1 means ×1.1 damage).",
+      "minimum": 0,
+      "type": "number"
+     },
+     "item_id": {
+      "description": "th.gl database item id.",
+      "pattern": "^item_\\d+$",
+      "type": "string"
+     },
+     "name": {
+      "description": "Round name as shown on the th.gl chart.",
+      "type": "string"
+     },
+     "penetration_level": {
+      "description": "Armor penetration level, 0-7. 0 means the round does not penetrate armor at all; 7 beats even level-6 armor.",
+      "maximum": 7,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "vs_armor": {
+      "description": "Effectiveness against each armor protection level 1-6, in level order.",
+      "items": {
+       "additionalProperties": false,
+       "properties": {
+        "armor_damage_mult": {
+         "description": "Armor-damage multiplier against this armor level.",
+         "minimum": 0,
+         "type": "number"
+        },
+        "damage_pct": {
+         "anyOf": [
+          {
+           "maximum": 100,
+           "minimum": 0,
+           "type": "integer"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "description": "Share of the damage that gets through (100 for full penetration, 80 for partial). Null when the round does not penetrate."
+        },
+        "level": {
+         "description": "Armor protection level, 1-6.",
+         "maximum": 6,
+         "minimum": 1,
+         "type": "integer"
+        },
+        "outcome": {
+         "description": "full = penetrates (100% of the damage); partial = partially penetrates (80%); none = does not penetrate.",
+         "enum": [
+          "full",
+          "partial",
+          "none"
+         ],
+         "type": "string"
+        }
+       },
+       "required": [
+        "level",
+        "outcome",
+        "damage_pct",
+        "armor_damage_mult"
+       ],
+       "type": "object"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "type": "array"
+     }
+    },
+    "required": [
+     "item_id",
+     "caliber",
+     "name",
+     "penetration_level",
+     "damage_mult",
+     "armor_damage_mult",
+     "vs_armor"
+    ],
+    "type": "object"
+   },
+   "maxItems": 124,
+   "minItems": 124,
+   "type": "array"
+  },
+  "schema_version": {
+   "enum": [
+    1
+   ],
+   "type": "integer"
+  },
+  "sources": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "fetched_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "description": "Source id. th-gl-ammo-chart = the th.gl ammo chart page.",
+      "type": "string"
+     },
+     "note": {
+      "description": "Honesty note: static reference data, checked on the given date; no live voting.",
+      "type": "string"
+     },
+     "source_date": {
+      "description": "The date the source was checked.",
+      "format": "date",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "stale",
+       "failed",
+       "disabled"
+      ],
+      "type": "string"
+     },
+     "url": {
+      "format": "uri",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "fetched_at",
+     "status"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "status": {
+   "description": "verified = the static data was checked against the th.gl ammo chart (2026-12-10). This is NOT live voting — the chart is static, so there is nothing to vote on.",
+   "enum": [
+    "verified",
+    "unverified",
+    "stale",
+    "conflict",
+    "paused"
+   ],
+   "type": "string"
+  }
+ },
+ "required": [
+  "schema_version",
+  "generated_at",
+  "last_success_at",
+  "status",
+  "sources",
+  "data_note",
+  "rounds"
+ ],
+ "title": "Delta Force Tracker — ammo vs armor chart (v1)",
+ "type": "object"
+}
