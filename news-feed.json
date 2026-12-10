@@ -6,6 +6,14 @@
   },
   "items": [
     {
+      "date": "2026-12-10T13:00:47Z",
+      "feed": "Community Announcements",
+      "kind": "event",
+      "summary": "Hello, operators: We'll be rolling out an update on 12/10 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main contents of this update are as follows: Events in All Modes ● Draw Ticket Gift Event Time: 12/11–1/9 Event Details: The store is also launching the \"Silent Beginning\" series Legendary firearm Lucky Draw! During the event, log in for the specified number of…",
+      "title": "Cozy Winter Is Coming & Mid-Season Balance Adjustments",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114405"
+    },
+    {
       "date": "2026-12-07T09:25:41Z",
       "feed": "Community Announcements",
       "kind": "news",
@@ -156,17 +164,9 @@
       "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
       "title": "G.T.I. Security | Notice of penalties for violations",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067940464"
-    },
-    {
-      "date": "2026-10-09T15:00:48Z",
-      "feed": "Community Announcements",
-      "kind": "event",
-      "summary": "Dear Operators, We'll be rolling out an update on 10/9 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Operations Events ● Let's Fight Mode Details: The brand-new 1v1 Duel mode is live in Operations! Choose your own Operator and bring in a custom loadout from outside the match. Invite a close friend and start a lightning-fast duel. Head to the mode's…",
-      "title": "1v1 Mode & Season Ammo, New Victory Unite Event, Mid-Season Balance Tweaks",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067933610"
     }
   ],
   "source": "Steam News API, official Delta Force announcements (app 2507950)",
   "status": "verified",
-  "updated_at": "2026-12-10T01:42:22Z"
+  "updated_at": "2026-12-10T21:36:41.650203Z"
 }
