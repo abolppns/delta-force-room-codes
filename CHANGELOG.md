@@ -5,6 +5,31 @@ All notable changes to Delta Force Tracker. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Zero Dam interactive map (features1 port, 2026-12-10).** New
+  `map.html` in the site shell (fa default + en toggle, theme
+  toggle): the standalone viewer's 581 markers, floor switcher
+  (Ground 457 / 1F 23 / 2F 49 / 3F 52, 4F plan only), search with
+  fly-to + automatic floor switch, category toggles, route drawing
+  with live distance, valuable-only filter (68). Leaflet 1.9.4 is
+  vendored locally; tiles, floor overlays, and the icon sprite load
+  from cdn.th.gl at runtime (documented hotlink — the tile set is too
+  large to vendor; see `docs/SOURCES.md` §6a and bug 30).
+- **Keycards page (features1 port, 2026-12-10).** New
+  `keycards.html` + `data/keycards.json`: all 19 Zero Dam keycards
+  with room name, rarity, uses, guide price, and local th.gl-derived
+  images (96×96 WebP, credited on the page). Prices are labelled
+  guide/reference prices, not live. Rarity filter + en/fa search.
+- **Market & boss page (features1 port, 2026-12-10).** New
+  `market.html`: the three price trackers (dfloadout lowest listed,
+  Delta Force Tools current + 1D/7D/30D, Arenyze hourly averages) as
+  links with methodology notes and a dated Heart of Africa spread
+  example — no live prices are fetched; plus Guard Captain Saeed
+  Ziaten (Administrative Center, drops incl. M249 "Shadow") with an
+  explicit statement that no respawn schedule is published and spawn
+  is not guaranteed every raid.
+
 ### Fixed
 
 - **Concurrent data workflows no longer race on push (bug 26).** The
@@ -29,6 +54,12 @@ All notable changes to Delta Force Tracker. Format follows
   the fail-fast check tripped on every run; the CI step now searches
   both locations. `.gitignore` also ignores `*.zip` and `chrome/` so
   the accidentally committed fix1 zip cannot happen again.
+- **Map tile URLs moved out of `map.js` into a data file (bug 30).**
+  The ported map's `https://cdn.th.gl/...` URLs broke
+  `test_no_external_urls`; they now live in `data/map-tiles.json`
+  (URLs locked to cdn.th.gl by schema) and the page fetches them
+  before building the map, showing an error state with retry on
+  failure. The test was not weakened.
 
 ## [0.9.0] — 2026-12-10 (soft launch)
 

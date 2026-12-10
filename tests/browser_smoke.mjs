@@ -178,6 +178,38 @@ try {
     () => document.querySelectorAll("#health tbody tr").length === 3, { timeout: 10000 });
   check("about: feed-health table has 3 rows", true);
 
+  // --- Keycards ---
+  await page.goto(base + "keycards.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#keycards .card").length === 19, { timeout: 10000 });
+  const kCount = await page.evaluate(() => document.querySelectorAll("#keycards .card").length);
+  check("keycards: 19 cards render", kCount === 19, `got ${kCount}`);
+  const kImgs = await page.evaluate(() => [...document.querySelectorAll("#keycards img")].map((i) => i.getAttribute("src")));
+  check("keycards: all images local", kImgs.length === 19 && kImgs.every((s) => s.startsWith("assets/img/keycards/")), kImgs.slice(0, 2).join(","));
+  await page.evaluate(() => {
+    // Language is English by this point (the lang toggle ran on home),
+    // but match either language so the check survives a reorder.
+    [...document.querySelectorAll("#rarity-chips .filter-chip")]
+      .find((b) => b.textContent.includes("طلایی") || b.textContent.includes("Gold")).click();
+  });
+  await new Promise((r) => setTimeout(r, 500));
+  const goldCount = await page.evaluate(() => document.querySelectorAll("#keycards .card").length);
+  check("keycards: gold filter narrows to 7", goldCount === 7, `got ${goldCount}`);
+
+  // --- Market ---
+  await page.goto(base + "market.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#spread .card").length === 3, { timeout: 10000 });
+  const sCount = await page.evaluate(() => document.querySelectorAll("#spread .card").length);
+  check("market: 3 spread cards render", sCount === 3, `got ${sCount}`);
+  const trackers = await page.evaluate(() => [...document.querySelectorAll("main a.btn")].map((a) => a.href));
+  check("market: 3 tracker links", trackers.length === 3 &&
+    trackers.some((h) => h.includes("dfloadout.gg")) &&
+    trackers.some((h) => h.includes("deltaforcetools.gg")) &&
+    trackers.some((h) => h.includes("arenyze.com")), trackers.join(","));
+  const bossCount = await page.evaluate(() => document.querySelectorAll("#boss-groups .card").length);
+  check("market: 4 boss groups render", bossCount === 4, `got ${bossCount}`);
+
   // --- Offline: cut the network, reload home, codes must still show ---
   await page.setOfflineMode(true);
   await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
@@ -191,6 +223,72 @@ try {
   await page.setOfflineMode(false);
 
   check("no console errors / failed requests on any page", errors.length === 0, errors.slice(0, 3).join(" | "));
+
+  // --- Map (after the error gate: its tiles load from cdn.th.gl, so in
+  // an offline VM the tile requests fail by design — that is the
+  // documented hotlink, not a product bug. Only Leaflet init is gated. ---
+  await page.goto(base + "map.html", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(
+    () => document.querySelector("#map.leaflet-container"), { timeout: 15000 });
+  const mapOk = await page.evaluate(() => ({
+    container: !!document.querySelector("#map.leaflet-container"),
+    panes: document.querySelectorAll("#map .leaflet-pane").length,
+    floors: document.querySelectorAll(".floorctl button").length,
+    search: !!document.getElementById("search"),
+  }));
+  check("map: Leaflet initializes", mapOk.container && mapOk.panes > 0, JSON.stringify(mapOk));
+  check("map: 5 floor buttons", mapOk.floors === 5, `got ${mapOk.floors}`);
+  check("map: search box present", mapOk.search);
+
+  // Search "safe" -> results, click one -> popup opens.
+  await page.type("#search", "safe");
+  await page.waitForFunction(
+    () => document.querySelectorAll("#results div[data-i]").length === 16, { timeout: 10000 });
+  const safeCount = await page.evaluate(() => document.querySelectorAll("#results div[data-i]").length);
+  check("map: search 'safe' finds 16 results", safeCount === 16, `got ${safeCount}`);
+  await page.evaluate(() => document.querySelector("#results div[data-i]").click());
+  await page.waitForFunction(
+    () => document.querySelector("#map .leaflet-popup"), { timeout: 10000 });
+  check("map: clicking a result flies to it and opens a popup", true);
+
+  // Valuable-only on the ground floor -> 68 markers (83 across all floors).
+  await page.click("#fitBtn");
+  await new Promise((r) => setTimeout(r, 500));
+  await page.click("#valBtn");
+  await page.waitForFunction(
+    () => document.querySelectorAll("#map .leaflet-marker-icon").length === 68, { timeout: 10000 });
+  const valCount = await page.evaluate(() => document.querySelectorAll("#map .leaflet-marker-icon").length);
+  check("map: valuable-only shows 68 markers on ground", valCount === 68, `got ${valCount}`);
+  await page.click("#valBtn");
+
+  // Route mode: two map clicks -> two waypoints + distance shown.
+  // Click points are on the clear right strip of the map: the
+  // expanded category panel covers the bottom-left and the floor
+  // control the bottom-right, so clicks elsewhere hit those, not
+  // the map. A click is occasionally swallowed while Leaflet
+  // re-renders after the first waypoint, so retry it.
+  await page.click("#routeBtn");
+  const box = await page.evaluate(() => {
+    const r = document.getElementById("map").getBoundingClientRect();
+    return { x: r.x, y: r.y, w: r.width, h: r.height };
+  });
+  await page.mouse.click(box.x + box.w * 0.85, box.y + box.h * 0.35);
+  await page.waitForFunction(
+    () => document.querySelectorAll("#map .wp").length === 1, { timeout: 10000 });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await page.mouse.click(box.x + box.w * 0.85, box.y + box.h * 0.45);
+    try {
+      await page.waitForFunction(
+        () => document.querySelectorAll("#map .wp").length === 2, { timeout: 1500 });
+      break;
+    } catch { /* retry the second click */ }
+  }
+  const route = await page.evaluate(() => ({
+    waypoints: document.querySelectorAll("#map .wp").length,
+    bar: document.getElementById("routeBar").style.display,
+    info: document.getElementById("routeInfo").textContent,
+  }));
+  check("map: route with 2 clicks gives 2 waypoints + distance", route.waypoints === 2 && route.bar === "block" && route.info.length > 0, JSON.stringify(route));
 
   // Screenshots for the Phase 5 record (reviewed by the coordinator).
   await page.setViewport({ width: 390, height: 844 });

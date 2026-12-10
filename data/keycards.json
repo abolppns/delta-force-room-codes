@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-10T09:27:49Z",
+  "last_success_at": "2026-12-10T09:27:49Z",
+  "status": "verified",
+  "sources": [
+    {
+      "id": "th-gl",
+      "url": "https://deltaforce.th.gl/guides/all-zero-dam-keycards",
+      "fetched_at": "2026-12-10T09:27:49Z",
+      "source_date": "2026-12-10",
+      "status": "ok",
+      "note": "Static reference data transcribed from the th.gl Zero Dam keycard guide; checked 2026-12-09/10. The keycard-to-room mapping is static, so there is no live voting. Prices are th.gl guide prices (reference values), not live market prices."
+    }
+  ],
+  "data_note": "Static reference data from the th.gl Zero Dam keycard guide (checked 2026-12-09/10). Prices are guide prices, not live market prices. lat/lng are the source guide's map coordinates (Leaflet CRS.Simple pixel coordinates), not geographic latitude/longitude.",
+  "cards": [
+    {
+      "slug": "east-mgr",
+      "name": {
+        "en": "East Wing Manager's Office",
+        "fa": "دفتر مدیر بال شرقی"
+      },
+      "area": {
+        "en": "Administrative Center",
+        "fa": "مرکز اداری"
+      },
+      "rarity": "red",
+      "uses": 20,
+      "guide_price": 2258067,
+      "image": "assets/img/keycards/kc-east-mgr.webp",
+      "map": "zero-dam",
+      "lat": -785997,
+      "lng": 367598
+    },
+    {
+      "slug": "west-ctrl",
+      "name": {
+        "en": "West Wing Control Room",
+        "fa": "اتاق کنترل بال غربی"
+      },
+      "area": {
+        "en": "Administrative Center",
+        "fa": "مرکز اداری"
+      },
+      "rarity": "gold",
+      "uses": 20,
+      "guide_price": 903166,
+      "image": "assets/img/keycards/kc-west-ctrl.webp",
+      "map": "zero-dam",
+      "lat": -791175,
+      "lng": 362417
+    },
+    {
+      "slug": "west-mon",
+      "name": {
+        "en": "West Wing Monitoring Room",
+        "fa": "اتاق مانیتورینگ بال غربی"
+      },
+      "area": {
+        "en": "Administrative Center",
+        "fa": "مرکز اداری"
+      },
+      "rarity": "gold",
+      "uses": 20,
+      "guide_price": 563424,
+      "image": "assets/img/keycards/kc-west-mon.webp",
+      "map": "zero-dam",
+      "lat": -787956,
+      "lng": 363551
+    },
+    {
+      "slug": "equip",
+      "name": {
+        "en": "Equipment Collection Room",
+        "fa": "اتاق جمع‌آوری تجهیزات"
+      },
+      "area": {
+        "en": "Administrative Center",
+        "fa": "مرکز اداری"
+      },
+      "rarity": "gold",
+      "uses": 20,
+      "guide_price": 467090,
+      "image": "assets/img/keycards/kc-equip.webp",
+      "map": "zero-dam",
+      "lat": -787687,
+      "lng": 369794
+    },
+    {
+      "slug": "west-inf",
+      "name": {
+        "en": "West Wing Infirmary",
+        "fa": "بهداری بال غربی"
+      },
+      "area": {
+        "en": "Administrative Center",
+        "fa": "مرکز اداری"
+      },
+      "rarity": "blue",
+      "uses": 20,
+      "guide_price": 147000,
+      "image": "assets/img/keycards/kc-west-inf.webp",
+      "map": "zero-dam",
+      "lat": -788169,
+      "lng": 363839
+    },
+    {
+      "slug": "east-sup",
+      "name": {
+        "en": "East Wing Supply Room",
+        "fa": "اتاق تدارکات بال شرقی"
+      },
+      "area": {
+        "en": "Administrative Center",
+        "fa": "مرکز اداری"
+      },
+      "rarity": "blue",
+      "uses": 20,
+      "guide_price": 94500,
+      "image": "assets/img/keycards/kc-east-sup.webp",
+      "map": "zero-dam",
+      "note": {
+        "en": "No map marker",
+        "fa": "روی نقشه علامت نداره"
+      }
+    },
+    {
+      "slug": "sub-tech",
+      "name": {
+        "en": "Substation Tech Room",
+        "fa": "اتاق فنی پست برق"
+      },
+      "area": {
+        "en": "Major Substation",
+        "fa": "پست برق اصلی"
+      },
+      "rarity": "red",
+      "uses": 20,
+      "guide_price": 1728867,
+      "image": "assets/img/keycards/kc-sub-tech.webp",
+      "map": "zero-dam",
+      "lat": -762899,
+      "lng": 369510
+    },
+    {
+      "slug": "sub-dorm",
+      "name": {
+        "en": "Substation Dormitory",
+        "fa": "خوابگاه پست برق"
+      },
+      "area": {
+        "en": "Substation",
+        "fa": "پست برق"
+      },
+      "rarity": "blue",
+      "uses": 20,
+      "guide_price": 42000,
+      "image": "assets/img/keycards/kc-sub-dorm.webp",
+      "map": "zero-dam",
+      "lat": -756485,
+      "lng": 363180
+    },
+    {
+      "slug": "barracks",
+      "name": {
+        "en": "Barracks Storage Room",
+        "fa": "انبار پادگان"
+      },
+      "area": {
+        "en": "Rebel Barracks",
+        "fa": "پادگان شورشیان"
+      },
+      "rarity": "purple",
+      "uses": 20,
+      "guide_price": 488646,
+      "image": "assets/img/keycards/kc-barracks.webp",
+      "map": "zero-dam",
+      "lat": -795295,
+      "lng": 337070
+    },
+    {
+      "slug": "cement-office",
+      "name": {
+        "en": "Cement Plant Office",
+        "fa": "دفتر کارخانه سیمان"
+      },
+      "area": {
+        "en": "Cement Plant",
+        "fa": "کارخانه سیمان"
+      },
+      "rarity": "purple",
+      "uses": 20,
+      "guide_price": 334659,
+      "image": "assets/img/keycards/kc-cement-office.webp",
+      "map": "zero-dam",
+      "lat": -769213,
+      "lng": 337914
+    },
+    {
+      "slug": "cement-dorm",
+      "name": {
+        "en": "Cement Plant – Dormitory 201",
+        "fa": "کارخانه سیمان – خوابگاه ۲۰۱"
+      },
+      "area": {
+        "en": "Cement Plant",
+        "fa": "کارخانه سیمان"
+      },
+      "rarity": "purple",
+      "uses": 20,
+      "guide_price": 401119,
+      "image": "assets/img/keycards/kc-cement-dorm.webp",
+      "map": "zero-dam",
+      "lat": -773602,
+      "lng": 330002,
+      "note": {
+        "en": "Two marked doors",
+        "fa": "دو تا درِ علامت‌دار داره"
+      }
+    },
+    {
+      "slug": "ticket",
+      "name": {
+        "en": "Ticket Office",
+        "fa": "دفتر بلیت"
+      },
+      "area": {
+        "en": "Visitor Center",
+        "fa": "مرکز بازدیدکنندگان"
+      },
+      "rarity": "purple",
+      "uses": 20,
+      "guide_price": 501037,
+      "image": "assets/img/keycards/kc-ticket.webp",
+      "map": "zero-dam",
+      "lat": -744912,
+      "lng": 392950
+    },
+    {
+      "slug": "vip",
+      "name": {
+        "en": "Central VIP Room",
+        "fa": "اتاق VIP مرکزی"
+      },
+      "area": {
+        "en": "Visitor Center",
+        "fa": "مرکز بازدیدکنندگان"
+      },
+      "rarity": "purple",
+      "uses": 20,
+      "guide_price": 357350,
+      "image": "assets/img/keycards/kc-vip.webp",
+      "map": "zero-dam",
+      "lat": -749548,
+      "lng": 394536
+    },
+    {
+      "slug": "underground",
+      "name": {
+        "en": "Underground Passage Keycard",
+        "fa": "کی‌کارت گذرگاه زیرزمینی"
+      },
+      "area": {
+        "en": "Underground Passage",
+        "fa": "گذرگاه زیرزمینی"
+      },
+      "rarity": "purple",
+      "uses": 20,
+      "guide_price": 250000,
+      "image": "assets/img/keycards/kc-underground.webp",
+      "map": "zero-dam",
+      "lat": -770125,
+      "lng": 358447
+    },
+    {
+      "slug": "david",
+      "name": {
+        "en": "David Room Keycard",
+        "fa": "کی‌کارت اتاق دیوید"
+      },
+      "area": {
+        "en": "River Bank",
+        "fa": "کنار رودخانه"
+      },
+      "rarity": "gold",
+      "uses": 20,
+      "guide_price": 1765,
+      "image": "assets/img/keycards/kc-david.webp",
+      "map": "zero-dam",
+      "lat": -778212,
+      "lng": 349711
+    },
+    {
+      "slug": "saeed",
+      "name": {
+        "en": "Saeed Black Card",
+        "fa": "کارت سیاه سعید"
+      },
+      "area": {
+        "en": "Any Zero Dam keycard room",
+        "fa": "هر اتاق کی‌کارت زیرو دم"
+      },
+      "rarity": "red",
+      "uses": 1,
+      "guide_price": 50000,
+      "image": "assets/img/keycards/kc-saeed.webp",
+      "map": "zero-dam",
+      "note": {
+        "en": "Opens any keycard room",
+        "fa": "هر اتاق کی‌کارت رو باز می‌کنه"
+      }
+    },
+    {
+      "slug": "d1",
+      "name": {
+        "en": "???#D1-3",
+        "fa": "???#D1-3"
+      },
+      "area": {
+        "en": "Hidden / protocol rooms",
+        "fa": "اتاق‌های مخفی / پروتکل"
+      },
+      "rarity": "gold",
+      "uses": 1,
+      "guide_price": 6000,
+      "image": "assets/img/keycards/kc-d1.webp",
+      "map": "zero-dam",
+      "note": {
+        "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
+        "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
+      }
+    },
+    {
+      "slug": "d2",
+      "name": {
+        "en": "???#D2-3",
+        "fa": "???#D2-3"
+      },
+      "area": {
+        "en": "Hidden / protocol rooms",
+        "fa": "اتاق‌های مخفی / پروتکل"
+      },
+      "rarity": "gold",
+      "uses": 1,
+      "guide_price": 6000,
+      "image": "assets/img/keycards/kc-d2.webp",
+      "map": "zero-dam",
+      "note": {
+        "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
+        "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
+      }
+    },
+    {
+      "slug": "d3",
+      "name": {
+        "en": "???#D3-3",
+        "fa": "???#D3-3"
+      },
+      "area": {
+        "en": "Hidden / protocol rooms",
+        "fa": "اتاق‌های مخفی / پروتکل"
+      },
+      "rarity": "gold",
+      "uses": 1,
+      "guide_price": 6000,
+      "image": "assets/img/keycards/kc-d3.webp",
+      "map": "zero-dam",
+      "note": {
+        "en": "Mystery card — the guide does not say which room it opens, and it has no map marker",
+        "fa": "کارت مرموزه — راهنما نمی‌گه کدوم اتاق رو باز می‌کنه و روی نقشه هم علامتی نداره"
+      }
+    }
+  ]
+}

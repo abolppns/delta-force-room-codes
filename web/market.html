@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Delta Force Tracker — market prices and the Zero Dam boss. No live prices; links to the trackers that publish them.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="theme-color" content="#0f141a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<title>Delta Force Tracker</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-name" data-i18n="app.name">Delta Force Tracker</span>
+    </a>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" data-i18n-aria="common.theme" aria-label="Theme"></button>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Language">EN</button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="nav-link" href="index.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="builds.html" data-i18n="nav.builds">Builds</a>
+      <a class="nav-link" href="weapons.html" data-i18n="nav.weapons">Weapons</a>
+      <a class="nav-link" href="news.html" data-i18n="nav.news">News</a>
+      <a class="nav-link" href="history.html" data-i18n="nav.history">History</a>
+      <a class="nav-link" href="map.html" data-i18n="nav.map">Map</a>
+      <a class="nav-link" href="keycards.html" data-i18n="nav.keycards">Keycards</a>
+      <a class="nav-link" href="market.html" aria-current="page" data-i18n="nav.market">Market &amp; boss</a>
+      <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head">
+    <h1 data-i18n="market.title">Market prices &amp; boss</h1>
+    <p data-i18n="market.subtitle">What items are worth — and what is known about the Zero Dam boss. No live prices here: we link out to the trackers that publish them.</p>
+  </div>
+
+  <div id="offline-bar" class="offline-bar" role="status"></div>
+  <div id="banner-slot"></div>
+
+  <h2 class="section-title" data-i18n="market.sources_title">Price trackers</h2>
+  <p data-i18n="market.sources_intro">Three trackers publish current auction-house prices for free. They don’t measure the same thing, so the same item legitimately shows different numbers on each. Treat any single figure as a snapshot, not a quote.</p>
+
+  <div class="cards cols-3" aria-live="polite">
+    <article class="card">
+      <h3>DFLoadout</h3>
+      <p class="muted" data-i18n="market.source_dfloadout_method">Lowest listed price</p>
+      <p class="muted" data-i18n="market.source_dfloadout_fresh">Hourly — “updated 33 minutes ago” at check time</p>
+      <p class="muted" data-i18n="market.source_dfloadout_cov">1,375 items, with listings count and 24h risers/fallers</p>
+      <p class="muted" data-i18n="market.source_login_none">No login to view</p>
+      <a class="btn btn-ghost" href="https://dfloadout.gg/en/cho-dau-gia" target="_blank" rel="noopener"><span data-i18n="market.open_tracker">Open tracker ↗</span></a>
+    </article>
+    <article class="card">
+      <h3>Delta Force Tools</h3>
+      <p class="muted" data-i18n="market.source_dft_method">“Current Price” + 1D / 7D / 30D change</p>
+      <p class="muted" data-i18n="market.source_dft_fresh">Near-real-time — recommendations timestamped minutes before the check</p>
+      <p class="muted" data-i18n="market.source_dft_cov">52 pages; filters include Keycards and map</p>
+      <p class="muted" data-i18n="market.source_login_none">No login to view</p>
+      <a class="btn btn-ghost" href="https://deltaforcetools.gg/auction-house" target="_blank" rel="noopener"><span data-i18n="market.open_tracker">Open tracker ↗</span></a>
+    </article>
+    <article class="card">
+      <h3>Arenyze — DF Exchange</h3>
+      <p class="muted" data-i18n="market.source_arenyze_method">Average auction price + charts</p>
+      <p class="muted" data-i18n="market.source_arenyze_fresh">Hourly collection; price charts in 15-min steps</p>
+      <p class="muted" data-i18n="market.source_arenyze_cov">~1,229–1,327 tradable items; DFX market index; best loot per stash slot</p>
+      <p class="muted" data-i18n="market.source_login_watchlist">No login to browse; sign-in only for watchlist/alerts</p>
+      <a class="btn btn-ghost" href="https://deltaforce.arenyze.com/market" target="_blank" rel="noopener"><span data-i18n="market.open_tracker">Open tracker ↗</span></a>
+    </article>
+  </div>
+
+  <h2 class="section-title spaced" data-i18n="market.spread_title">Why the same item has three prices — Heart of Africa, Dec 9–10, 2026</h2>
+  <p data-i18n="market.spread_intro">Different times and different methods — not necessarily errors.</p>
+  <div id="spread" class="cards cols-3" aria-live="polite"></div>
+  <p class="foot-note" data-i18n="market.spread_exact">Delta Force Tools’ exact figure that day was 13,798,384. Arenyze’s keycard-category snapshot the same day: 80 keys &amp; keycards, average 1.22M, highest 6.35M.</p>
+  <p class="foot-note" data-i18n="market.spread_note">All figures are snapshots from Dec 9–10, 2026 — not current prices.</p>
+  <p class="foot-note" data-i18n="market.rnkd_note">A fourth tracker, rnkd.gg, only claims prices “updated within 7 days” — fallback only.</p>
+
+  <h2 class="section-title spaced" data-i18n="market.boss_title">Zero Dam boss — Saeed</h2>
+  <p class="page-note" data-i18n="market.boss_subtitle">Guard Captain Saeed Ziaten · Fiery Owl Guard</p>
+  <div id="boss-groups" class="cards cols-2" aria-live="polite"></div>
+  <div id="boss-banner"></div>
+  <p class="foot-note" data-i18n="market.boss_other_note">A respawn figure sometimes quoted online belongs to a different boss (H1000 on AZ3), not Saeed.</p>
+  <p class="foot-note" data-i18n="market.boss_rotation_note">Bosses also move during limited events — a June 2025 Boss Rotation put Reis on Zero Dam and Saeed on Layali Grove for two weeks — so check the current event banner if he isn’t where you expect.</p>
+  <p class="foot-note" data-i18n="market.boss_sources">Sources: delta-force.fandom.com/wiki/Saeed · senseos.gg/guides/delta-force/bosses · ntgame.com — Zero Dam guide · deltaforce.th.gl boss database</p>
+</main>
+
+<footer class="site-footer">
+  <span data-i18n="about.disclaimer_title">Unofficial fan project</span> ·
+  <a href="about.html" data-i18n="nav.about">About</a>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/market.js"></script>
+</body>
+</html>

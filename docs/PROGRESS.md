@@ -357,3 +357,65 @@ logs the same day; none was a product bug.
   Spider to push from Termux (the room-codes and news workflows must
   be re-run one at a time after the fix lands, so their missed
   commits go through).
+
+## 2026-12-10 — Features1 port (Phase 8 → Phase 2 feedback loop)
+
+After the v1 launch, Spider checked the live site and asked why the
+old single-file page's features were missing ("داخل آخرین نسخه HTML
+کلی قابلیت بود... اما داخل این سایت نیست. چرا؟؟"). The rebuild had
+followed the 8-phase plan (codes/builds/weapons/news only); the
+map/keycards/prices/boss parts lived in the old page and were never
+in that plan — nothing was deleted. He chose "همه را به ترتیب اضافه
+کن" (add all of them, in order): (1) map, (2) keycards, (3) market
+prices + boss. Three subagents did the port in parallel; the
+coordinator integrated, merged i18n, synced the nav, bumped the SW,
+and wrote the tests + docs.
+
+- **Map:** `web/map.html` + `map.js` + `map.css`, Leaflet 1.9.4
+  vendored locally; 581 markers, floor switcher, search + fly-to +
+  auto floor switch, category toggles, route drawing, valuable-only
+  filter. Tiles/overlays/sprite stay on cdn.th.gl — a documented
+  hotlink (tile set too large to vendor), disclosed on the page.
+- **Keycards:** `web/keycards.html` + `data/keycards.json` (schema,
+  exactly 19 items) + 19 local th.gl-derived WebP images; guide
+  prices labelled as guide prices; rarity filter + en/fa search.
+- **Market + boss:** `web/market.html` — three tracker links with
+  methodology notes + dated Heart of Africa spread example; no live
+  prices fetched; Saeed boss facts with an explicit no-respawn-timer
+  statement. No copy buttons (no codes on the page).
+- **Integration:** nav synced to one canonical 9-link block on all 9
+  pages; i18n 211 → 292 keys (identical sets in en/fa); SW cache
+  `dft-v2` → `dft-v3` with all new pages + keycard images +
+  Leaflet files precached; `about.images_body` updated for the
+  keycard-image provenance.
+- **Bug 30 (medium):** the map's cdn.th.gl URLs broke
+  `test_no_external_urls`. Resolved by moving the URLs into
+  `data/map-tiles.json` (schema-locked to cdn.th.gl) instead of
+  weakening the test. Regression test in `TestMap`.
+- **Verification: 103 tests, OK** (was 94: +2 keycards, +1 market,
+  +1 nav, +1 i18n, +4 map) + `tests/validate.py --all` passes all 7
+  feeds + browser smoke 37 checks pass (keycards 19 render + local
+  images + gold filter → 7; market 3 spread cards + 3 tracker links
+  + 4 boss groups; map Leaflet initializes with 5 floor buttons,
+  search "safe" → 16 results + fly-to + popup, valuable-only → 68
+  markers on ground, route with 2 clicks → 2 waypoints + distance)
+  + render states 25 checks pass. The changed files are packaged as
+  `delta-force-tracker-features1.zip` for Spider to push from
+  Termux. Known limitations: map search-result rows are ~30px (below
+  the 44px touch minimum); the smoke test visits the map page after
+  the zero-failed-requests gate (tiles fail in an offline VM by
+  design); no live-browser visual check of the new pages — Spider's
+  phone check is the real verification.
+- **Reconciliation (same day, after the map agent's handoff
+  arrived):** the map agent's report supplied the viewer's verbatim
+  EN/FA strings for all 81 `map.*` keys — the coordinator's first
+  merge had generated the fa names from the English ones, wrongly
+  assuming no fa source existed; 57 fa values and 12 en values were
+  corrected to the verbatim viewer strings (e.g. "Mandel Brick",
+  "Medical Supplies Pile", "Extraction & Spawns", "آشیانه پرنده",
+  "گاوصندوق"). The agent also verified the map in headless Chrome
+  (457 ground markers, f2 → 49, search "safe" → 16, route 2 clicks
+  → 2 waypoints + 1.62 km, valuable-only 68 on ground, no
+  overflow); those checks were added to the browser smoke test,
+  which grew from 34 to 37 checks. Valuable count clarified: 68 on
+  Ground, 83 total across floors (1F 1, 2F 2, 3F 12).

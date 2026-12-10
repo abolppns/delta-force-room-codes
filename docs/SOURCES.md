@@ -93,6 +93,82 @@ Publish only on **2-of-3 agreement** (deltaforcetools.gg + aimsector.com + dfloa
 - The exact daily rotation hour (still unpublished; observed around midnight UTC — never present a reset time as fact).
 - Resolved in Phase 3: plain `urllib` cannot see the HQ codes (JS shell only); dfloadout.gg terms found and read end-to-end; deltaforcebuilds.com terms read end-to-end (all 13 sections). CODMunity was dropped by Spider's decision, so its terms were never checked.
 
+## 6. Features1 port — map, keycards, market & boss (2026-12-10)
+
+Spider checked the live site and asked why the old single-file page's
+features were missing; he chose to add all of them, in order (map,
+keycards, market + boss). These three sections are static reference
+data, not live feeds — nothing here is re-fetched by a workflow.
+
+### 6a. Zero Dam map — tiles, overlays, sprite hotlinked from cdn.th.gl
+
+The interactive map (`web/map.html`, Leaflet 1.9.4 vendored locally
+under `web/assets/leaflet/`, BSD-2-Clause) shows the 581 markers of
+the standalone viewer (Ground 457 / 1F 23 / 2F 49 / 3F 52, 4F plan
+only) with floor switcher, search + fly-to + auto floor switch,
+category toggles, route drawing, and a valuable-only filter (68).
+**Honest exception to the no-hotlink rule:** the map tiles, the 6
+floor-plan overlays, and the icon sprite are NOT vendored — the tile
+set is far too large to store in the repo — so they load at runtime
+from `https://cdn.th.gl/delta-force/...` (template, sprite, and
+overlay URLs live in `data/map-tiles.json`, locked to
+`^https://cdn\.th\.gl/` by `schemas/map-tiles.schema.json`). The map
+page therefore needs a connection; the page says so
+(`map.tiles_note`) and its CSP is the one page that allows
+`img-src https://cdn.th.gl` (bug 30). Everything else on the page —
+Leaflet, CSS, JS, markers — is local and works offline.
+Marker/item names use the viewer's own EN/FA strings, copied
+verbatim; search matches the active-language name + the normalized
+type id, so cross-language search is reduced. Valuable-only shows
+68 markers on the ground floor, 83 across all floors.
+
+### 6b. Keycards — static transcription of the th.gl guide
+
+The 19 Zero Dam keycards (`data/keycards.json` +
+`schemas/keycards.schema.json`, exactly 19 items) are transcribed from
+the th.gl guide «All Zero Dam Keycards»
+(`https://deltaforce.th.gl/guides/all-zero-dam-keycards`), checked
+2026-12-09/10. The room-to-card mapping is static and effectively 1:1
+by name; the feed is not re-fetched or voted on. `status: verified`
+means only that the transcription was checked — **the prices are
+th.gl guide/reference prices, not live market prices**, and the page
+labels them as guide prices. Rarity split: 7 Gold, 6 Purple, 3 Red,
+3 Blue; 15 cards have 20 uses, 4 have 1 use (Saeed Black Card opens
+any keycard room; the three `???` cards are Gold, guide price 6,000).
+The 19 card images are th.gl-derived, copied locally as 96×96 WebP
+(77.5 KB total) under `web/assets/img/keycards/`, credited on the
+page; nothing is hotlinked. The `lat`/`lng` values in the feed are
+Leaflet map coordinates (large integers), not geographic coordinates.
+
+### 6c. Market prices — no live prices, no public API
+
+No public JSON/API for auction-house prices was found (Arenyze's
+"Delta Force data API" is its own internal feed, not a public
+endpoint). The site fetches no prices and shows none live. The market
+page links out to the three trackers, each with its methodology and
+coverage stated on the page: **dfloadout** — lowest listed price,
+hourly, 1,375 items; **deltaforcetools** — "Current Price" + 1D/7D/30D
+history, methodology not stated, 52 pages; **arenyze** — hourly
+averages + charts, 15-minute steps, ~1,229–1,327 tradable items.
+The only prices on the page are a dated Heart of Africa snapshot
+(Dec 9–10, 2026: Arenyze 13.1M and 14.5M; Delta Force Tools 13.8M,
+exact 13,798,384) showing how far the sources can disagree.
+`rnkd.gg` is mentioned as fallback-only.
+
+### 6d. Boss — Guard Captain Saeed Ziaten, no respawn timer
+
+Boss facts (checked Dec 9–10, 2026) from v2.0 against
+delta-force.fandom.com/wiki/Saeed, senseos.gg/guides/delta-force/
+bosses, ntgame.com's Zero Dam guide, and deltaforce.th.gl's boss
+database: Saeed is in/around the Administrative Center, usually on
+the upper floors; music cue; elite guards; M249 + incendiary
+crossbow (M250/QJB201 in night raids); drops include the M249
+"Shadow". **No respawn schedule is published by any reliable source
+and none is shown on this page; spawn is not guaranteed every raid.**
+Bosses move during limited events (June 2025 rotation: Reis on Zero
+Dam, Saeed on Layali Grove for two weeks). The ~10-minute figure
+sometimes quoted is for H1000 on AZ3, not Saeed, and is omitted.
+
 ## Appendix — draft permission requests (send from Spider's email)
 
 ### A. deltaforcetools.gg — `biz@deltaforcetools.gg`

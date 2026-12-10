@@ -1,0 +1,210 @@
+{
+ "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/keycards.schema.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "description": "Zero Dam keycards — static reference data transcribed from the th.gl keycard guide (checked 2026-12-09/10). The keycard-to-room mapping never changes, so this feed is not voted on or re-fetched daily; prices are th.gl guide prices (reference values), never live market prices. Card images are local files under web/assets/img/keycards/ (th.gl-derived, credited on the keycards page). See docs/SOURCES.md.",
+ "properties": {
+  "cards": {
+   "description": "All 19 Zero Dam keycards, in the guide's order.",
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "area": {
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string"
+       },
+       "fa": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "en",
+       "fa"
+      ],
+      "type": "object"
+     },
+     "guide_price": {
+      "description": "th.gl guide price (reference value), in game currency. Not a live market price.",
+      "minimum": 0,
+      "type": "integer"
+     },
+     "image": {
+      "description": "Local image path, relative to web/. Never a remote URL.",
+      "pattern": "^assets/img/keycards/kc-[a-z0-9-]+\\.webp$",
+      "type": "string"
+     },
+     "lat": {
+      "description": "Map coordinate as published in the source guide (Leaflet CRS.Simple pixel coordinate), not geographic latitude. Absent when the guide gives no marker (e.g. East Wing Supply Room, Saeed Black Card, ??? cards).",
+      "type": "integer"
+     },
+     "lng": {
+      "description": "Map coordinate as published in the source guide (Leaflet CRS.Simple pixel coordinate), not geographic longitude.",
+      "type": "integer"
+     },
+     "map": {
+      "description": "The map this keycard belongs to.",
+      "enum": [
+       "zero-dam"
+      ],
+      "type": "string"
+     },
+     "name": {
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string"
+       },
+       "fa": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "en",
+       "fa"
+      ],
+      "type": "object"
+     },
+     "note": {
+      "additionalProperties": false,
+      "description": "Extra note from the source guide, when it has one.",
+      "properties": {
+       "en": {
+        "type": "string"
+       },
+       "fa": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "en",
+       "fa"
+      ],
+      "type": "object"
+     },
+     "rarity": {
+      "enum": [
+       "gold",
+       "purple",
+       "red",
+       "blue"
+      ],
+      "type": "string"
+     },
+     "slug": {
+      "description": "Card id, from the image file name without the kc- prefix.",
+      "pattern": "^[a-z0-9-]+$",
+      "type": "string"
+     },
+     "uses": {
+      "description": "How many times the card can open its room. 20 for room cards, 1 for the Saeed Black Card and the three ??? cards.",
+      "minimum": 1,
+      "type": "integer"
+     }
+    },
+    "required": [
+     "slug",
+     "name",
+     "area",
+     "rarity",
+     "uses",
+     "guide_price",
+     "image",
+     "map"
+    ],
+    "type": "object"
+   },
+   "maxItems": 19,
+   "minItems": 19,
+   "type": "array"
+  },
+  "data_note": {
+   "description": "Honest provenance note: static reference data, guide prices only.",
+   "type": "string"
+  },
+  "generated_at": {
+   "description": "UTC time this file was last written.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "last_success_at": {
+   "description": "UTC time of the last successful check against the th.gl guide.",
+   "format": "date-time",
+   "type": "string"
+  },
+  "sources": {
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "fetched_at": {
+      "format": "date-time",
+      "type": "string"
+     },
+     "id": {
+      "description": "Source id. th-gl = the th.gl keycard guide.",
+      "type": "string"
+     },
+     "note": {
+      "description": "Honesty note: static reference data, checked on the given date; no live voting.",
+      "type": "string"
+     },
+     "source_date": {
+      "description": "The date the source was checked (its own content is undated).",
+      "format": "date",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "stale",
+       "failed",
+       "disabled"
+      ],
+      "type": "string"
+     },
+     "url": {
+      "format": "uri",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "fetched_at",
+     "status"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "status": {
+   "description": "verified = the static data was checked against the th.gl guide (2026-12-09/10). This is NOT live voting — the mapping is static, so there is nothing to vote on.",
+   "enum": [
+    "verified",
+    "unverified",
+    "stale",
+    "conflict",
+    "paused"
+   ],
+   "type": "string"
+  },
+  "schema_version": {
+   "enum": [
+    1
+   ],
+   "type": "integer"
+  }
+ },
+ "required": [
+  "schema_version",
+  "generated_at",
+  "last_success_at",
+  "status",
+  "sources",
+  "data_note",
+  "cards"
+ ],
+ "title": "Delta Force Tracker — Zero Dam keycards (v1)",
+ "type": "object"
+}

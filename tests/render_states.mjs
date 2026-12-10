@@ -299,8 +299,9 @@ try {
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
     // Tab through the page: collect the focused elements' tags/labels.
+    // 15 tabs: brand + theme + lang + 9 nav links + first copy buttons.
     const focused = [];
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 15; i++) {
       await page.keyboard.press("Tab");
       const f = await page.evaluate(() => {
         const a = document.activeElement;

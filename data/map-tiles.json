@@ -1,0 +1,110 @@
+{
+ "data_note": "Static tile configuration for the Zero Dam map. tile_template uses {z}/{y}/{x}. Nothing here is fetched live; the URLs are the th.gl CDN addresses the viewer used.",
+ "generated_at": "2026-12-10T09:37:51Z",
+ "last_success_at": "2026-12-10T09:37:51Z",
+ "overlays": {
+  "f1": [
+   {
+    "bounds": [
+     [
+      -779596.1,
+      338901.28
+     ],
+     [
+      -762596.1,
+      355901.28
+     ]
+    ],
+    "label": "Material Transport Passage",
+    "url": "https://cdn.th.gl/delta-force/map-tiles/layer_Dam_Iris_BP_MapFloorVolume_Underground_Construction_01.afc225fb.webp"
+   },
+   {
+    "bounds": [
+     [
+      -773671.4,
+      351470
+     ],
+     [
+      -761671.4,
+      363470
+     ]
+    ],
+    "label": "Underground Excavation Area",
+    "url": "https://cdn.th.gl/delta-force/map-tiles/layer_Dam_Iris_BP_MapFloorVolume_Underground_Construction_02.4ae12302.webp"
+   },
+   {
+    "bounds": [
+     [
+      -786877.2,
+      350482.3
+     ],
+     [
+      -769877.2,
+      367482.3
+     ]
+    ],
+    "label": "Underground Passage",
+    "url": "https://cdn.th.gl/delta-force/map-tiles/layer_Dam_Iris_BP_MapFloorVolume_Underground_Pipe.74746027.webp"
+   }
+  ],
+  "f2": [
+   {
+    "bounds": [
+     [
+      -796026.8,
+      356813.38
+     ],
+     [
+      -782026.8,
+      370813.38
+     ]
+    ],
+    "label": "Underground Passage",
+    "url": "https://cdn.th.gl/delta-force/map-tiles/layer_Dam_Iris_BP_MapFloorVolume_OfficeLowerGround.37d657e9.webp"
+   }
+  ],
+  "f3": [
+   {
+    "bounds": [
+     [
+      -795649.25,
+      358262.2
+     ],
+     [
+      -782404.25,
+      371507.2
+     ]
+    ],
+    "label": "Underground Passage",
+    "url": "https://cdn.th.gl/delta-force/map-tiles/layer_Dam_Iris_BP_MapFloorVolume_OfficeFirstFloor.82fa2607.webp"
+   }
+  ],
+  "f4": [
+   {
+    "bounds": [
+     [
+      -795649.25,
+      358262.2
+     ],
+     [
+      -782404.25,
+      371507.2
+     ]
+    ],
+    "label": "Underground Passage",
+    "url": "https://cdn.th.gl/delta-force/map-tiles/layer_Dam_Iris_BP_MapFloorVolume_OfficeSecondFloor.c7c6f490.webp"
+   }
+  ]
+ },
+ "schema_version": 1,
+ "sources": [
+  {
+   "id": "th-gl",
+   "note": "Map tiles, floor-plan overlays and the marker icon sprite are loaded from cdn.th.gl at runtime (documented hotlink: the tile set is far too large to vendor). Checked 2026-12-10. See docs/SOURCES.md.",
+   "url": "https://deltaforce.th.gl/"
+  }
+ ],
+ "sprite": "https://cdn.th.gl/delta-force/icons/icons.89abb1d87a6aa0afaaac12e2b5571c38.webp",
+ "status": "verified",
+ "tile_template": "https://cdn.th.gl/delta-force/map-tiles/Dam_Iris-5d29016e2896095a953ae57e53f1d5c8/{z}/{y}/{x}.webp"
+}

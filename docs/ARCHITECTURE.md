@@ -630,3 +630,54 @@ then each month file, newest first. The SW cache bumped to `dft-v2`
 policy, add-a-source / add-a-game processes, the optional-features
 process (history page is the worked example), feedback triage, the
 prioritised backlog, and the dependency/workflow upkeep schedule.
+
+## 18. Features1 port notes (2026-12-10 — Phase 8 → Phase 2 loop)
+
+Spider checked the live site and asked why the old single-file page's
+features were missing; he chose to add all of them, in order: (1) map,
+(2) keycards, (3) market prices + boss. The site now has 9 pages; the
+SW cache bumped to `dft-v3`.
+
+### New pages and data files
+- `web/map.html` + `web/assets/js/map.js` + `web/assets/css/map.css`
+  + vendored Leaflet 1.9.4 (`web/assets/leaflet/`, BSD-2-Clause).
+  The 581 markers, floor switcher, search + fly-to, category
+  toggles, route drawing, and valuable-only filter are ported from
+  the standalone viewer; the map is built only after
+  `DFT.fetchFeed("map-tiles")` resolves (error state + retry on
+  failure).
+- `data/map-tiles.json` (`schemas/map-tiles.schema.json`) — the tile
+  template, icon sprite, and 6 floor overlays, all URLs locked to
+  `^https://cdn\.th\.gl/` by schema pattern. This is the one
+  documented hotlink in the project (the tile set is too large to
+  vendor); the map page needs a connection and says so on the page.
+  Its CSP is the one exception to the strict rule:
+  `img-src 'self' data: https://cdn.th.gl`. See bug 30.
+- `web/keycards.html` + `web/assets/js/keycards.js` +
+  `data/keycards.json` (`schemas/keycards.schema.json`, exactly 19
+  items) + 19 local th.gl-derived images
+  (`web/assets/img/keycards/kc-*.webp`, 77.5 KB). Prices are guide
+  prices, not live; the feed is static reference data, never
+  re-fetched or voted on. Rarity filter + en/fa search.
+- `web/market.html` + `web/assets/js/market.js` — no data file and
+  no fetch: three tracker links (dfloadout / deltaforcetools /
+  arenyze) with methodology notes, a dated Heart of Africa spread
+  example, and the Saeed boss section. The tracker URLs live in the
+  HTML, not in JS, because `test_no_external_urls` forbids scheme
+  URLs in JS files. The words "timer", "countdown", and "10 min"
+  must stay out of these two files and the `market.*` i18n strings
+  (a test greps for them — no respawn timer is ever shown).
+
+### i18n
+`web/i18n/en.json` + `fa.json` grew from 139 keys (Phase 4) to 292:
+`nav.map`/`nav.keycards`/`nav.market`, `keycards.*` (18),
+`market.*` (38), `map.*` (81: 22 static + 5 floors + 8 groups +
+46 names). Map marker/item names are the viewer's own EN/FA
+strings, copied verbatim (e.g. "Bird Nest" / "آشیانه پرنده",
+"Safe" / "گاوصندوق"); search matches the active-language name +
+the normalized type id, so cross-language search is reduced
+(English queries mostly still work in the Persian UI; Persian
+queries in the English UI do not match). The nav on all 9 pages is
+one canonical 9-link block (codes, builds, weapons, news, history,
+map, keycards, market, about), each page marking itself with
+`aria-current="page"`.

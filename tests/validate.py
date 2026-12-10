@@ -112,6 +112,8 @@ SCHEMA_FOR = {
     "room-codes.json": "room-codes.schema.json",
     "weapons-feed.json": "weapons-feed.schema.json",
     "news-feed.json": "news-feed.schema.json",
+    "keycards.json": "keycards.schema.json",
+    "map-tiles.json": "map-tiles.schema.json",
 }
 
 

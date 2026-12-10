@@ -50,6 +50,19 @@ From `docs/MAINTENANCE.md` §6. **P0 (before/at launch):** upload staged files +
 
 User feedback from Phase 8 flows back into Phase 2 (architecture) — the design is a loop, not a one-way line. See the phase diagram.
 
+**First loop, 2026-12-10 (features1 port).** After the v1 launch,
+Spider checked the live site and found the old single-file page's
+features missing; he chose "add all of them, in order" — (1) map,
+(2) keycards, (3) market prices + boss. Ported into the site as three
+new pages (`web/map.html`, `web/keycards.html`, `web/market.html`) +
+two new data files (`data/keycards.json`, `data/map-tiles.json`) with
+schemas, 9 nav links on every page, SW cache `dft-v3`, 103 tests OK
+(was 94) + browser smoke 37 checks + render states 25 checks. One
+new bug found and fixed with a regression test (bug 30: map tile
+URLs vs `test_no_external_urls`). Shipped as
+`delta-force-tracker-features1.zip` for Spider to push via Termux.
+See `docs/PROGRESS.md` and `docs/SOURCES.md` §6 for the full record.
+
 ## Working protocol
 
 - One phase at a time, in order. After each phase: short report (done / decisions / risks / next phase), docs updated, then continue to the next phase.

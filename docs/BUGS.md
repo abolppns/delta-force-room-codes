@@ -343,6 +343,31 @@ asserts `ci.yml` searches `$GITHUB_WORKSPACE/chrome`, keeps
 
 ---
 
+## Features1 port — 2026-12-10 (Phase 8 → Phase 2 feedback loop)
+
+### 30. Map tile URLs in `map.js` broke `test_no_external_urls` — medium (found during the features1 port, 2026-12-10)
+
+The ported map page carries its tile template, icon sprite, and
+floor-overlay URLs as `https://cdn.th.gl/...` strings. The existing
+`test_no_external_urls` forbids ANY `https://` string in any web JS
+file, so the ported `map.js` failed it. Weakening the test with an
+allowlist would have let the next hotlink slip through silently, and
+the project rule is "data separate from code".
+**Fix:** the three URLs moved to a data file,
+`data/map-tiles.json` (envelope + `schemas/map-tiles.schema.json`,
+URLs locked to `^https://cdn\.th\.gl/` by pattern), and `map.js`
+loads them with `DFT.fetchFeed("map-tiles")` before calling
+`initMap()`; on missing/bad data the page shows an error state with
+a retry button instead of a half-built map. The hotlink itself is
+documented honestly (see `docs/SOURCES.md` §6): the tile set is too
+large to vendor, so the map page needs a connection.
+**Regression test:** `tests/test_frontend.py` —
+`TestMap.test_map_js_has_no_external_urls` asserts `map.js` has no
+`https://` and fetches `map-tiles`; `TestMap.test_tile_config_feed`
+asserts the feed's URLs are cdn.th.gl-only.
+
+---
+
 ## Known, not fixed (deliberate)
 
 - **G18's `why` text disagrees with its code.** The feed's `why`
@@ -362,6 +387,15 @@ asserts `ci.yml` searches `$GITHUB_WORKSPACE/chrome`, keeps
   skeleton components tested on the other screens, and the browser
   smoke test covers its happy path (2 day cards render). A dedicated
   history-state scenario was not added in Phase 8.
+- **The map search-results list rows are ~30px tall** (8px padding +
+  13px font), below the 44px touch minimum the rest of the map page
+  meets. They are list rows, not primary controls, and the standalone
+  viewer had the same sizing; not changed in the features1 port.
+- **The browser smoke test visits the map page after the
+  zero-failed-requests gate**, because its tiles load from
+  cdn.th.gl and fail in an offline VM by design (see bug 30). Only
+  Leaflet initialization is gated there; tile loading is covered by
+  the static tests, the docs, and Spider's phone check.
 
 ## Open (not in this codebase)
 
@@ -383,7 +417,11 @@ asserts `ci.yml` searches `$GITHUB_WORKSPACE/chrome`, keeps
   web JS (enforced by `test_frontend.py`); all external text via
   `textContent` / `createElement`; links via `safeUrl` (bug 20).
 - **CSP:** strict meta on all 6 pages (`default-src 'self'`, no inline
-  scripts/styles); zero console errors in the browser tests.
+  scripts/styles); zero console errors in the browser tests. The
+  features1 port adds 3 pages (9 total): the map page's CSP is the
+  one exception — it allows `img-src 'self' data: https://cdn.th.gl`
+  for the documented tile hotlink (bug 30); the other two new pages
+  keep the strict CSP.
 - **Dependencies:** shipped Python is stdlib-only (verified by AST
   scan of all scripts); the tests are stdlib-only too since bug 27a
   (the manifest test reads PNG sizes from the IHDR chunk instead of
