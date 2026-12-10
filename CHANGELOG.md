@@ -20,6 +20,10 @@ All notable changes to Delta Force Tracker. Format follows
   `CHROME_PATH` was empty — the tests now fall back to the default
   Chrome and skip unless it is a real file, and the CI Chrome-install
   step fails fast when the binary is not found.
+- **Visited nav tabs no longer stay amber (bug 28).** The global
+  `a:visited` rule outranked `.nav-link`, so every tab Spider had
+  visited kept the accent color and the current tab looked less
+  active; the visited rule now excludes the nav and brand links.
 
 ## [0.9.0] — 2026-12-10 (soft launch)
 

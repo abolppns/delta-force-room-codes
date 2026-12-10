@@ -298,6 +298,24 @@ not found instead of writing an empty `CHROME_PATH`.
 **Regression test:** the three tests themselves — they pass in this
 VM (the VM Chrome path exists) and skip cleanly where it does not.
 
+### 28. Visited nav tabs stayed amber — low (found on Spider's phone check, 2026-12-10)
+After moving between pages, every visited nav tab kept the amber
+accent color and the real current tab (text color + amber underline)
+looked less active than the rest. The brand link had the same problem.
+**Cause:** the global rule `a:visited { color: var(--accent-text);
+}` outranks `.nav-link` (specificity 0,1,1 vs 0,1,0), so a visited
+nav link kept the accent color forever; `.nav-link[aria-current=
+"page"]` (0,2,0) still won for the current tab, but only its
+underline marked it.
+**Fix:** the visited rule now excludes the header chrome —
+`a:not(.nav-link):not(.brand):visited` — so content links (news,
+about) still turn amber when visited, while nav and brand keep their
+own colors.
+**Regression test:** `tests/test_design.py` —
+`TestAppCss.test_visited_links_do_not_recolor_nav` asserts there is
+no bare `a:visited` rule in `web/assets/css/app.css` and that the
+visited selector excludes `.nav-link` and `.brand`.
+
 ---
 
 ## Known, not fixed (deliberate)

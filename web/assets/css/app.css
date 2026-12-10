@@ -16,7 +16,12 @@ body {
 }
 
 a { color: var(--accent-text); }
-a:visited { color: var(--accent-text); }
+/* Visited links stay amber — except the header chrome. A bare
+   `a:visited` rule outranks `.nav-link` (0,1,1 vs 0,1,0), so every
+   visited nav tab stayed amber forever and the real current tab
+   (text color + amber underline) looked less active than the rest
+   (BUG 28). The brand link had the same problem. */
+a:not(.nav-link):not(.brand):visited { color: var(--accent-text); }
 
 button { font-family: inherit; cursor: pointer; }
 input { font-family: inherit; }

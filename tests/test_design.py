@@ -203,5 +203,17 @@ class TestWireframes(unittest.TestCase):
         self.assertIn("min-width: 0", self.text)
 
 
+class TestAppCss(unittest.TestCase):
+    def test_visited_links_do_not_recolor_nav(self):
+        css = (ROOT / "web" / "assets" / "css" / "app.css"
+               ).read_text(encoding="utf-8")
+        # BUG 28: a bare visited-link rule outranks `.nav-link`
+        # (specificity 0,1,1 vs 0,1,0), so every visited nav tab stayed
+        # amber and the current tab stopped looking current. The visited
+        # rule must exclude the nav and brand links.
+        self.assertNotRegex(css, r"(?m)^a:visited\s*\{")
+        self.assertIn("a:not(.nav-link):not(.brand):visited", css)
+
+
 if __name__ == "__main__":
     unittest.main()
