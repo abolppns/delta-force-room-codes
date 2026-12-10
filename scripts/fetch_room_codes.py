@@ -221,7 +221,7 @@ def main():
         "updated_at": now,
         "source": source,
         "status": status,
-        "rotation_note": "Codes rotate daily around 19:35 Tehran time (00:05 Beijing).",
+        "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC).",
         "codes": [
             {
                 "map": m,
