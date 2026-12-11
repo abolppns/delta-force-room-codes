@@ -26,11 +26,15 @@
  *    more), own SVG icons on the 7 Database
  *    pages (every thumb resolves in the sprite, no <img>), Fixes5:
  *    all 18 operators show a local portrait photo (headshot avatar,
- *    plus a wider render for 9 of them), no class-icon thumb; music
- *    toggle (off by default with no iframe; enabling creates the
- *    youtube-nocookie iframe, choice persists, close turns it off,
- *    offline shows the note with no iframe — after the error gate,
- *    since the iframe request fails in this offline VM by design)
+ *    plus a wider render for 9 of them), no class-icon thumb; Fixes6:
+ *    music toggle plays Spider's two local MP3s in order and loops
+ *    (off by default, no bar; enabling starts track 1, firing the
+ *    "ended" event advances to track 2 and back to track 1 — a real
+ *    seek is impossible here because the test server has no Range
+ *    support, so Chrome reports the track non-seekable; close turns
+ *    it off, reload stays off since audible autoplay needs a
+ *    gesture, offline shows the note — after the error gate, since
+ *    the audio request would fail in this offline VM by design)
  *
  * Usage: node tests/browser_smoke.mjs [--root DIR] [--port N]
  * Exits non-zero on any failure. Prints a PASS/FAIL line per check.
@@ -549,37 +553,88 @@ try {
 
   check("no console errors / failed requests on any page", errors.length === 0, errors.slice(0, 3).join(" | "));
 
-  // --- Fixes2 item 3: music toggle (after the error gate: enabling
-  // music loads a YouTube iframe, which fails in this offline VM by
-  // design — the gate above already ran, so it cannot poison it). ---
+  // --- Fixes6: music toggle plays Spider's two local MP3s in order
+  // and loops (after the error gate: the load-time autoplay attempt
+  // needs a user gesture, so it is rejected silently in this VM and
+  // cannot poison the gate). ---
   await page.goto(base + "index.html", { waitUntil: "networkidle0" });
   const musicOff = await page.evaluate(() => ({
     toggle: !!document.getElementById("music-toggle"),
     pressed: document.getElementById("music-toggle")?.getAttribute("aria-pressed"),
     bar: !!document.getElementById("music-bar"),
-    iframe: !!document.querySelector("#music-bar iframe"),
+    audio: !!document.querySelector("#music-bar audio"),
     stored: localStorage.getItem("dft-music"),
   }));
-  check("music: toggle present, off by default, no bar/iframe",
-    musicOff.toggle && musicOff.pressed === "false" && !musicOff.bar && !musicOff.iframe && musicOff.stored !== "on",
+  check("music: toggle present, off by default, no bar/audio",
+    musicOff.toggle && musicOff.pressed === "false" && !musicOff.bar && !musicOff.audio && musicOff.stored !== "on",
     JSON.stringify(musicOff));
   await page.click("#music-toggle");
   await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
-  const musicOn = await page.evaluate(() => ({
-    pressed: document.getElementById("music-toggle").getAttribute("aria-pressed"),
-    src: document.querySelector("#music-bar iframe")?.getAttribute("src") || "",
+  const musicOn = await page.evaluate(() => {
+    const a = document.querySelector("#music-bar audio");
+    return {
+      pressed: document.getElementById("music-toggle").getAttribute("aria-pressed"),
+      src: a?.currentSrc || "",
+      preload: a?.getAttribute("preload") || "",
+      loopAttr: a?.hasAttribute("loop"),
+      stored: localStorage.getItem("dft-music"),
+    };
+  });
+  check("music: enabling shows the bar with the first local track",
+    musicOn.pressed === "true" && musicOn.src.endsWith("assets/audio/theme.mp3") && musicOn.preload === "none" && musicOn.loopAttr === false && musicOn.stored === "on",
+    JSON.stringify(musicOn));
+  // The click is a user gesture, so playback must actually start:
+  // paused flips to false as soon as play() is called, so require
+  // the clock to advance too — that only happens once audio really
+  // flows.
+  await page.waitForFunction(() => {
+    const a = document.querySelector("#music-bar audio");
+    return a && !a.paused && a.currentTime > 0;
+  }, { timeout: 10000 });
+  check("music: track 1 is actually playing after the tap", true);
+  // Playlist advance: fire the "ended" event the browser fires when
+  // a track finishes, and the playlist must advance to track 2, then
+  // loop back to track 1. (A real seek to the end is impossible here:
+  // python http.server has no Range support, so Chrome reports the
+  // track non-seekable and ignores the seek — the dispatch tests the
+  // same handler the real event calls. GitHub Pages does support
+  // ranges, so real playback advances the same way.)
+  await page.evaluate(() => {
+    document.querySelector("#music-bar audio").dispatchEvent(new Event("ended"));
+  });
+  await page.waitForFunction(() => {
+    const a = document.querySelector("#music-bar audio");
+    return a && a.currentSrc.endsWith("assets/audio/theme-2.mp3");
+  }, { timeout: 5000 });
+  check("music: track 1 ends -> track 2 starts", true);
+  await page.waitForFunction(() => {
+    const a = document.querySelector("#music-bar audio");
+    return a && !a.paused;
+  }, { timeout: 10000 });
+  await page.evaluate(() => {
+    document.querySelector("#music-bar audio").dispatchEvent(new Event("ended"));
+  });
+  await page.waitForFunction(() => {
+    const a = document.querySelector("#music-bar audio");
+    return a && a.currentSrc.endsWith("assets/audio/theme.mp3");
+  }, { timeout: 5000 });
+  check("music: track 2 ends -> loops back to track 1", true);
+  // Reload: audible autoplay needs a gesture, so the stored "on"
+  // choice cannot restore playback — the bar stays hidden and the
+  // toggle stays off (the preference itself is still stored).
+  await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+  await new Promise((r) => setTimeout(r, 800));
+  const musicReload = await page.evaluate(() => ({
+    bar: !!document.getElementById("music-bar"),
+    pressed: document.getElementById("music-toggle")?.getAttribute("aria-pressed"),
     stored: localStorage.getItem("dft-music"),
   }));
-  check("music: enabling creates the nocookie iframe (no autoplay)",
-    musicOn.pressed === "true" && musicOn.src === "https://www.youtube-nocookie.com/embed/RgfLn1SZaa0" && musicOn.stored === "on",
-    JSON.stringify(musicOn));
-  await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
+  check("music: reload stays off (autoplay blocked), preference stored",
+    !musicReload.bar && musicReload.pressed === "false" && musicReload.stored === "on",
+    JSON.stringify(musicReload));
+  // Close turns it off again — re-enable first so there is a bar.
+  await page.click("#music-toggle");
   await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
-  const musicPersist = await page.evaluate(() => ({
-    bar: !!document.getElementById("music-bar"),
-    iframe: !!document.querySelector("#music-bar iframe"),
-  }));
-  check("music: choice persists across reload", musicPersist.bar && musicPersist.iframe, JSON.stringify(musicPersist));
   await page.click("#music-bar .music-close");
   await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
   const musicClosed = await page.evaluate(() => ({
@@ -587,16 +642,17 @@ try {
     stored: localStorage.getItem("dft-music"),
   }));
   check("music: close turns it off again", musicClosed.pressed === "false" && musicClosed.stored === "off", JSON.stringify(musicClosed));
-  // Offline: enabling shows the offline note and creates no iframe.
+  // Offline: enabling shows the offline note (the track itself plays
+  // from the service-worker cache after its first online play).
   await page.setOfflineMode(true);
   await page.click("#music-toggle");
   await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
   const musicOffline = await page.evaluate(() => ({
-    iframe: !!document.querySelector("#music-bar iframe"),
+    audio: !!document.querySelector("#music-bar audio"),
     note: document.getElementById("music-bar").textContent,
   }));
-  check("music offline: bar shows the offline note, no iframe",
-    !musicOffline.iframe && /آفلاین|offline/i.test(musicOffline.note), musicOffline.note.slice(0, 80));
+  check("music offline: bar shows the offline note, local audio element",
+    musicOffline.audio && /آفلاین|offline/i.test(musicOffline.note), musicOffline.note.slice(0, 80));
   await page.click("#music-bar .music-close");
   await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
   await page.setOfflineMode(false);

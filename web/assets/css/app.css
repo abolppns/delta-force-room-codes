@@ -344,10 +344,11 @@ main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
 }
 .site-footer a { color: var(--text-muted); }
 
-/* ---------- Music player bar (Fixes 2, item 3) ----------
-   Fixed bottom bar, shown only while music is enabled. The iframe
-   is the YouTube player (privacy-enhanced embed); the bar keeps it
-   small so it never covers page content more than necessary. */
+/* ---------- Music player bar (Fixes 2, item 3; Fixes 6: local playlist) ----------
+   Fixed bottom bar, shown only while music is enabled. The <audio>
+   element has no controls and renders nothing — the header toggle
+   starts/pauses it and the close button turns it off — so it is
+   hidden outright and the bar keeps only its text and close button. */
 .music-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   display: flex; align-items: center; gap: 12px;
@@ -359,13 +360,11 @@ main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
 .music-bar .music-text { flex: 1; min-width: 0; }
 .music-bar .music-text strong { display: block; font-size: var(--text-sm); }
 .music-bar .music-note { margin: 2px 0 0; font-size: var(--text-sm); color: var(--text-muted); }
-.music-bar iframe { width: min(320px, 55vw); height: 80px; border: 0; border-radius: 8px; flex-shrink: 0; }
+.music-bar audio { display: none; }
 .music-bar .music-close { flex-shrink: 0; }
 body.has-music { padding-bottom: 110px; }
 @media (max-width: 480px) {
   .music-bar { flex-wrap: wrap; }
-  .music-bar iframe { width: 100%; height: 90px; }
-  body.has-music { padding-bottom: 210px; }
 }
 
 /* ---------- Desktop refinements ---------- */

@@ -1,7 +1,9 @@
 /* Delta Force Tracker — service worker (Phase 5).
    Cache-first for the app shell and assets, stale-while-revalidate
-   for data feeds. No third-party requests ever pass through here.
-   Bump CACHE when the shell changes. */
+   for data feeds. Background-music MP3s (Fixes 6) are NOT precached:
+   they are runtime-cached on first fetch, so the playlist also works
+   offline after one play. No third-party requests ever pass through
+   here. Bump CACHE when the shell changes. */
 
 "use strict";
 
@@ -205,6 +207,20 @@ function isDataRequest(url) {
     || url.pathname.indexOf("/feeds/") !== -1;
 }
 
+/* Background music (Fixes 6): the two MP3 tracks are NOT in SHELL —
+   they are fetched only when playback starts, then runtime-cached
+   here so the playlist also works offline after one play. The match
+   is by suffix so it works both at the repo root and under the
+   GitHub Pages subpath (/delta-force-room-codes/). */
+var AUDIO_TRACKS = ["assets/audio/theme.mp3", "assets/audio/theme-2.mp3"];
+
+function isAudioRequest(url) {
+  var path = url.pathname;
+  return AUDIO_TRACKS.some(function (track) {
+    return path.slice(-track.length) === track;
+  });
+}
+
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) { return cache.addAll(SHELL); })
@@ -237,6 +253,23 @@ self.addEventListener("fetch", function (event) {
             return res;
           }).catch(function () { return cached; });
           return cached || network;
+        });
+      })
+    );
+    return;
+  }
+
+  if (isAudioRequest(url)) {
+    // Runtime cache for the music tracks: cache-first; the network
+    // fills the cache on first playback.
+    event.respondWith(
+      caches.open(CACHE).then(function (cache) {
+        return cache.match(req).then(function (cached) {
+          if (cached) return cached;
+          return fetch(req).then(function (res) {
+            if (res && res.ok) cache.put(req, res.clone());
+            return res;
+          });
         });
       })
     );

@@ -812,27 +812,32 @@ tests. SW cache bump to `dft-v7` happens with the music toggle
 (Fixes2 item 3), which also touches the same sprite and shell files.
 Full record: `docs/SOURCES.md` §8, `docs/CHANGELOG.md`.
 
-Music player (Fixes 2 item 3, Phase 9 Part 4): the header music toggle
-is wired in the shared core (`web/assets/js/app.js`, `initMusic()` /
-`setMusic()`). Choice is stored in localStorage under `dft-music`
-(`"on"`/`"off"`, default off when absent). The fixed player bar is
-built with `createElement`/`textContent` only and appears only while
-music is enabled; the YouTube iframe is created only inside that
-enabled path and only when `navigator.onLine !== false` — while music
-is off there is no iframe in the DOM and no request to YouTube. Every
-page's CSP meta gains exactly one directive, `frame-src
-https://www.youtube-nocookie.com https://www.youtube.com;` — no other
-directive is weakened (`default-src 'self'`, `script-src 'self'`,
-`object-src 'none'` unchanged). The service worker (`web/sw.js`) is
-untouched and only handles same-origin requests, so YouTube responses
-are never cached. i18n keys live under `music.*` (`toggle_label`,
-`player_title`, `note`, `close`, `offline_note`, `on`, `off`); the
-toggle button uses `data-i18n-aria="music.toggle_label"` and
-`aria-pressed` state. The single approved YouTube-nocookie embed URL
-is allowlisted in `tests/test_frontend.py::test_no_external_urls`
-(exactly one occurrence, in `app.js`). 13 new tests in
-`tests/test_fixes2_music.py`; browser smoke covers the toggle
-(off by default, enabling creates the nocookie iframe, choice
-persists, close turns it off, offline shows the note with no iframe).
-SW cache `dft-v7`. Full record: `docs/SOURCES.md` §9,
-`docs/CHANGELOG.md`.
+Music player (Fixes 2 item 3, Phase 9 Part 4; Fixes 6 playlist):
+the header music toggle is wired in the shared core
+(`web/assets/js/app.js`, `initMusic()` / `setMusic()`). Choice is
+stored in localStorage under `dft-music` (`"on"`/`"off"`, default
+off when absent). The fixed player bar is built with
+`createElement`/`textContent` only and appears only while music is
+enabled; it holds one shared `<audio>` element (no controls,
+`preload="none"`, volume 0.7) playing two local MP3s supplied by
+Spider — `web/assets/audio/theme.mp3` (2:51) then
+`web/assets/audio/theme-2.mp3` (4:52) — advancing on the audio
+`ended` event and looping back to the first track. On load the
+player attempts to play the first track, but browsers block audible
+autoplay without a user gesture, so the attempt is best-effort and
+its rejection is caught silently; the toggle is the reliable start
+and shows the real state (on only while audio is actually playing).
+No third-party player remains: the CSP `frame-src` allowance was
+removed from all 25 pages with Fixes 6, and `test_no_external_urls`
+allows zero external URLs in JS. The service worker (`web/sw.js`)
+runtime-caches both tracks on first fetch (explicit `isAudioRequest`
+branch; neither track is precached), so the playlist also works
+offline after one play. i18n keys live under `music.*`
+(`toggle_label`, `player_title`, `note`, `close`, `offline_note`,
+`on`, `off`); the toggle button uses
+`data-i18n-aria="music.toggle_label"` and `aria-pressed` state.
+Tests in `tests/test_fixes2_music.py` (rewritten for Fixes 6);
+browser smoke covers the toggle (off by default, enabling starts
+the first track, track advance and loop-back, close turns it off,
+offline shows the note with no playback). SW cache `dft-v8`. Full
+record: `docs/SOURCES.md` §9, `docs/CHANGELOG.md`.

@@ -579,11 +579,11 @@
  },
  "music": {
   "close": "Close music player",
-  "note": "Official track by Delta Force, played from YouTube. Music needs internet and is off by default.",
+  "note": "Two tracks on loop. Tap the music button to start.",
   "off": "Music off",
-  "offline_note": "You're offline — music needs internet, so nothing is playing.",
+  "offline_note": "You're offline — the tracks play only if they were played on this device before.",
   "on": "Music on",
-  "player_title": "We are going home — Delta Force",
+  "player_title": "Background music",
   "toggle_label": "Music"
  },
  "nav": {

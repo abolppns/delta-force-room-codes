@@ -162,18 +162,33 @@
     applyTheme(next);
   }
 
-  /* ---------- music (Fixes 2, item 3) ----------
-     Opt-in only, default OFF: the official track "We are going home"
-     (Delta Force - Topic) plays through a privacy-enhanced YouTube
-     embed (youtube-nocookie). No audio file is hosted in the repo
-     (copyright), no autoplay — the user presses play inside the
-     player. The iframe is created ONLY after the user enables music,
-     so nothing is requested from YouTube while music is off; offline,
-     the bar shows an honest note and no iframe is created at all.
-     The choice is remembered in localStorage ("dft-music": "on"/"off"). */
+  /* ---------- music (Fixes 2, item 3; Fixes 6: local playlist) ----------
+     Two background tracks supplied by Spider (his own music), hosted
+     locally as MP3 and played in order, then looped from the first:
+     "assets/audio/theme.mp3" (2:51), "assets/audio/theme-2.mp3"
+     (4:52). No third party, no invented track titles.
+     Volume 0.7 for both tracks (one shared <audio> element).
+     Autoplay: on load the player attempts to play the first track,
+     but phone browsers block audible autoplay until the visitor taps
+     something, so the attempt is best-effort and its rejection is
+     caught silently — the music toggle is the reliable start. The
+     toggle shows the real state: it is on only while audio is
+     actually playing. The choice is remembered in localStorage
+     ("dft-music": "on"/"off"); a stored "on" retries playback on
+     the next visit (still subject to the browser's gesture rule).
+     Nothing is fetched before playback starts (preload "none"); the
+     service worker runtime-caches each track on first fetch, so
+     after one play the playlist also works offline. */
   var MUSIC_KEY = "dft-music";
-  var MUSIC_SRC = "https://www.youtube-nocookie.com/embed/RgfLn1SZaa0";
+  var MUSIC_VOLUME = 0.7;
+  var MUSIC_TRACKS = ["assets/audio/theme.mp3", "assets/audio/theme-2.mp3"];
   var musicOn = false;
+  var musicTrack = 0;
+  var musicAudio = null;
+  // Generation counter for play() attempts: changing the track aborts
+  // any still-pending play() promise (its rejection is normal, not a
+  // failure), so a stale rejection must never hide the bar.
+  var musicPlayToken = 0;
 
   function storedMusic() {
     try { return localStorage.getItem(MUSIC_KEY) === "on"; }
@@ -189,10 +204,58 @@
     btn.insertBefore(icon("icon-music"), btn.firstChild);
   }
 
+  /* One shared <audio> element for the whole playlist, created on
+     first use. No loop attribute: the playlist loops by advancing
+     to the next track on "ended" and wrapping to the first. */
+  function ensureAudio() {
+    if (musicAudio) return musicAudio;
+    var audio = document.createElement("audio");
+    audio.setAttribute("preload", "none");
+    audio.volume = MUSIC_VOLUME;
+    audio.src = MUSIC_TRACKS[musicTrack];
+    audio.addEventListener("ended", function () { advanceTrack(); });
+    musicAudio = audio;
+    return audio;
+  }
+
+  /* A play() rejection means either the browser blocked the attempt
+     (no user gesture yet) or the file is unavailable (offline and
+     never cached). Either way, stop honestly instead of showing
+     "on" while silent. Offline, the bar stays visible so its note
+     can say why nothing plays; online, the bar goes away too. */
+  function handlePlayFailure() {
+    musicOn = false;
+    try { localStorage.setItem(MUSIC_KEY, "off"); }
+    catch (e) { /* private mode — choice just won't persist */ }
+    updateMusicButton();
+    if (navigator.onLine !== false) hideMusicBar();
+  }
+
+  function tryPlay() {
+    var audio = musicAudio;
+    if (!audio) return;
+    var token = ++musicPlayToken;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () {
+      // Ignore a rejection superseded by a newer attempt (e.g. the
+      // pending play() of the previous track, aborted when the
+      // playlist advanced and changed the source).
+      if (token !== musicPlayToken) return;
+      handlePlayFailure();
+    });
+  }
+
+  function advanceTrack() {
+    if (!musicOn || !musicAudio) return;
+    musicTrack = (musicTrack + 1) % MUSIC_TRACKS.length;
+    musicAudio.src = MUSIC_TRACKS[musicTrack];
+    tryPlay();
+  }
+
   /* Builds the fixed player bar with createElement/textContent only.
-     The YouTube iframe exists only inside the `navigator.onLine`
-     branch below — enabling music while offline shows the offline
-     note and creates no iframe. */
+     The <audio> element lives inside the bar while music is on;
+     it has no controls — the header toggle starts/pauses it and
+     the close button turns it off. */
   function buildMusicBar() {
     var bar = el("div", "music-bar");
     bar.id = "music-bar";
@@ -207,16 +270,7 @@
     note.setAttribute("data-i18n", online ? "music.note" : "music.offline_note");
     text.appendChild(note);
     bar.appendChild(text);
-    if (online) {
-      var frame = document.createElement("iframe");
-      frame.src = MUSIC_SRC;
-      frame.title = t("music.player_title");
-      frame.setAttribute("allow", "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-      frame.setAttribute("allowfullscreen", "");
-      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-      frame.setAttribute("loading", "lazy");
-      bar.appendChild(frame);
-    }
+    bar.appendChild(ensureAudio());
     var closeBtn = el("button", "icon-btn music-close");
     closeBtn.type = "button";
     closeBtn.setAttribute("data-i18n-aria", "music.close");
@@ -227,16 +281,23 @@
     return bar;
   }
 
+  function removeBar() {
+    var old = document.getElementById("music-bar");
+    if (old) old.remove();
+    document.body.classList.remove("has-music");
+  }
+
   function showMusicBar() {
-    hideMusicBar();
+    // Remove any old bar WITHOUT pausing: the autoplay path shows
+    // the bar around an audio element that is already playing.
+    removeBar();
     document.body.appendChild(buildMusicBar());
     document.body.classList.add("has-music");
   }
 
   function hideMusicBar() {
-    var old = document.getElementById("music-bar");
-    if (old) old.remove();
-    document.body.classList.remove("has-music");
+    if (musicAudio && !musicAudio.paused) musicAudio.pause();
+    removeBar();
   }
 
   function setMusic(on) {
@@ -244,8 +305,16 @@
     try { localStorage.setItem(MUSIC_KEY, musicOn ? "on" : "off"); }
     catch (e) { /* private mode — choice just won't persist */ }
     updateMusicButton();
-    if (musicOn) showMusicBar();
-    else hideMusicBar();
+    if (!musicOn) { hideMusicBar(); return; }
+    // Restart the playlist from the first track — but only touch
+    // the source when it actually changes, so a pending play()
+    // promise is never aborted for nothing.
+    if (musicTrack !== 0) {
+      musicTrack = 0;
+      if (musicAudio) musicAudio.src = MUSIC_TRACKS[0];
+    }
+    showMusicBar();
+    tryPlay();
   }
 
   function initMusic() {
@@ -253,19 +322,38 @@
     if (!btn) return;
     updateMusicButton();
     btn.addEventListener("click", function () { setMusic(!musicOn); });
-    // Restore a stored "on" choice (still no autoplay — the user
-    // presses play inside the player). Offline, the bar shows the
-    // offline note and no iframe is created.
-    if (storedMusic()) {
-      musicOn = true;
-      updateMusicButton();
-      showMusicBar();
+    // Autoplay attempt on load, best-effort — and only while online,
+    // so an offline load never fires a doomed request (it would show
+    // up as a failed request in the browser smoke test's error gate).
+    // If the browser lets the first track play, the bar appears and
+    // the toggle turns on; if it blocks the attempt, nothing is shown
+    // and music stays off. A stored "on" choice is the same attempt —
+    // it cannot force playback without a user gesture either.
+    if (navigator.onLine !== false) {
+      musicTrack = 0;
+      var audio = ensureAudio();
+      var p = audio.play();
+      if (p && p.then) {
+        p.then(function () {
+          musicOn = true;
+          try { localStorage.setItem(MUSIC_KEY, "on"); }
+          catch (e) { /* private mode */ }
+          updateMusicButton();
+          showMusicBar();
+        }).catch(function () { /* blocked: stay off, show nothing */ });
+      }
     }
-    // Coming back online with music on but no player yet: rebuild
-    // the bar so the iframe appears.
+    // Coming back online after an offline failure kept the bar
+    // visible: retry the cached track. The toggle stays off until
+    // playback actually starts, so this only fires for a pending
+    // bar left behind by a failed offline attempt.
     window.addEventListener("online", function () {
-      if (musicOn && !document.querySelector("#music-bar iframe")) {
-        showMusicBar();
+      if (document.getElementById("music-bar") && musicAudio && musicAudio.paused) {
+        musicOn = true;
+        try { localStorage.setItem(MUSIC_KEY, "on"); }
+        catch (e) { /* private mode */ }
+        updateMusicButton();
+        tryPlay();
       }
     });
   }

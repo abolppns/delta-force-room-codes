@@ -442,19 +442,24 @@ only th.gl-derived image added here is the Emergency Access Card
   checklists, map Live tracking); copyrighted art; `/archive` and
   `/nodes/` (robots-disallowed).
 
-## 9. Music toggle — official track via YouTube embed (2026-12-10)
+## 9. Music toggle — Spider's own tracks, local playlist (Fixes 6, 2026-12-11)
 
-Music: the single track "We are going home" (Delta Force - Topic),
-https://www.youtube.com/watch?v=RgfLn1SZaa0 — verified 2026-12-10 via
-the YouTube oEmbed endpoint (title "We are going home!", author
-"Delta Force - Topic"). Played only through the privacy-enhanced
-embed https://www.youtube-nocookie.com/embed/RgfLn1SZaa0, opt-in and
-off by default, no autoplay. No MP3 or other audio file is hosted in
-the repo: the official soundtrack is copyrighted and must not be
-re-hosted. No verified official Delta Force / TiMi OST playlist was
-found on YouTube (two web searches, 2026-12-10 — only the album on
-Qobuz/Apple Music and fan-made videos/playlists turned up), so there
-is a single track only, no playlist option.
+Music: two tracks supplied by Spider — his own music, hosted locally
+as `web/assets/audio/theme.mp3` (2:51, 2,738,605 bytes) and
+`web/assets/audio/theme-2.mp3` (4:52, 4,665,397 bytes). No titles
+were confirmed for either track, so the player shows the generic
+"Background music" title only. The header toggle starts/pauses the
+playlist: track 1 first, then track 2, then back to track 1 (advance
+on the audio `ended` event); volume 0.7 for both. On page load the
+player attempts to play the first track, but phone browsers block
+audible autoplay until the visitor taps something, so the attempt is
+best-effort and its rejection is caught silently — the toggle is the
+reliable start, and it shows the real state (on only while audio is
+actually playing). Nothing is fetched before playback starts
+(`preload="none"`); the service worker runtime-caches each track on
+first fetch (not precached), so the playlist also works offline after
+one play. No third party; the CSP `frame-src` allowance was
+removed from all 25 pages with this change.
 
 ## Appendix — draft permission requests (send from Spider's email)
 

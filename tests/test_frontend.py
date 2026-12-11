@@ -158,22 +158,14 @@ class TestJavaScript(unittest.TestCase):
         # A plain <a href="https://..."> navigation (e.g. the GitHub
         # Issues link on the About page) loads nothing and is allowed.
         # The w3.org SVG namespace string is an identifier, not a fetch.
-        # Fixes2 item 3 (music toggle, Phase 9 Part 4): the single
-        # approved YouTube-nocookie embed URL in app.js is allowlisted
-        # here — it is the only external URL a JS file may contain, it
-        # loads only inside an iframe the user opts into (CSP frame-src),
-        # and the test below pins it to exactly one occurrence in app.js.
+        # Fixes 6 removed the last exception: the background-music
+        # video embed is gone (local MP3 playlist instead), so no JS
+        # file may contain any external URL at all.
         # See docs/SOURCES.md section 9.
-        MUSIC_EMBED = "https://www.youtube-nocookie.com/embed/RgfLn1SZaa0"
         js_files = list((WEB / "assets" / "js").glob("*.js"))
-        self.assertEqual(
-            sum(p.read_text(encoding="utf-8").count(MUSIC_EMBED)
-                for p in js_files), 1,
-            "the YouTube embed URL must appear exactly once (app.js)")
         for path in js_files:
             text = path.read_text(encoding="utf-8")
             text = text.replace("http://www.w3.org/2000/svg", "")
-            text = text.replace(MUSIC_EMBED, "")
             self.assertNotIn("http://", text, f"{path} has an http:// URL")
             self.assertNotIn("https://", text, f"{path} has an https:// URL")
         for path in WEB.glob("*.html"):
