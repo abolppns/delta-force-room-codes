@@ -2,42 +2,42 @@
   "codes": [
     {
       "code": "7843",
-      "fetched_at": "2026-12-11T13:31:59.404509Z",
+      "fetched_at": "2026-12-11T18:31:58.525266Z",
       "map": "Zero Dam",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
       "code": "4426",
-      "fetched_at": "2026-12-11T13:31:59.404509Z",
+      "fetched_at": "2026-12-11T18:31:58.525266Z",
       "map": "Layali Grove",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
       "code": "8268",
-      "fetched_at": "2026-12-11T13:31:59.404509Z",
+      "fetched_at": "2026-12-11T18:31:58.525266Z",
       "map": "Brakkesh",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
       "code": "2522",
-      "fetched_at": "2026-12-11T13:31:59.404509Z",
+      "fetched_at": "2026-12-11T18:31:58.525266Z",
       "map": "Space City",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
       "code": "5884",
-      "fetched_at": "2026-12-11T13:31:59.404509Z",
+      "fetched_at": "2026-12-11T18:31:58.525266Z",
       "map": "Tide Prison",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
       "code": "0225",
-      "fetched_at": "2026-12-11T13:31:59.404509Z",
+      "fetched_at": "2026-12-11T18:31:58.525266Z",
       "map": "AZ3",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
@@ -46,5 +46,5 @@
   "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC). Never treat a reset hour as fact.",
   "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
   "status": "verified",
-  "updated_at": "2026-12-11T13:31:59.404509Z"
+  "updated_at": "2026-12-11T18:31:58.525266Z"
 }

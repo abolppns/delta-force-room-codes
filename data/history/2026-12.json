@@ -44,6 +44,7 @@
       },
       "date": "2026-12-11",
       "sources": [
+        "aimsector",
         "deltaforcetools",
         "dfloadout"
       ],
