@@ -122,6 +122,7 @@ SCHEMA_FOR = {
     "crafting.json": "crafting.schema.json",
     "gear.json": "gear.schema.json",
     "consumables.json": "consumables.schema.json",
+    "search-index.json": "search-index.schema.json",
 }
 
 

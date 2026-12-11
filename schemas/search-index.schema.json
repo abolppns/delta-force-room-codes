@@ -1,0 +1,90 @@
+{
+  "$id": "https://raw.githubusercontent.com/abolppns/delta-force-room-codes/main/schemas/search-index.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Client-side global search index (Fixes 7): one entry per searchable item — name (en + fa), type, target page URL. No descriptions, so the index stays small enough to precache. Map markers are not included: a marker carries no human-readable name, only an icon id, so it cannot be searched by name. Built by scripts/generate_search_index.py from the static reference data files; generated_at is the newest generated_at of the sources, not the run time. See docs/ARCHITECTURE.md.",
+  "properties": {
+    "entries": {
+      "description": "Searchable items, sorted by type then English name.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "description": "Extra search keys (operators: real name, en + fa).",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 4,
+            "type": "array"
+          },
+          "n": {
+            "additionalProperties": false,
+            "description": "Item name in both languages. Plain-string source names are English-only, so fa repeats en there.",
+            "properties": {
+              "en": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "fa": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "en",
+              "fa"
+            ],
+            "type": "object"
+          },
+          "t": {
+            "description": "Item type; the results page groups by it and labels the group with the nav.* key of the same name.",
+            "enum": [
+              "keycard",
+              "operator",
+              "weapon",
+              "ammo",
+              "fish",
+              "blacksite",
+              "collectible",
+              "crafting",
+              "gear",
+              "consumable"
+            ],
+            "type": "string"
+          },
+          "u": {
+            "description": "Target page, relative to the site root. Plain page links only — no anchors (target pages do not support them).",
+            "pattern": "^[a-z0-9-]+\\.html$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "n",
+          "t",
+          "u"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "generated_at": {
+      "description": "UTC time of the newest source file's generated_at — not the run time, so re-runs with unchanged sources write nothing.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "schema_version": {
+      "enum": [
+        1
+      ],
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "generated_at",
+    "entries"
+  ],
+  "type": "object"
+}

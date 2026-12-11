@@ -14,7 +14,7 @@
  *  - weapons: 70 rows render; news: 20 items render
  *  - about: feed-health table has 3 rows
  *  - th.gl Database pages: operators 18, ammo chart 124 rounds,
- *    fishing 27, Black Site 11, collectibles 50/page of 816 with a
+ *    fishing 27, Black Site 11, collectibles 40/page of 816 with a
  *    working pager, crafting 232, gear 115, consumables 38; the
  *    operators class filter narrows 18 -> 5; the drawer on a Database
  *    page lists the other Database pages
@@ -35,6 +35,28 @@
  *    it off, reload stays off since audible autoplay needs a
  *    gesture, offline shows the note — after the error gate, since
  *    the audio request would fail in this offline VM by design)
+ *  - Fixes7: the wiki home renders the same 6 codes with the same
+ *    status line and a copy-all button (toast confirms), the home
+ *    search box submits to search.html (ak-12 -> 2 results in 2
+ *    groups, a Persian query matches, no-results and empty states),
+ *    the drawer has a Search link, and the bottom nav shows 5 links
+ *    with aria-current moving between pages, sits below the music
+ *    bar without overlapping it, and hides on wide screens
+ *  - Fixes8: every page has its own tab title (fa on the wiki and
+ *    codes pages, switching to English with the language toggle)
+ *    plus og tags, a skip link first in <body> with <main id="main">,
+ *    5 closed wiki accordions on home (the first opens on click) with
+ *    a gap between the codes and search cards, Persian digits and
+ *    units in words in the countdown and last-checked lines, a
+ *    prefilled "Wrong code?" link on every code card, and dot-leading
+ *    English names isolated in <bdi> (crafting, ammo chart, weapons)
+ *  - Fixes9: list pages show the first batch only (LIST_PAGE_SIZE =
+ *    20; collectibles keeps its 40/page pager) with a "show more"
+ *    button that loads the next batch, compact cards whose details
+ *    live in a closed <details>, a sticky filter bar under the
+ *    header, an "N results" count on every list page, and a
+ *    back-to-top button that appears after scrolling; no list page
+ *    is taller than ~8,000px on first load at 390px
  *
  * Usage: node tests/browser_smoke.mjs [--root DIR] [--port N]
  * Exits non-zero on any failure. Prints a PASS/FAIL line per check.
@@ -109,6 +131,21 @@ try {
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("requestfailed", (r) => errors.push("request failed: " + r.url()));
 
+  // Fixes 9: click "show more" until the pager button is gone, so
+  // the full list renders (the initial batch is LIST_PAGE_SIZE = 20).
+  async function loadAll() {
+    for (let i = 0; i < 20; i++) {
+      const more = await page.evaluate(() => {
+        const b = document.querySelector("#pager .show-more-btn");
+        if (!b) return false;
+        b.click();
+        return true;
+      });
+      if (!more) return;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  }
+
   // --- Wiki home (Persian default) ---
   await page.goto(base + "index.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
@@ -123,6 +160,16 @@ try {
     opsHref: document.querySelector('main a[href="operations.html"]')?.getAttribute("href") || "",
     scrollW: document.documentElement.scrollWidth,
     innerW: window.innerWidth,
+    title: document.title,
+    ogTitle: document.querySelector('meta[property="og:title"]')?.content || "",
+    ogDesc: document.querySelector('meta[property="og:description"]')?.content || "",
+    ogType: document.querySelector('meta[property="og:type"]')?.content || "",
+    twitterCard: document.querySelector('meta[name="twitter:card"]')?.content || "",
+    ogImage: document.querySelector('meta[property="og:image"]')?.content || "",
+    skipLink: document.body.firstElementChild?.tagName + "|" + (document.body.firstElementChild?.className || "") + "|" + (document.body.firstElementChild?.getAttribute("href") || ""),
+    mainId: document.querySelector("main")?.id || "",
+    detailsOpen: [...document.querySelectorAll("main details.wiki-details")].map((d) => d.open),
+    searchCardMargin: getComputedStyle(document.querySelector("#home-codes + .card")).marginTop,
   }));
   check("wiki: dir=rtl, lang=fa", wiki.dir === "rtl" && wiki.lang === "fa", `${wiki.dir}/${wiki.lang}`);
   check("wiki: Persian heading", wiki.h1.includes("ویکی"), wiki.h1);
@@ -134,6 +181,60 @@ try {
   check("wiki: codes one tap from home", wiki.codesHref === "codes.html", wiki.codesHref);
   check("wiki: Operations hub linked", wiki.opsHref === "operations.html", wiki.opsHref);
   check("wiki: no horizontal overflow at 390px", wiki.scrollW === wiki.innerW, `scrollW=${wiki.scrollW}`);
+  // Fixes 8: per-page tab title + og tags, skip link, accordions,
+  // home card spacing.
+  check("wiki: tab title is the page title (fa)", wiki.title === "ویکی بازی — دیلتا فورس ترکر", wiki.title);
+  check("wiki: og tags present", wiki.ogTitle === "Game wiki — Delta Force Tracker" && wiki.ogDesc.includes("wiki") && wiki.ogType === "website" && wiki.twitterCard === "summary_large_image" && wiki.ogImage === "https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png", wiki.ogImage);
+  check("wiki: skip link first in body, main has id", wiki.skipLink === "A|skip-link|#main" && wiki.mainId === "main", `${wiki.skipLink} main#${wiki.mainId}`);
+  check("wiki: 5 accordions, all closed", wiki.detailsOpen.length === 5 && wiki.detailsOpen.every((o) => o === false), JSON.stringify(wiki.detailsOpen));
+  check("wiki: home search card has a gap below the codes card", parseInt(wiki.searchCardMargin, 10) >= 16, wiki.searchCardMargin);
+  // Fixes 8: the first accordion opens on click.
+  await page.click("main details.wiki-details summary");
+  await new Promise((r) => setTimeout(r, 300));
+  const accOpen = await page.evaluate(() => document.querySelector("main details.wiki-details").open);
+  check("wiki: accordion opens on click", accOpen === true, String(accOpen));
+
+  // --- Fixes7: the home page renders today's codes itself (same
+  // feed, same renderer as the codes page) with the same status line
+  // and a copy-all button. ---
+  await page.waitForFunction(
+    () => document.querySelectorAll("#home-codes-list .code-card").length === 6,
+    { timeout: 10000 });
+  const homeCodes = await page.evaluate(() => ({
+    codes: [...document.querySelectorAll("#home-codes-list .code-value")].map((n) => n.textContent),
+    status: document.querySelector("#home-statusbar .chip").textContent,
+    checked: document.querySelector("#home-statusbar .last-checked").textContent,
+    countdown: document.getElementById("home-countdown").textContent,
+    copyAll: document.getElementById("home-copy-all"),
+    wrongLinks: [...document.querySelectorAll("#home-codes-list .wrong-code-link")].map((a) => a.href),
+  }));
+  check("home codes: 6 codes, Dec 10 set (same as codes page)",
+    JSON.stringify(homeCodes.codes) === JSON.stringify(["0713", "0402", "0841", "0239", "0535", "0020"]), homeCodes.codes.join(","));
+  check("home codes: status line (chip + last-checked + countdown)",
+    (homeCodes.status.includes("تأیید") || homeCodes.status.includes("Verified")) &&
+    homeCodes.checked.length > 0 && /midnight UTC|نیمه‌شب/.test(homeCodes.countdown),
+    `${homeCodes.status} | ${homeCodes.checked.slice(0, 60)}`);
+  check("home codes: copy-all button present and enabled",
+    !!homeCodes.copyAll && !homeCodes.copyAll.disabled, homeCodes.copyAll?.textContent || "");
+  await page.click("#home-copy-all");
+  await page.waitForFunction(
+    () => document.getElementById("toast").classList.contains("show"),
+    { timeout: 5000 });
+  const homeCopyToast = await page.evaluate(() => document.getElementById("toast").textContent);
+  check("home codes: copy-all shows the copied toast", homeCopyToast.includes("کپی شد") || homeCopyToast.includes("copied"), homeCopyToast);
+  // Fixes 8: the countdown and last-checked lines use Persian digits
+  // and units in words — no Latin "21h 32m" fragment — and each code
+  // carries a prefilled "Wrong code?" link.
+  check("home codes: countdown uses Persian digits, no Latin h/m",
+    /[۰-۹]/.test(homeCodes.countdown) && !/\d+h \d+m/.test(homeCodes.countdown) &&
+    homeCodes.countdown.includes("ساعت") && homeCodes.countdown.includes("دقیقه"),
+    homeCodes.countdown.slice(0, 80));
+  check("home codes: last-checked uses Persian digits",
+    /[۰-۹]/.test(homeCodes.checked), homeCodes.checked.slice(0, 60));
+  check("home codes: wrong-code links prefilled",
+    homeCodes.wrongLinks.length === 6 &&
+    homeCodes.wrongLinks.every((h) => h.includes("github.com/abolppns/delta-force-room-codes/issues/new?template=wrong-code.yml") && h.includes("map=") && h.includes("shown=")),
+    homeCodes.wrongLinks[0] || "none");
 
   // --- Drawer nav (on the wiki page, still Persian) ---
   await page.click("#nav-toggle");
@@ -145,10 +246,12 @@ try {
     backdropHidden: document.getElementById("drawer-backdrop").hidden,
     opsLink: !!document.querySelector('#drawer a[href="operations.html"]'),
     mapLink: !!document.querySelector('#drawer a[href="ops-zero-dam.html"]'),
+    searchLink: !!document.querySelector('#drawer a[href="search.html"]'),
     warfareDisabled: !!document.querySelector('#drawer [aria-disabled="true"]'),
   }));
   check("drawer: opens, aria-expanded=true, backdrop shown", drawerOpen.expanded === "true" && drawerOpen.backdropHidden === false, JSON.stringify(drawerOpen));
   check("drawer: Operations + map links present, Warfare disabled", drawerOpen.opsLink && drawerOpen.mapLink && drawerOpen.warfareDisabled, JSON.stringify(drawerOpen));
+  check("drawer: Search link present (Fixes7)", drawerOpen.searchLink, JSON.stringify(drawerOpen));
   await page.keyboard.press("Escape");
   await page.waitForFunction(
     () => !document.getElementById("drawer").classList.contains("open"),
@@ -169,6 +272,54 @@ try {
     { timeout: 5000 });
   check("drawer: backdrop click closes it", true);
 
+  // --- Fixes7: global search ---
+  // The home search box submits to search.html (GET ?q=).
+  await page.goto(base + "index.html", { waitUntil: "networkidle0" });
+  await page.type('.home-search input[name="q"]', "ak-12");
+  await page.keyboard.press("Enter");
+  await page.waitForFunction(
+    () => location.pathname.endsWith("search.html") &&
+      new URLSearchParams(location.search).get("q") === "ak-12",
+    { timeout: 10000 });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#results .search-result").length === 2,
+    { timeout: 10000 });
+  const ak12 = await page.evaluate(() => ({
+    n: document.querySelectorAll("#results .search-result").length,
+    groups: document.querySelectorAll("#results .search-group").length,
+    count: document.getElementById("results-count").textContent,
+    first: document.querySelector("#results .search-result").textContent,
+  }));
+  check("search: home box submits ak-12 -> 2 results in 2 groups",
+    ak12.n === 2 && ak12.groups === 2 && ak12.first.includes("AK-12"), JSON.stringify(ak12));
+  // A Persian query matches the Persian names (9 hits for دفتر).
+  await page.goto(base + "search.html?q=" + encodeURIComponent("دفتر"), { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#results .search-result").length === 9,
+    { timeout: 10000 });
+  const faQuery = await page.evaluate(() => ({
+    n: document.querySelectorAll("#results .search-result").length,
+    first: document.querySelector("#results .search-result").textContent,
+  }));
+  check("search: Persian query دفتر -> 9 results", faQuery.n === 9 && faQuery.first.includes("دفتر"), JSON.stringify(faQuery));
+  // No results -> the no-results state names the query.
+  await page.goto(base + "search.html?q=zzzqqq", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.getElementById("results").textContent.includes("zzzqqq"),
+    { timeout: 10000 });
+  const noResults = await page.evaluate(() => ({
+    n: document.querySelectorAll("#results .search-result").length,
+    text: document.getElementById("results").textContent,
+  }));
+  check("search: unknown query shows no-results", noResults.n === 0 && noResults.text.includes("zzzqqq"), noResults.text.slice(0, 80));
+  // No query at all -> the hint state.
+  await page.goto(base + "search.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.getElementById("results").textContent.length > 0,
+    { timeout: 10000 });
+  const hint = await page.evaluate(() => document.getElementById("results").textContent);
+  check("search: empty query shows the hint", /۲ حرف|2 characters/.test(hint), hint.slice(0, 80));
+
   // --- Codes page ---
   await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
@@ -184,6 +335,8 @@ try {
     countdown: document.getElementById("countdown").textContent,
     scrollW: document.documentElement.scrollWidth,
     innerW: window.innerWidth,
+    title: document.title,
+    wrongLinks: [...document.querySelectorAll("#codes .wrong-code-link")].map((a) => a.href),
   }));
   check("codes: dir=rtl, lang=fa", home.dir === "rtl" && home.lang === "fa", `${home.dir}/${home.lang}`);
   check("codes: Persian heading", home.h1.includes("کد"), home.h1);
@@ -192,6 +345,16 @@ try {
   check("codes: last-checked shown", home.checked.length > 0, home.checked);
   check("codes: countdown mentions midnight UTC", /midnight UTC|نیمه‌شب/.test(home.countdown), home.countdown.slice(0, 80));
   check("codes: no horizontal overflow at 390px", home.scrollW === home.innerW, `scrollW=${home.scrollW}`);
+  // Fixes 8: per-page tab title, Persian digits in the countdown and
+  // last-checked lines, prefilled "Wrong code?" links.
+  check("codes: tab title is the page title (fa)", home.title === "کد درها — دیلتا فورس ترکر", home.title);
+  check("codes: countdown uses Persian digits, no Latin h/m",
+    /[۰-۹]/.test(home.countdown) && !/\d+h \d+m/.test(home.countdown), home.countdown.slice(0, 80));
+  check("codes: last-checked uses Persian digits", /[۰-۹]/.test(home.checked), home.checked.slice(0, 60));
+  check("codes: wrong-code links prefilled",
+    home.wrongLinks.length === 6 &&
+    home.wrongLinks.every((h) => h.includes("template=wrong-code.yml") && h.includes("map=") && h.includes("shown=")),
+    home.wrongLinks[0] || "none");
 
   // Copy button -> toast
   await page.click("#codes .code-card:first-child .btn-primary");
@@ -207,9 +370,11 @@ try {
   const en = await page.evaluate(() => ({
     h1: document.querySelector("h1").textContent,
     chip: document.querySelector("#statusbar .chip").textContent,
+    title: document.title,
   }));
   check("lang toggle: English heading", en.h1 === "Today's door codes", en.h1);
   check("lang toggle: verified chip in English", en.chip === "Verified", en.chip);
+  check("lang toggle: tab title switches to English", en.title === "Door codes — Delta Force Tracker", en.title);
 
   // Theme toggle -> dark
   await page.click("#theme-toggle");
@@ -232,8 +397,12 @@ try {
   await page.goto(base + "builds.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
     () => document.querySelectorAll("#builds .card").length > 0, { timeout: 10000 });
+  // Fixes 9: the first batch is 20 cards; "show more" loads the rest.
+  const buildsFirst = await page.evaluate(() => document.querySelectorAll("#builds .card").length);
+  check("builds: first batch shows 20 cards", buildsFirst === 20, `got ${buildsFirst}`);
+  await loadAll();
   const buildsTotal = await page.evaluate(() => document.querySelectorAll("#builds .card").length);
-  check("builds: 39 top builds render", buildsTotal === 39, `got ${buildsTotal}`);
+  check("builds: show more loads all 39 top builds", buildsTotal === 39, `got ${buildsTotal}`);
   await page.evaluate(() => {
     [...document.querySelectorAll("#class-chips .filter-chip")]
       .find((b) => b.textContent.includes("Assault")).click();
@@ -251,8 +420,12 @@ try {
   await page.goto(base + "weapons.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
     () => document.querySelectorAll("#weapons .card").length > 0, { timeout: 10000 });
+  // Fixes 9: the first batch is 20 cards; "show more" loads the rest.
+  const wFirst = await page.evaluate(() => document.querySelectorAll("#weapons .card").length);
+  check("weapons: first batch shows 20 rows", wFirst === 20, `got ${wFirst}`);
+  await loadAll();
   const wCount = await page.evaluate(() => document.querySelectorAll("#weapons .card").length);
-  check("weapons: 70 rows render", wCount === 70, `got ${wCount}`);
+  check("weapons: show more loads all 70 rows", wCount === 70, `got ${wCount}`);
   const hotlink = await page.evaluate(() => [...document.querySelectorAll("img")].map((i) => i.src));
   check("weapons: no <img> hotlinks at all", hotlink.length === 0, hotlink.join(","));
 
@@ -263,7 +436,9 @@ try {
   await page.waitForFunction(() => document.documentElement.dir === "rtl", { timeout: 5000 });
   await page.goto(base + "builds.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
-    () => document.querySelectorAll("#builds .card").length === 39, { timeout: 10000 });
+    () => document.querySelectorAll("#builds .card").length > 0, { timeout: 10000 });
+  // Fixes 9: the Persian checks need the full list — load every batch.
+  await loadAll();
   const faBuilds = await page.evaluate(() => ({
     why: [...document.querySelectorAll("#builds p.why")].map((n) => n.textContent),
     meta: [...document.querySelectorAll("#builds .card > p.muted:not(.why)")].map((n) => n.textContent),
@@ -278,7 +453,9 @@ try {
 
   await page.goto(base + "weapons.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
-    () => document.querySelectorAll("#weapons .card").length === 70, { timeout: 10000 });
+    () => document.querySelectorAll("#weapons .card").length > 0, { timeout: 10000 });
+  // Fixes 9: the Persian checks need the full list — load every batch.
+  await loadAll();
   const faWeapons = await page.evaluate(() => ({
     meta: [...document.querySelectorAll("#weapons .card .muted")].map((n) => n.textContent),
     translated: [...document.querySelectorAll("#weapons .card .muted")].filter((n) => n.textContent.includes("بار تغییر کرده") || n.textContent.includes("هنوز تغییری نکرده")).length,
@@ -336,6 +513,27 @@ try {
   check("hub zero-dam: today's code 0713 shown", hubCode.code === "0713", hubCode.code);
   check("hub zero-dam: count says 19 keycards", /19/.test(hubCode.count), hubCode.count);
   check("hub zero-dam: Saeed boss section present", hubCode.boss);
+  // Photo batch: banner with title overlay + boss photo, local + lazy.
+  const hubPhotos = await page.evaluate(() => {
+    const banner = document.querySelector("figure.map-banner img");
+    const boss = document.querySelector("figure.boss-photo img");
+    return {
+      bannerSrc: banner?.getAttribute("src") || "",
+      bannerAlt: banner?.alt || "",
+      bannerH: banner ? banner.getBoundingClientRect().height : 0,
+      bannerLoaded: !!banner && banner.complete && banner.naturalWidth > 0,
+      h1InBanner: !!document.querySelector("figure.map-banner figcaption h1"),
+      bossSrc: boss?.getAttribute("src") || "",
+      bossLoaded: !!boss && boss.complete && boss.naturalWidth > 0,
+    };
+  });
+  check("hub zero-dam: banner image local, loaded, modest height",
+    hubPhotos.bannerSrc === "assets/img/maps/zero-dam-banner.webp" && hubPhotos.bannerLoaded && hubPhotos.bannerH <= 200,
+    JSON.stringify(hubPhotos));
+  check("hub zero-dam: banner alt in Persian, h1 overlaid",
+    hubPhotos.bannerAlt.includes("زیرو دم") && hubPhotos.h1InBanner, hubPhotos.bannerAlt);
+  check("hub zero-dam: Saeed boss photo local and loaded",
+    hubPhotos.bossSrc === "assets/img/bosses/saeed.webp" && hubPhotos.bossLoaded, hubPhotos.bossSrc);
 
   // --- Map hub: Space City (15 keycards, its own code) ---
   await page.goto(base + "ops-space-city.html", { waitUntil: "domcontentloaded" });
@@ -371,14 +569,16 @@ try {
   // --- th.gl additions: the 8 new Database pages ---
   // Each must load with zero console errors (covered by the error gate
   // below), render its full dataset, and fit 390px without overflow.
+  // Fixes 9: crafting, gear and fishing render the first batch of 20
+  // on load (the full totals are verified via "show more" below).
   const NEW_PAGES = [
     { file: "operators.html", sel: "#operators .card", count: 18 },
     { file: "ammo-chart.html", sel: "#ammo-table tbody tr:has(td)", count: 124 },
-    { file: "fishing.html", sel: "#fish .card", count: 27 },
+    { file: "fishing.html", sel: "#fish .card", count: 20 },
     { file: "blacksite.html", sel: "#facilities .card", count: 11 },
-    { file: "collectibles.html", sel: "#items .card", count: 50 },
-    { file: "crafting.html", sel: "#recipes .card", count: 232 },
-    { file: "gear.html", sel: "#gear .card", count: 115 },
+    { file: "collectibles.html", sel: "#items .card", count: 40 },
+    { file: "crafting.html", sel: "#recipes .card", count: 20 },
+    { file: "gear.html", sel: "#gear .card", count: 20 },
     { file: "consumables.html", sel: "#consumables .card", count: 38 },
   ];
   for (const p of NEW_PAGES) {
@@ -396,13 +596,14 @@ try {
   }
   // Fixes2 item 2: own SVG icons on the 7 Database pages — every card
   // carries a thumb whose <use> resolves in the sprite; no <img> at all.
+  // Fixes 9: the first batch is 20 cards on the paged pages.
   const ICON_PAGES = [
-    { file: "fishing.html", sel: "#fish .card .weapon-thumb svg use", count: 27 },
-    { file: "collectibles.html", sel: "#items .card .weapon-thumb svg use", count: 50 },
-    { file: "gear.html", sel: "#gear .card .weapon-thumb svg use", count: 115 },
+    { file: "fishing.html", sel: "#fish .card .weapon-thumb svg use", count: 20 },
+    { file: "collectibles.html", sel: "#items .card .weapon-thumb svg use", count: 40 },
+    { file: "gear.html", sel: "#gear .card .weapon-thumb svg use", count: 20 },
     { file: "consumables.html", sel: "#consumables .card .weapon-thumb svg use", count: 38 },
     { file: "blacksite.html", sel: "#facilities .card .weapon-thumb svg use", count: 11 },
-    { file: "crafting.html", sel: "#recipes .card .weapon-thumb svg use", count: 232 },
+    { file: "crafting.html", sel: "#recipes .card .weapon-thumb svg use", count: 20 },
   ];
   for (const p of ICON_PAGES) {
     await page.goto(base + p.file, { waitUntil: "networkidle0" });
@@ -435,10 +636,32 @@ try {
   check("ammo-chart: 21 caliber headers show the bullet icon",
     ammoIcons.length === 21 && ammoIcons.every((h) => h && h.endsWith("#icon-ammo-bullet")),
     `got ${ammoIcons.length}`);
-  // Collectibles: 816 items paginated at 50/page; the pager advances.
+  // Fixes 8: dot-leading English names are isolated in <bdi>, so the
+  // leading dot no longer jumps to the line start in RTL.
+  const bdiAmmo = await page.evaluate(() =>
+    [...document.querySelectorAll("#ammo-table tbody tr th bdi")].map((n) => n.textContent)
+      .filter((t) => t.startsWith(".")));
+  check("ammo-chart: dot-leading round names in <bdi>", bdiAmmo.includes(".300 BLK FMJ"), bdiAmmo.slice(0, 3).join(", "));
+  await page.goto(base + "crafting.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#recipes .card").length === 20, { timeout: 15000 });
+  const bdiCraft = await page.evaluate(() =>
+    [...document.querySelectorAll("#recipes .card h2 bdi")].map((n) => n.textContent)
+      .filter((t) => t.startsWith(".")));
+  check("crafting: dot-leading recipe names in <bdi>", bdiCraft.includes(".300 BLK FMJ"), bdiCraft.slice(0, 3).join(", "));
+  await page.goto(base + "weapons.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#weapons .card").length === 20, { timeout: 10000 });
+  // Fixes 9: ".357 Revolver" is not in the first batch — load all.
+  await loadAll();
+  const bdiWeapons = await page.evaluate(() =>
+    [...document.querySelectorAll("#weapons .card h2 bdi")].map((n) => n.textContent)
+      .filter((t) => t.startsWith(".")));
+  check("weapons: dot-leading weapon names in <bdi>", bdiWeapons.some((t) => t.startsWith(".357")), bdiWeapons.slice(0, 3).join(", "));
+  // Collectibles: 816 items paginated at 40/page; the pager advances.
   await page.goto(base + "collectibles.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
-    () => document.querySelectorAll("#items .card").length === 50, { timeout: 15000 });
+    () => document.querySelectorAll("#items .card").length === 40, { timeout: 15000 });
   const colCount = await page.evaluate(() => document.getElementById("count").textContent);
   check("collectibles: count says 816 items", /816|۸۱۶/.test(colCount), colCount);
   const firstBefore = await page.evaluate(() => document.querySelector("#items .card").textContent.slice(0, 60));
@@ -448,7 +671,7 @@ try {
     first: document.querySelector("#items .card").textContent.slice(0, 60),
     n: document.querySelectorAll("#items .card").length,
   }));
-  check("collectibles: pager next shows page 2 (different first item)", colPage2.first !== firstBefore && colPage2.n === 50, `first=${colPage2.first.slice(0, 40)}`);
+  check("collectibles: pager next shows page 2 (different first item)", colPage2.first !== firstBefore && colPage2.n === 40, `first=${colPage2.first.slice(0, 40)}`);
   // Operators: the Assault class chip narrows 18 -> 5.
   await page.goto(base + "operators.html", { waitUntil: "networkidle0" });
   await page.waitForFunction(
@@ -494,6 +717,21 @@ try {
     }
     window.scrollTo(0, 0);
   });
+  // Fixes 9: the landscape renders live inside the collapsed card
+  // details, so a lazy image there never loads until its card is
+  // opened — open every card, then scroll again so the renders
+  // enter the viewport and load.
+  await page.evaluate(() => {
+    document.querySelectorAll("#operators .card details.card-details")
+      .forEach((d) => { d.open = true; });
+  });
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 400) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    window.scrollTo(0, 0);
+  });
   await page.waitForFunction(
     () => [...document.querySelectorAll("#operators .card img")]
       .every((i) => i.complete),
@@ -508,16 +746,19 @@ try {
       local: imgs.filter((i) => (i.getAttribute("src") || "").startsWith("assets/img/operators/")).length,
       heads: document.querySelectorAll("#operators .weapon-thumb.head img").length,
       shots: document.querySelectorAll("#operators .operator-shot img").length,
+      shotsInDetails: document.querySelectorAll("#operators .card details.card-details .operator-shot img").length,
       icons: document.querySelectorAll("#operators .weapon-thumb svg").length,
     };
   });
-  check("operators portraits: 27 photos on 18 cards", thumbs.n === 27, `got ${thumbs.n}`);
-  check("operators portraits: all 27 photos loaded", thumbs.loaded === 27, `got ${thumbs.loaded}`);
+  check("operators portraits: 36 photos on 18 cards", thumbs.n === 36, `got ${thumbs.n}`);
+  check("operators portraits: all 36 photos loaded", thumbs.loaded === 36, `got ${thumbs.loaded}`);
   check("operators portraits: photos have alt text and lazy loading",
-    thumbs.alts === 27 && thumbs.lazy === 27, JSON.stringify(thumbs));
-  check("operators portraits: photo srcs are local", thumbs.local === 27, `got ${thumbs.local}`);
-  check("operators portraits: 18 headshot avatars, 9 wider shots",
-    thumbs.heads === 18 && thumbs.shots === 9, JSON.stringify(thumbs));
+    thumbs.alts === 36 && thumbs.lazy === 36, JSON.stringify(thumbs));
+  check("operators portraits: photo srcs are local", thumbs.local === 36, `got ${thumbs.local}`);
+  check("operators portraits: 18 headshot avatars, 18 wider shots",
+    thumbs.heads === 18 && thumbs.shots === 18, JSON.stringify(thumbs));
+  check("operators portraits: all 18 wider shots live inside the card details (Fixes 9)",
+    thumbs.shotsInDetails === 18, `got ${thumbs.shotsInDetails}`);
   check("operators portraits: no card keeps the class-icon thumb", thumbs.icons === 0, `got ${thumbs.icons}`);
   await page.evaluate(() => document.querySelector("#class-chips .filter-chip:nth-child(2)").click());
   await new Promise((r) => setTimeout(r, 500));
@@ -538,6 +779,111 @@ try {
   await page.waitForFunction(
     () => !document.getElementById("drawer").classList.contains("open"),
     { timeout: 5000 });
+
+  // --- Fixes 9: pagination, compact cards, sticky filter, back-to-top ---
+  // First load at 390px: no list page taller than ~8,000px, the
+  // first batch is 20 cards (40 on collectibles, which keeps its own
+  // pager), and every list page shows its "N results" count line.
+  const FIRST_LOAD = [
+    { file: "crafting.html", sel: "#recipes .card", n: 20, total: "۲۳۲", more: true },
+    { file: "gear.html", sel: "#gear .card", n: 20, total: "۱۱۵", more: true },
+    { file: "weapons.html", sel: "#weapons .card", n: 20, total: "۷۰", more: true },
+    { file: "fishing.html", sel: "#fish .card", n: 20, total: "۲۷", more: true },
+    { file: "blacksite.html", sel: "#facilities .card", n: 11, total: "۱۱", more: false },
+    { file: "builds.html", sel: "#builds .card", n: 20, total: "۳۹", more: true },
+    { file: "news.html", sel: "#news .card", n: 20, total: "۲۰", more: false },
+    { file: "operators.html", sel: "#operators .card", n: 18, total: "۱۸", more: false },
+    { file: "collectibles.html", sel: "#items .card", n: 40, total: "۸۱۶", more: false },
+  ];
+  for (const p of FIRST_LOAD) {
+    await page.goto(base + p.file, { waitUntil: "networkidle0" });
+    await page.waitForFunction(
+      (sel, n) => document.querySelectorAll(sel).length === n,
+      { timeout: 15000 }, p.sel, p.n);
+    const first = await page.evaluate((sel) => ({
+      n: document.querySelectorAll(sel).length,
+      height: document.body.scrollHeight,
+      count: document.getElementById("count")?.textContent || "",
+      sticky: (() => {
+        const t = document.querySelector(".list-tools");
+        if (!t) return null;
+        const cs = getComputedStyle(t);
+        return { position: cs.position, top: cs.top };
+      })(),
+      more: !!document.querySelector("#pager .show-more-btn"),
+    }), p.sel);
+    check(`${p.file}: first load shows ${p.n} cards`, first.n === p.n, `got ${first.n}`);
+    check(`${p.file}: first load height <= 8000px`, first.height <= 8000, `got ${first.height}`);
+    check(`${p.file}: count line shows the total`, first.count.includes(p.total), first.count);
+    check(`${p.file}: filter bar is sticky below the header`,
+      first.sticky && first.sticky.position === "sticky" && first.sticky.top === "60px",
+      JSON.stringify(first.sticky));
+    check(`${p.file}: show-more button ${p.more ? "present" : "absent"}`,
+      first.more === p.more, `more=${first.more}`);
+  }
+  // Show more grows the list, and filtering resets to the first batch.
+  await page.goto(base + "crafting.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#recipes .card").length === 20, { timeout: 15000 });
+  const moreLabel = await page.evaluate(() =>
+    document.querySelector("#pager .show-more-btn")?.textContent || "");
+  check("crafting: show-more button names the next batch size",
+    /۲۰|20/.test(moreLabel), moreLabel);
+  await page.evaluate(() => document.querySelector("#pager .show-more-btn").click());
+  await page.waitForFunction(
+    () => document.querySelectorAll("#recipes .card").length === 40, { timeout: 10000 });
+  const afterMore = await page.evaluate(() => document.querySelectorAll("#recipes .card").length);
+  check("crafting: show more grows 20 -> 40 cards", afterMore === 40, `got ${afterMore}`);
+  await page.evaluate(() => document.querySelector("#station-chips .filter-chip:nth-child(2)").click());
+  await new Promise((r) => setTimeout(r, 500));
+  const afterFilter = await page.evaluate(() => document.querySelectorAll("#recipes .card").length);
+  check("crafting: filtering resets to the first batch (<= 20)", afterFilter > 0 && afterFilter <= 20, `got ${afterFilter}`);
+  // Compact card: the details are closed by default and open on click.
+  // A closed <details> shows only its summary, so its height equals
+  // the summary's height; the hidden list still reports its own
+  // offsetHeight in Chrome, so it cannot be used as the check.
+  await page.goto(base + "crafting.html", { waitUntil: "networkidle0" });
+  await page.waitForFunction(
+    () => document.querySelectorAll("#recipes .card").length === 20, { timeout: 15000 });
+  const cardClosed = await page.evaluate(() => {
+    const d = document.querySelector("#recipes .card details.card-details");
+    return {
+      closed: d && !d.open,
+      summary: d?.querySelector("summary")?.textContent || "",
+      onlySummary: d ? d.offsetHeight === d.querySelector("summary").offsetHeight : false,
+    };
+  });
+  check("crafting: card details closed by default with a summary",
+    cardClosed.closed && cardClosed.summary.length > 0 && cardClosed.onlySummary,
+    JSON.stringify(cardClosed));
+  await page.click("#recipes .card details.card-details summary");
+  await new Promise((r) => setTimeout(r, 300));
+  const cardOpen = await page.evaluate(() => {
+    const d = document.querySelector("#recipes .card details.card-details");
+    return { open: d.open, taller: d.offsetHeight > d.querySelector("summary").offsetHeight };
+  });
+  check("crafting: card details open on click, materials visible",
+    cardOpen.open && cardOpen.taller, JSON.stringify(cardOpen));
+  // The sticky bar really sticks while scrolling, and the back-to-top
+  // button appears only after scrolling, above the bottom nav.
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await new Promise((r) => setTimeout(r, 300));
+  const stuck = await page.evaluate(() => ({
+    top: Math.round(document.querySelector(".list-tools").getBoundingClientRect().top),
+    headerBottom: Math.round(document.querySelector(".site-header").getBoundingClientRect().bottom),
+    toTopShown: document.querySelector(".back-to-top").classList.contains("show"),
+    btnBottom: Math.round(document.querySelector(".back-to-top").getBoundingClientRect().bottom),
+    navTop: Math.round(document.querySelector(".bottom-nav").getBoundingClientRect().top),
+  }));
+  check("crafting: filter bar sticks below the header while scrolling",
+    stuck.top === 60 && stuck.headerBottom === 61, JSON.stringify(stuck));
+  check("back-to-top: appears after scrolling, above the bottom nav",
+    stuck.toTopShown && stuck.btnBottom <= stuck.navTop + 1, JSON.stringify(stuck));
+  await page.click(".back-to-top");
+  await page.waitForFunction(() => window.scrollY === 0, { timeout: 5000 });
+  const toTopHidden = await page.evaluate(() =>
+    document.querySelector(".back-to-top").classList.contains("show"));
+  check("back-to-top: click scrolls to the top and the button hides", toTopHidden === false, String(toTopHidden));
 
   // --- Offline: cut the network, reload home, codes must still show ---
   await page.setOfflineMode(true);
@@ -583,6 +929,33 @@ try {
   check("music: enabling shows the bar with the first local track",
     musicOn.pressed === "true" && musicOn.src.endsWith("assets/audio/theme.mp3") && musicOn.preload === "none" && musicOn.loopAttr === false && musicOn.stored === "on",
     JSON.stringify(musicOn));
+  // Fixes7: the bottom nav is visible at 390px with 5 links,
+  // aria-current on Home — and the music bar sits directly ABOVE it,
+  // never over it (the stack is nav at the bottom, bar on top).
+  const navWithMusic = await page.evaluate(() => {
+    const nav = document.querySelector(".bottom-nav");
+    const bar = document.getElementById("music-bar");
+    const n = nav.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    const links = [...nav.querySelectorAll(".bottom-nav-link")];
+    return {
+      display: getComputedStyle(nav).display,
+      height: nav.offsetHeight,
+      nLinks: links.length,
+      hrefs: links.map((a) => a.getAttribute("href")),
+      current: nav.querySelector('[aria-current="page"]')?.getAttribute("href") || "",
+      barBottom: b.bottom, navTop: n.y,
+      bodyPad: parseFloat(getComputedStyle(document.body).paddingBottom),
+    };
+  });
+  check("bottom nav: visible at 390px, 5 links, Home current",
+    navWithMusic.display !== "none" && navWithMusic.height >= 60 &&
+    navWithMusic.nLinks === 5 && navWithMusic.current === "index.html",
+    JSON.stringify(navWithMusic));
+  check("bottom nav: music bar sits above it, no overlap",
+    navWithMusic.barBottom <= navWithMusic.navTop + 1 &&
+    navWithMusic.bodyPad >= 170,
+    `barBottom=${navWithMusic.barBottom} navTop=${navWithMusic.navTop} bodyPad=${navWithMusic.bodyPad}`);
   // The click is a user gesture, so playback must actually start:
   // paused flips to false as soon as play() is called, so require
   // the clock to advance too — that only happens once audio really
@@ -656,6 +1029,24 @@ try {
   await page.click("#music-bar .music-close");
   await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
   await page.setOfflineMode(false);
+
+  // --- Fixes7: bottom nav — aria-current moves with the page, and
+  // the bar hides on wide screens (the drawer stays the nav there).
+  await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
+  const navCodes = await page.evaluate(() =>
+    document.querySelector('.bottom-nav-link[aria-current="page"]')?.getAttribute("href") || "");
+  check("bottom nav: aria-current moves to Codes", navCodes === "codes.html", navCodes);
+  await page.goto(base + "ops-zero-dam.html", { waitUntil: "networkidle0" });
+  const navMap = await page.evaluate(() =>
+    document.querySelector('.bottom-nav-link[aria-current="page"]')?.getAttribute("href") || "");
+  check("bottom nav: aria-current is Map on a hub page", navMap === "ops-zero-dam.html", navMap);
+  await page.setViewport({ width: 1280, height: 900 });
+  const navDesktop = await page.evaluate(() => {
+    const nav = document.querySelector(".bottom-nav");
+    return { display: getComputedStyle(nav).display, bodyPad: parseFloat(getComputedStyle(document.body).paddingBottom) };
+  });
+  check("bottom nav: hidden at 1280px", navDesktop.display === "none", JSON.stringify(navDesktop));
+  await page.setViewport({ width: 390, height: 844 });
 
   // --- Map (after the error gate: its tiles load from cdn.th.gl, so in
   // an offline VM the tile requests fail by design — that is the

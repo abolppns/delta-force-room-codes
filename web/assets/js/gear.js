@@ -21,6 +21,9 @@
   var lastResult = null;
   var slotFilter = "all";
   var query = "";
+  /* Fixes 9: only the first batch renders at once (LIST_PAGE_SIZE
+     = 20); the "show more" button adds the next batch. */
+  var shownCount = DFT.LIST_PAGE_SIZE;
 
   function fmt(n) {
     var s = String(n);
@@ -50,6 +53,7 @@
       btn.setAttribute("aria-pressed", value === slotFilter ? "true" : "false");
       btn.addEventListener("click", function () {
         slotFilter = value;
+        shownCount = DFT.LIST_PAGE_SIZE;
         render();
       });
       container.appendChild(btn);
@@ -100,7 +104,15 @@
       DFT.t("gear.slot." + item.slot) + " · " + DFT.t("gear.rarity." + item.rarity)));
     row.appendChild(info);
     card.appendChild(row);
+    /* Fixes 9: compact card — weight + guide price are the key
+       fields under the name; the description and the full stats
+       table live in the collapsed details. */
     card.appendChild(DFT.el("p", "muted",
+      fmt(item.weight_kg) + " " + DFT.t("gear.kg") + " · " +
+      (item.reference_price === null
+        ? DFT.t("gear.price_not_listed") : fmt(item.reference_price))));
+    var details = DFT.cardDetails();
+    details.appendChild(DFT.el("p", "muted",
       DFT.lang === "fa" ? item.description.fa : item.description.en));
 
     var table = DFT.el("table", "health-table");
@@ -127,7 +139,8 @@
     statRow(table, "gear.source",
       item.source.length === 0
         ? DFT.t("gear.source_not_listed") : item.source.join(" · "));
-    card.appendChild(table);
+    details.appendChild(table);
+    card.appendChild(details);
     return card;
   }
 
@@ -144,8 +157,13 @@
     if (shown.length === 0) {
       box.appendChild(DFT.stateBox("empty", "gear.empty_title", "gear.empty_body", false));
     } else {
-      shown.forEach(function (g) { box.appendChild(gearCard(g)); });
+      shown.slice(0, shownCount).forEach(function (g) { box.appendChild(gearCard(g)); });
     }
+    var pager = document.getElementById("pager");
+    if (pager) DFT.renderShowMore(pager, shown.length, shownCount, function () {
+      shownCount += DFT.LIST_PAGE_SIZE;
+      render();
+    });
   }
 
   function load() {
@@ -166,6 +184,7 @@
     var search = document.getElementById("search");
     search.addEventListener("input", function () {
       query = search.value.trim().toLowerCase();
+      shownCount = DFT.LIST_PAGE_SIZE;
       render();
     });
     DFT.ready.then(load);

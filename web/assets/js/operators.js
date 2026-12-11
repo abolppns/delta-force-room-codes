@@ -25,6 +25,10 @@
   var lastResult = null;
   var classFilter = "all";
   var query = "";
+  /* Fixes 9: only the first batch renders at once (LIST_PAGE_SIZE
+     = 20 — all 18 operators fit in one batch); the "show more"
+     button adds the next batch when the roster grows. */
+  var shownCount = DFT.LIST_PAGE_SIZE;
 
   /* Bilingual {en, fa} field from the feed, in the active language. */
   function langStr(obj) {
@@ -58,6 +62,7 @@
       btn.setAttribute("aria-pressed", value === classFilter ? "true" : "false");
       btn.addEventListener("click", function () {
         classFilter = value;
+        shownCount = DFT.LIST_PAGE_SIZE;
         render();
       });
       container.appendChild(btn);
@@ -192,25 +197,32 @@
     row.appendChild(info);
     card.appendChild(row);
 
+    card.appendChild(DFT.el("p", "muted", detailsText(op)));
+
+    /* Fixes 9: compact card — only the headshot shows above (the
+       row) plus the facts line. The landscape render, the
+       description and the abilities live in the collapsed details. */
+    var details = DFT.cardDetails();
     var shotPath = images.length > 1 ? safeImagePath(images[1]) : null;
     if (shotPath) {
-      /* Landscape 386x259 render: a second, wider shot below the row,
-         at most 386px wide (its own size), object-fit cover — never
-         stretched or upscaled. */
+      /* Landscape 386x259 render: a second, wider shot inside the
+         collapsed details (Fixes 9) — the compact card shows the
+         headshot only. At most 386px wide (its own size),
+         object-fit cover — never stretched or upscaled. */
       var shot = DFT.el("figure", "operator-shot");
       var shotImg = document.createElement("img");
       shotImg.setAttribute("src", shotPath);
       shotImg.setAttribute("alt", op.name.en);
       shotImg.setAttribute("loading", "lazy");
       shot.appendChild(shotImg);
-      card.appendChild(shot);
+      details.appendChild(shot);
     }
 
-    card.appendChild(DFT.el("p", "muted", detailsText(op)));
     if (op.description) {
-      card.appendChild(DFT.el("p", null, langStr(op.description)));
+      details.appendChild(DFT.el("p", null, langStr(op.description)));
     }
-    card.appendChild(abilitiesSection(op));
+    details.appendChild(abilitiesSection(op));
+    card.appendChild(details);
     return card;
   }
 
@@ -223,11 +235,18 @@
     var box = document.getElementById("operators");
     box.textContent = "";
     var shown = (data.operators || []).filter(matches);
+    var count = document.getElementById("count");
+    if (count) count.textContent = DFT.t("operators.count", { n: num(shown.length) });
     if (shown.length === 0) {
       box.appendChild(DFT.stateBox("empty", "operators.empty_title", "operators.empty_body", false));
     } else {
-      shown.forEach(function (op) { box.appendChild(operatorCard(op)); });
+      shown.slice(0, shownCount).forEach(function (op) { box.appendChild(operatorCard(op)); });
     }
+    var pager = document.getElementById("pager");
+    if (pager) DFT.renderShowMore(pager, shown.length, shownCount, function () {
+      shownCount += DFT.LIST_PAGE_SIZE;
+      render();
+    });
   }
 
   function load() {
@@ -248,6 +267,7 @@
     var search = document.getElementById("search");
     search.addEventListener("input", function () {
       query = search.value.trim().toLowerCase();
+      shownCount = DFT.LIST_PAGE_SIZE;
       render();
     });
     DFT.ready.then(load);

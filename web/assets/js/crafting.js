@@ -27,6 +27,9 @@
   var stationFilter = "all";
   var query = "";
   var stations = []; // station names, in first-seen order
+  /* Fixes 9: only the first batch renders at once (LIST_PAGE_SIZE
+     = 20); the "show more" button adds the next batch. */
+  var shownCount = DFT.LIST_PAGE_SIZE;
 
   function fmt(n) {
     var s = String(n);
@@ -56,6 +59,7 @@
       btn.setAttribute("aria-pressed", value === stationFilter ? "true" : "false");
       btn.addEventListener("click", function () {
         stationFilter = value;
+        shownCount = DFT.LIST_PAGE_SIZE;
         render();
       });
       container.appendChild(btn);
@@ -88,7 +92,12 @@
   function materialList(materials) {
     var list = DFT.el("ul");
     materials.forEach(function (m) {
-      list.appendChild(DFT.el("li", null, fmt(m.count) + "× " + m.name));
+      var item = DFT.el("li");
+      item.appendChild(document.createTextNode(fmt(m.count) + "× "));
+      // Same <bdi> isolation as the recipe name: material names are
+      // English and may start with "." (".300 BLK FMJ").
+      item.appendChild(DFT.el("bdi", null, m.name));
+      list.appendChild(item);
     });
     return list;
   }
@@ -102,27 +111,38 @@
     thumb.setAttribute("aria-label", recipe.name.en);
     row.appendChild(thumb);
     var info = DFT.el("div", "weapon-info");
-    info.appendChild(DFT.el("h2", null, recipe.name.en));
+    var name = DFT.el("h2");
+    // The name is English and may start with a neutral character
+    // (".300 BLK FMJ") — <bdi> keeps its leading dot from jumping
+    // to the line start in the RTL page (Fixes 8).
+    name.appendChild(DFT.el("bdi", null, recipe.name.en));
+    info.appendChild(name);
     info.appendChild(DFT.el("p", "muted",
       DFT.t("crafting.makes_per_craft", { n: fmt(recipe.makes_per_craft) })));
     row.appendChild(info);
     card.appendChild(row);
 
+    /* Fixes 9: compact card — the header row above is all that shows
+       at first. Materials, raw materials and stations live in the
+       collapsed details; the card is ~130px tall closed instead of
+       ~460px, so 20 recipes fit the first load. */
+    var details = DFT.cardDetails();
     var mats = DFT.el("div");
     mats.appendChild(DFT.el("h3", null, DFT.t("crafting.materials_title")));
     mats.appendChild(materialList(recipe.materials));
-    card.appendChild(mats);
+    details.appendChild(mats);
 
     var raw = DFT.el("div");
     raw.appendChild(DFT.el("h3", null, DFT.t("crafting.raw_materials_title")));
     raw.appendChild(materialList(recipe.raw_materials));
-    card.appendChild(raw);
+    details.appendChild(raw);
 
     var st = DFT.el("div");
     st.appendChild(DFT.el("h3", null, DFT.t("crafting.stations_title")));
     var names = recipe.stations.map(function (s) { return s.name; }).join(" · ");
     st.appendChild(DFT.el("p", "muted", names));
-    card.appendChild(st);
+    details.appendChild(st);
+    card.appendChild(details);
     return card;
   }
 
@@ -139,8 +159,13 @@
     if (shown.length === 0) {
       box.appendChild(DFT.stateBox("empty", "crafting.empty_title", "crafting.empty_body", false));
     } else {
-      shown.forEach(function (r) { box.appendChild(recipeCard(r)); });
+      shown.slice(0, shownCount).forEach(function (r) { box.appendChild(recipeCard(r)); });
     }
+    var pager = document.getElementById("pager");
+    if (pager) DFT.renderShowMore(pager, shown.length, shownCount, function () {
+      shownCount += DFT.LIST_PAGE_SIZE;
+      render();
+    });
   }
 
   function load() {
@@ -167,6 +192,7 @@
     var search = document.getElementById("search");
     search.addEventListener("input", function () {
       query = search.value.trim().toLowerCase();
+      shownCount = DFT.LIST_PAGE_SIZE;
       render();
     });
     DFT.ready.then(load);

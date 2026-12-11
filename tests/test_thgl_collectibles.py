@@ -279,7 +279,7 @@ class TestPage(unittest.TestCase):
     def test_drawer_copied_verbatim(self):
         weapons = (ROOT / "web" / "weapons.html").read_text(encoding="utf-8")
         drawer = weapons[weapons.index('<div class="drawer-backdrop"'):
-                         weapons.index("\n<main>")]
+                         weapons.index("\n<main id=\"main\">")]
         text = (ROOT / "web" / "collectibles.html").read_text(encoding="utf-8")
         # The only allowed difference is aria-current="page": each page
         # marks its own link as current, so it is stripped before
@@ -301,10 +301,12 @@ class TestPage(unittest.TestCase):
         self.assertIn("Content-Security-Policy", text)
 
     def test_pagination(self):
-        """50 cards per page, sliced from the filtered list — 816 rows
-        never hit the DOM at once."""
+        """40 cards per page, sliced from the filtered list — 816 rows
+        never hit the DOM at once. Fixes 9 lowered this from 50: 50
+        compact cards measured 9,591px tall at 390px, over the
+        ~8,000px first-load budget; 40 cards measure ~7,100px."""
         text = (ROOT / "web" / "assets" / "js" / "collectibles.js").read_text(encoding="utf-8")
-        self.assertIn("PAGE_SIZE = 50", text)
+        self.assertIn("PAGE_SIZE = 40", text)
         self.assertIn(".slice(start, start + PAGE_SIZE)", text)
 
 

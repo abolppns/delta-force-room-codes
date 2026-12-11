@@ -4,15 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Delta Force Tracker — the game wiki: platforms, download size, system requirements, modes and today's door codes.">
+<meta property="og:title" content="Game wiki — Delta Force Tracker">
+<meta property="og:description" content="Delta Force Tracker — the game wiki: platforms, download size, system requirements, modes and today's door codes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#0f141a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
-<title>Delta Force Tracker</title>
+<title>Game wiki — Delta Force Tracker</title>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="nav.skip_link">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
     <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
@@ -33,6 +40,7 @@
     <div class="drawer-group">
       <a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
       <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
     </div>
     <div class="drawer-group">
       <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
@@ -69,17 +77,33 @@
   </div>
 </nav>
 
-<main>
+<main id="main">
   <div class="page-head">
     <h1 data-i18n="wiki.title">Delta Force — game wiki</h1>
     <p data-i18n="wiki.subtitle">What the game is, where to play it, and what you need before you install it. Checked against official pages on 10 Dec 2026.</p>
   </div>
   <p class="page-note" data-i18n="wiki.checked_note">Facts on this page were checked on 10 Dec 2026.</p>
 
-  <article class="card">
+  <article class="card" id="home-codes">
     <h2 data-i18n="wiki.codes_title">Today's door codes</h2>
-    <p data-i18n="wiki.codes_body">Six maps, six codes — checked against at least two public sources. One tap from here.</p>
-    <p><a class="btn btn-primary" href="codes.html" data-i18n="wiki.codes_link">See today's codes</a></p>
+    <div id="home-offline-bar" class="offline-bar" role="status"></div>
+    <div id="home-statusbar" class="statusbar" aria-live="polite"></div>
+    <div id="home-banner-slot"></div>
+    <p id="home-countdown" class="page-note"></p>
+    <div id="home-codes-list" class="cards cols-3" aria-live="polite"></div>
+    <div class="home-codes-actions">
+      <button id="home-copy-all" class="btn btn-ghost" type="button" disabled data-i18n="home.copy_all">Copy all codes</button>
+      <a class="btn btn-primary" href="codes.html" data-i18n="wiki.codes_link">See today's codes</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <h2 data-i18n="search.title">Search</h2>
+    <p data-i18n="search.subtitle">Search keycards, operators, weapons and everything else in the database.</p>
+    <form class="home-search" action="search.html" method="get" role="search">
+      <input class="search-box" type="search" name="q" data-i18n-placeholder="search.placeholder" data-i18n-aria="search.title" placeholder="Search keycards, operators, weapons…" aria-label="Search">
+      <button class="btn btn-primary" type="submit" data-i18n="search.button">Search</button>
+    </form>
   </article>
 
   <h2 class="section-title spaced" data-i18n="wiki.season_title">Current season</h2>
@@ -88,7 +112,8 @@
   <h2 class="section-title spaced" data-i18n="wiki.what_title">What Delta Force is</h2>
   <p data-i18n="wiki.what_body">A free-to-play, operator-based tactical first-person shooter by Team Jade and TiMi Studio Group, built in Unreal Engine 5. Play as elite Operators, customize an ever-expanding arsenal, and deploy across multiple modes — with cross-platform play across PC, mobile and console.</p>
 
-  <h2 class="section-title spaced" data-i18n="wiki.platforms_title">Platforms</h2>
+  <details class="wiki-details">
+  <summary class="section-title spaced" data-i18n="wiki.platforms_title">Platforms</summary>
   <ul>
       <li data-i18n="wiki.platforms_pc">Windows PC — Steam, Epic Games Store, official client, Google Play Games. Open beta Dec 2024; global launch 21 Apr 2025.</li>
       <li data-i18n="wiki.platforms_ios">iOS (iPhone / iPad) — App Store, since 21 Apr 2025.</li>
@@ -98,7 +123,10 @@
   </ul>
   <p data-i18n="wiki.platforms_no">No version for PS4, Xbox One, macOS or Linux.</p>
 
-  <h2 class="section-title spaced" data-i18n="wiki.size_title">Download size</h2>
+  </details>
+
+  <details class="wiki-details">
+  <summary class="section-title spaced" data-i18n="wiki.size_title">Download size</summary>
   <ul>
       <li data-i18n="wiki.size_pc">PC (Steam listing): 88 GB of free space.</li>
       <li data-i18n="wiki.size_ios">iOS: 1.4 GB from the App Store, plus more resources downloaded in game after first launch.</li>
@@ -107,7 +135,10 @@
   <p data-i18n="wiki.size_pc_note">That is the store listing, not the real folder size — players report the live install running larger.</p>
   <p data-i18n="wiki.size_console">Console sizes are not published on an official page we could read — we don't guess them.</p>
 
-  <h2 class="section-title spaced" data-i18n="wiki.req_title">System requirements (PC, from Steam)</h2>
+  </details>
+
+  <details class="wiki-details">
+  <summary class="section-title spaced" data-i18n="wiki.req_title">System requirements (PC, from Steam)</summary>
   <p data-i18n="wiki.req_64bit">Requires a 64-bit processor and operating system</p>
   <h3 data-i18n="wiki.req_min_title">Minimum</h3>
   <ul>
@@ -130,12 +161,18 @@
   </ul>
   <p data-i18n="wiki.req_note">Older pages still quote 12 GB RAM and 50–60 GB storage — those are the pre-2026 listing. The current listing is 8 GB / 88 GB.</p>
 
-  <h2 class="section-title spaced" data-i18n="wiki.mobile_title">Mobile requirements (iOS, from the App Store)</h2>
+  </details>
+
+  <details class="wiki-details">
+  <summary class="section-title spaced" data-i18n="wiki.mobile_title">Mobile requirements (iOS, from the App Store)</summary>
   <p data-i18n="wiki.mobile_min">Minimum: iOS 12 or later, 2 GB RAM or more, A10 processor or better (iPhone 7 or newer, iPad 6 or newer).</p>
   <p data-i18n="wiki.mobile_rec">Recommended: iOS 14 or later, 4 GB RAM or more, A13 processor or better (iPhone 11 or newer, iPad 9 or newer).</p>
   <p data-i18n="wiki.mobile_note">The store compatibility line says iOS 13 or later. Android requirements are not confirmed on an official page, so we don't list them.</p>
 
-  <h2 class="section-title spaced" data-i18n="wiki.modes_title">Game modes</h2>
+  </details>
+
+  <details class="wiki-details">
+  <summary class="section-title spaced" data-i18n="wiki.modes_title">Game modes</summary>
   <div class="cards cols-3">
     <article class="card">
       <h3 data-i18n="wiki.modes_ops_title">Operations — extraction shooter</h3>
@@ -152,6 +189,8 @@
   </div>
   <p class="foot-note" data-i18n="wiki.modes_note">Player counts differ by platform: the PC Warfare figure is 64 players, while mobile Warfare is 24v24. The App Store description says 48 players. We state the PC figure here and note the mobile one.</p>
 
+  </details>
+
   <h2 class="section-title spaced" data-i18n="wiki.free_title">Free to play</h2>
   <p data-i18n="wiki.free_body">Free on every platform, with in-app purchases (Delta Coins).</p>
 
@@ -165,6 +204,7 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/codes-shared.js"></script>
 <script src="assets/js/wiki.js"></script>
 </body>
 </html>

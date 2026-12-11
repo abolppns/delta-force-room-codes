@@ -4,15 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Delta Force Tracker — gear guide: all 115 helmets, vests, rigs and backpacks with stats.">
+<meta property="og:title" content="Gear — Delta Force Tracker">
+<meta property="og:description" content="Delta Force Tracker — gear guide: all 115 helmets, vests, rigs and backpacks with stats.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#0f141a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
-<title>Delta Force Tracker</title>
+<title>Gear — Delta Force Tracker</title>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="nav.skip_link">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
     <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
@@ -33,6 +40,7 @@
     <div class="drawer-group">
       <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
       <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
     </div>
     <div class="drawer-group">
       <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
@@ -69,7 +77,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main">
   <div class="page-head">
     <h1 data-i18n="gear.title">Gear</h1>
     <p data-i18n="gear.subtitle">All 115 helmets, vests, rigs and backpacks: protection, durability, weight and guide price.</p>
@@ -81,15 +89,18 @@
 
   <p class="muted" data-i18n="gear.source_note">Data from th.gl, checked Dec 10, 2026. Persian gear names are our translations; descriptions are in English. Prices are th.gl Reference Prices, not live market prices.</p>
 
-  <div class="toolbar">
-    <input id="search" class="search-box" type="search" data-i18n-placeholder="gear.search_placeholder" placeholder="Search gear…" aria-label="Search gear">
-  </div>
-  <div class="toolbar">
-    <span class="muted" data-i18n="gear.filter_slot_label">Slot</span>
-    <div id="slot-chips" class="chip-row" role="group" aria-label="Slot"></div>
+  <div class="list-tools">
+    <div class="toolbar">
+      <input id="search" class="search-box" type="search" data-i18n-placeholder="gear.search_placeholder" placeholder="Search gear…" aria-label="Search gear">
+    </div>
+    <div class="toolbar">
+      <span class="muted" data-i18n="gear.filter_slot_label">Slot</span>
+      <div id="slot-chips" class="chip-row" role="group" aria-label="Slot"></div>
+    </div>
   </div>
   <p id="count" class="muted" aria-live="polite"></p>
   <div id="gear" class="cards cols-2" aria-live="polite"></div>
+  <div id="pager" class="pager" aria-live="polite"></div>
 </main>
 
 <footer class="site-footer">

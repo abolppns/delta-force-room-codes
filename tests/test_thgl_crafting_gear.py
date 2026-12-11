@@ -416,7 +416,7 @@ class TestPages(unittest.TestCase):
     def test_drawer_copied_verbatim(self):
         weapons = (ROOT / "web" / "weapons.html").read_text(encoding="utf-8")
         drawer = weapons[weapons.index('<div class="drawer-backdrop"'):
-                         weapons.index("\n<main>")]
+                         weapons.index("\n<main id=\"main\">")]
         # The only allowed difference is aria-current="page": each page
         # marks its own link as current, so it is stripped before
         # comparing. (Nav links are now added centrally, so the drawer

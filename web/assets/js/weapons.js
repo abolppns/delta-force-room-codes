@@ -14,6 +14,10 @@
   var statsBySlug = {};
   var classFilter = "all";
   var query = "";
+  /* Fixes 9: only the first batch of the catalogue renders at once
+     (LIST_PAGE_SIZE = 20); the "show more" button adds the next
+     batch. The small "new weapons" section above it is not paged. */
+  var shownCount = DFT.LIST_PAGE_SIZE;
 
   function matches(weapon) {
     if (classFilter !== "all" && (weapon.class || "other") !== classFilter) return false;
@@ -31,6 +35,7 @@
       btn.setAttribute("aria-pressed", value === classFilter ? "true" : "false");
       btn.addEventListener("click", function () {
         classFilter = value;
+        shownCount = DFT.LIST_PAGE_SIZE;
         render();
       });
       container.appendChild(btn);
@@ -140,7 +145,11 @@
     row.appendChild(thumb);
 
     var info = DFT.el("div", "weapon-info");
-    var title = DFT.el("h2", null, weapon.name);
+    var title = DFT.el("h2");
+    // Weapon names are English and may start with "." (".357
+    // Revolver") — <bdi> keeps the leading dot from jumping to the
+    // line start in the RTL page (Fixes 8).
+    title.appendChild(DFT.el("bdi", null, weapon.name));
     if (isNew) {
       title.appendChild(DFT.el("span", "new-badge", DFT.t("weapons.new_badge")));
     }
@@ -153,12 +162,19 @@
     row.appendChild(info);
     card.appendChild(row);
 
-    var stats = statsBlock(weapon);
-    if (stats) card.appendChild(stats);
-
     var link = DFT.el("a", "btn btn-ghost", DFT.t("weapons.view_build"));
     link.href = "builds.html#" + weapon.slug;
     card.appendChild(link);
+
+    /* Fixes 9: compact card — the stats table is the tall part, so
+       it lives in the collapsed details; the view-build link stays
+       in the compact part (it is the card's main action). */
+    var stats = statsBlock(weapon);
+    if (stats) {
+      var details = DFT.cardDetails();
+      details.appendChild(stats);
+      card.appendChild(details);
+    }
     return card;
   }
 
@@ -187,8 +203,15 @@
     if (shown.length === 0) {
       allBox.appendChild(DFT.stateBox("empty", "weapons.empty_title", "weapons.empty_body", false));
     } else {
-      shown.forEach(function (w) { allBox.appendChild(weaponCard(w, false)); });
+      shown.slice(0, shownCount).forEach(function (w) { allBox.appendChild(weaponCard(w, false)); });
     }
+    var count = document.getElementById("count");
+    if (count) count.textContent = DFT.t("weapons.count", { n: fmtNum(shown.length) });
+    var pager = document.getElementById("pager");
+    if (pager) DFT.renderShowMore(pager, shown.length, shownCount, function () {
+      shownCount += DFT.LIST_PAGE_SIZE;
+      render();
+    });
   }
 
   function load() {
@@ -220,6 +243,7 @@
     var search = document.getElementById("search");
     search.addEventListener("input", function () {
       query = search.value.trim().toLowerCase();
+      shownCount = DFT.LIST_PAGE_SIZE;
       render();
     });
     DFT.ready.then(load);

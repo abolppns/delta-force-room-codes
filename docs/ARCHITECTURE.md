@@ -841,3 +841,321 @@ browser smoke covers the toggle (off by default, enabling starts
 the first track, track advance and loop-back, close turns it off,
 offline shows the note with no playback). SW cache `dft-v8`. Full
 record: `docs/SOURCES.md` §9, `docs/CHANGELOG.md`.
+
+## 20. Fixes 7 — codes on home, global search, bottom nav, copy-all codes (2026-12-11)
+
+Spider asked what UI/UX work to do; the top batch was approved and
+built in staging (live HEAD `8bcc2cce`, Fixes 6 — so this zip is a
+Fixes 7-only diff).
+
+Home codes (single source of truth). The wiki home's codes card was
+only a link to the codes page; it now renders the same six codes from
+the same feed, with the same status line, banners and countdown. The
+render logic lives once in `web/assets/js/codes-shared.js` —
+`DFT.renderDoorCodes(cfg)` takes the element ids (any may be null)
+and returns `{copyAllText}`; `codes.js` and `wiki.js` are thin
+wrappers that pass their own ids and re-render on language change
+(`DFT.onLanguageChange` re-runs the render; the copy-all button is
+wired via `onclick`, not `addEventListener`, so re-rendering never
+double-wires it). The status line uses only real fields from
+`data/room-codes.json`: top-level `status` + `last_success_at`
+(falling back to `generated_at`), and per-code `status` /
+`valid_from` / `fetched_at` — nothing is invented. Copy-all builds
+one formatted message (page title, then one "Map name: CODE" line
+per map, in the current language, Latin digits) and copies it via
+`DFT.copyText` (clipboard API with a textarea fallback), with a
+toast confirmation (`home.all_copied`).
+
+Global search. `scripts/generate_search_index.py` (stdlib only)
+builds `data/search-index.json` from the static reference data:
+`schemas/search-index.schema.json` pins the shape (`n: {en, fa}`,
+`t: type`, `u: target page`, optional `a: aliases` — only operators
+carry aliases, their real names). 1,551 entries, 165 KB compact:
+keycard 100, operator 18, weapon 70, ammo 124, fish 27, blacksite
+11, collectible 816, crafting 232, gear 115, consumable 38.
+`generated_at` is the newest source `generated_at`; re-running the
+generator is idempotent ("no changes"). Map markers are NOT in the
+index: a marker carries no human-readable name, only an icon id
+(e.g. `c_ammo_crate`), so it cannot be searched by name — rooms are
+found through their keycard. `web/search.html` + `web/assets/js/search.js`
+fetch the index (cached by the SW), match by substring on both name
+fields plus aliases (Arabic Yeh/Kaf folded to Persian, tatweel
+dropped, lower-cased), group results by type (20 per group, with a
+"more in group" line), and link plain pages (no anchors — target
+pages do not support them). A search box on the home page submits a
+GET form to `search.html?q=...`; the drawer gains a Search entry on
+all 26 pages. Validation: the index is in `tests/validate.py`
+`SCHEMA_FOR` (22 files OK with `--all`).
+
+Bottom navigation. Built by the shared core (`web/assets/js/app.js`,
+`initShell`) so every page gets it from one place: Home, Codes,
+Map, Operators, Search — 60px tall plus `env(safe-area-inset-bottom)`,
+`aria-current="page"` on the active item (the Map item is current on
+every `ops-*.html` hub, `operations.html` and the old `map.html`
+redirect). The labels use `data-i18n` so the language toggle
+re-translates them. Hidden at >= 720px, where the drawer stays the
+navigation. Coexistence with the music player bar (Fixes 6) is by
+stacking, mobile only (`@media (max-width: 719px)`): the nav stays
+at `bottom: 0` (z-index 40, below the drawer's 60 and the music
+bar's 50); when music is on the bar sits at
+`bottom: calc(60px + safe-area)`; body bottom padding grows to
+`calc(60px + safe-area)` without music and `calc(170px + safe-area)`
+with it (60px nav + the 110px the music bar already reserves); the
+toast lifts to 84px / 194px above the bottom. Desktop rules are
+untouched: the music bar stays at `bottom: 0`, the toast at 24px.
+
+Service worker. `web/sw.js` precaches the new files
+(`./search.html`, `./assets/js/search.js`,
+`./assets/js/codes-shared.js`, `../data/search-index.json`) and the
+cache stays `dft-v8`: the sw.js byte change triggers a
+service-worker update whose install re-runs `addAll` into the
+existing cache, so the new entries land there without a bump.
+The index entry uses `../data/...`, not `./data/...`: the index is
+data, not web/, and the SW sits at /web/sw.js in the test server
+but at /sw.js on live (deploy-pages.yml copies data/ to the site
+root) — a `./data/...` entry resolves to /web/data/... in the test
+server, 404s, and fails the whole addAll, so the SW never installs
+and the offline reload shows no codes (found by the smoke test).
+`test_service_worker_precache_exists` resolves `data/` entries
+against the repo root, since the index is data, not web/.
+
+i18n 704 → 714 keys (11 new: `nav.search`, `home.copy_all`,
+`home.all_copied`, `search.{title, subtitle, placeholder, button,
+hint, no_results, results_count, more_in_group}`; orphaned
+`wiki.codes_body` removed from both files). Tests:
+`tests/test_fixes7_ui.py` (16 tests: index counts/shape/targets,
+generator idempotency, home codes section, shared renderer,
+copy-all, search page + JS, drawer link on all 26 pages, bottom
+nav build + CSS stacking, i18n keys + Persian-first rule, SW
+precache) plus the browser smoke updates (home 6 code cards +
+status line + copy-all toast, search page incl. Persian query and
+no-results, home search-box submit, drawer Search link, bottom nav
+visible at 390px with 5 links and `aria-current` moving, no overlap
+with the music bar when music is on, hidden at 1280px). Full record:
+`docs/SOURCES.md` §9, `docs/CHANGELOG.md`.
+
+## 21. Fixes 8 — per-page titles, Persian numbers, skip-link, home accordions, wrong-code link (2026-12-11)
+
+Claude's UI/UX review of the staging source (Fixes 7 included) found
+the base solid — no horizontal overflow, no JS errors, no raw i18n
+keys — and ranked the fixes. Spider approved building Fixes 8 after
+Fixes 7, then Fixes 9. This batch is Claude's "Fixes 8 (low-risk,
+quick wins)".
+
+Per-page titles. Every page had the same `<title>` ("Delta Force
+Tracker") and `app.js` only ever set `document.title =
+t("app.name")`. Now every page has a `title.<page>` key in both
+languages (26 keys; values reuse the site's own labels — `nav.*` for
+the section pages, `maps.*` for the map hubs), `app.js` keeps a
+`PAGE_TITLES` map keyed by file name and sets the tab title to
+"<page> — <app name>" (`pageTitle()`), and every page carries a
+static page-specific `<title>` plus `og:title` / `og:description` /
+`og:type` / `twitter:card`. The static head metadata stays English
+(as the existing per-page meta descriptions are, and the
+`og:description` reuses them verbatim); the live tab title follows
+the UI language via `app.js`. `og:image` is deliberately NOT added:
+Spider has not decided the image, and it must be the project's own
+art, never game art.
+
+Persian numbers and times. The countdown built "(~21h 32m)" with
+Latin letters and digits inside Persian text, and "last checked: 1
+day ago" rendered a Latin digit while the rest of the page used
+Persian digits. One shared helper, `DFT.fmtNum`, now formats every
+number `relativeTime()` and the countdown render: pure numbers go
+through `Intl.NumberFormat` (`fa-IR` / `en-US`), mixed strings get
+their digits swapped, so a Latin fragment never leaks into a Persian
+sentence. `faNum` is now the same formatter (the Database pages
+still call it). The countdown uses a new `home.countdown_time` key
+with the units in the string ("{h} ساعت و {m} دقیقه"), no hardcoded
+h/m. Codes stay Latin — they are rendered directly, never through
+the formatter.
+
+`<bdi>` for dot-leading names. English names that start with a
+neutral character (".300 BLK FMJ", ".357 Revolver") had their leading
+dot jump to the line start in RTL. The name elements that render them
+now wrap the name in `<bdi>`: crafting recipe headings and material
+lines ("2× .300 BLK FMJ"), ammo-chart round headers and caliber group
+headers, weapons card titles, search result links. Data is untouched:
+the names really do start with a dot.
+
+Skip link. No page had one and `<main>` had no id. Every page now
+starts `<body>` with `<a class="skip-link" href="#main">` (label from
+`nav.skip_link`) and `<main id="main">`; the link is visually hidden
+until focused (theme tokens, `top: -48px` → `top: 8px` on focus).
+The three `test_drawer_copied_verbatim` tests were updated to slice
+to `"\n<main id=\"main\">"` — the drawer comparison itself is
+unchanged.
+
+Home layout. The codes card and the search card touched with no gap:
+`#home-codes + .card` now has `margin-top: var(--space-4)`, scoped —
+cards inside `.cards` grids already have their gap. The five long
+wiki sections (platforms, download size, PC requirements, mobile,
+modes) are now closed `<details>` accordions whose `<summary>` is the
+section title; season, what-is and free-to-play stay plain sections.
+(One build bug, caught before delivery: the conversion script first
+inserted each `</details>` before the next `<summary>`, which nested
+the accordions inside each other — the summaries ended up outside
+their own `<details>`. Repaired by moving each `</details>` before
+the next `<details>` opening, and verified that every `<summary>` is
+the first child of its `<details>`.)
+
+"Wrong code?" link. Next to each door code (codes page and home
+codes section) a link opens the repo's
+`.github/ISSUE_TEMPLATE/wrong-code.yml` form with the map, the shown
+code, the valid-from date and the title prefilled from the real feed
+values. `test_no_external_urls` allows exactly that one navigation
+URL, and only in `codes-shared.js` — the rule still bans every other
+external URL in JS (a navigation link loads nothing; the About page
+already links the same tracker as static HTML).
+
+i18n 714 → 743 keys (29 new: `title.*` × 26, `home.countdown_time`,
+`home.wrong_code`, `nav.skip_link`). `test_frontend.py` collects i18n
+refs with a prefix regex — `title` was added to it, so the new keys
+are covered by the central parity test. SW cache stays `dft-v8`
+(`sw.js` untouched — no new precache entries). Tests:
+`tests/test_fixes8_ui.py` (18 tests: titles + og tags, fmtNum +
+countdown, skip link, home spacing + accordions, wrong-code link,
+`<bdi>`, i18n parity) plus the browser smoke updates (tab titles in
+both languages, og tags, skip link, 5 closed accordions with the
+first opening on click, card gap, Persian digits in the countdown
+and last-checked lines, prefilled wrong-code links, `<bdi>` on the
+crafting / ammo-chart / weapons pages). Full record:
+`docs/SOURCES.md` §9, `docs/CHANGELOG.md`.
+
+## 22. Fixes 9 — pagination, compact cards, sticky filter, back-to-top (2026-12-11)
+
+Claude's UI/UX review (P1, long pages) measured the list pages at
+390px: crafting ~108,000px (232 recipes), gear ~59,600px, weapons
+~37,800px, fishing ~33,500px, Black Site ~26,400px, operators
+~25,300px, builds ~16,500px, news ~10,900px — only collectibles
+paginated (50/page, still ~20,200px tall). Spider approved building
+Fixes 9 after Fixes 8. Acceptance: no list page taller than
+~8,000px on first load.
+
+Pagination. The collectibles `PAGE_SIZE` + "show more" pattern is
+now a shared helper in `app.js`: `DFT.LIST_PAGE_SIZE = 20` and
+`DFT.renderShowMore(pagerEl, total, shown, onMore)`, which renders
+a button labelled `common.show_more` ("Show {n} more" — the
+remaining count of the next batch, so the label never promises more
+than the next batch holds) and clears the slot when everything is
+shown. Crafting, gear, weapons, fishing, Black Site, builds, news
+and operators render `.slice(0, shownCount)` and advance by one
+batch per click; every filter-chip and search handler resets
+`shownCount` to the first batch. Collectibles keeps its own
+prev/next pager.
+
+Compact cards. Every card is two-state: compact (name + small
+image + 2–3 key fields) with the rest inside a native
+`<details class="card-details">` built by `DFT.cardDetails()`
+(`<summary>` reads `common.details`), closed by default. Crafting
+shows the row only, materials / raw materials / stations in the
+details; gear the row + weight·price line; weapons the row +
+view-build link, stats in the details; fishing the row, tiers /
+distribution / bait / rods / tags / ecology in the details;
+Black Site the row + max level·Tekniq total, level blocks in the
+details; builds the top row + meta + code + copy button, parts /
+why / source in the details; news badge + title + date, summary +
+read-more in the details; operators the headshot row + facts line,
+landscape render + description + abilities in the details;
+collectibles the row, stats table + sources in the details. One
+new icon, `icon-arrow-up`, joins the sprite (73 → 74 symbols).
+
+Two measurements changed the plan. First, a collectibles card
+measured 160px tall: the info `<p class="muted">` carried the
+browser-default 1em top/bottom margins, so the row was 82px tall —
+taller than the 64px thumb. `.weapon-row .weapon-info p { margin: 0; }`
+tightens every compact card row to the thumb height (card ~140px).
+Second, even after that trim, 50 collectibles cards measured
+9,591px at 390px, over the budget — so collectibles' `PAGE_SIZE`
+went 50 → 40 (≈7,100px first load). Both changes are pinned by
+tests with the reason in the comment, not silently.
+
+Sticky filter. The search + chip toolbars of every list page are
+wrapped in `<div class="list-tools">`, `position: sticky; top: 60px`
+(the header is 61px — the 1px overlap hides the seam), with the
+"N results" count line directly under it. Crafting already had a
+count ("232 recipes"); weapons, builds, news and operators gained
+a `#count` element and a `*.count` key, and the pattern is
+generalized: every list page shows its total. `test_frontend.py`
+collects i18n refs with a prefix regex — `builds|news` was added
+to it, so the new count keys are covered by the central parity test.
+
+Back-to-top. `app.js` `initShell` builds a fixed button (icon
+`icon-arrow-up`, label `common.back_to_top`, 48×48px circle) that
+appears when `window.scrollY > 800` and scrolls to the top
+(`behavior: "smooth"`, `"auto"` under reduced motion). On phones it
+sits above the bottom nav (and above the music bar when it is on);
+on desktop with music it sits at `bottom: 126px`. The button is
+exposed on `DFT` with the other two helpers.
+
+i18n 743 → 750 keys (7 new: `common.show_more`, `common.details`,
+`common.back_to_top`, `weapons.count`, `builds.count`, `news.count`,
+`operators.count`). SW cache stays `dft-v8` (`sw.js` untouched).
+Tests: `tests/test_fixes9_ui.py` (19 tests: shared helper,
+pagination per module, collectibles pager kept, compact details per
+module, operators render in details, sticky filter + count lines,
+back-to-top, i18n parity, row-margin trim) plus the browser smoke
+updates (first-load card counts + heights ≤ 8,000px on all 9 list
+pages, show-more growth 20 → 40, filter reset, details open/close,
+sticky bar position while scrolling, back-to-top appear/click/hide,
+operators portraits opened from the details). First-load heights
+measured at 390px: crafting 3,944, gear 4,855, weapons 4,932,
+fishing 4,927, Black Site 3,207, builds 6,687, news 4,615,
+operators 5,423, collectibles 7,172. Full record: `docs/SOURCES.md`
+§9, `docs/CHANGELOG.md`.
+
+## 23. Photo batch — operator renders, map banners, boss photos, og-image (2026-12-11)
+
+Spider approved all three uses of his photos once the set was
+complete. Sources and permission are recorded in `docs/SOURCES.md`
+§10 (SenseOS image use permitted by email as reported by Spider
+2026-12-11, weapon data refused and untouched; the rest is cropped
+from photos Spider supplied). Every image is local, WebP (og-image
+PNG), at most 800px wide and 120 KB; total added weight
+1,143,169 bytes, of which the og-image is 366 KB (fetched by
+crawlers only, never by visitors).
+
+Operator renders. The 9 operators who had only a headshot (Gizmo,
+Martelo, Morse, N-Two, Raptor, Toxik, Vlinder, Tempest, Rover) gain
+a landscape render at `web/assets/img/operators/<slug>.webp`
+(772x518, 2x the 386x259 display size), so all 18 operators carry
+`images: [headshot, render]` and the Fixes 9 compact card shows the
+render inside the expanded details for everyone. The 9 new renders
+join the service-worker precache (parity with the existing 27);
+cache stays `dft-v8`.
+
+Map banners. Each Operations hub opens with
+`<figure class="map-banner">`: a 960x540 banner
+(`web/assets/img/maps/<slug>-banner.webp`, SenseOS map art for Zero
+Dam / Layali Grove / Space City / Brakkesh, wallpaper crops for
+Tide Prison / AZ3), `height: clamp(120px, 30vw, 200px)` with
+`object-fit: cover` so the interactive map is not pushed further
+down on phones, and the page `<h1>` overlaid on a bottom gradient
+inside `<figcaption>` (the overview paragraph stays in
+`.page-head` below). Banners are lazy-loaded and runtime-cached,
+not precached.
+
+Boss photos. Each hub's boss section carries
+`<figure class="boss-photo">` (`web/assets/img/bosses/<slug>.webp`,
+at most 800px wide, `aspect-ratio: 8 / 5` cover, max-width 520px):
+Saeed above the Zero Dam info cards, Reis / Warden / Blue Eagle
+inside their boss cards, Desmoulins and Hudson inside their two
+Space City cards. AZ3/H1000 has no confirmed photo and stays
+without one — the AZ3 banner officer is never labelled H1000.
+Every crop was viewed before shipping: no caption text, logo or UI
+remains in frame.
+
+Alt text is i18n: a new `data-i18n-alt` handler in `app.js`
+`applyStrings` (mirroring `data-i18n-placeholder`) sets `alt` from
+`hub.banner_alt_*` / `hub.boss_photo_alt_*` keys (12 new keys,
+750 → 762, parity kept; static English alt in the HTML as the
+pre-JS fallback).
+
+og-image. `web/assets/img/og-image.png` (1200x630) composites the
+Warden wallpaper darkened under a navy gradient with the site
+title, Persian tagline and chips (PIL, Vazirmatn, 256-colour
+quantized). All 26 pages gain `og:image` + `twitter:image`
+(absolute `https://abolppns.github.io/delta-force-room-codes/...`
+URL) and `twitter:card` upgrades `summary` →
+`summary_large_image`, closing the one Fixes 8 item left open for
+Spider's decision.

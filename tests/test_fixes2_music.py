@@ -54,7 +54,8 @@ def _music_code():
 
 class TestMusicTogglePresent(unittest.TestCase):
     def test_page_count(self):
-        self.assertEqual(len(PAGES), 25, "expected 25 web/*.html pages")
+        # Fixes 7 adds search.html (global search results page).
+        self.assertEqual(len(PAGES), 26, "expected 26 web/*.html pages")
 
     def test_toggle_on_every_page(self):
         for page in PAGES:

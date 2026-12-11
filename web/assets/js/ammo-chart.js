@@ -130,12 +130,20 @@
         var gth = DFT.el("th");
         gth.colSpan = 10;
         gth.appendChild(DFT.icon("icon-ammo-bullet"));
-        gth.appendChild(document.createTextNode(" " + r.caliber));
+        // Caliber names may start with "." (".300BLK Ammo") — <bdi>
+        // keeps the leading dot from jumping to the line start in
+        // the RTL page (Fixes 8).
+        gth.appendChild(document.createTextNode(" "));
+        gth.appendChild(DFT.el("bdi", null, r.caliber));
         grow.appendChild(gth);
         body.appendChild(grow);
       }
       var tr = DFT.el("tr");
-      tr.appendChild(DFT.el("th", null, r.name));
+      // Round names are English and may start with "." (".300 BLK
+      // FMJ") — same <bdi> isolation as the caliber header.
+      var nameCell = DFT.el("th");
+      nameCell.appendChild(DFT.el("bdi", null, r.name));
+      tr.appendChild(nameCell);
       tr.appendChild(DFT.el("td", null, fmtNum(r.penetration_level)));
       tr.appendChild(DFT.el("td", null, fmtMult(r.damage_mult)));
       tr.appendChild(DFT.el("td", null, fmtMult(r.armor_damage_mult)));

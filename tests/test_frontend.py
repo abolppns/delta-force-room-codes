@@ -63,7 +63,7 @@ def _png_size(path):
 # (codes.html — the old index.html content), the Operations hub,
 # one hub per map, and the unchanged general pages. map.html and
 # keycards.html are redirects to ops-zero-dam.html now, not pages.
-PAGES = ["index.html", "codes.html", "operations.html",
+PAGES = ["index.html", "codes.html", "search.html", "operations.html",
          "ops-zero-dam.html", "ops-layali-grove.html", "ops-space-city.html",
          "ops-tide-prison.html", "ops-brakkesh.html", "ops-az3.html",
          "builds.html", "weapons.html", "news.html",
@@ -74,6 +74,7 @@ PAGES = ["index.html", "codes.html", "operations.html",
 PAGE_JS = {
     "index.html": "wiki.js",
     "codes.html": "codes.js",
+    "search.html": "search.js",
     "operations.html": "ops.js",
     "ops-zero-dam.html": "hub.js",
     "ops-layali-grove.html": "hub.js",
@@ -160,12 +161,21 @@ class TestJavaScript(unittest.TestCase):
         # The w3.org SVG namespace string is an identifier, not a fetch.
         # Fixes 6 removed the last exception: the background-music
         # video embed is gone (local MP3 playlist instead), so no JS
-        # file may contain any external URL at all.
+        # file may contain any external URL at all — with one Fixes 8
+        # exception: the "Wrong code?" link in codes-shared.js, a plain
+        # navigation to the project's own GitHub issue tracker (the
+        # same link the About page has as static HTML). Only that exact
+        # URL is allowed, and only in that file; anything else still
+        # fails.
         # See docs/SOURCES.md section 9.
         js_files = list((WEB / "assets" / "js").glob("*.js"))
         for path in js_files:
             text = path.read_text(encoding="utf-8")
             text = text.replace("http://www.w3.org/2000/svg", "")
+            if path.name == "codes-shared.js":
+                text = text.replace(
+                    "https://github.com/abolppns/delta-force-room-codes/issues/new?",
+                    "")
             self.assertNotIn("http://", text, f"{path} has an http:// URL")
             self.assertNotIn("https://", text, f"{path} has an https:// URL")
         for path in WEB.glob("*.html"):
@@ -230,14 +240,24 @@ class TestPwa(unittest.TestCase):
         # Card) bumped it to dft-v6; Fixes2 (operator abilities, 34 own
         # Database icons + icon-music, music toggle in app.js and all
         # 25 pages) bumped it to dft-v7; Fixes5 (operator portraits for
-        # all 18 operators, 27 photos) bumped it to dft-v8.
+        # all 18 operators, 27 photos) bumped it to dft-v8. Fixes 7
+        # (codes on home, global search, bottom nav, copy-all) adds
+        # new files to the shell WITHOUT a bump: the sw.js byte change
+        # triggers a service-worker update, whose install re-runs
+        # addAll into the existing dft-v8 cache, so the new entries
+        # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
         self.assertIn('CACHE = "dft-v8"', sw)
-        for match in re.findall(r'"(\./[^"]+)"', sw):
-            rel = match[2:]  # strip "./"
+        for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
+            rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":
                 continue
-            self.assertTrue((WEB / rel).exists(), f"SW precaches missing {rel}")
+            # Fixes 7: the search index is data, not web/ — it lives
+            # under data/ at the site root, so check it against ROOT.
+            # The SW entry uses "../data/..." so it resolves in both
+            # the test-server layout (/web/sw.js) and live (/sw.js).
+            base = ROOT if rel.startswith("data/") else WEB
+            self.assertTrue((base / rel).exists(), f"SW precaches missing {rel}")
 
 
 class TestFeeds(unittest.TestCase):
@@ -268,7 +288,7 @@ class TestDeployStaging(unittest.TestCase):
             (site / ".gitkeep").unlink(missing_ok=True)
             shutil.copytree(ROOT / "data", site / "data")
             shutil.copytree(ROOT / "feeds", site / "feeds")
-            for rel in ("index.html", "codes.html", "operations.html",
+            for rel in ("index.html", "codes.html", "search.html", "operations.html",
                         "ops-zero-dam.html", "ops-layali-grove.html",
                         "ops-space-city.html", "ops-tide-prison.html",
                         "ops-brakkesh.html", "ops-az3.html",
@@ -279,7 +299,8 @@ class TestDeployStaging(unittest.TestCase):
                         "gear.html", "consumables.html",
                         "manifest.webmanifest",
                         "data/room-codes.json", "data/weapons-feed.json",
-                        "data/news-feed.json", "feeds/news.xml",
+                        "data/news-feed.json", "data/search-index.json",
+                        "feeds/news.xml",
                         "feeds/weapons.xml"):
                 self.assertTrue((site / rel).exists(), f"missing {rel}")
             self.assertFalse(list(site.rglob(".gitkeep")))
@@ -430,7 +451,7 @@ class TestNewPagesNav(unittest.TestCase):
     6 map hubs, builds, weapons, news, history, market, about;
     Warfare is one disabled "coming soon" entry, never a link."""
 
-    NAV_HREFS = ["index.html", "codes.html", "operations.html",
+    NAV_HREFS = ["index.html", "codes.html", "search.html", "operations.html",
                  "ops-zero-dam.html", "ops-layali-grove.html",
                  "ops-space-city.html", "ops-tide-prison.html",
                  "ops-brakkesh.html", "ops-az3.html",
@@ -500,11 +521,11 @@ class TestNewPagesI18n(unittest.TestCase):
             # Only data-i18n* attributes are key references in HTML —
             # href="keycards.html" must not be mistaken for one.
             refs.update(re.findall(
-                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav|wiki|ops|hub|common|home|maps|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables)\.[a-z0-9_.]+)"',
+                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav|wiki|ops|hub|common|home|maps|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables|search|title)\.[a-z0-9_.]+)"',
                 text))
         for path in (WEB / "assets" / "js").glob("*.js"):
             text = path.read_text(encoding="utf-8")
-            refs.update(re.findall(r'"((?:keycards|market|map|wiki|ops|hub|common|home|status|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
+            refs.update(re.findall(r'"((?:keycards|market|map|wiki|ops|hub|common|home|status|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables|builds|news|search|title)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
         # Keys built dynamically in JS (prefix + data value) need
         # explicit refs: the static regexes cannot see them.
         refs.update("operators.classes." + c for c in
@@ -547,6 +568,15 @@ class TestNewPagesI18n(unittest.TestCase):
         # "ammo.outcome_" + outcome ("full" / "partial" / "none"). Drop
         # the prefix literal and assert the three real keys instead.
         refs.discard("ammo.outcome_")
+        # Page filenames are not i18n keys: app.js's bottom nav
+        # (Fixes 7) lists hrefs like "map.html" / "operators.html" /
+        # "search.html" and a match list containing "map.html" (the
+        # old redirect page counts as the map), and the key regex
+        # above picks up the "map." / "operators." / "search."
+        # prefixes. Same false-positive shape as "ammo.outcome_" —
+        # drop every ".html" ref; the real keys are asserted
+        # elsewhere.
+        refs = {r for r in refs if not r.endswith(".html")}
         refs.update("ammo.outcome_" + o for o in
                     ("full", "partial", "none"))
         self.assertTrue(refs, "no new-page i18n keys referenced")

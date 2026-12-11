@@ -14,6 +14,9 @@
   var classFilter = "all";
   var modeFilter = "all";
   var query = "";
+  /* Fixes 9: only the first batch renders at once (LIST_PAGE_SIZE
+     = 20); the "show more" button adds the next batch. */
+  var shownCount = DFT.LIST_PAGE_SIZE;
 
   function weaponClass(build) {
     // Top-build entries carry no class; it lives in the weapons array.
@@ -50,9 +53,9 @@
 
   function renderFilters() {
     chipRow(document.getElementById("class-chips"), CLASSES, classFilter, "class",
-      function (v) { classFilter = v; render(); });
+      function (v) { classFilter = v; shownCount = DFT.LIST_PAGE_SIZE; render(); });
     chipRow(document.getElementById("mode-chips"), MODES, modeFilter, "mode",
-      function (v) { modeFilter = v; render(); });
+      function (v) { modeFilter = v; shownCount = DFT.LIST_PAGE_SIZE; render(); });
   }
 
   function renderStatus(result) {
@@ -136,11 +139,12 @@
     var container = document.getElementById("builds");
     container.textContent = "";
     var shown = builds.filter(matches);
+    var count = document.getElementById("count");
+    if (count) count.textContent = DFT.t("builds.count", { n: DFT.fmtNum(shown.length) });
     if (shown.length === 0) {
       container.appendChild(DFT.stateBox("empty", "builds.empty_title", "builds.empty_body", false));
-      return;
-    }
-    shown.forEach(function (build) {
+    } else {
+      shown.slice(0, shownCount).forEach(function (build) {
       var card = DFT.el("article", "card");
 
       var top = DFT.el("div", "code-card-top");
@@ -168,30 +172,41 @@
       });
       card.appendChild(btn);
 
+      /* Fixes 9: compact card — the code + copy button above are
+         the card's job; parts, why and the source link live in the
+         collapsed details. */
+      var details = DFT.cardDetails();
       if (build.parts && build.parts.length > 0) {
-        card.appendChild(DFT.el("h3", null, DFT.t("builds.parts_title")));
+        details.appendChild(DFT.el("h3", null, DFT.t("builds.parts_title")));
         var list = DFT.el("ul", "parts-list");
         build.parts.forEach(function (part) {
           list.appendChild(DFT.el("li", null, part));
         });
-        card.appendChild(list);
+        details.appendChild(list);
       } else {
-        card.appendChild(DFT.el("p", "muted", DFT.t("builds.no_parts")));
+        details.appendChild(DFT.el("p", "muted", DFT.t("builds.no_parts")));
       }
 
       if (build.why) {
         var why = DFT.el("p", "muted why");
         why.appendChild(DFT.el("strong", null, DFT.t("builds.why_label") + ": "));
         why.appendChild(document.createTextNode(whyText(build.why)));
-        card.appendChild(why);
+        details.appendChild(why);
       }
 
       if (build.url) {
-        card.appendChild(DFT.externalLink(
+        details.appendChild(DFT.externalLink(
           build.url, DFT.t("common.source") + ": " + build.source));
       }
+      card.appendChild(details);
 
       container.appendChild(card);
+      });
+    }
+    var pager = document.getElementById("pager");
+    if (pager) DFT.renderShowMore(pager, shown.length, shownCount, function () {
+      shownCount += DFT.LIST_PAGE_SIZE;
+      render();
     });
   }
 
@@ -227,6 +242,7 @@
     var search = document.getElementById("search");
     search.addEventListener("input", function () {
       query = search.value.trim().toLowerCase();
+      shownCount = DFT.LIST_PAGE_SIZE;
       render();
     });
     DFT.ready.then(load);

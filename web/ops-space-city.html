@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Delta Force Tracker — Space City hub: overview, today's door code, interactive map, keycards and boss.">
+<meta property="og:title" content="Space City — Delta Force Tracker">
+<meta property="og:description" content="Delta Force Tracker — Space City hub: overview, today's door code, interactive map, keycards and boss.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
 <meta name="theme-color" content="#0f141a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,9 +18,10 @@
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/css/map.css">
-<title>Delta Force Tracker</title>
+<title>Space City — Delta Force Tracker</title>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="nav.skip_link">Skip to content</a>
 <header class="site-header">
   <div class="header-inner">
     <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
@@ -35,6 +42,7 @@
     <div class="drawer-group">
       <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
       <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
     </div>
     <div class="drawer-group">
       <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
@@ -71,9 +79,14 @@
   </div>
 </nav>
 
-<main>
+<main id="main">
+  <figure class="map-banner">
+    <img src="assets/img/maps/space-city-banner.webp" alt="Space City — rockets on the launch pads" data-i18n-alt="hub.banner_alt_space_city" loading="lazy">
+    <figcaption>
+      <h1 data-i18n="hub.title_space_city"></h1>
+    </figcaption>
+  </figure>
   <div class="page-head">
-    <h1 data-i18n="hub.title_space_city"></h1>
     <p data-i18n="hub.overview_space_city"></p>
   </div>
 
@@ -128,11 +141,17 @@
   <h2 class="section-title spaced" data-i18n="hub.boss_title">Boss</h2>
   <article class="card">
     <h3 data-i18n="hub.boss_space_name"></h3>
+    <figure class="boss-photo">
+    <img src="assets/img/bosses/desmoulins.webp" alt="Security Director Anaïs Desmoulins" data-i18n-alt="hub.boss_photo_alt_desmoulins" loading="lazy">
+    </figure>
     <p data-i18n="hub.boss_space_body"></p>
     <p class="muted" data-i18n="hub.boss_space_note"></p>
   </article>
   <article class="card">
     <h3 data-i18n="hub.boss_space2_name"></h3>
+    <figure class="boss-photo">
+    <img src="assets/img/bosses/hudson.webp" alt="Efficiency Director Hudson at his desk" data-i18n-alt="hub.boss_photo_alt_hudson" loading="lazy">
+    </figure>
     <p data-i18n="hub.boss_space2_body"></p>
     <p class="muted" data-i18n="hub.boss_space2_note"></p>
   </article>

@@ -47,6 +47,7 @@
 - Permission: **YES — email `support@senseos.gg`** (draft in appendix). Ask: fetch the Delta Force Weapon Builds pages once daily for the free non-commercial tracker, with attribution + link — or whether they offer an API/feed.
 - **Decision (2026-12-10, Spider): TWO build sources — SenseOS + Delta Force Builds.** CODMunity dropped (user decision). DF Builds is wired in Phase 3 after a permission request; SenseOS stays paused until its permission is granted. See §3b.
 - Images: SenseOS weapon images are its own webp files — the no-hotlink rule already forbids hotlinking them; Phase 4 must source images elsewhere.
+- **Update (2026-12-11): Spider emailed SenseOS and reported the reply the same day — image use permitted, weapon data refused.** The photo batch (§10) therefore uses SenseOS art images (downloaded once, stored locally, credited here), while the weapons/builds data position is unchanged: the adapter stays `enabled: false`, the old weapons-feed workflow stays disabled, and no weapon data is fetched.
 - Phase 3 note: the SenseOS pages were fetched **once** (2026-12-10) to save offline parser-test fixtures (`tests/fixtures/senseos/`) and write the adapter. That is not scheduled fetching: the adapter stays `enabled: false` in `config/sources.yml` and the runner never fetches senseos.gg on a schedule.
 
 ## 3b. deltaforcebuilds.com — weapons + builds — Risk LOW — permission recommended
@@ -460,6 +461,56 @@ actually playing). Nothing is fetched before playback starts
 first fetch (not precached), so the playlist also works offline after
 one play. No third party; the CSP `frame-src` allowance was
 removed from all 25 pages with this change.
+
+## 10. Photo batch — operator renders, map banners, boss photos, og-image (2026-12-11)
+
+Spider approved all three uses of his photos (operator cards, map
+page banners, og-image with a photo background) once the set was
+complete. Every image is stored locally (no hotlinking), re-encoded
+WebP (og-image PNG), at most 800px wide and 120 KB.
+
+- **SenseOS art (image use permitted).** Spider emailed SenseOS
+  (`support@senseos.gg`) and reported on 2026-12-11 that they
+  replied permitting use of the site's images, and refusing weapon
+  data. On that basis 11 art files were downloaded once on
+  2026-12-11 and are credited here: operator renders for Gizmo,
+  Martelo, Morse, N-Two and Vlinder
+  (`web/assets/img/operators/<slug>.webp`, cropped from
+  `senseos.gg/art/games/delta-force/operators/<slug>.webp`) and map
+  banners for Zero Dam, Layali Grove, Space City and Brakkesh
+  (`web/assets/img/maps/<slug>-banner.webp`, from
+  `senseos.gg/art/games/delta-force/maps/<slug>.webp`). Credit:
+  SenseOS (senseos.gg). The weapon-data refusal stands — no weapon
+  data or builds are fetched, the adapter stays disabled (see §3).
+  The SenseOS Raptor art was NOT used (promo text baked into the
+  image) and the SenseOS Toxik art was not used (portrait crop with
+  a green top strip); both operators use photos Spider supplied.
+- **Spider-supplied photos.** Tempest and Rover renders, the Tide
+  Prison (Warden) and AZ3 banners, the Warden boss photo and the
+  og-image background are cropped from portrait wallpapers Spider
+  sent (17 files, 2026-12-11); Raptor and Toxik renders come from a
+  second batch he sent the same day. The AZ3 banner shows a Haavk
+  officer from a Season 10 wallpaper — his identity as boss H1000
+  is NOT confirmed, so he is used as banner art only and never
+  labelled H1000; the AZ3 boss section stays without a photo.
+- **Boss photos.** Saeed, Reis, Desmoulins, Hudson and Blue Eagle
+  (HAAVK-64) are cropped from a third batch Spider sent
+  (2026-12-11): Saeed from battlefield key art, Reis from a
+  cinematic still, Desmoulins and Blue Eagle from the D-23 / D-22
+  open-beta reveal cards, Hudson from a desk still. Every crop was
+  checked visually: no caption text, logo or UI remains in frame.
+  The corridor still that may show Desmoulins was not used
+  (identity unconfirmed; the reveal-card portrait is certain).
+- **og-image.** `web/assets/img/og-image.png` (1200x630) composites
+  the Warden wallpaper (darkened, navy gradient) under the site
+  title and Persian tagline; wired as `og:image` / `twitter:image`
+  on all 26 pages. This replaces the clean no-photo candidate —
+  Spider asked for the photo version.
+- **Not used:** the uhdpaper embed codes Spider sent (hotlinks —
+  forbidden by the no-hotlink rule and blocked by the CSP anyway);
+  crossover skins (Naked Snake/Nox, R6 Sineva/Stinger, Tomb Raider,
+  Arknights) and the unconfirmed blonde-woman wallpaper stay out
+  until identified/needed.
 
 ## Appendix — draft permission requests (send from Spider's email)
 

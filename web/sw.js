@@ -3,7 +3,14 @@
    for data feeds. Background-music MP3s (Fixes 6) are NOT precached:
    they are runtime-cached on first fetch, so the playlist also works
    offline after one play. No third-party requests ever pass through
-   here. Bump CACHE when the shell changes. */
+   here. Bump CACHE when the shell changes — except that Fixes 7 only
+   ADDS files to the shell (search page, search scripts, search
+   index): the sw.js byte change itself triggers a service-worker
+   update whose install re-runs addAll into the existing dft-v8
+   cache, so the new entries land there without a bump. Photo
+   batch: the 9 new operator renders join the precache (parity
+   with the existing 27); map banners, boss photos and the
+   og-image are runtime-cached on first fetch, not precached. */
 
 "use strict";
 
@@ -19,6 +26,7 @@ var SHELL = [
   "./about.html",
   "./keycards.html",
   "./codes.html",
+  "./search.html",
   "./operations.html",
   "./ops-zero-dam.html",
   "./ops-layali-grove.html",
@@ -40,6 +48,8 @@ var SHELL = [
   "./assets/css/app.css",
   "./assets/js/app.js",
   "./assets/js/codes.js",
+  "./assets/js/codes-shared.js",
+  "./assets/js/search.js",
   "./assets/js/builds.js",
   "./assets/js/weapons.js",
   "./assets/js/news.js",
@@ -177,6 +187,15 @@ var SHELL = [
   "./assets/img/operators/uluru.webp",
   "./assets/img/operators/hackclaw.webp",
   "./assets/img/operators/luna.webp",
+  "./assets/img/operators/gizmo.webp",
+  "./assets/img/operators/martelo.webp",
+  "./assets/img/operators/morse.webp",
+  "./assets/img/operators/n-two.webp",
+  "./assets/img/operators/raptor.webp",
+  "./assets/img/operators/toxik.webp",
+  "./assets/img/operators/vlinder.webp",
+  "./assets/img/operators/tempest.webp",
+  "./assets/img/operators/rover.webp",
   "./assets/img/operators/d-wolf-head.webp",
   "./assets/img/operators/gizmo-head.webp",
   "./assets/img/operators/hackclaw-head.webp",
@@ -199,7 +218,18 @@ var SHELL = [
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./i18n/fa.json",
-  "./i18n/en.json"
+  "./i18n/en.json",
+  // The search index is data, not web/: it lives under data/ at the
+  // site root. The "../" prefix is what makes this entry resolve in
+  // BOTH layouts — on live the SW sits at /sw.js (scope /) and
+  // data/ is copied to the site root by deploy-pages.yml, while in
+  // the test server the SW sits at /web/sw.js (scope /web/) and
+  // data/ is the repo root's data/. A ./data/ entry would
+  // resolve to /web/data/ in the test server, 404, and fail the
+  // whole addAll — which is exactly what broke the offline smoke
+  // test (the SW never installed, so the offline reload showed no
+  // codes). Keep the "../" form.
+  "../data/search-index.json"
 ];
 
 function isDataRequest(url) {

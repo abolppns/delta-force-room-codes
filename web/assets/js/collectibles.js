@@ -2,15 +2,18 @@
    All 816 collectibles: reference price, weight, size and source.
    Static reference data from data/collectibles.json; search by name
    (English or Persian), filter by category / rarity / map.
-   The list is paged at 50 cards: 816 rows are never dumped into the
-   DOM at once, so a phone does not freeze. Prices are th.gl Reference
-   Prices (guide values), never live market prices. */
+   The list is paged at 40 cards: 816 rows are never dumped into the
+   DOM at once, so a phone does not freeze. Fixes 9 lowered this
+   from 50 — 50 compact cards measured 9,591px tall at 390px, over
+   the ~8,000px first-load budget; 40 cards measure ~7,100px.
+   Prices are th.gl Reference Prices (guide values), never live
+   market prices. */
 
 "use strict";
 
 (function () {
   var DFT = window.DFT;
-  var PAGE_SIZE = 50;
+  var PAGE_SIZE = 40;
   var CATEGORIES = ["all", "household-item", "medical-item", "craftwork",
     "tool-material", "energy-fuel", "electronic-product", "food-drink",
     "intel", "dfg-109", "fish", "rare-fish"];
@@ -146,6 +149,12 @@
     row.appendChild(info);
     card.appendChild(row);
 
+    /* Fixes 9: compact card — the header row is all that shows at
+       first. The stats table and the sources live in the collapsed
+       details. The page size is 40 (see the header comment): 50
+       compact cards measured 9,591px at 390px, over the ~8,000px
+       first-load budget. The prev/next pager is untouched. */
+    var details = DFT.cardDetails();
     var table = DFT.el("table", "health-table");
     var body = DFT.el("tbody");
     var rows = [
@@ -168,18 +177,19 @@
       body.appendChild(tr);
     });
     table.appendChild(body);
-    card.appendChild(table);
+    details.appendChild(table);
 
-    card.appendChild(DFT.el("h3", null, DFT.t("collectibles.source")));
+    details.appendChild(DFT.el("h3", null, DFT.t("collectibles.source")));
     if (!item.sources || item.sources.length === 0) {
-      card.appendChild(DFT.el("p", "muted", DFT.t("collectibles.no_source")));
+      details.appendChild(DFT.el("p", "muted", DFT.t("collectibles.no_source")));
     } else {
       var list = DFT.el("ul");
       item.sources.forEach(function (s) {
         list.appendChild(DFT.el("li", null, sourceText(s)));
       });
-      card.appendChild(list);
+      details.appendChild(list);
     }
+    card.appendChild(details);
     return card;
   }
 

@@ -134,6 +134,36 @@ html[dir="rtl"] .drawer.open { transform: translateX(0); pointer-events: auto; }
 
 main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
 .page-head { margin: 8px 0 16px; }
+
+/* Photo batch: map hub banner — modest height so the interactive
+   map is not pushed further down on phones (120px at 390px wide). */
+.map-banner {
+  position: relative; margin: 0 0 12px;
+  border-radius: var(--radius-md); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.map-banner img {
+  display: block; width: 100%;
+  height: clamp(120px, 30vw, 200px); object-fit: cover;
+}
+.map-banner figcaption {
+  position: absolute; inset-inline: 0; bottom: 0;
+  padding: 28px 16px 10px;
+  background: linear-gradient(transparent, rgb(5 10 16 / 0.82));
+}
+.map-banner h1 {
+  margin: 0; color: #fff; font-size: var(--font-size-2xl);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
+}
+
+/* Photo batch: boss photo inside the boss section/card. */
+.boss-photo { margin: 12px 0; max-width: 520px; }
+.card .boss-photo { margin: 8px 0 12px; }
+.boss-photo img {
+  display: block; width: 100%; aspect-ratio: 8 / 5;
+  object-fit: cover; border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
 .page-head h1 { font-size: var(--text-2xl); margin: 0 0 4px; }
 .page-head p { margin: 0; color: var(--text-muted); }
 
@@ -212,6 +242,88 @@ main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
 }
 .code-row { display: flex; align-items: center; gap: 12px; }
 .code-row .code-value { flex: 1; margin: 0; }
+
+/* ---------- Fixes 8: skip link, home card spacing, wiki accordions,
+   wrong-code link ---------- */
+
+/* Skip link: visually hidden until keyboard focus, then visible at
+   the top of the page. */
+.skip-link { position: absolute; top: -48px; inset-inline-start: 12px; z-index: 100; background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: var(--radius-sm); }
+.skip-link:focus { top: 8px; }
+
+/* Gap between the home codes card and the search card. Scoped to
+   #home-codes: cards inside .cards grids already have their gap. */
+#home-codes + .card { margin-top: var(--space-4); }
+
+/* Wiki accordions on the home page: the summary is the section
+   title and behaves like a button. */
+.wiki-details summary { cursor: pointer; }
+
+/* "Wrong code?" link under each door code. */
+.wrong-code-link { font-size: var(--font-size-sm); color: var(--text-muted); }
+
+/* ---------- Fixes 9: pagination, compact cards, sticky filter,
+   back-to-top ---------- */
+
+/* Sticky filter bar: the search + chip toolbars of a list page sit
+   inside .list-tools, which sticks below the header. The header is
+   61px tall (8px padding + 44px buttons + 1px border) — the 1px
+   overlap hides the seam. Toolbars inside lose their own bottom
+   margin; the wrapper's padding carries the spacing, so no
+   transparent gap opens while scrolling. */
+.list-tools {
+  position: sticky;
+  top: 60px;
+  z-index: 10;
+  background: var(--bg);
+  padding: 12px 0;
+  margin-bottom: 12px;
+}
+.list-tools .toolbar { margin-bottom: 0; }
+.list-tools .toolbar + .toolbar { margin-top: 12px; }
+
+/* "Show more" pager slot under a list: the button is centered. */
+.pager { display: flex; justify-content: center; margin: 16px 0 24px; }
+
+/* Compact card details: the <summary> is the toggle ("Details").
+   Full-width row, 44px touch target, accent text. */
+.card-details { margin-top: 8px; }
+.card-details summary {
+  cursor: pointer;
+  display: flex; align-items: center;
+  min-height: 44px;
+  color: var(--accent-text);
+  font-weight: 700; font-size: var(--font-size-sm);
+}
+
+/* Compact card rows: the info line is a <p class="muted">, and the
+   browser default 1em top/bottom margins made the row 82px tall
+   (32px of margin around two 25px lines) — taller than the 64px
+   thumb. Zeroing the margins tightens every compact card row to
+   the thumb height; the name and info lines are still separated
+   by their own line height. Measured: a collectibles card drops
+   from 160px to ~140px. */
+.weapon-row .weapon-info p { margin: 0; }
+
+/* Back-to-top button: fixed at the inline-end corner, hidden until
+   the page has scrolled well past the first screen (the .show class
+   comes from app.js). On phones it sits above the bottom nav, and
+   above the music bar too when the bar is on — the nav is 60px plus
+   the safe area, the music stack is ~170px (see the bottom-nav
+   rules). On desktop the music bar alone is ~110px of bottom
+   padding, so the button clears that as well. */
+.back-to-top {
+  position: fixed; inset-inline-end: 16px; bottom: 24px; z-index: 30;
+  width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+  display: none; align-items: center; justify-content: center;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: 50%;
+  box-shadow: var(--shadow-pop);
+}
+.back-to-top.show { display: flex; }
+@media (min-width: 720px) {
+  body.has-music .back-to-top { bottom: 126px; }
+}
 
 /* ---------- Buttons ---------- */
 
@@ -365,6 +477,71 @@ main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
 body.has-music { padding-bottom: 110px; }
 @media (max-width: 480px) {
   .music-bar { flex-wrap: wrap; }
+}
+
+/* ---------- Bottom navigation (Fixes 7) ----------
+   Fixed bar on narrow screens only: the five most-used destinations
+   (Home, Codes, Map, Operators, Search), thumb-reachable at the
+   bottom. Built by app.js (initShell) so every page gets it from the
+   one shared core. Hidden on wide screens, where the header drawer
+   stays the navigation. The bar is 60px tall plus the Android
+   gesture safe area; the music player bar (Fixes 6) sits directly
+   above it when enabled, never over it — and the page bottom padding
+   grows to match the stack, so the footer is never hidden behind
+   either bar. All of that only applies below 720px: on desktop the
+   bar is display:none and the music bar, toast and body padding keep
+   their old behaviour exactly. */
+.bottom-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--surface);
+  border-top: 1px solid var(--border-strong);
+}
+.bottom-nav-link {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 60px; padding: 6px 2px 4px;
+  color: var(--text-muted); text-decoration: none;
+  font-size: var(--font-size-xs); font-weight: 600;
+}
+.bottom-nav-link .icon { width: 22px; height: 22px; }
+.bottom-nav-link span {
+  max-width: 100%; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.bottom-nav-link[aria-current="page"] { color: var(--accent-text); }
+@media (max-width: 719px) {
+  body.has-bottom-nav { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav.has-music { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav .music-bar { bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav.has-music .toast { bottom: calc(194px + env(safe-area-inset-bottom, 0px)); }
+  /* Fixes 9: the back-to-top button sits above the nav, and above
+     the music bar too when the bar is on — the nav is 60px plus the
+     safe area, the music stack is ~170px. */
+  body.has-bottom-nav .back-to-top { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav.has-music .back-to-top { bottom: calc(186px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 720px) {
+  .bottom-nav { display: none; }
+}
+
+/* ---------- Home codes + search (Fixes 7) ---------- */
+
+.home-codes-actions, .codes-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+}
+.home-search { display: flex; gap: 8px; }
+.home-search .search-box { flex: 1; min-width: 0; }
+.search-group { margin-bottom: 24px; }
+.search-group h2 { font-size: var(--text-xl); margin: 0 0 8px; }
+.search-results { display: flex; flex-direction: column; gap: 4px; }
+.search-result {
+  display: block; padding: 10px 12px; min-height: 44px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  text-decoration: none; font-weight: 600;
 }
 
 /* ---------- Desktop refinements ---------- */

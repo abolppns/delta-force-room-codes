@@ -1,0 +1,148 @@
+/* Delta Force Tracker — global search (Fixes 7).
+   One search across the whole database: keycards, operators,
+   weapons, ammo, fishing, Black Site, collectibles, crafting,
+   gear, consumables. The index (data/search-index.json) is built
+   offline by scripts/generate_search_index.py — this page only
+   filters it, client-side, by substring on the name in both
+   languages (plus operator real names). Map markers are not in
+   the index: they have no human-readable name, only an icon id.
+
+   The query comes from ?q= (a plain GET form, so the home search
+   box works the same way and results are bookmarkable). Matching
+   is a plain substring after lower-casing and folding Arabic
+   Yeh/Kaf to their Persian forms, so a Persian query typed on an
+   Arabic keyboard still matches. Results are grouped by type,
+   20 per group, each a plain link to its page. */
+
+"use strict";
+
+(function () {
+  var DFT = window.DFT;
+  var GROUP_ORDER = ["keycard", "operator", "weapon", "ammo", "fish",
+    "blacksite", "collectible", "crafting", "gear", "consumable"];
+  var GROUP_NAV_KEY = {
+    keycard: "keycards",
+    operator: "operators",
+    weapon: "weapons",
+    ammo: "ammo_chart",
+    fish: "fishing",
+    blacksite: "blacksite",
+    collectible: "collectibles",
+    crafting: "crafting",
+    gear: "gear",
+    consumable: "consumables"
+  };
+  var PER_GROUP = 20;
+
+  /* Lower-case + fold Arabic Yeh/Kaf to Persian Yeh/Kaf, drop the
+     tatweel — the same query typed on either keyboard must match. */
+  function norm(value) {
+    return (value || "").toLowerCase()
+      .replace(/[\u064A]/g, "\u06CC")
+      .replace(/[\u0643]/g, "\u06A9")
+      .replace(/[\u0640]/g, "")
+      .trim();
+  }
+
+  function matches(entry, q) {
+    var hay = [entry.n.en, entry.n.fa].concat(entry.a || []);
+    for (var i = 0; i < hay.length; i++) {
+      if (norm(hay[i]).indexOf(q) !== -1) return true;
+    }
+    return false;
+  }
+
+  function displayName(entry) {
+    return DFT.lang === "fa" ? entry.n.fa : entry.n.en;
+  }
+
+  function renderResults(index, query) {
+    var container = document.getElementById("results");
+    var countEl = document.getElementById("results-count");
+    container.textContent = "";
+    countEl.textContent = "";
+    if (query.length < 2) {
+      container.appendChild(DFT.stateBox("empty", "search.hint", null, false));
+      return;
+    }
+    var q = norm(query);
+    var groups = {};
+    var total = 0;
+    GROUP_ORDER.forEach(function (type) { groups[type] = []; });
+    index.entries.forEach(function (entry) {
+      if (matches(entry, q)) {
+        groups[entry.t].push(entry);
+        total += 1;
+      }
+    });
+    if (total === 0) {
+      // stateBox cannot substitute {q}, so build this empty state
+      // by hand with the query in the text.
+      var box = DFT.el("div", "state-box");
+      box.appendChild(DFT.el("h2", null, DFT.t("search.no_results", { q: query })));
+      container.appendChild(box);
+      return;
+    }
+    countEl.textContent = DFT.t("search.results_count", { n: DFT.faNum(total) });
+    GROUP_ORDER.forEach(function (type) {
+      var rows = groups[type];
+      if (rows.length === 0) return;
+      var section = DFT.el("section", "search-group");
+      var heading = DFT.el("h2", null,
+        DFT.t("nav." + GROUP_NAV_KEY[type]) + " (" + DFT.faNum(rows.length) + ")");
+      section.appendChild(heading);
+      var list = DFT.el("div", "search-results");
+      rows.slice(0, PER_GROUP).forEach(function (entry) {
+        var link = DFT.el("a", "search-result");
+        // Result names may start with "." (".300 BLK FMJ") — <bdi>
+        // keeps the leading dot from jumping in the RTL page (Fixes 8).
+        link.appendChild(DFT.el("bdi", null, displayName(entry)));
+        link.href = entry.u;
+        list.appendChild(link);
+      });
+      section.appendChild(list);
+      if (rows.length > PER_GROUP) {
+        section.appendChild(DFT.el("p", "muted",
+          DFT.t("search.more_in_group", {
+            shown: DFT.faNum(PER_GROUP),
+            total: DFT.faNum(rows.length)
+          })));
+      }
+      container.appendChild(section);
+    });
+  }
+
+  function queryParam() {
+    var params = new URLSearchParams(window.location.search);
+    return (params.get("q") || "").trim();
+  }
+
+  function load() {
+    var input = document.getElementById("search-input");
+    var query = queryParam();
+    if (input) input.value = query;
+    var container = document.getElementById("results");
+    DFT.skeletonCards(container, 3);
+    DFT.fetchFeed("search-index").then(function (result) {
+      if (!result.data || !result.data.entries) {
+        container.textContent = "";
+        container.appendChild(DFT.stateBox("error", "home.error_title", "home.error_body", true));
+        return;
+      }
+      renderResults(result.data, query);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    DFT.ready.then(load);
+    DFT.onLanguageChange = function () {
+      // Re-render in the new language: the input keeps its query.
+      var input = document.getElementById("search-input");
+      var query = input ? input.value.trim() : queryParam();
+      if (input) input.value = query;
+      DFT.fetchFeed("search-index").then(function (result) {
+        if (result.data && result.data.entries) renderResults(result.data, query);
+      });
+    };
+  });
+})();

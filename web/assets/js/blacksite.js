@@ -28,6 +28,10 @@
   };
   var lastResult = null;
   var query = "";
+  /* Fixes 9: only the first batch renders at once (LIST_PAGE_SIZE
+     = 20 — all 11 facilities fit in one batch); the "show more"
+     button adds the next batch when a filter narrows nothing. */
+  var shownCount = DFT.LIST_PAGE_SIZE;
 
   function fmt(n) {
     var s = Number(n).toLocaleString("en-US");
@@ -138,9 +142,13 @@
       DFT.t("blacksite.max_level", { n: fmt(facility.max_level) }) +
       " · " +
       DFT.t("blacksite.tekniq_total", { n: fmt(tekniqTotal(facility)) })));
+    /* Fixes 9: compact card — the per-level tables are the tall
+       part, so they live in the collapsed details. */
+    var details = DFT.cardDetails();
     facility.levels.forEach(function (level) {
-      card.appendChild(levelBlock(level));
+      details.appendChild(levelBlock(level));
     });
+    card.appendChild(details);
     return card;
   }
 
@@ -156,8 +164,13 @@
     if (shown.length === 0) {
       box.appendChild(DFT.stateBox("empty", "blacksite.empty_title", "blacksite.empty_body", false));
     } else {
-      shown.forEach(function (f) { box.appendChild(facilityCard(f)); });
+      shown.slice(0, shownCount).forEach(function (f) { box.appendChild(facilityCard(f)); });
     }
+    var pager = document.getElementById("pager");
+    if (pager) DFT.renderShowMore(pager, shown.length, shownCount, function () {
+      shownCount += DFT.LIST_PAGE_SIZE;
+      render();
+    });
   }
 
   function load() {
@@ -178,6 +191,7 @@
     var search = document.getElementById("search");
     search.addEventListener("input", function () {
       query = search.value.trim().toLowerCase();
+      shownCount = DFT.LIST_PAGE_SIZE;
       render();
     });
     DFT.ready.then(load);

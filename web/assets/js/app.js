@@ -86,9 +86,54 @@
     document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
       node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
     });
+    /* Photo batch: banner/boss alt text follows the UI language. */
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (node) {
+      node.setAttribute("alt", t(node.getAttribute("data-i18n-alt")));
+    });
     document.documentElement.lang = lang;
     document.documentElement.dir = t("meta.dir");
-    document.title = t("app.name");
+    document.title = pageTitle();
+  }
+
+  /* Per-page document titles (Fixes 8): every page gets its own
+     title ("<page> — Delta Force Tracker" in en,
+     "<page> — دیلتا فورس ترکر" in fa) instead of the bare app name
+     on all 26 pages, so browser history, the PWA app switcher and
+     tabs each show the page. Keyed by file name; an unknown page
+     falls back to the app name. */
+  var PAGE_TITLES = {
+    "index.html": "title.index",
+    "codes.html": "title.codes",
+    "search.html": "title.search",
+    "operations.html": "title.operations",
+    "ops-zero-dam.html": "title.ops_zero_dam",
+    "ops-layali-grove.html": "title.ops_layali_grove",
+    "ops-space-city.html": "title.ops_space_city",
+    "ops-tide-prison.html": "title.ops_tide_prison",
+    "ops-brakkesh.html": "title.ops_brakkesh",
+    "ops-az3.html": "title.ops_az3",
+    "builds.html": "title.builds",
+    "weapons.html": "title.weapons",
+    "news.html": "title.news",
+    "history.html": "title.history",
+    "market.html": "title.market",
+    "about.html": "title.about",
+    "operators.html": "title.operators",
+    "ammo-chart.html": "title.ammo_chart",
+    "fishing.html": "title.fishing",
+    "blacksite.html": "title.blacksite",
+    "collectibles.html": "title.collectibles",
+    "crafting.html": "title.crafting",
+    "gear.html": "title.gear",
+    "consumables.html": "title.consumables",
+    "keycards.html": "title.keycards",
+    "map.html": "title.map"
+  };
+
+  function pageTitle() {
+    var file = window.location.pathname.split("/").pop() || "index.html";
+    var key = PAGE_TITLES[file];
+    return key ? t(key) + " — " + t("app.name") : t("app.name");
   }
 
   function setLang(code) {
@@ -402,19 +447,19 @@
     if (diffMin < 1) return t("common.just_now");
     if (diffMin < 60) {
       return diffMin === 1
-        ? t("common.minute_ago", { n: 1 })
-        : t("common.minutes_ago", { n: diffMin });
+        ? t("common.minute_ago", { n: fmtNum(1) })
+        : t("common.minutes_ago", { n: fmtNum(diffMin) });
     }
     var diffH = Math.round(diffMin / 60);
     if (diffH < 24) {
       return diffH === 1
-        ? t("common.hour_ago", { n: 1 })
-        : t("common.hours_ago", { n: diffH });
+        ? t("common.hour_ago", { n: fmtNum(1) })
+        : t("common.hours_ago", { n: fmtNum(diffH) });
     }
     var diffD = Math.round(diffH / 24);
     return diffD === 1
-      ? t("common.day_ago", { n: 1 })
-      : t("common.days_ago", { n: diffD });
+      ? t("common.day_ago", { n: fmtNum(1) })
+      : t("common.days_ago", { n: fmtNum(diffD) });
   }
 
   /* Hours/minutes until next UTC midnight — the reset is "around
@@ -427,14 +472,26 @@
     return { h: Math.floor(mins / 60), m: mins % 60 };
   }
 
-  /* Persian digits for counts shown in the fa UI (BUG 36/37: feed
-     counts such as "6 changes" or "25,542 times" must not render as
-     bare Latin fragments inside Persian sentences — the bidi
-     algorithm scrambles them). Commas become the Persian separator. */
+  /* One locale-aware number formatter (Fixes 8): fa renders Persian
+     digits with the Persian thousands separator, en renders Latin
+     digits. Pure numbers go through Intl.NumberFormat; mixed strings
+     (e.g. "12 GB") get their digits swapped so a Latin fragment never
+     leaks into a Persian sentence. Codes stay Latin — they are rendered
+     directly, never through here. */
   var FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
-  function faNum(value) {
+  function fmtNum(value) {
+    if (typeof value === "number" || /^-?\d+(\.\d+)?$/.test(String(value))) {
+      return new Intl.NumberFormat(lang === "fa" ? "fa-IR" : "en-US")
+        .format(Number(value));
+    }
+    if (lang !== "fa") return String(value);
     return String(value).replace(/\d/g, function (d) { return FA_DIGITS[+d]; })
       .replace(/,/g, "٬");
+  }
+
+  /* The Database pages call this one; it is the same formatter. */
+  function faNum(value) {
+    return fmtNum(value);
   }
 
   /* Weapon class -> own line-art icon (BUG 38). The feed's SenseOS
@@ -567,6 +624,44 @@
     }
   }
 
+  /* ---------- list paging (Fixes 9) ----------
+     Long list pages (crafting 232 recipes, gear 115, weapons 70,
+     ...) used to dump every card into the DOM at once — a 108,000px
+     page on a phone. The shared pager shows LIST_PAGE_SIZE items
+     per batch and a "show more" button for the rest; the page
+     resets to the first batch when its filter or search changes.
+     Collectibles keeps its own prev/next pager (PAGE_SIZE 50) — it
+     already paginates, so it only gets the compact cards and the
+     sticky filter bar. */
+  var LIST_PAGE_SIZE = 20;
+
+  /* Renders the "show more" button into the page's #pager slot (or
+     clears the slot when everything is shown). The label carries
+     how many the next batch holds, so the user sees what is left.
+     onMore advances the page's shown count and re-renders. */
+  function renderShowMore(pagerEl, total, shown, onMore) {
+    pagerEl.textContent = "";
+    if (shown >= total) return;
+    var n = Math.min(LIST_PAGE_SIZE, total - shown);
+    var btn = el("button", "btn btn-ghost show-more-btn",
+      t("common.show_more", { n: fmtNum(n) }));
+    btn.type = "button";
+    btn.addEventListener("click", onMore);
+    pagerEl.appendChild(btn);
+  }
+
+  /* A collapsed "details" section for a card. The summary is the
+     toggle ("Details"); the caller appends the secondary content to
+     the returned <details>. Native <details>/<summary>: semantic,
+     keyboard-accessible, no JS state to keep — and closed by
+     default, so the card's compact height is just its header row
+     plus the summary line. */
+  function cardDetails() {
+    var details = el("details", "card-details");
+    details.appendChild(el("summary", null, t("common.details")));
+    return details;
+  }
+
   /* ---------- shell init ---------- */
 
   function initShell() {
@@ -582,6 +677,68 @@
       });
     }
     initMusic();
+    // Bottom navigation for phones (Fixes 7): a fixed bar with the
+    // five most-used destinations, built here so every page gets it
+    // from the one shared core (the drawer markup is static HTML per
+    // page; this bar is not). Hidden on wide screens by CSS. The
+    // labels use data-i18n so the language toggle re-translates them;
+    // aria-current marks the active page (the Map item is current on
+    // every Operations hub, the Operations hub itself and the old
+    // map.html redirect, since all of them are the map).
+    var BOTTOM_NAV = [
+      { href: "index.html", icon: "icon-home", key: "nav.home",
+        match: ["index.html"] },
+      { href: "codes.html", icon: "icon-key", key: "nav.codes",
+        match: ["codes.html"] },
+      { href: "ops-zero-dam.html", icon: "icon-globe", key: "nav.map",
+        match: ["ops-zero-dam.html", "ops-layali-grove.html",
+                "ops-space-city.html", "ops-tide-prison.html",
+                "ops-brakkesh.html", "ops-az3.html", "operations.html",
+                "map.html"] },
+      { href: "operators.html", icon: "icon-shield", key: "nav.operators",
+        match: ["operators.html"] },
+      { href: "search.html", icon: "icon-search", key: "nav.search",
+        match: ["search.html"] }
+    ];
+    var currentPage = window.location.pathname.split("/").pop() || "index.html";
+    var bottomNav = el("nav", "bottom-nav");
+    bottomNav.setAttribute("data-i18n-aria", "nav.menu");
+    BOTTOM_NAV.forEach(function (item) {
+      var link = el("a", "bottom-nav-link", null);
+      link.href = item.href;
+      link.appendChild(icon(item.icon));
+      // No fallback text: applyStrings fills the label from data-i18n
+      // once the strings load (t() here would only return the raw key,
+      // since initShell runs before setLang).
+      var label = el("span");
+      label.setAttribute("data-i18n", item.key);
+      link.appendChild(label);
+      if (item.match.indexOf(currentPage) !== -1) {
+        link.setAttribute("aria-current", "page");
+      }
+      bottomNav.appendChild(link);
+    });
+    document.body.appendChild(bottomNav);
+    document.body.classList.add("has-bottom-nav");
+    // Back to top (Fixes 9): one floating button on every page,
+    // shown only after scrolling well past the first screen. It sits
+    // above the bottom nav on phones (and above the music bar when
+    // it is on — see app.css), so it never covers a control.
+    var toTop = el("button", "back-to-top");
+    toTop.type = "button";
+    toTop.setAttribute("data-i18n-aria", "common.back_to_top");
+    toTop.setAttribute("aria-label", t("common.back_to_top"));
+    toTop.appendChild(icon("icon-arrow-up"));
+    toTop.addEventListener("click", function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    document.body.appendChild(toTop);
+    var toggleToTop = function () {
+      toTop.classList.toggle("show", window.scrollY > 800);
+    };
+    window.addEventListener("scroll", toggleToTop, { passive: true });
+    toggleToTop();
     // Hierarchical drawer nav (Phase 9 Part 1). The drawer is hidden
     // with visibility (not display) so the transition runs, and hidden
     // links are unreachable by keyboard while it is closed. Esc closes
@@ -632,6 +789,7 @@
     el: el,
     icon: icon,
     faNum: faNum,
+    fmtNum: fmtNum,
     classIcon: classIcon,
     t: t,
     setLang: setLang,
@@ -652,6 +810,9 @@
     externalLink: externalLink,
     stateBox: stateBox,
     skeletonCards: skeletonCards,
+    LIST_PAGE_SIZE: LIST_PAGE_SIZE,
+    renderShowMore: renderShowMore,
+    cardDetails: cardDetails,
     initShell: initShell,
     get lang() { return lang; },
     DATA_BASE: DATA_BASE

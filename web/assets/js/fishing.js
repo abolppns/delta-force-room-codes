@@ -30,6 +30,9 @@
   var mapFilter = "all";
   var tierFilter = "all";
   var query = "";
+  /* Fixes 9: only the first batch renders at once (LIST_PAGE_SIZE
+     = 20); the "show more" button adds the next batch. */
+  var shownCount = DFT.LIST_PAGE_SIZE;
 
   function fmt(n) {
     var s = String(n);
@@ -71,10 +74,10 @@
   function renderFilters() {
     renderChips("map-chips", MAPS, mapFilter, function (value) {
       return value === "all" ? DFT.t("fishing.map_all") : DFT.t("maps." + MAP_KEY[value]);
-    }, function (value) { mapFilter = value; render(); });
+    }, function (value) { mapFilter = value; shownCount = DFT.LIST_PAGE_SIZE; render(); });
     renderChips("tier-chips", TIERS, tierFilter, function (value) {
       return value === "all" ? DFT.t("fishing.tier_all") : DFT.t("fishing.rarity." + value);
-    }, function (value) { tierFilter = value; render(); });
+    }, function (value) { tierFilter = value; shownCount = DFT.LIST_PAGE_SIZE; render(); });
   }
 
   function renderStatus(result) {
@@ -139,11 +142,15 @@
     row.appendChild(info);
     card.appendChild(row);
 
-    card.appendChild(section("fishing.tiers_title", function (box) {
+    /* Fixes 9: compact card — the header row (name + description)
+       is all that shows at first. Tiers, spots, bait, rods, tags
+       and ecology records live in the collapsed details. */
+    var details = DFT.cardDetails();
+    details.appendChild(section("fishing.tiers_title", function (box) {
       box.appendChild(tierTable(fish));
     }));
 
-    card.appendChild(section("fishing.distribution_title", function (box) {
+    details.appendChild(section("fishing.distribution_title", function (box) {
       var list = DFT.el("ul");
       fish.distribution.forEach(function (d) {
         var spot = DFT.lang === "fa" ? d.spot.fa : d.spot.en;
@@ -153,13 +160,13 @@
       box.appendChild(list);
     }));
 
-    card.appendChild(section("fishing.bait_title", function (box) {
+    details.appendChild(section("fishing.bait_title", function (box) {
       var list = DFT.el("ul");
       fish.bait.forEach(function (b) { list.appendChild(DFT.el("li", null, b)); });
       box.appendChild(list);
     }));
 
-    card.appendChild(section("fishing.rods_title", function (box) {
+    details.appendChild(section("fishing.rods_title", function (box) {
       fish.rods.forEach(function (group) {
         box.appendChild(DFT.el("p", "muted", DFT.t("fishing.rod_type." + group.type)));
         var list = DFT.el("ul");
@@ -168,7 +175,7 @@
       });
     }));
 
-    card.appendChild(section("fishing.tags_title", function (box) {
+    details.appendChild(section("fishing.tags_title", function (box) {
       var list = DFT.el("ul");
       fish.special_tags.forEach(function (tag) {
         list.appendChild(DFT.el("li", null,
@@ -181,14 +188,15 @@
     eco.appendChild(DFT.el("h3", null, DFT.t("fishing.ecology_title")));
     eco.appendChild(DFT.el("p", "muted", DFT.t("fishing.ecology_note")));
     fish.ecology.forEach(function (record) {
-      var details = DFT.el("details");
-      details.appendChild(DFT.el("summary", null, record.title));
-      details.appendChild(DFT.el("p", null, record.text));
-      details.appendChild(DFT.el("p", "muted",
+      var details2 = DFT.el("details");
+      details2.appendChild(DFT.el("summary", null, record.title));
+      details2.appendChild(DFT.el("p", null, record.text));
+      details2.appendChild(DFT.el("p", "muted",
         DFT.t("fishing.task_label") + ": " + record.task));
-      eco.appendChild(details);
+      eco.appendChild(details2);
     });
-    card.appendChild(eco);
+    details.appendChild(eco);
+    card.appendChild(details);
     return card;
   }
 
@@ -205,8 +213,13 @@
     if (shown.length === 0) {
       box.appendChild(DFT.stateBox("empty", "fishing.empty_title", "fishing.empty_body", false));
     } else {
-      shown.forEach(function (f) { box.appendChild(fishCard(f)); });
+      shown.slice(0, shownCount).forEach(function (f) { box.appendChild(fishCard(f)); });
     }
+    var pager = document.getElementById("pager");
+    if (pager) DFT.renderShowMore(pager, shown.length, shownCount, function () {
+      shownCount += DFT.LIST_PAGE_SIZE;
+      render();
+    });
   }
 
   function load() {
@@ -227,6 +240,7 @@
     var search = document.getElementById("search");
     search.addEventListener("input", function () {
       query = search.value.trim().toLowerCase();
+      shownCount = DFT.LIST_PAGE_SIZE;
       render();
     });
     DFT.ready.then(load);

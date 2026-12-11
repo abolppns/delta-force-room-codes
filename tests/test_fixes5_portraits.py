@@ -130,7 +130,13 @@ DUPLICATE_RESENDS = {
     "9352_24_6q0m.webp": "9352_18_8jwk.webp",
 }
 
-WITH_RENDER = sorted(RENDER_MAP.values())
+# Photo batch (2026-12-11) completed the render set: the other 9
+# operators gained a landscape render too (SenseOS art with image
+# permission + Spider's own photos — docs/SOURCES.md section 10),
+# so WITH_RENDER is now every operator and photos total 36.
+WITH_RENDER = sorted(set(RENDER_MAP.values()) | {
+    "gizmo", "martelo", "morse", "n-two", "raptor", "toxik",
+    "vlinder", "tempest", "rover"})
 WITH_HEADSHOT = sorted(HEADSHOT_MAP.values())
 
 IMAGE_PATTERN = re.compile(r"^assets/img/operators/[a-z0-9-]+\.webp$")
@@ -169,14 +175,21 @@ class TestPortraitFiles(unittest.TestCase):
             self.assertEqual((USER_FILES / dup).read_bytes(),
                              (USER_FILES / orig).read_bytes(), dup)
 
-    def test_repo_renders_are_real_webp_386x259(self):
+    def test_repo_renders_are_real_webp(self):
+        # Fixes 5 renders are 386x259 (Spider's files at native size);
+        # photo-batch renders (2026-12-11) are 772x518, 2x the display
+        # size, so they stay sharp on retina phones.
         for slug in WITH_RENDER:
             path = IMG_DIR / f"{slug}.webp"
             self.assertTrue(path.is_file(), f"missing render {path}")
             raw = path.read_bytes()
-            self.assertEqual(webp_size(raw), (386, 259), slug)
+            if slug in RENDER_MAP.values():
+                self.assertEqual(webp_size(raw), (386, 259), slug)
+                self.assertLess(len(raw), 40000, slug)
+            else:
+                self.assertEqual(webp_size(raw), (772, 518), slug)
+                self.assertLess(len(raw), 120 * 1024, slug)
             self.assertGreater(len(raw), 5000, slug)
-            self.assertLess(len(raw), 40000, slug)
 
     def test_repo_headshots_are_real_webp_96x96(self):
         for slug in WITH_HEADSHOT:
@@ -192,7 +205,7 @@ class TestPortraitFiles(unittest.TestCase):
         expected = sorted([f"{s}.webp" for s in WITH_RENDER] +
                           [f"{s}-head.webp" for s in WITH_HEADSHOT])
         self.assertEqual(found, expected)
-        self.assertEqual(len(found), 27)
+        self.assertEqual(len(found), 36)
 
 
 class TestPortraitData(unittest.TestCase):
@@ -218,20 +231,21 @@ class TestPortraitData(unittest.TestCase):
             for path in op["images"]:
                 self.assertRegex(path, IMAGE_PATTERN)
 
-    def test_nine_with_two_photos_nine_with_one(self):
+    def test_all_18_with_two_photos(self):
+        # Photo batch (2026-12-11): was 9 with two photos + 9 with
+        # one; now every operator carries headshot + render.
         two = sorted(op["slug"] for op in self.data["operators"]
                      if len(op["images"]) == 2)
         one = sorted(op["slug"] for op in self.data["operators"]
                      if len(op["images"]) == 1)
         self.assertEqual(two, WITH_RENDER)
-        self.assertEqual(one, sorted(set(WITH_HEADSHOT) - set(WITH_RENDER)))
-        self.assertEqual(len(two), 9)
-        self.assertEqual(len(one), 9)
+        self.assertEqual(one, [])
+        self.assertEqual(len(two), 18)
 
-    def test_27_references_no_duplicates_all_files_exist(self):
+    def test_36_references_no_duplicates_all_files_exist(self):
         refs = [p for op in self.data["operators"] for p in op["images"]]
-        self.assertEqual(len(refs), 27)
-        self.assertEqual(len(set(refs)), 27, "duplicate image reference")
+        self.assertEqual(len(refs), 36)
+        self.assertEqual(len(set(refs)), 36, "duplicate image reference")
         for path in refs:
             # Data paths are relative to the web root, not the staging root.
             self.assertTrue((WEB / path).is_file(), f"{path} missing")
@@ -308,7 +322,7 @@ class TestPortraitRender(unittest.TestCase):
         self.assertIn("max-width: 386px", self.css)
         self.assertIn("aspect-ratio: 386 / 259", self.css)
 
-    def test_sw_stays_dft_v8_and_precaches_all_27(self):
+    def test_sw_stays_dft_v8_and_precaches_all_36(self):
         self.assertIn('CACHE = "dft-v8"', self.sw)
         for slug in WITH_RENDER:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', self.sw,
