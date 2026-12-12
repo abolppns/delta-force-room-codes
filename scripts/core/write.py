@@ -122,7 +122,7 @@ def update_history(history_dir, date, status, codes, sources):
 
 
 def write_history_index(history_dir):
-    """Write data/history/index.json: {"schema_version": 1, "months": [...]}. 
+    """Write data/history/index.json: {"schema_version": 1, "months": [...]}
 
     The frontend reads the index first, then fetches only the months
     listed there (a static site cannot list a directory). Months are
