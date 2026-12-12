@@ -209,8 +209,8 @@ class TestOgImage(unittest.TestCase):
         self.assertEqual((w, h), (1200, 630))
 
     def test_every_page_wires_og_image(self):
-        pages = sorted(WEB.glob("*.html"))
-        self.assertEqual(len(pages), 26)
+        pages = sorted(p for p in WEB.glob("*.html") if p.name != "miniapp.html")
+        self.assertEqual(len(pages), 27)  # +assistant, miniapp standalone
         for page in pages:
             html = page.read_text(encoding="utf-8")
             self.assertIn(
@@ -239,8 +239,8 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
         fa = dict(flat(json.loads(
             (WEB / "i18n" / "fa.json").read_text(encoding="utf-8"))))
         self.assertEqual(set(en), set(fa), "i18n key parity")
-        self.assertEqual(len(en), 762, f"en key count {len(en)}")
-        self.assertEqual(len(fa), 762, f"fa key count {len(fa)}")
+        self.assertEqual(len(en), 815, f"en key count {len(en)}")
+        self.assertEqual(len(fa), 815, f"fa key count {len(fa)}")
         for key in ALT_KEYS:
             self.assertIn(key, en)
             self.assertIn(key, fa)
@@ -269,13 +269,17 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
 class TestServiceWorkerAndDocs(unittest.TestCase):
     def test_sw_precaches_new_renders_only_cache_stays_v8(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v9"', sw)
+        self.assertIn('CACHE = "dft-v10"', sw)
         for slug in NEW_RENDER_SLUGS:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', sw,
                           slug)
-        # Banners / boss photos / og-image: runtime cache only,
-        # never precache entries.
-        self.assertNotIn('"./assets/img/maps/', sw)
+        # Boss photos / og-image: runtime cache only, never
+        # precache entries. Map banners joined the precache with
+        # the mockup-13 home hero slider (cache dft-v10), which
+        # needs all six offline.
+        for slug in ("zero-dam", "layali-grove", "space-city",
+                     "tide-prison", "brakkesh", "az3"):
+            self.assertIn(f'"./assets/img/maps/{slug}-banner.webp"', sw)
         self.assertNotIn('"./assets/img/bosses/', sw)
         self.assertNotIn('"./assets/img/og-image.png"', sw)
 

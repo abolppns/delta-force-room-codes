@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کدهای روزانه دلتا فورس</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --bg: var(--tg-theme-bg-color, #0f172a);
+    --card: var(--tg-theme-secondary-bg-color, #1e293b);
+    --text: var(--tg-theme-text-color, #f8fafc);
+    --hint: var(--tg-theme-hint-color, #94a3b8);
+    --btn: var(--tg-theme-button-color, #2563eb);
+    --btn-text: var(--tg-theme-button-text-color, #ffffff);
+    --warn-bg:#451a03; --warn-text:#fcd34d; --ok:#34d399;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+  h1{font-size:20px;margin:4px 0 2px}
+  .sub{color:var(--hint);font-size:13px;margin:0 0 14px;line-height:1.8}
+  .warn{display:none;background:var(--warn-bg);color:var(--warn-text);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.9;margin-bottom:12px}
+  .warn.show{display:block}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:340px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+  .map{font-size:13px;color:var(--hint);direction:ltr}
+  .code{font-size:32px;font-weight:800;letter-spacing:4px;direction:ltr;margin:6px 0 10px;font-variant-numeric:tabular-nums}
+  button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;background:var(--btn);color:var(--btn-text);min-height:40px}
+  button:active{transform:scale(.98)}
+  .row{display:flex;gap:10px;margin-top:14px}
+  .row button{flex:1}
+  .ghost{background:var(--card);color:var(--text)}
+  .meta{color:var(--hint);font-size:12px;line-height:2;margin-top:14px;text-align:center}
+  .toast{position:fixed;inset-inline:16px;bottom:18px;background:#065f46;color:#ecfdf5;border-radius:12px;padding:11px;text-align:center;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+  <h1>کدهای روزانه‌ی دلتا فورس</h1>
+  <p class="sub" id="hello">کد هر نقشه را با یک ضربه کپی کن.</p>
+  <div class="warn" id="stale" role="alert"></div>
+  <main class="grid" id="grid" aria-live="polite"></main>
+  <div class="row">
+    <button id="copyAll" type="button">کپی همه‌ی کدها</button>
+    <button id="refresh" class="ghost" type="button">به‌روزرسانی</button>
+  </div>
+  <p class="meta" id="meta">در حال گرفتن کدها…</p>
+  <div class="toast" id="toast">کپی شد ✓</div>
+
+<script>
+"use strict";
+// همان فایل داده‌ای که سایت فعلی از آن می‌خواند؛ مینی‌اپ سرور جدا نمی‌خواهد.
+var FEED_URL = "https://abolppns.github.io/delta-force-room-codes/data/room-codes.json";
+var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+var lastCodes = [];
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+  var u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (u && u.first_name) {
+    // فقط برای نمایش است؛ برای اعتماد امنیتی باید initData روی سرور بررسی شود.
+    document.getElementById("hello").textContent =
+      "سلام " + u.first_name + "، کد هر نقشه را با یک ضربه کپی کن.";
+  }
+  if (tg.MainButton) {
+    tg.MainButton.setText("کپی همه‌ی کدها");
+    tg.MainButton.onClick(copyAll);
+    tg.MainButton.show();
+  }
+}
+
+function toast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function () { t.classList.remove("show"); }, 1600);
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+}
+
+function copyText(text) {
+  function done() { toast("کپی شد ✓"); }
+  function fail() { toast("کپی نشد؛ کد را دستی وارد کن"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fail);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy") ? done() : fail(); }
+    catch (e) { fail(); }
+    ta.remove();
+  }
+}
+
+function copyAll() {
+  if (!lastCodes.length) { toast("هنوز کدی نیامده است"); return; }
+  copyText(lastCodes.map(function (c) { return c.map + ": " + c.code; }).join("\n"));
+}
+
+function fmtTime(iso) {
+  var d = new Date(iso);
+  if (isNaN(d)) return "نامشخص";
+  return d.toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
+}
+
+function render(data) {
+  var grid = document.getElementById("grid");
+  grid.replaceChildren();
+  lastCodes = Array.isArray(data.codes) ? data.codes : [];
+
+  lastCodes.forEach(function (c) {
+    var card = document.createElement("section"); card.className = "card";
+    var map = document.createElement("div"); map.className = "map"; map.textContent = c.map;
+    var code = document.createElement("div"); code.className = "code"; code.textContent = c.code;
+    var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "کپی کد";
+    btn.addEventListener("click", function () { copyText(String(c.code)); });
+    card.append(map, code, btn);
+    grid.appendChild(card);
+  });
+
+  // هشدار تازگی: کد امروز باید valid_from امروز (UTC) داشته باشد.
+  var todayUtc = new Date().toISOString().slice(0, 10);
+  var validFrom = lastCodes.length ? lastCodes[0].valid_from : null;
+  var stale = document.getElementById("stale");
+  if (validFrom && validFrom !== todayUtc) {
+    stale.textContent = "هشدار: این کدها برای " + validFrom +
+      " ثبت شده‌اند و ممکن است امروز عوض شده باشند. قبل از استفاده، سایت اصلی را هم چک کن.";
+    stale.classList.add("show");
+  } else {
+    stale.classList.remove("show");
+  }
+
+  document.getElementById("meta").textContent =
+    "آخرین به‌روزرسانی داده: " + fmtTime(data.generated_at || data.last_success_at) +
+    " · وضعیت: " + (data.status || "نامشخص");
+}
+
+function load() {
+  document.getElementById("meta").textContent = "در حال گرفتن کدها…";
+  fetch(FEED_URL, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(function () {
+      document.getElementById("meta").textContent =
+        "گرفتن کدها نشد؛ اینترنت را چک کن و دوباره به‌روزرسانی را بزن.";
+    });
+}
+
+document.getElementById("copyAll").addEventListener("click", copyAll);
+document.getElementById("refresh").addEventListener("click", load);
+load();
+</script>
+</body>
+</html>

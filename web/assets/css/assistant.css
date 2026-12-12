@@ -1,0 +1,196 @@
+/* Delta Force Tracker — assistant page («دستیار دلتا»).
+   Visual language from mockup-16 (which follows the mockup-13 amber
+   identity): clipped corners, amber accent, chat bubbles. Colors come
+   ONLY from tokens.css variables so worker A's token pass re-skins
+   this page with the rest of the site; no hard-coded palette here.
+   --accent is a fill (paired with --on-accent); amber text/links use
+   --accent-text, per the tokens.css contrast contract. */
+
+.assistant-main { max-width: 760px; padding-bottom: 110px; }
+
+.assistant-head { margin: 8px 0 4px; }
+.assistant-head .idx {
+  font-weight: 700; color: var(--accent-text);
+  font-size: var(--font-size-sm); letter-spacing: 1px;
+}
+.assistant-head h1 { margin: 2px 0 2px; font-size: var(--font-size-2xl); }
+.assistant-head .sub { margin: 0; color: var(--text-muted);
+  font-size: var(--font-size-sm); }
+
+.chat-log {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 16px 2px 6px;
+  /* Keep the log scrollable inside the page on tall screens; on
+     phones it simply grows with the page. */
+  overflow-y: auto;
+  max-height: calc(100dvh - 340px);
+  min-height: 180px;
+  scroll-behavior: smooth;
+}
+
+.msg { display: flex; gap: 9px; align-items: flex-start; }
+.msg.user { flex-direction: row-reverse; }
+
+.msg .ava {
+  flex: 0 0 32px; width: 32px; height: 32px;
+  display: grid; place-items: center;
+  font-weight: 700; font-size: 15px;
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+}
+.msg .ava i { font-style: normal; transform: skewX(-8deg); }
+
+.bubble {
+  max-width: 85%; padding: 12px 14px;
+  font-size: 0.95rem; line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.msg.bot .bubble {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px),
+                     calc(100% - 14px) 100%, 0 100%);
+}
+.msg.user .bubble {
+  background: linear-gradient(120deg, var(--accent), var(--accent-hover));
+  color: var(--on-accent); font-weight: 700;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+  box-shadow: var(--shadow-card);
+}
+.bubble .who {
+  display: block; font-size: var(--font-size-xs);
+  color: var(--accent-text); font-weight: 700;
+  letter-spacing: 0.5px; margin-bottom: 3px;
+}
+.bubble-line { margin: 0 0 6px; }
+.bubble-line:last-child { margin-bottom: 0; }
+
+/* Source chips under an answer. */
+.src { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.src a {
+  font-size: var(--font-size-sm); font-weight: 700;
+  color: var(--accent-text); text-decoration: none;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  padding: 6px 12px; min-height: var(--touch-min);
+  display: inline-flex; align-items: center;
+  clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+.src a:focus-visible, .suggest-chip:focus-visible,
+.copybtn:focus-visible, .chat-send:focus-visible,
+.chat-input:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px;
+}
+
+/* Code answer badge + copy button. */
+.codeans { display: flex; align-items: center; gap: 10px; margin-top: 9px;
+  flex-wrap: wrap; }
+.codebadge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--bg); color: var(--text);
+  border: 1px solid var(--accent);
+  box-shadow: 4px 4px 0 var(--accent);
+  padding: 6px 14px; font-size: var(--font-size-sm); font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px),
+                     calc(100% - 10px) 100%, 0 100%);
+}
+.codebadge .num {
+  color: var(--accent-text); direction: ltr; letter-spacing: 3px;
+  font-size: 1.2rem; font-variant-numeric: tabular-nums;
+}
+.copybtn {
+  font: inherit; font-size: var(--font-size-sm); font-weight: 700;
+  color: var(--accent-text); background: var(--surface-2);
+  border: 1px solid var(--accent);
+  padding: 6px 14px; min-height: var(--touch-min); cursor: pointer;
+  white-space: nowrap;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px),
+                     calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+/* Typing indicator — static dots under reduced motion. */
+.typing {
+  display: inline-flex; gap: 5px; padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px),
+                     calc(100% - 14px) 100%, 0 100%);
+}
+.typing span {
+  width: 7px; height: 7px; background: var(--accent);
+  transform: skewX(-14deg);
+  animation: assistant-blink 1.2s infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes assistant-blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+/* Suggested-question chips: one scrollable row, no page overflow. */
+.suggest {
+  display: flex; gap: 8px; overflow-x: auto;
+  padding: 14px 2px 4px; scrollbar-width: none;
+}
+.suggest::-webkit-scrollbar { display: none; }
+.suggest-chip {
+  flex: 0 0 auto; font: inherit; font-size: var(--font-size-sm);
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--accent);
+  padding: 8px 14px; min-height: var(--touch-min); cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.disclaimer {
+  margin: 14px 0 0; font-size: var(--font-size-sm);
+  color: var(--text-muted); line-height: 1.9; text-align: center;
+}
+
+/* Input bar: sticky above the phone bottom nav (60px + safe area,
+   mirroring app.css), plain sticky at the page foot on desktop. */
+.chat-form {
+  position: sticky; bottom: 12px; z-index: 20;
+  display: flex; align-items: center; gap: 9px;
+  margin-top: 14px; padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow-pop);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px),
+                     calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+.chat-input {
+  flex: 1; min-width: 0; font: inherit; font-size: var(--font-size-md);
+  color: var(--text); background: transparent; border: 0;
+  padding: 10px 8px; min-height: var(--touch-min);
+}
+.chat-input::placeholder { color: var(--text-muted); }
+.chat-send {
+  flex: 0 0 var(--touch-min); width: var(--touch-min);
+  height: var(--touch-min);
+  display: grid; place-items: center; cursor: pointer;
+  color: var(--on-accent); border: 0;
+  background: linear-gradient(120deg, var(--accent), var(--accent-hover));
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+}
+.chat-send .icon { width: 20px; height: 20px; }
+[dir="ltr"] .chat-send .icon { transform: scaleX(-1); }
+
+@media (max-width: 719px) {
+  body.has-bottom-nav .chat-form {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-bottom-nav.has-music .chat-form {
+    bottom: calc(182px + env(safe-area-inset-bottom, 0px));
+  }
+  .chat-log { max-height: none; overflow-y: visible; }
+  .bubble { max-width: 88%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing span { animation: none; opacity: 0.7; }
+  .chat-log { scroll-behavior: auto; }
+}

@@ -127,7 +127,8 @@
     "gear.html": "title.gear",
     "consumables.html": "title.consumables",
     "keycards.html": "title.keycards",
-    "map.html": "title.map"
+    "map.html": "title.map",
+    "assistant.html": "title.assistant"
   };
 
   function pageTitle() {
@@ -198,7 +199,9 @@
       var v = localStorage.getItem("dft-theme");
       if (v === "dark" || v === "light" || v === "system") return v;
     } catch (e) { /* ignore */ }
-    return "system";
+    // Identity default (2026-12-12): the approved template is the
+    // dark cinematic look; light remains one tap away.
+    return "dark";
   }
 
   function cycleTheme() {
@@ -703,11 +706,14 @@
       { href: "operators.html", icon: "icon-shield", key: "nav.operators",
         match: ["operators.html"] },
       { href: "search.html", icon: "icon-search", key: "nav.search",
-        match: ["search.html"] }
+        match: ["search.html"] },
+      { href: "assistant.html", icon: "icon-spark", key: "nav.assistant",
+        match: ["assistant.html"] }
     ];
     var currentPage = window.location.pathname.split("/").pop() || "index.html";
     var bottomNav = el("nav", "bottom-nav");
-    bottomNav.setAttribute("data-i18n-aria", "nav.menu");
+    bottomNav.setAttribute("data-i18n-aria", "nav.primary");
+    bottomNav.setAttribute("aria-label", "Primary");
     BOTTOM_NAV.forEach(function (item) {
       var link = el("a", "bottom-nav-link", null);
       link.href = item.href;

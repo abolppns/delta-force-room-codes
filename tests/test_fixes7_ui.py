@@ -148,8 +148,11 @@ class TestHomeCodes(unittest.TestCase):
         # "See today's codes" link stays — the smoke test asserts on it.
         self.assertIn('id="home-copy-all"', html)
         self.assertIn('data-i18n="home.copy_all"', html)
-        self.assertEqual(html.count('href="codes.html"'), 2,
-                         "home must link codes.html exactly twice (drawer + card)")
+        # Drawer + codes card + the mockup-13 section head's
+        # "view all" link.
+        self.assertEqual(html.count('href="codes.html"'), 3,
+                         "home must link codes.html exactly 3 times "
+                         "(drawer + section head + card)")
         self.assertIn('data-i18n="wiki.codes_link"', html)
         # Home search box: plain GET form to the results page.
         self.assertIn('action="search.html" method="get"', html)
@@ -218,7 +221,7 @@ class TestSearchPage(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
 
     def test_drawer_search_link_everywhere(self):
-        for path in sorted((WEB).glob("*.html")):
+        for path in sorted(p for p in WEB.glob("*.html") if p.name != "miniapp.html"):  # standalone Telegram page
             html = path.read_text(encoding="utf-8")
             self.assertIn('href="search.html"', html, f"{path.name} misses drawer Search link")
             self.assertEqual(html.count('href="search.html"'), 1, path.name)
@@ -249,16 +252,18 @@ class TestBottomNav(unittest.TestCase):
         self.assertIn("@media (min-width: 720px) {\n  .bottom-nav { display: none; }", css)
         # The music bar sits above the nav when enabled (mobile only),
         # never over it — and the toast + page padding follow the stack.
-        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(60px", css)
-        self.assertIn("body.has-bottom-nav.has-music { padding-bottom: calc(170px", css)
-        self.assertIn("body.has-bottom-nav .toast { bottom: calc(84px", css)
-        self.assertIn("body.has-bottom-nav.has-music .toast { bottom: calc(194px", css)
+        # Mockup-13 floating nav: 12px float + 68px bar = 80px stack
+        # (was a flush 60px bar before the identity pass).
+        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(80px", css)
+        self.assertIn("body.has-bottom-nav.has-music { padding-bottom: calc(190px", css)
+        self.assertIn("body.has-bottom-nav .toast { bottom: calc(104px", css)
+        self.assertIn("body.has-bottom-nav.has-music .toast { bottom: calc(214px", css)
         # The music-bar lift rule must live ONLY inside the mobile
         # (max-width: 719px) block — on desktop the bar stays at
         # bottom: 0 and the nav is display:none.
         m = re.search(r"@media \(max-width: 719px\) \{(.+?)\n\}\n", css, re.S)
         self.assertIsNotNone(m, "mobile stacking media query missing")
-        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(60px",
+        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(80px",
                       m.group(1))
         outside = css[:m.start()] + css[m.end():]
         self.assertNotIn("body.has-bottom-nav .music-bar", outside)
@@ -297,7 +302,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v9"', sw)
+        self.assertIn('CACHE = "dft-v10"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

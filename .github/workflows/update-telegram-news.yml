@@ -1,0 +1,72 @@
+name: Update Telegram news
+
+# Reads six public Telegram channels via Telegram's public preview
+# (https://t.me/s/<channel>) — no login, no joining, no secrets.
+# scripts/telegram_news.py merges new stories into
+# data/telegram-news.json as DRAFTS (only status=approved renders on
+# the site; Spider approves — docs/telegram-news-fa.md) and downloads
+# posters locally under web/assets/img/news/ (WebP, size-capped,
+# credited, never hotlinked). On failure the old data is kept and
+# the run exits non-zero; nothing garbage is ever committed.
+#
+# Pillow is the one non-stdlib dependency, used only to shrink
+# posters to WebP. Without it the pipeline keeps small JPEGs only.
+
+on:
+  schedule:
+    # Every 6 hours, offset from the Steam news feed (:00) so the two
+    # data workflows do not queue on each other.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Backfill archive this many days (0 = normal update)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with the other data workflows: they all push data commits
+  # to main, so they must serialize (see update-news-feed.yml).
+  group: data-push
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow (poster WebP conversion only)
+        run: pip install --quiet "Pillow>=10,<12"
+
+      - name: Run the Telegram news pipeline
+        run: |
+          DAYS="${{ inputs.backfill_days }}"
+          if [ -n "$DAYS" ] && [ "$DAYS" != "0" ]; then
+            python3 scripts/telegram_news.py --backfill-days "$DAYS" --max-items 40
+          else
+            python3 scripts/telegram_news.py
+          fi
+
+      - name: Validate the news data
+        run: python3 tests/validate.py schemas/telegram-news.schema.json data/telegram-news.json
+
+      # Data + posters only. Runs even if the pipeline failed, but a
+      # failed pipeline writes nothing, so this is then a no-op.
+      - name: Commit updated data and posters
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/telegram-news.json web/assets/img/news
+          git diff --cached --quiet || git commit -m "Update Telegram news drafts [skip ci]"
+          git push

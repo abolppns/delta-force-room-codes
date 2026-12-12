@@ -512,6 +512,43 @@ WebP (og-image PNG), at most 800px wide and 120 KB.
   Arknights) and the unconfirmed blonde-woman wallpaper stay out
   until identified/needed.
 
+## 11. Telegram news channels + assistant + identity (2026-12-12)
+
+Spider approved a news section fed by six public Telegram channels he
+listed: `deltaforcegameofficial` (official), `deltaforce_ru`,
+`delta_force_newsru`, `deltaforcemobile`, `Delta_force6`,
+`DeltaForceVam` (Persian). Method: the public `https://t.me/s/<channel>`
+preview only — no login, no joining, no private chats. Fetched at most
+every 6 hours from GitHub Actions with the project User-Agent and a 2s
+delay between requests. The same story posted by several channels is
+merged into ONE item: the most official channel is the primary source,
+the others are listed as additional sources, extra details are merged,
+and number/date disagreements are flagged on the card, never silently
+resolved. Items are categorized (event/update/code/guide/general),
+summarized in Persian and English with names/numbers/dates/codes
+unchanged, always linked to the original post, and unverified items are
+labelled «گزارش کانال» (channel report). Posters are downloaded once,
+converted to WebP (<=800px, <=120KB), stored locally under
+`web/assets/img/news/` with the source channel credited on the card —
+never hotlinked. New items land as drafts and only render after Spider
+approves them (`scripts/approve_news.py`, guide:
+`docs/telegram-news-fa.md`); a one-month backfill is capped (important
+items, light images, pagination) so the site stays light. Fail-safe:
+fetch failure keeps the old data and exits non-zero. No permission has
+been requested from these channels; summaries + attribution + original
+links are the mitigation, and any channel can be removed on request.
+
+The assistant page (`web/assistant.html`) answers only from this site's
+own JSON data with a deterministic local engine — no external API, no
+key, nothing invented; unknown questions get an honest «not in the site
+data» fallback. The future model plug-in point and its proxy/key rules
+are documented in `docs/ai-assistant.md`; model choice is deferred.
+
+The 2026-12-12 visual identity (amber/orange tactical, clipped cards,
+stencil code badges, auto-rotating map hero) is an original design
+language for this project; no third-party site's assets, text, or
+layout were copied.
+
 ## Appendix — draft permission requests (send from Spider's email)
 
 ### A. deltaforcetools.gg — `biz@deltaforcetools.gg`

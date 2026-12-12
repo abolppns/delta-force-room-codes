@@ -24,7 +24,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
-PAGES = sorted(WEB.glob("*.html"))
+# miniapp.html is a standalone Telegram Mini App page (own shell,
+# Telegram SDK), not a site page: excluded from shell tests.
+PAGES = sorted(p for p in WEB.glob("*.html") if p.name != "miniapp.html")
 APP_JS = ROOT / "web" / "assets" / "js" / "app.js"
 SW_JS = ROOT / "web" / "sw.js"
 SPRITE = ROOT / "web" / "assets" / "icons" / "icons.svg"
@@ -55,7 +57,7 @@ def _music_code():
 class TestMusicTogglePresent(unittest.TestCase):
     def test_page_count(self):
         # Fixes 7 adds search.html (global search results page).
-        self.assertEqual(len(PAGES), 26, "expected 26 web/*.html pages")
+        self.assertEqual(len(PAGES), 27, "expected 27 site pages (+ standalone miniapp.html)")
 
     def test_toggle_on_every_page(self):
         for page in PAGES:
@@ -240,7 +242,7 @@ class TestMusicAppJs(unittest.TestCase):
 class TestMusicServiceWorker(unittest.TestCase):
     def test_cache_version_stays_dft_v8(self):
         sw = _read(SW_JS)
-        self.assertIn('CACHE = "dft-v9"', sw)
+        self.assertIn('CACHE = "dft-v10"', sw)
 
     def test_tracks_runtime_cached_never_precached(self):
         sw = _read(SW_JS)

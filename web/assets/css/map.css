@@ -38,7 +38,7 @@
 .map-card {
   background: rgba(20, 26, 22, .88);
   color: #fff;
-  border-radius: 10px;
+  border-radius: 3px;
   padding: 8px 12px;
   pointer-events: auto;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
@@ -59,7 +59,7 @@
   box-sizing: border-box;
   min-height: var(--touch-min);
   padding: 7px 10px;
-  border-radius: 7px;
+  border-radius: 3px;
   border: 1px solid #445;
   background: #fff;
   color: #111;
@@ -76,7 +76,7 @@
   margin-top: 4px;
   background: #fff;
   color: #111;
-  border-radius: 8px;
+  border-radius: 3px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
   max-height: 240px;
   overflow: auto;
@@ -108,7 +108,7 @@ html[dir="rtl"] .map-results .fl { float: right; }
   background: rgba(20, 26, 22, .88);
   color: #fff;
   border: none;
-  border-radius: 10px;
+  border-radius: 3px;
   min-height: var(--touch-min);
   padding: 9px 14px;
   font-size: 13px;
@@ -118,7 +118,7 @@ html[dir="rtl"] .map-results .fl { float: right; }
   white-space: nowrap;
 }
 
-.map-sbtn.on { background: #ffd76a; color: #222; font-weight: bold; }
+.map-sbtn.on { background: #ffb347; color: #222; font-weight: bold; }
 
 .mk { background-repeat: no-repeat; }
 
@@ -172,7 +172,7 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
    same reason — see map.floors.ground. */
 .floorctl {
   background: rgba(20, 26, 22, .88);
-  border-radius: 10px;
+  border-radius: 3px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
   padding: 6px;
   color: #fff;
@@ -195,7 +195,7 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
   min-height: var(--touch-min);
   padding: 6px 8px;
   border: none;
-  border-radius: 7px;
+  border-radius: 3px;
   background: transparent;
   color: #dfeee4;
   font-family: var(--font-sans);
@@ -205,7 +205,7 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
 }
 
 .floorctl button:hover { background: rgba(255, 255, 255, .12); }
-.floorctl button.on { background: #ffd76a; color: #222; font-weight: bold; }
+.floorctl button.on { background: #ffb347; color: #222; font-weight: bold; }
 .floorctl button .ct { color: #8aa; font-size: 11px; }
 .floorctl button.on .ct { color: #555; }
 
@@ -217,7 +217,7 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
   z-index: 1000;
   background: rgba(20, 26, 22, .92);
   color: #fff;
-  border-radius: 10px;
+  border-radius: 3px;
   padding: 8px 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
   display: none;
@@ -228,14 +228,14 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
 
 html[dir="rtl"] .map-routebar { direction: rtl; }
 .map-routebar .rt { font-size: 13px; margin-bottom: 6px; }
-.map-routebar .rt b { color: #ffd76a; }
+.map-routebar .rt b { color: #ffb347; }
 .map-routebar .rh { font-size: 11px; color: #9db8a6; margin-bottom: 6px; }
 
 .map-routebar button {
   background: #2c3a31;
   color: #fff;
   border: 1px solid #4a5a4f;
-  border-radius: 7px;
+  border-radius: 3px;
   min-height: var(--touch-min);
   padding: 6px 12px;
   font-family: var(--font-sans);
@@ -247,7 +247,7 @@ html[dir="rtl"] .map-routebar { direction: rtl; }
 .map-routebar button:hover { background: #3a4a3f; }
 
 .wp {
-  background: #ffd76a;
+  background: #ffb347;
   color: #222;
   border: 2px solid #222;
   border-radius: 50%;

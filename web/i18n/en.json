@@ -338,6 +338,7 @@
  "home": {
   "all_copied": "All codes copied.",
   "code_copied": "Code copied — good luck in the raid.",
+  "codes_sub": "Six Operations maps",
   "conflict_banner": "The sources disagree right now, so we are showing the last verified codes instead of guessing.",
   "copy_all": "Copy all codes",
   "copy_code": "Copy code",
@@ -349,13 +350,25 @@
   "empty_title": "No codes yet",
   "error_body": "No saved codes are available yet. Check your connection and try again.",
   "error_title": "Codes could not be loaded",
+  "hero_map_link": "Open map",
+  "hero_region": "Operations maps",
+  "hero_select": "Show {map}",
+  "hero_sub": "Today's door code for this map — tap the badge to copy it.",
+  "hero_today_code": "Today's code",
   "loading_title": "Loading today's codes…",
   "map_codes_note": "Each code opens the doors on its map for today.",
+  "operators_count": "18 operators",
   "paused_banner": "Code updates are paused. Showing the last verified codes.",
+  "sections_title": "Main sections",
   "stale_banner": "These codes may be old — the sources have not updated yet. Check back soon.",
   "subtitle": "Six maps, six codes — checked against at least two public sources.",
+  "tile_builds": "Loadout codes",
+  "tile_keycards": "100 keycards",
+  "tile_maps": "6 maps",
+  "tile_weapons": "70 weapons",
   "title": "Today's door codes",
   "unverified_banner": "Only one source could be checked today, so these codes are not fully verified.",
+  "view_all": "View all",
   "wrong_code": "Wrong code?"
  },
  "hub": {
@@ -628,10 +641,12 @@
   "news": "News",
   "operations": "Operations",
   "operators": "Operators",
+  "primary": "Primary",
   "search": "Search",
   "skip_link": "Skip to content",
   "warfare": "Warfare",
-  "weapons": "Weapons"
+  "weapons": "Weapons",
+  "assistant": "Assistant"
  },
  "news": {
   "count": "{n} news items",
@@ -647,7 +662,26 @@
   "official_note": "From the official Steam announcements. We show the title and a short summary; the full post lives on Steam.",
   "read_more": "Read the full post",
   "subtitle": "Official announcements from the game, refreshed automatically.",
-  "title": "News and events"
+  "title": "News and events",
+  "tab_telegram": "Telegram channels",
+  "tab_official": "Official announcements",
+  "categories": {
+   "all": "All",
+   "event": "Event",
+   "update": "Update",
+   "code": "Code",
+   "guide": "Guide",
+   "general": "General news"
+  },
+  "important": "Important",
+  "share": "Share",
+  "copied": "Copied",
+  "original": "Original post",
+  "official_source": "Official channel",
+  "channel_report": "Channel report",
+  "other_sources": "Other sources",
+  "image_credit": "Photo via",
+  "disagreement": "Channels disagree on the numbers; no confirmed figure. See the original posts."
  },
  "operators": {
   "abilities_empty": "No abilities published for this operator yet.",
@@ -764,7 +798,8 @@
   "ops_tide_prison": "Tide Prison",
   "ops_zero_dam": "Zero Dam",
   "search": "Search",
-  "weapons": "Weapons"
+  "weapons": "Weapons",
+  "assistant": "Delta Assistant"
  },
  "weapons": {
   "all_title": "All weapons",
@@ -854,5 +889,27 @@
   "title": "Delta Force — game wiki",
   "what_body": "A free-to-play, operator-based tactical first-person shooter by Team Jade and TiMi Studio Group, built in Unreal Engine 5. Play as elite Operators, customize an ever-expanding arsenal, and deploy across multiple modes — with cross-platform play across PC, mobile and console.",
   "what_title": "What Delta Force is"
+ },
+ "assistant": {
+  "title": "Delta Assistant",
+  "subtitle": "Answers from this site's own data",
+  "heading": "Ask the assistant",
+  "heading_sub": "Persian and English",
+  "greeting": "Hi! Ask me about today's codes, maps, bosses, operators and keycards. I answer from this site's own data and show you the source.",
+  "placeholder": "Type your question…",
+  "send": "Send",
+  "input_label": "Your question for the assistant",
+  "disclaimer": "Answers come from this site's own data; if something is not in the data, it does not guess.",
+  "typing": "The assistant is preparing an answer",
+  "copy": "Copy",
+  "copied": "Copied.",
+  "chip_all_codes": "Today's codes for all maps",
+  "chip_space_city": "What is today's Space City code?",
+  "chip_luna": "What are Luna's abilities?",
+  "chip_boss": "Who is the Brakkesh boss?",
+  "chip_keycards": "How many keycards does Zero Dam have?",
+  "chip_help": "What can I ask?",
+  "unknown": "I could not find that in the site's data, so I will not guess. I can answer from the site data about today's codes, maps, bosses, operators and keycards — try one of the suggestions below.",
+  "data_missing": "The site data has not loaded yet, so I cannot answer. Check your connection and try again."
  }
 }

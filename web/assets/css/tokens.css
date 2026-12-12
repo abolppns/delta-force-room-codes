@@ -1,9 +1,14 @@
-/* Delta Force Tracker — design tokens (Phase 4).
+/* Delta Force Tracker — design tokens (mockup 13 identity).
  *
  * One file, two themes. The page defaults to the system theme
  * (prefers-color-scheme) and the theme toggle overrides it with
  * data-theme="light" | "dark" on <html>. Every color used by the site
  * comes from these variables — no hard-coded colors in components.
+ *
+ * Identity (approved mockup 13, "own identity"): warm near-black
+ * ink, tactical orange + amber, clipped corners, stencil code
+ * tags, hazard stripes, coordinate-grid texture. The light theme
+ * is the same identity on warm paper.
  *
  * Contrast: every text/background pair in this file is AA or better
  * (normal text >= 4.5:1, large text / UI >= 3:1). Verified by
@@ -15,24 +20,31 @@
 
 :root {
   /* Type scale (base 16px) */
-  --font-size-xs: 0.75rem;    /* 12px — captions, stamps */
-  --font-size-sm: 0.875rem;   /* 14px — secondary text */
-  --font-size-md: 1rem;       /* 16px — body */
-  --font-size-lg: 1.25rem;    /* 20px — card titles */
-  --font-size-xl: 1.5rem;     /* 24px — section titles */
-  --font-size-2xl: 2rem;      /* 32px — page title, door codes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
   --font-line-tight: 1.2;
   --font-line-body: 1.6;
 
-  /* Font stacks — system only, no downloads (offline-first).
-     Vazirmatn first when installed; Tahoma is the safe Persian
-     fallback on Windows, system sans elsewhere. */
+  /* Aliases the components already reference (previously undefined,
+     so they silently fell back to inherited sizes). */
+  --text-xs: var(--font-size-xs);
+  --text-sm: var(--font-size-sm);
+  --text-base: var(--font-size-md);
+  --text-lg: var(--font-size-lg);
+  --text-xl: var(--font-size-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-code: 1.75rem;
+
   --font-sans: "Vazirmatn", "Segoe UI", Tahoma, -apple-system,
     BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-sans);
   --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas,
     "Roboto Mono", monospace;
 
-  /* Spacing (4px base unit) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -40,20 +52,28 @@
   --space-5: 24px;
   --space-6: 32px;
 
-  /* Shape */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Shape: angular. Small radii only; the clipped corner (one
+     corner cut at 45deg) is the signature — see --clip-*. */
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
   --radius-pill: 999px;
+  --clip-card: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+  --clip-btn: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  --clip-tag: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+  --clip-chip: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+  --clip-nav: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
 
-  /* Touch + motion */
-  --touch-min: 44px;          /* WCAG / mobile minimum target size */
+  --touch-min: 44px;
   --motion-fast: 150ms ease;
   --motion-med: 250ms ease;
 
-  /* Shadows (subtle; dark theme uses a lighter shadow color) */
-  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.12);
-  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.18);
+  /* Amber numerals on the ink stencil plate — same in both themes
+     because the plate itself is always dark. */
+  --stencil-num: #ffb347;
+
+  --shadow-card: 0 10px 26px rgb(0 0 0 / 0.35);
+  --shadow-pop: 0 18px 44px rgb(0 0 0 / 0.5);
 }
 
 /* ---- Dark theme (default: the tracker is used at night, mid-match) ---- */
@@ -61,70 +81,84 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0f141a;              /* page background */
-  --surface: #171e26;         /* cards, panels */
-  --surface-2: #1f2833;       /* inputs, chips, hover */
-  --surface-3: #28323f;       /* pressed / selected */
-  --border: #2a3542;          /* hairlines, card outlines */
-  --border-strong: #5a6b7c;
+  --bg: #0b0e0c;              /* warm near-black, green-tinted ink */
+  --surface: #141916;         /* cards, panels */
+  --surface-2: #1c231d;       /* inputs, chips, hover */
+  --surface-3: #263028;       /* pressed / selected */
+  --border: #2c352d;          /* hairlines, card outlines */
+  --border-strong: #7d8a7a;
 
-  --text: #e8edf2;            /* primary text on --bg / --surface */
-  --text-muted: #9aa8b5;      /* secondary text */
-  --text-faint: #6e7d8c;      /* stamps, captions (large/bold only) */
+  --text: #f2f0eb;            /* warm off-white */
+  --text-muted: #b9beb2;
+  --text-faint: #8b9484;
 
-  /* Accent: amber. Distinct from Delta Force's official orange, so the
-     tool never looks like an official page. --accent is a BUTTON FILL
-     and always pairs with near-black text (--on-accent). For amber
-     TEXT or links use --accent-text, never --accent: no single amber
-     passes 4.5:1 both as a fill under dark text and as text on white. */
-  --accent: #f5a524;
-  --accent-hover: #ffb63d;
-  --accent-text: #f5a524;
-  --on-accent: #1a1200;
+  /* Tactical orange accent (mockup 13 identity). --accent is a
+     BUTTON FILL and always pairs with near-black text
+     (--on-accent). For accent TEXT or links use --accent-text
+     (amber), never --accent: no single orange passes 4.5:1 both
+     as a fill under dark text and as text on a light page. */
+  --accent: #ff7a1a;
+  --accent-hover: #ff9440;
+  --accent-text: #ffb347;
+  --accent-2: #ffb347;        /* amber highlight / stencil numerals */
+  --on-accent: #1c0e00;
 
-  /* Status colors — always paired with text + icon, never color alone. */
-  --success: #34c77b;
-  --success-bg: #0e2e1e;
-  --warning: #f5a524;
+  /* Stencil tag: ink plate, amber numerals, orange offset edge. */
+  --ink: #0b0e0c;
+  --on-ink: #f2f0eb;
+  --grid-line: rgb(255 255 255 / 0.035);
+  --glow: rgb(255 122 26 / 0.45);
+
+  --success: #4cc38a;
+  --success-bg: #0e2a1c;
+  --warning: #f5c542;
   --warning-bg: #33270a;
-  --danger: #f26d6d;
+  --danger: #ff8585;
   --danger-bg: #3a1717;
-  --info: #5aa9e6;
+  --info: #6cb8f0;
   --info-bg: #12283a;
 
-  --on-success: #062b18;      /* text on a filled success chip */
-  --on-warning: #1a1200;      /* text on a filled warning chip */
-  --on-danger: #2b0d0d;       /* text on a filled danger chip */
-  --on-info: #0a1f30;         /* text on a filled info chip */
+  --on-success: #062b18;
+  --on-warning: #1a1200;
+  --on-danger: #2b0d0d;
+  --on-info: #0a1f30;
 
-  --focus-ring: #8ec9f5;
-  --skeleton: #232e3a;
-  --skeleton-shine: #2c3947;
+  --focus-ring: #ffb347;
+  --skeleton: #1c231d;
+  --skeleton-shine: #263028;
 }
 
 /* ---- Light theme ---- */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #f4f6f8;
-  --surface: #ffffff;
-  --surface-2: #edf1f4;
-  --surface-3: #dfe6ec;
-  --border: #d5dee6;
-  --border-strong: #6e7d8c;
+  /* Light identity: warm paper / sand, same orange, deepened
+     amber for text so every pair stays AA. */
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --surface-2: #efe7d8;
+  --surface-3: #e2d5bd;
+  --border: #d8cbb2;
+  --border-strong: #7a6a4f;
 
-  --text: #16202a;
-  --text-muted: #55677a;
-  --text-faint: #7a8b9b;
+  --text: #211a12;
+  --text-muted: #5c5240;
+  --text-faint: #857452;
 
-  --accent: #e79b00;          /* button fill only — see dark block */
-  --accent-hover: #c98a00;
-  --accent-text: #8a6100;     /* amber TEXT/links on light backgrounds */
-  --on-accent: #1a1200;
+  --accent: #ff7a1a;          /* button fill only — see dark block */
+  --accent-hover: #f95d04;
+  --accent-text: #9a3a00;     /* accent TEXT/links on light backgrounds */
+  --accent-2: #9a3a00;
+  --on-accent: #1c0e00;
 
-  --success: #1d7a48;
+  --ink: #211a12;
+  --on-ink: #fffdf8;
+  --grid-line: rgb(33 26 18 / 0.05);
+  --glow: rgb(249 93 4 / 0.35);
+
+  --success: #166b3f;
   --success-bg: #dff3e6;
-  --warning: #8a6100;
+  --warning: #7a5200;
   --warning-bg: #fdf0cd;
   --danger: #b3261e;
   --danger-bg: #fbe3e1;
@@ -136,49 +170,63 @@
   --on-danger: #ffffff;
   --on-info: #ffffff;
 
-  --focus-ring: #145f9e;
-  --skeleton: #e3e9ee;
-  --skeleton-shine: #eef2f5;
+  --focus-ring: #9a3a00;
+  --skeleton: #e9dfcd;
+  --skeleton-shine: #f3ecdd;
 
-  --shadow-card: 0 1px 3px rgb(22 32 42 / 0.12);
-  --shadow-pop: 0 8px 24px rgb(22 32 42 / 0.16);
+  --shadow-card: 0 1px 3px rgb(33 26 18 / 0.14);
+  --shadow-pop: 0 8px 24px rgb(33 26 18 / 0.2);
 }
 
-/* System preference when the user has not chosen a theme: the toggle
-   writes data-theme on <html>; without it the media query decides. */
+/* System preference when the user has not chosen a theme. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
     color-scheme: light;
-    --bg: #f4f6f8;
-    --surface: #ffffff;
-    --surface-2: #edf1f4;
-    --surface-3: #dfe6ec;
-    --border: #d5dee6;
-    --border-strong: #6e7d8c;
-    --text: #16202a;
-    --text-muted: #55677a;
-    --text-faint: #7a8b9b;
-    --accent: #e79b00;
-    --accent-hover: #c98a00;
-    --accent-text: #8a6100;
-    --on-accent: #1a1200;
-    --success: #1d7a48;
+
+    /* Light identity: warm paper / sand, same orange, deepened
+       amber for text so every pair stays AA. */
+    --bg: #f6f1e7;
+    --surface: #fffdf8;
+    --surface-2: #efe7d8;
+    --surface-3: #e2d5bd;
+    --border: #d8cbb2;
+    --border-strong: #7a6a4f;
+
+    --text: #211a12;
+    --text-muted: #5c5240;
+    --text-faint: #857452;
+
+    --accent: #ff7a1a;          /* button fill only — see dark block */
+    --accent-hover: #f95d04;
+    --accent-text: #9a3a00;     /* accent TEXT/links on light backgrounds */
+    --accent-2: #9a3a00;
+    --on-accent: #1c0e00;
+
+    --ink: #211a12;
+    --on-ink: #fffdf8;
+    --grid-line: rgb(33 26 18 / 0.05);
+    --glow: rgb(249 93 4 / 0.35);
+
+    --success: #166b3f;
     --success-bg: #dff3e6;
-    --warning: #8a6100;
+    --warning: #7a5200;
     --warning-bg: #fdf0cd;
     --danger: #b3261e;
     --danger-bg: #fbe3e1;
     --info: #145f9e;
     --info-bg: #dbeefd;
+
     --on-success: #ffffff;
     --on-warning: #ffffff;
     --on-danger: #ffffff;
     --on-info: #ffffff;
-    --focus-ring: #145f9e;
-    --skeleton: #e3e9ee;
-    --skeleton-shine: #eef2f5;
-    --shadow-card: 0 1px 3px rgb(22 32 42 / 0.12);
-    --shadow-pop: 0 8px 24px rgb(22 32 42 / 0.16);
+
+    --focus-ring: #9a3a00;
+    --skeleton: #e9dfcd;
+    --skeleton-shine: #f3ecdd;
+
+    --shadow-card: 0 1px 3px rgb(33 26 18 / 0.14);
+    --shadow-pop: 0 8px 24px rgb(33 26 18 / 0.2);
   }
 }
 

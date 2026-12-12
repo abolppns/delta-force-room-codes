@@ -1,6 +1,6 @@
 # Delta Force Tracker
 
-**Today's door codes, top Gunsmith builds, and official news for Delta Force — free, unofficial, no account.**
+**A mobile-first Persian/English wiki for Delta Force: today's door codes, map hubs, keycards, operators, databases, builds, and official news — free, unofficial, no account.**
 
 Live site: **https://abolppns.github.io/delta-force-room-codes/**
 
@@ -12,13 +12,18 @@ Live site: **https://abolppns.github.io/delta-force-room-codes/**
 
 ## What it does
 
-- **Door codes** — the six daily door codes (one per map), published only when at least two of three public sources agree. Copy any code with one tap.
+- **Door codes** — the six daily door codes (one per Operations map), published only when at least two of three public sources agree. Copy any code with one tap, or copy all six at once.
 - **History** — past days' codes, newest first, for reference (a code only works on its own day).
+- **Map hubs** — a hub per Operations map (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with overview, loot, codes, bosses, and 1,327 map markers in total.
+- **Keycards** — all 100 keycards with rarity, value, and the room each one opens.
+- **Operators** — all 18 operators with portraits and their four abilities each, in English and Persian.
+- **Databases** — weapons, ammo, fishing, Black Site, collectibles, crafting, gear, and consumables, with filters and pagination.
 - **Top builds** — the top community Gunsmith build for each weapon, with its code, parts list, and why it is picked. Filter by class and game mode, or search by weapon.
 - **Weapons** — the full catalogue (70 weapons), with new weapons flagged.
+- **Global search** — one search across codes, maps, keycards, operators, weapons, and the databases.
 - **News** — official announcements from the Steam News API, newest first.
 - **Works offline** — the site is a PWA: the last saved data stays available with a clear "you're offline" note.
-- **Persian + English** — full RTL/LTR support, Persian is the default.
+- **Persian + English** — full RTL/LTR support, Persian is the default, with Persian numbers and times.
 
 ## How it updates
 
@@ -28,7 +33,7 @@ There is no server and no database. GitHub Actions fetches public pages and APIs
 |---|---|---|
 | Door codes | every 30 min | published only on **2-of-3 agreement** (deltaforcetools.gg + aimsector.com + dfloadout.gg); on disagreement the previous verified codes stay and the feed is marked `conflict` |
 | News | every 6 h | official Steam announcements only (20 newest) |
-| Weapons / builds | daily 03:00 UTC | top build per weapon from the enabled build source(s) |
+| Weapons / builds | paused | the weapons feed is off (see the build-source note below); the last good content stays published and says so |
 
 **Fail-safe:** on any fetch, parse, or validation failure the previous data is kept, the run exits non-zero, and after 3 consecutive failures an Issue is opened automatically. Garbage is never published. Daily code history lives in `data/history/YYYY-MM.json` (with `data/history/index.json` listing the months). A separate **health check** runs every 6 hours and catches feeds that went stale without a failing run — see `docs/MAINTENANCE.md`.
 
@@ -42,9 +47,9 @@ There is no server and no database. GitHub Actions fetches public pages and APIs
 | Builds | [SenseOS](https://senseos.gg/) and [DF Builds](https://deltaforcebuilds.com/) (see note below) |
 | News | [Steam News API](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950) (app 2507950, no key) |
 
-**Build-source note:** SenseOS's Terms ban scraping, so its scheduled fetching is **paused** until permission is granted — the weapons feed keeps its last good content and says so. DF Builds is wired as the second source and is enabled once its permission request is answered. See `docs/SOURCES.md` for the full audit, risk ratings, and permission status of every source.
+**Build-source note:** SenseOS's Terms ban scraping. We asked: image use was permitted (with credit, recorded in `docs/SOURCES.md`), weapon data was refused — so the weapons feed stays **off** and keeps its last good content. DF Builds is wired as a second source and stays disabled pending permission. See `docs/SOURCES.md` for the full audit, risk ratings, and permission status of every source.
 
-Map icons and interface icons are drawn by us. Weapon images are placeholders until licensed or permitted art exists — the site never hotlinks other sites' images.
+Map icons and interface icons are drawn by us. Operator portraits and map/boss art are stored locally with credit — the site never hotlinks other sites' images (the documented exception is `cdn.th.gl` map tiles).
 
 ## JSON output (public, no key needed)
 
@@ -126,8 +131,8 @@ python3 scripts/run.py --feed all --fixtures tests/fixtures --today 2026-12-10 -
 # The pipeline, live (fetches the real sources):
 python3 scripts/run.py --feed room-codes
 
-# Tests (91 tests, incl. real-browser checks — needs Chrome for Testing):
-python3 -m unittest tests.test_pipeline tests.test_design tests.test_frontend -v
+# Tests (350+ tests, incl. real-browser checks — needs Chrome for Testing):
+python3 -m unittest discover -s tests -v
 
 # RSS feeds:
 python3 scripts/generate_feeds.py
@@ -155,6 +160,19 @@ docs/                   PRODUCT.md, SOURCES.md, ARCHITECTURE.md, DESIGN.md,
 ```
 
 Adding a source means adding an adapter + a registry entry + a fixture + a test — never a core change. See `docs/ARCHITECTURE.md` §10 and `MAINTENANCE.md` (Phase 8).
+
+## Recent changes
+
+- **2026-12-12 — data-pipeline hardening:** ASCII-only digit validation at every layer, history validated before it is written, a no-change guard for conflict runs, dfloadout date-order resolution, one shared provenance status vocabulary, and stable Steam news ids (PR #45, #46).
+- **2026-12-12 — pipeline cleanup + motion polish:** the core no longer depends on `tests/`, the hand-rolled YAML parser and retry/`Retry-After` handling were fixed, and the site gained skeleton shimmer, copy feedback on the code itself, a fading drawer backdrop with focus trap, a soft theme transition, and staggered card entrances — all respecting `prefers-reduced-motion`.
+- **2026-12-11 — photos + Fixes 7–9:** operator renders, map banners, boss photos, and an og:image; door codes and global search on the home page, bottom navigation, per-page titles/Open Graph, Persian numbers, pagination, and compact tap-to-expand cards.
+
+## Roadmap
+
+- **Telegram Mini App** — a codes page for use inside Telegram (`web/miniapp.html`); bot menu connection is the remaining step.
+- **Telegram news + assistant** — categorized, deduplicated news from six public Telegram channels (draft-approved before publishing) and a site-data assistant page; see `docs/telegram-news-fa.md` and `docs/ai-assistant.md`.
+- **Warfare maps** — hubs for the 14 Warfare maps, following the Operations pattern.
+- **Mobile map controls and header settings**, then a local Vazirmatn font, manifest shortcuts, and favorites.
 
 ## Contributing
 

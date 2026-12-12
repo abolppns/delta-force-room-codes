@@ -9,12 +9,14 @@
    update whose install re-runs addAll into the existing dft-v8
    cache, so the new entries land there without a bump. Photo
    batch: the 9 new operator renders join the precache (parity
-   with the existing 27); map banners, boss photos and the
-   og-image are runtime-cached on first fetch, not precached. */
+   with the existing 27); boss photos and the og-image are
+   runtime-cached on first fetch, not precached. Mockup-13
+   identity: cache bumped to dft-v10 and the six map banners join
+   the precache — the home hero slider needs them offline. */
 
 "use strict";
 
-var CACHE = "dft-v9";
+var CACHE = "dft-v10";
 
 var SHELL = [
   "./",
@@ -22,6 +24,7 @@ var SHELL = [
   "./builds.html",
   "./weapons.html",
   "./news.html",
+  "./assistant.html",
   "./history.html",
   "./about.html",
   "./keycards.html",
@@ -46,7 +49,10 @@ var SHELL = [
   "./manifest.webmanifest",
   "./assets/css/tokens.css",
   "./assets/css/app.css",
+  "./assets/css/assistant.css",
+  "./assets/css/news.css",
   "./assets/js/app.js",
+  "./assets/js/assistant.js",
   "./assets/js/codes.js",
   "./assets/js/codes-shared.js",
   "./assets/js/search.js",
@@ -214,6 +220,12 @@ var SHELL = [
   "./assets/img/operators/uluru-head.webp",
   "./assets/img/operators/vlinder-head.webp",
   "./assets/img/operators/vyron-head.webp",
+  "./assets/img/maps/zero-dam-banner.webp",
+  "./assets/img/maps/layali-grove-banner.webp",
+  "./assets/img/maps/space-city-banner.webp",
+  "./assets/img/maps/tide-prison-banner.webp",
+  "./assets/img/maps/brakkesh-banner.webp",
+  "./assets/img/maps/az3-banner.webp",
   "./assets/icons/icons.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",

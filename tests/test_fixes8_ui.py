@@ -34,7 +34,7 @@ Fixes 7, then Fixes 9. This batch is exactly Claude's "Fixes 8":
      really do start with a dot.
   3. Skip-link. No page had one and <main> had no id. Every page
      now starts <body> with <a class="skip-link" href="#main"> and
-     <main id="main">; the link is visually hidden until focused.
+     id="main"; the link is visually hidden until focused.
   4. Card spacing on home. The codes card and the search card
      touched with no gap on desktop. #home-codes + .card now has a
      top margin (scoped: the grid cards already have their gap).
@@ -97,6 +97,7 @@ TITLE_PAGES = {
     "consumables.html": ("مواد مصرفی", "Consumables"),
     "keycards.html": ("کی‌کارت‌ها", "Keycards"),
     "map.html": ("نقشه", "Map"),
+    "assistant.html": ("دستیار دلتا", "Delta Assistant"),
 }
 
 TITLE_KEYS = {
@@ -126,6 +127,7 @@ TITLE_KEYS = {
     "consumables.html": "title.consumables",
     "keycards.html": "title.keycards",
     "map.html": "title.map",
+    "assistant.html": "title.assistant",
 }
 
 # The five wiki sections that became accordions on the home page,
@@ -167,8 +169,10 @@ class TestPageTitles(unittest.TestCase):
         en_keys, fa_keys = set(_flat(en)), set(_flat(fa))
         # Fixes 9 added 7 keys (common.show_more, common.details,
         # common.back_to_top, weapons/builds/news/operators.count).
-        self.assertEqual(len(en_keys), 762, f"en key count {len(en_keys)}")
-        self.assertEqual(len(fa_keys), 762, f"fa key count {len(fa_keys)}")
+        # Mockup-13 identity added 14 (home.hero_*/codes_sub/
+        # operators_count/sections_title/tile_*/view_all, nav.primary).
+        self.assertEqual(len(en_keys), 815, f"en key count {len(en_keys)}")
+        self.assertEqual(len(fa_keys), 815, f"fa key count {len(fa_keys)}")
         for page, key in TITLE_KEYS.items():
             self.assertIn(key, en_keys, f"missing in en: {key}")
             self.assertIn(key, fa_keys, f"missing in fa: {key}")
@@ -198,7 +202,7 @@ class TestPageTitles(unittest.TestCase):
         self.assertNotIn("innerHTML", js)
 
     def test_static_titles_and_og_tags(self):
-        pages = sorted(p.name for p in WEB.glob("*.html"))
+        pages = sorted(p.name for p in WEB.glob("*.html") if p.name != "miniapp.html")  # standalone Telegram page
         self.assertEqual(pages, sorted(TITLE_PAGES), "page list changed")
         for page in pages:
             html = (WEB / page).read_text(encoding="utf-8")
@@ -283,7 +287,7 @@ class TestNumberFormatting(unittest.TestCase):
 
 class TestSkipLink(unittest.TestCase):
     def test_skip_link_first_in_body_every_page(self):
-        for path in sorted(WEB.glob("*.html")):
+        for path in sorted(p for p in WEB.glob("*.html") if p.name != "miniapp.html"):  # standalone Telegram page
             html = path.read_text(encoding="utf-8")
             body = html.split("<body>", 1)[1]
             first_tag = body.lstrip()[:80]
@@ -291,7 +295,7 @@ class TestSkipLink(unittest.TestCase):
                 first_tag.startswith('<a class="skip-link" href="#main"'),
                 f"{path.name}: skip link is not the first element of body: {first_tag!r}")
             self.assertIn('data-i18n="nav.skip_link"', html, path.name)
-            self.assertIn("<main id=\"main\">", html, path.name)
+            self.assertIn('<main id="main"', html, path.name)
             self.assertEqual(html.count("<main"), 1, path.name)
 
     def test_skip_link_css(self):

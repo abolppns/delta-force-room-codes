@@ -1,17 +1,173 @@
-/* Delta Force Tracker — Wiki home screen (Phase 9 Part 1).
-   Static wiki content, plus the live door-codes section (Fixes 7):
-   the same six codes as the codes page, rendered by the shared
-   renderer (web/assets/js/codes-shared.js) from the same feed — no
-   duplicated logic, no second copy of the data. All other strings
-   come from i18n via app.js. The module exists so every page has a
-   screen module, as the shell test requires. */
+/* Delta Force Tracker — Wiki home screen.
+   Static wiki content, the live door-codes section (shared renderer
+   in codes-shared.js), and the mockup-13 hero slider: the six
+   Operations maps crossfade full-bleed, each with today's code as
+   a stencil badge (copy on tap) and a poster strip whose active
+   poster is centered, larger and amber-glowing. No dots, no
+   arrows. Auto-advance pauses on hover/touch/focus and never runs
+   under prefers-reduced-motion. Codes come from the same
+   room-codes feed the codes section loads (DFT.fetchFeed, with its
+   offline cache) — no second copy of the data, nothing invented:
+   until the feed answers, the badge stays "----" and disabled. */
 
 "use strict";
 
 (function () {
   var DFT = window.DFT;
 
+  /* Slide order matches the static markup in index.html. `map` is
+     the feed's map name; `key` is the i18n name; `href` the hub. */
+  var MAPS = [
+    { map: "Zero Dam", key: "zero_dam", href: "ops-zero-dam.html" },
+    { map: "Layali Grove", key: "layali", href: "ops-layali-grove.html" },
+    { map: "Space City", key: "space_city", href: "ops-space-city.html" },
+    { map: "Tide Prison", key: "tide_prison", href: "ops-tide-prison.html" },
+    { map: "Brakkesh", key: "brakkesh", href: "ops-brakkesh.html" },
+    { map: "AZ3", key: "az3", href: "ops-az3.html" }
+  ];
+  var ADVANCE_MS = 3600;
+  var RESUME_MS = 4000;
+
+  function initHero() {
+    var hero = document.getElementById("hero-slider");
+    if (!hero) return null;
+    document.documentElement.classList.add("has-hero");
+
+    var slides = hero.querySelectorAll(".hero-slide");
+    var posters = hero.querySelectorAll(".hero-poster");
+    var strip = document.getElementById("hero-strip");
+    var track = document.getElementById("hero-track");
+    var box = document.getElementById("hero-in");
+    var title = document.getElementById("hero-title");
+    var titleEn = document.getElementById("hero-title-en");
+    var badge = document.getElementById("hero-codebadge");
+    var codeEl = document.getElementById("hero-code");
+    var copyBtn = document.getElementById("hero-copy");
+    var mapLink = document.getElementById("hero-map-link");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var codes = {};       // feed map name -> code string
+    var idx = 0;
+    var timer = null;
+    var resumeTimer = null;
+    var swapTimer = null;
+
+    function currentCode() {
+      return codes[MAPS[idx].map] || null;
+    }
+
+    function renderText() {
+      title.textContent = DFT.t("maps." + MAPS[idx].key);
+      titleEn.textContent = MAPS[idx].map.toUpperCase();
+      var code = currentCode();
+      codeEl.textContent = code || "----";
+      badge.disabled = !code;
+      copyBtn.disabled = !code;
+      mapLink.href = MAPS[idx].href;
+      posters.forEach(function (poster, i) {
+        poster.setAttribute("aria-label",
+          DFT.t("home.hero_select", { map: DFT.t("maps." + MAPS[i].key) }));
+      });
+    }
+
+    function centerStrip() {
+      var active = posters[idx];
+      if (!active || !strip || !track) return;
+      var stripRect = strip.getBoundingClientRect();
+      var activeRect = active.getBoundingClientRect();
+      var current = 0;
+      var transform = window.getComputedStyle(track).transform;
+      if (transform && transform !== "none") {
+        current = new DOMMatrixReadOnly(transform).m41;
+      }
+      var shift = current +
+        (stripRect.left + stripRect.width / 2) -
+        (activeRect.left + activeRect.width / 2);
+      track.style.transform = "translateX(" + shift + "px)";
+    }
+
+    function show(n, instant) {
+      idx = ((n % MAPS.length) + MAPS.length) % MAPS.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("on", i === idx);
+      });
+      posters.forEach(function (poster, i) {
+        poster.classList.toggle("on", i === idx);
+        poster.setAttribute("aria-pressed", i === idx ? "true" : "false");
+      });
+      centerStrip();
+      if (instant || reduced.matches) {
+        renderText();
+        return;
+      }
+      box.classList.add("swap");
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(function () {
+        renderText();
+        box.classList.remove("swap");
+      }, 320);
+    }
+
+    function start() {
+      if (reduced.matches || timer) return; // never auto-advance reduced
+      timer = setInterval(function () { show(idx + 1); }, ADVANCE_MS);
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      clearTimeout(resumeTimer);
+    }
+    function restart() { stop(); start(); }
+    function resumeLater() {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(start, RESUME_MS);
+    }
+
+    posters.forEach(function (poster) {
+      poster.addEventListener("click", function () {
+        show(Number(poster.getAttribute("data-index")));
+        restart();
+      });
+    });
+    hero.addEventListener("mouseenter", stop);
+    hero.addEventListener("mouseleave", start);
+    hero.addEventListener("focusin", stop);
+    hero.addEventListener("focusout", resumeLater);
+    hero.addEventListener("touchstart", stop, { passive: true });
+    hero.addEventListener("touchend", resumeLater, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+    if (reduced.addEventListener) {
+      reduced.addEventListener("change", function () {
+        if (reduced.matches) stop(); else start();
+      });
+    }
+    window.addEventListener("resize", centerStrip);
+
+    function copyCurrent() {
+      var code = currentCode();
+      if (code) DFT.copyText(code, DFT.t("home.code_copied"));
+    }
+    badge.addEventListener("click", copyCurrent);
+    copyBtn.addEventListener("click", copyCurrent);
+
+    show(0, true);
+    start();
+
+    return {
+      /* Codes arrive from the shared feed load in the caller. */
+      setCodes: function (list) {
+        codes = {};
+        (list || []).forEach(function (entry) {
+          if (entry && entry.map && entry.code) codes[entry.map] = entry.code;
+        });
+        renderText();
+      },
+      render: renderText
+    };
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    var hero = initHero();
     var view = DFT.renderDoorCodes({
       codesEl: document.getElementById("home-codes-list"),
       statusEl: document.getElementById("home-statusbar"),
@@ -20,7 +176,17 @@
       countdownEl: document.getElementById("home-countdown"),
       copyAllEl: document.getElementById("home-copy-all")
     });
-    DFT.ready.then(function () { view.load(); });
-    DFT.onLanguageChange = function () { view.render(); };
+    DFT.ready.then(function () {
+      view.load();
+      if (hero) {
+        DFT.fetchFeed("room-codes").then(function (result) {
+          if (result.data) hero.setCodes(result.data.codes);
+        });
+      }
+    });
+    DFT.onLanguageChange = function () {
+      view.render();
+      if (hero) hero.render();
+    };
   });
 })();
