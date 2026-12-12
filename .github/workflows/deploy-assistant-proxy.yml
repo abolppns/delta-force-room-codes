@@ -1,0 +1,76 @@
+# Delta Force Tracker — deploy the assistant proxy Worker.
+#
+# Why: wrangler cannot be installed on Spider's Android/Termux
+# (workerd has no android-arm64 build), so the Worker in
+# docs/ai-proxy/cloudflare-worker/ is deployed from GitHub Actions
+# instead of copy-pasting code into the Cloudflare dashboard.
+#
+# Triggers: a push to main that touches the Worker folder, or a
+# manual run (Actions tab -> this workflow -> Run workflow).
+# Never runs on pull requests or forks: the job is guarded to this
+# exact repository, and secrets are not available to forks anyway.
+#
+# Required repository secrets (see docs/ai-proxy/auto-deploy-fa.md):
+#   CLOUDFLARE_API_TOKEN   - token with ONLY "Workers Scripts: Edit"
+#   CLOUDFLARE_ACCOUNT_ID  - the Cloudflare account id
+# If either secret is missing the first step fails loudly with
+# instructions; nothing is deployed silently.
+#
+# wrangler.toml is the single source of truth for the Worker:
+# name, AI binding, and every var (PROVIDER, WORKERS_AI_MODEL,
+# ALLOWED_ORIGIN, rate limits, MAX_OUTPUT_TOKENS) live there, so a
+# deploy from CI reproduces the dashboard configuration exactly.
+# Dashboard-only edits will be overwritten by the next deploy —
+# change wrangler.toml instead.
+#
+# Minimal permissions: read-only checkout. The Cloudflare token is
+# scoped to Workers Scripts Edit and never printed to logs.
+
+name: Deploy assistant proxy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/ai-proxy/cloudflare-worker/**"
+      - ".github/workflows/deploy-assistant-proxy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-assistant-proxy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Worker to Cloudflare
+    if: github.repository == 'abolppns/delta-force-room-codes'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secrets are configured
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=0
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Secret CLOUDFLARE_API_TOKEN is missing. Add it in Settings -> Secrets and variables -> Actions (see docs/ai-proxy/auto-deploy-fa.md). Nothing was deployed."
+            missing=1
+          fi
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Secret CLOUDFLARE_ACCOUNT_ID is missing. Add it in Settings -> Secrets and variables -> Actions (see docs/ai-proxy/auto-deploy-fa.md). Nothing was deployed."
+            missing=1
+          fi
+          exit "$missing"
+
+      - uses: actions/checkout@v6
+
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: docs/ai-proxy/cloudflare-worker
+          command: deploy

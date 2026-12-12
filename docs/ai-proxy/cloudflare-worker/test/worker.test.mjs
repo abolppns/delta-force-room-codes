@@ -21,7 +21,7 @@ function ask(body, { origin = ORIGIN, env = {}, headers = {} } = {}) {
     AI: {
       run: async (model, input) => {
         assert.equal(model, "@cf/zai-org/glm-4.7-flash");
-        assert.ok(input.messages[0].content.includes("ONLY from the CONTEXT"));
+        assert.ok(input.messages[0].content.includes("ONLY on the CONTEXT"));
         return { response: "<think>reasoning</think>باس براکش عقاب آبی است." };
       },
     },
