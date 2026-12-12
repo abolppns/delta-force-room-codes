@@ -9,11 +9,6 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
-# Keep Workers Logs on (matches the dashboard setting Spider enabled),
-# so a CI deploy does not silently turn logging off.
-[observability]
-enabled = true
-
 # Workers AI binding (default provider; GLM-4.7-Flash, free daily
 # Neuron allocation on the Workers Free plan — see ../decision.md).
 [ai]
