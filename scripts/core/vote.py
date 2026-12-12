@@ -21,11 +21,16 @@ MAPS = ["Zero Dam", "Layali Grove", "Brakkesh", "Space City", "Tide Prison", "AZ
 
 
 def is_complete(codes):
-    """True when codes cover all six maps with 4-digit values."""
+    """True when codes cover all six maps with 4-digit ASCII values.
+
+    isascii() first: isdigit() alone also accepts non-ASCII digits
+    (Persian/Arabic-Indic, superscripts) — issue #1.
+    """
     if not isinstance(codes, dict):
         return False
     return all(
-        isinstance(codes.get(m), str) and len(codes[m]) == 4 and codes[m].isdigit()
+        isinstance(codes.get(m), str) and codes[m].isascii()
+        and len(codes[m]) == 4 and codes[m].isdigit()
         for m in MAPS
     )
 

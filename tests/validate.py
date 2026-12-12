@@ -70,7 +70,11 @@ def validate(instance, schema, path="$", errors=None):
         errors.append(f"{path}: {instance!r} not in enum {schema['enum']}")
 
     if isinstance(instance, str):
-        if "pattern" in schema and not re.search(schema["pattern"], instance):
+        # re.ASCII: Python's \d/\w are Unicode-aware by default, so a
+        # pattern like ^\d{4}$ would also accept Persian/Indic digits
+        # (issue #1). All schema patterns are meant to be ASCII-only.
+        if "pattern" in schema and not re.search(
+                schema["pattern"], instance, re.ASCII):
             errors.append(f"{path}: {instance!r} does not match /{schema['pattern']}/")
         if "format" in schema and not _format_ok(schema["format"], instance):
             errors.append(f"{path}: {instance!r} is not a valid {schema['format']}")

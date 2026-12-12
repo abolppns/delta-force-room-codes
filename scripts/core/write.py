@@ -12,7 +12,9 @@ Two promises, from docs/ARCHITECTURE.md §7:
 
 History: when a day's codes are published (verified or unverified), the
 day is recorded in data/history/YYYY-MM.json (one entry per day, written
-only on publish). The history file is schema-validated before every write.
+only on publish). The history month file is schema-validated BEFORE the
+atomic write (issue #3: validate first, write later), so an invalid
+payload can never land on disk.
 """
 
 import json
@@ -20,6 +22,11 @@ import os
 import re
 import tempfile
 from pathlib import Path
+
+from scripts.core import validate as _validate
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+_HISTORY_SCHEMA = ROOT / "schemas" / "history.schema.json"
 
 
 def canonical_json(data):
@@ -70,13 +77,19 @@ def update_history(history_dir, date, status, codes, sources):
     date: "YYYY-MM-DD". codes: {map: code}. sources: [source ids].
     Returns the history file path, or None when nothing was written
     (the day was already recorded identically).
+
+    The assembled month file is schema-validated before the atomic
+    write (issue #3), so a ValidationError is raised before anything
+    lands on disk and history can never be polluted by a bad payload.
     """
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or ""):
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date or ""):
         raise ValueError(f"bad history date: {date!r}")
     if status not in ("verified", "unverified", "stale", "conflict"):
         raise ValueError(f"bad history status: {status!r}")
     for m, code in codes.items():
-        if not re.fullmatch(r"\d{4}", code or ""):
+        # [0-9], not \d: \d is Unicode-aware and accepts Persian/Indic
+        # digits (issue #1).
+        if not re.fullmatch(r"[0-9]{4}", code or ""):
             raise ValueError(f"bad history code for {m}: {code!r}")
     history_dir = Path(history_dir)
     month = date[:7]
@@ -100,13 +113,16 @@ def update_history(history_dir, date, status, codes, sources):
         days.append(entry)
     days.sort(key=lambda d: d["date"])
     new_data = {"schema_version": 1, "month": month, "days": days}
+    # Validate the full month document BEFORE writing it (issue #3):
+    # an invalid payload raises here instead of landing on disk.
+    _validate.check_or_raise(new_data, _HISTORY_SCHEMA)
     atomic_write(path, canonical_json(new_data))
     write_history_index(history_dir)
     return path
 
 
 def write_history_index(history_dir):
-    """Write data/history/index.json: {"schema_version": 1, "months": [...]}.
+    """Write data/history/index.json: {"schema_version": 1, "months": [...]}. 
 
     The frontend reads the index first, then fetches only the months
     listed there (a static site cannot list a directory). Months are
