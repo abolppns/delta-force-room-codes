@@ -11,12 +11,12 @@
    batch: the 9 new operator renders join the precache (parity
    with the existing 27); boss photos and the og-image are
    runtime-cached on first fetch, not precached. Mockup-13
-   identity: cache bumped to dft-v10 and the six map banners join
+   identity: cache bumped to dft-v11 and the six map banners join
    the precache — the home hero slider needs them offline. */
 
 "use strict";
 
-var CACHE = "dft-v10";
+var CACHE = "dft-v11";
 
 var SHELL = [
   "./",

@@ -252,7 +252,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v10"', sw)
+        self.assertIn('CACHE = "dft-v11"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

@@ -335,8 +335,8 @@ class TestI18n(unittest.TestCase):
     def test_new_keys_exist_in_both_languages(self):
         en = _flat(json.loads((WEB / "i18n" / "en.json").read_text()))
         fa = _flat(json.loads((WEB / "i18n" / "fa.json").read_text()))
-        self.assertEqual(len(en), 815, f"en key count {len(en)}")
-        self.assertEqual(len(fa), 815, f"fa key count {len(fa)}")
+        self.assertEqual(len(en), 817, f"en key count {len(en)}")
+        self.assertEqual(len(fa), 817, f"fa key count {len(fa)}")
         self.assertEqual(set(en), set(fa), "en/fa key sets differ")
         for key in NEW_KEYS:
             self.assertIn(key, en, f"missing in en: {key}")

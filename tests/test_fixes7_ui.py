@@ -252,18 +252,18 @@ class TestBottomNav(unittest.TestCase):
         self.assertIn("@media (min-width: 720px) {\n  .bottom-nav { display: none; }", css)
         # The music bar sits above the nav when enabled (mobile only),
         # never over it — and the toast + page padding follow the stack.
-        # Mockup-13 floating nav: 12px float + 68px bar = 80px stack
+        # Mockup-13 floating nav: 12px float + ~78px bar = 90px stack; music bar clears it at 96px
         # (was a flush 60px bar before the identity pass).
-        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(80px", css)
-        self.assertIn("body.has-bottom-nav.has-music { padding-bottom: calc(190px", css)
-        self.assertIn("body.has-bottom-nav .toast { bottom: calc(104px", css)
+        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(96px", css)
+        self.assertIn("body.has-bottom-nav.has-music { padding-bottom: calc(196px", css)
+        self.assertIn("body.has-bottom-nav .toast { bottom: calc(120px", css)
         self.assertIn("body.has-bottom-nav.has-music .toast { bottom: calc(214px", css)
         # The music-bar lift rule must live ONLY inside the mobile
         # (max-width: 719px) block — on desktop the bar stays at
         # bottom: 0 and the nav is display:none.
         m = re.search(r"@media \(max-width: 719px\) \{(.+?)\n\}\n", css, re.S)
         self.assertIsNotNone(m, "mobile stacking media query missing")
-        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(80px",
+        self.assertIn("body.has-bottom-nav .music-bar { bottom: calc(96px",
                       m.group(1))
         outside = css[:m.start()] + css[m.end():]
         self.assertNotIn("body.has-bottom-nav .music-bar", outside)
@@ -302,7 +302,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v10"', sw)
+        self.assertIn('CACHE = "dft-v11"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

@@ -61,7 +61,7 @@
 
   /* ---------- state ---------- */
 
-  var valuableOnly = false;
+  var valuableOnly = true; // clean start (Spider, 2026-12-12)
   var routeMode = false;
   var routePts = [];
   var routeLine = null;
@@ -74,16 +74,36 @@
   var dimRect = null;
   var planLayer = null;
   var floorGroups = {}; // floor -> group -> layerGroup
-  var layerControl = null;
-  var layerToGroup = new Map();
+  var chipsBox = null;
+  var clusterLayer = null;
+  var highlightMarker = null;
 
   /* ---------- map setup ---------- */
 
+  /* Marker sprite scale by zoom. At fit-bounds zoom on a phone the
+     whole map is ~360px wide, so the old fixed 0.5 scale (~32px
+     icons, hundreds of them) merged into one white blob covering
+     the map centre (Spider, 2026-12-12). Icons shrink at low zoom
+     and reach full size once zoomed in; the tap target (.mk-hit)
+     never drops below 36px, so markers stay tappable. */
+  function iconScale() {
+    var z = map ? map.getZoom() : 0;
+    if (z >= 2) return 0.5;
+    if (z >= 1) return 0.36;
+    if (z >= 0) return 0.26;
+    return 0.19;
+  }
+
   function iconFor(type) {
     var r = ICONS[type];
-    var k = 0.5;
+    var k = iconScale();
     var w = Math.round(r[2] * k);
     var h = Math.round(r[3] * k);
+    var hit = Math.max(36, w, h);
+    var wrap = document.createElement("div");
+    wrap.className = "mk-hit";
+    wrap.style.width = hit + "px";
+    wrap.style.height = hit + "px";
     var div = document.createElement("div");
     div.className = "mk";
     div.style.width = w + "px";
@@ -92,11 +112,23 @@
     div.style.backgroundSize = (SPRITE_SIZE[0] * k) + "px " +
       (SPRITE_SIZE[1] * k) + "px";
     div.style.backgroundPosition = (-r[0] * k) + "px " + (-r[1] * k) + "px";
+    wrap.appendChild(div);
     return L.divIcon({
       className: "",
-      html: div,
-      iconSize: [w, h],
-      iconAnchor: [Math.round(w / 2), Math.round(h / 2)]
+      html: wrap,
+      iconSize: [hit, hit],
+      iconAnchor: [Math.round(hit / 2), Math.round(hit / 2)]
+    });
+  }
+
+  /* Re-scale every marker when the zoom crosses a scale band. */
+  var lastIconScale = null;
+  function refreshMarkerIcons() {
+    var k = iconScale();
+    if (k === lastIconScale) return;
+    lastIconScale = k;
+    markerObjs.forEach(function (m) {
+      if (m) m.setIcon(iconFor(m._vtype));
     });
   }
 
@@ -153,19 +185,122 @@
     return n;
   }
 
-  function buildLayerControl() {
-    if (layerControl) map.removeControl(layerControl);
-    var overlays = {};
+  /* Category chips row (replaces Leaflet's white layers panel;
+     reference-site pattern: th.gl / deltaforcetools.gg filter chips,
+     design language only). One toggle chip per group + floor plan. */
+  function buildCategoryChips() {
+    if (!chipsBox) {
+      chipsBox = document.createElement("div");
+      chipsBox.className = "map-chips";
+      chipsBox.setAttribute("role", "group");
+      document.querySelector(".map-wrap").appendChild(chipsBox);
+    }
+    chipsBox.setAttribute("aria-label", DFT.t("map.categories"));
+    chipsBox.textContent = "";
     GROUPS.forEach(function (g) {
-      var lg = floorGroups[currentFloor][g];
-      if (lg) {
-        overlays[groupName(g) + " (" + groupCount(currentFloor, g) + ")"] = lg;
-        layerToGroup.set(lg, g);
-      }
+      if (!floorGroups[currentFloor][g]) return;
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "map-chip" + (groupOn[g] ? " on" : "");
+      chip.setAttribute("aria-pressed", groupOn[g] ? "true" : "false");
+      chip.appendChild(document.createTextNode(groupName(g) + " "));
+      chip.appendChild(DFT.el("span", "ct",
+        "(" + fmtNum(groupCount(currentFloor, g)) + ")"));
+      chip.addEventListener("click", function () {
+        groupOn[g] = !groupOn[g];
+        syncMarkerLayers();
+        buildCategoryChips();
+      });
+      chipsBox.appendChild(chip);
     });
-    overlays[DFT.t("map.plan")] = planLayer;
-    layerControl = L.control.layers(null, overlays,
-      { collapsed: false, position: "bottomleft" }).addTo(map);
+    if (currentFloor !== "ground") {
+      var plan = document.createElement("button");
+      plan.type = "button";
+      var planOn = map.hasLayer(planLayer);
+      plan.className = "map-chip" + (planOn ? " on" : "");
+      plan.setAttribute("aria-pressed", planOn ? "true" : "false");
+      plan.textContent = DFT.t("map.plan");
+      plan.addEventListener("click", function () {
+        if (map.hasLayer(planLayer)) map.removeLayer(planLayer);
+        else planLayer.addTo(map);
+        buildCategoryChips();
+      });
+      chipsBox.appendChild(plan);
+    }
+  }
+
+  /* ---------- clustering / declutter at low zoom ----------
+     Below zoom 1 individual markers merge into numeric cluster
+     badges (grid cells in screen space); tapping a badge zooms in
+     and the cluster expands. At zoom >= 1 real markers show,
+     scaled by iconScale(). Valuable-only + category chips + floor
+     all feed the cluster counts, so badges never lie. */
+  function clustered() { return map && map.getZoom() < 1; }
+
+  function visibleMarkerRows() {
+    return MARKERS.filter(function (r) {
+      return r[4] === currentFloor && groupOn[r[3]] &&
+        (!valuableOnly || VALUABLE.has(r[0]));
+    });
+  }
+
+  function buildClusters() {
+    if (!clusterLayer) clusterLayer = L.layerGroup();
+    clusterLayer.clearLayers();
+    var cell = 64;
+    var cells = {};
+    visibleMarkerRows().forEach(function (r) {
+      var pt = map.latLngToContainerPoint([r[1], r[2]]);
+      var key = Math.floor(pt.x / cell) + ":" + Math.floor(pt.y / cell);
+      if (!cells[key]) cells[key] = [];
+      cells[key].push(r);
+    });
+    Object.keys(cells).forEach(function (key) {
+      var rows = cells[key];
+      var lat = 0, lng = 0;
+      rows.forEach(function (r) { lat += r[1]; lng += r[2]; });
+      lat /= rows.length; lng /= rows.length;
+      var n = rows.length;
+      var size = n >= 50 ? 52 : n >= 15 ? 44 : 38;
+      var badge = document.createElement("div");
+      badge.className = "cluster-badge";
+      badge.style.width = size + "px";
+      badge.style.height = size + "px";
+      badge.style.lineHeight = (size - 4) + "px";
+      badge.textContent = fmtNum(n);
+      var m = L.marker([lat, lng], {
+        icon: L.divIcon({ className: "", html: badge,
+          iconSize: [size, size],
+          iconAnchor: [Math.round(size / 2), Math.round(size / 2)] })
+      });
+      m.on("click", function () {
+        map.flyTo([lat, lng], Math.min(map.getZoom() + 2, MAX_ZOOM),
+          { duration: 0.7 });
+      });
+      clusterLayer.addLayer(m);
+    });
+  }
+
+  /* Single source of truth for what is on the map: cluster badges
+     at low zoom, group layers otherwise. */
+  function syncMarkerLayers() {
+    if (!map) return;
+    if (clustered()) {
+      GROUPS.forEach(function (g) {
+        var lg = floorGroups[currentFloor][g];
+        if (lg) map.removeLayer(lg);
+      });
+      buildClusters();
+      if (!map.hasLayer(clusterLayer)) clusterLayer.addTo(map);
+    } else {
+      if (clusterLayer) map.removeLayer(clusterLayer);
+      GROUPS.forEach(function (g) {
+        var lg = floorGroups[currentFloor][g];
+        if (!lg) return;
+        if (groupOn[g]) { if (!map.hasLayer(lg)) map.addLayer(lg); }
+        else map.removeLayer(lg);
+      });
+    }
   }
 
   /* ---------- floor switcher ---------- */
@@ -187,9 +322,6 @@
       Object.keys(floorGroups[fl]).forEach(function (g) {
         map.removeLayer(floorGroups[fl][g]);
       });
-    });
-    GROUPS.forEach(function (g) {
-      if (groupOn[g] && floorGroups[f][g]) map.addLayer(floorGroups[f][g]);
     });
     switchingFloor = false;
     planLayer.clearLayers();
@@ -213,7 +345,8 @@
       dimRect.addTo(map);
       planLayer.addTo(map);
     }
-    buildLayerControl();
+    syncMarkerLayers();
+    buildCategoryChips();
     updateFloorButtons();
   }
 
@@ -281,6 +414,22 @@
     resultsBox.style.display = "block";
   }
 
+  /* Pulsing ring on the searched marker (static under
+     prefers-reduced-motion via map.css). */
+  function highlightAt(lat, lng) {
+    if (highlightMarker) map.removeLayer(highlightMarker);
+    var ring = document.createElement("div");
+    ring.className = "mk-highlight";
+    highlightMarker = L.marker([lat, lng], {
+      interactive: false,
+      icon: L.divIcon({ className: "", html: ring,
+        iconSize: [54, 54], iconAnchor: [27, 27] })
+    }).addTo(map);
+    setTimeout(function () {
+      if (highlightMarker) { map.removeLayer(highlightMarker); highlightMarker = null; }
+    }, 4500);
+  }
+
   function wireSearch() {
     searchBox = document.getElementById("search");
     resultsBox = document.getElementById("results");
@@ -299,12 +448,14 @@
       resultsBox.style.display = "none";
       searchBox.blur();
       if (r[4] !== currentFloor) setFloor(r[4]);
-      if (!groupOn[r[3]] && floorGroups[r[4]][r[3]]) {
-        groupOn[r[3]] = true;
-        map.addLayer(floorGroups[r[4]][r[3]]);
-        buildLayerControl();
+      if (!groupOn[r[3]]) groupOn[r[3]] = true;
+      if (valuableOnly && !VALUABLE.has(r[0])) {
+        valuableOnly = false;
+        applyValuable();
       }
+      buildCategoryChips();
       map.flyTo([r[1], r[2]], 3, { duration: 0.8 });
+      highlightAt(r[1], r[2]);
       setTimeout(function () { markerObjs[i].openPopup(); }, 900);
     });
     document.addEventListener("click", function (e) {
@@ -417,17 +568,61 @@
         m._vgroup.addLayer(m);
       }
     });
-    buildLayerControl();
+    syncMarkerLayers();
+    buildCategoryChips();
     document.getElementById("valBtn").classList.toggle("on", valuableOnly);
   }
 
   /* ---------- language change (site shell owns the toggle) ---------- */
 
   function onLanguageChange() {
-    buildLayerControl();
+    buildCategoryChips();
+    syncMarkerLayers();
+    var fs = document.getElementById("fsBtn");
+    if (fs) { fs.title = DFT.t("map.fullscreen"); fs.setAttribute("aria-label", DFT.t("map.fullscreen")); }
     updateFloorButtons();
     updateRoutePanel();
     renderSearch();
+  }
+
+  /* Fullscreen map for mobile: native Fullscreen API where
+     available, pseudo-fullscreen class as fallback (iOS Safari).
+     Leaflet needs invalidateSize after either transition. */
+  function addFullscreenButton() {
+    var btns = document.querySelector(".map-sidebtns");
+    if (!btns || document.getElementById("fsBtn")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "fsBtn";
+    b.className = "map-sbtn";
+    b.textContent = "\u26f6";
+    b.title = DFT.t("map.fullscreen");
+    b.setAttribute("aria-label", DFT.t("map.fullscreen"));
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      var wrap = document.querySelector(".map-wrap");
+      if (document.fullscreenElement) {
+        document.exitFullscreen();
+      } else if (wrap.requestFullscreen) {
+        wrap.requestFullscreen().catch(function () {
+          wrap.classList.toggle("map-pseudo-fs");
+          afterFsChange();
+        });
+      } else {
+        wrap.classList.toggle("map-pseudo-fs");
+        afterFsChange();
+      }
+    });
+    btns.appendChild(b);
+    document.addEventListener("fullscreenchange", afterFsChange);
+    function afterFsChange() {
+      var wrap = document.querySelector(".map-wrap");
+      var on = !!document.fullscreenElement ||
+        wrap.classList.contains("map-pseudo-fs");
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      setTimeout(function () { map.invalidateSize(); syncMarkerLayers(); }, 120);
+    }
   }
 
   /* ---------- init ---------- */
@@ -540,17 +735,10 @@
     planLayer = L.layerGroup();
 
     buildMarkers();
+    lastIconScale = iconScale();
+    map.on("zoomend", refreshMarkerIcons);
 
-    map.on("overlayadd", function (e) {
-      if (switchingFloor) return;
-      var g = layerToGroup.get(e.layer);
-      if (g) groupOn[g] = true;
-    });
-    map.on("overlayremove", function (e) {
-      if (switchingFloor) return;
-      var g = layerToGroup.get(e.layer);
-      if (g) groupOn[g] = false;
-    });
+    map.on("zoomend moveend", syncMarkerLayers);
 
     addFloorControl();
     wireSearch();
@@ -562,6 +750,8 @@
       function () { valuableOnly = !valuableOnly; applyValuable(); });
 
     setFloor("ground");
+    applyValuable(); // valuable-only starts ON: clean first view
+    addFullscreenButton();
     updateRoutePanel();
     DFT.onLanguageChange = onLanguageChange;
   }

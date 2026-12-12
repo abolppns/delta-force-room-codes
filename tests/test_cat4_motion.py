@@ -50,7 +50,7 @@ class TestCat4Motion(unittest.TestCase):
             self.assertIn('decoding="async"', page.read_text(encoding="utf-8"), page.name)
 
     def test_sw_cache_bumped(self):
-        self.assertIn('CACHE = "dft-v10"', read("web/sw.js"))
+        self.assertIn('CACHE = "dft-v11"', read("web/sw.js"))
 
 
 if __name__ == "__main__":

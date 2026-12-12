@@ -111,7 +111,7 @@ class TestHomeSections(unittest.TestCase):
 class TestServiceWorkerBump(unittest.TestCase):
     def test_cache_v10_and_banners_precached(self):
         sw = read("web/sw.js")
-        self.assertIn('var CACHE = "dft-v10";', sw)
+        self.assertIn('var CACHE = "dft-v11";', sw)
         for slug in ("zero-dam", "layali-grove", "space-city",
                      "tide-prison", "brakkesh", "az3"):
             self.assertIn(f"./assets/img/maps/{slug}-banner.webp", sw)

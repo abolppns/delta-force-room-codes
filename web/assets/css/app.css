@@ -363,7 +363,7 @@ main { counter-reset: dft-section; }
    rules). On desktop the music bar alone is ~110px of bottom
    padding, so the button clears that as well. */
 .back-to-top {
-  position: fixed; inset-inline-end: 16px; bottom: 24px; z-index: 30;
+  position: fixed; inset-inline-end: 16px; bottom: 24px; z-index: 45;
   width: 48px; height: 48px; min-width: 48px; min-height: 48px;
   display: flex; align-items: center; justify-content: center;
   opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none;
@@ -584,15 +584,18 @@ body.has-music { padding-bottom: 110px; }
   background: var(--accent); transform: skewX(-20deg);
 }
 @media (max-width: 719px) {
-  body.has-bottom-nav { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  body.has-bottom-nav.has-music { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
-  body.has-bottom-nav .music-bar { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
-  body.has-bottom-nav .toast { bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+  /* Nav stack height: 12px offset + ~78px bar = 90px; padding must
+     clear it with room to spare or the footer text hides behind
+     the floating nav at scroll end (Spider, 2026-12-12). */
+  body.has-bottom-nav { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav.has-music { padding-bottom: calc(196px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav .music-bar { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav .toast { bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
   body.has-bottom-nav.has-music .toast { bottom: calc(214px + env(safe-area-inset-bottom, 0px)); }
   /* Fixes 9: the back-to-top button sits above the nav, and above
      the music bar too when the bar is on — the nav is 60px plus the
      safe area, the music stack is ~170px. */
-  body.has-bottom-nav .back-to-top { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body.has-bottom-nav .back-to-top { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
   body.has-bottom-nav.has-music .back-to-top { bottom: calc(206px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (min-width: 720px) {

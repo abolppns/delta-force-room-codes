@@ -1,24 +1,48 @@
-/* Delta Force Tracker — Zero Dam map page.
-   Adapted from the single-file Zero Dam viewer's <style> block.
-   Class names are prefixed (map-*) so they never clash with the site
-   shell's .card / .search styles in app.css. The overlay panels keep
-   the viewer's dark translucent look in both themes: they sit on the
-   dark map tiles, so dark panels with light text are correct here.
-   Interactive controls are >= 44px (var(--touch-min), WCAG AA). */
+/* Delta Force Tracker — Operations map pages (Leaflet).
+   Identity pass (2026-12-12, Spider's phone screenshots): every
+   Leaflet control and overlay panel uses the design tokens — dark
+   tactical panels, amber accents, clipped corners — instead of
+   Leaflet's default white boxes. Panels use --surface/--text so
+   they follow the theme; they sit on dark map tiles either way.
+   Interactive controls are >= 44px (var(--touch-min), WCAG AA).
+
+   Stacking: .map-wrap creates its own stacking context
+   (isolation + z-index 0). Leaflet panes/controls use z-index
+   400-1000 internally and the overlay panels 1000; without the
+   context those escaped and rendered ABOVE the drawer (z 60),
+   its backdrop (55), the bottom nav (40) and the header (20) —
+   the layer/floor panels painted over the open menu. Inside the
+   context the whole map stays below the shell chrome. */
 
 .map-wrap {
   position: relative;
+  isolation: isolate;
+  z-index: 0;
   height: min(76vh, 780px);
   min-height: 440px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
+  clip-path: var(--clip-card);
 }
 
 #map {
   width: 100%;
   height: 100%;
   background: #1a2b1f;
+}
+
+/* Shared panel look for everything floating on the map. */
+.map-card,
+.map-sbtn,
+.floorctl,
+.map-routebar,
+.map-wrap .leaflet-control-layers,
+.map-wrap .leaflet-bar {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .map-topbar {
@@ -36,12 +60,9 @@
 }
 
 .map-card {
-  background: rgba(20, 26, 22, .88);
-  color: #fff;
-  border-radius: 3px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
   pointer-events: auto;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
   flex: 1 1 200px;
   min-width: 0;
   max-width: 72%;
@@ -51,7 +72,7 @@
 .map-card .hint {
   font-size: 12px;
   margin: 0 0 6px;
-  color: #9db8a6;
+  color: var(--text-muted);
 }
 
 .map-search {
@@ -59,14 +80,16 @@
   box-sizing: border-box;
   min-height: var(--touch-min);
   padding: 7px 10px;
-  border-radius: 3px;
-  border: 1px solid #445;
-  background: #fff;
-  color: #111;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: 13px;
   outline: none;
 }
+.map-search::placeholder { color: var(--text-muted); }
+.map-search:focus { border-color: var(--accent); }
 
 .map-results {
   position: absolute;
@@ -74,10 +97,11 @@
   right: 0;
   left: 0;
   margin-top: 4px;
-  background: #fff;
-  color: #111;
-  border-radius: 3px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-pop);
   max-height: 240px;
   overflow: auto;
   display: none;
@@ -88,14 +112,14 @@
   padding: 8px 10px;
   font-size: 13px;
   cursor: pointer;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border);
 }
 
 .map-results div:last-child { border-bottom: none; }
-.map-results div:hover { background: #eef6f0; }
-.map-results .fl { float: left; color: #666; font-size: 11px; }
+.map-results div:hover { background: var(--surface-3); }
+.map-results .fl { float: left; color: var(--accent-text); font-size: 11px; }
 html[dir="rtl"] .map-results .fl { float: right; }
-.map-results .nr { color: #666; cursor: default; }
+.map-results .nr { color: var(--text-muted); cursor: default; }
 
 .map-sidebtns {
   display: flex;
@@ -105,77 +129,137 @@ html[dir="rtl"] .map-results .fl { float: right; }
 }
 
 .map-sbtn {
-  background: rgba(20, 26, 22, .88);
-  color: #fff;
-  border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
+  clip-path: var(--clip-btn);
   min-height: var(--touch-min);
   padding: 9px 14px;
   font-size: 13px;
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
   white-space: nowrap;
 }
-
-.map-sbtn.on { background: #ffb347; color: #222; font-weight: bold; }
-
-.mk { background-repeat: no-repeat; }
-
-.leaflet-popup-content {
-  font-family: var(--font-sans);
-  font-size: 13px;
+.map-sbtn:hover { background: var(--surface-3); }
+.map-sbtn.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: bold;
 }
 
-html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
-
-.leaflet-control-layers {
-  font-family: var(--font-sans);
-  font-size: 13px;
+/* Marker hit area stays >= 36px even when the sprite is scaled
+   down at low zoom (see iconFor in map-engine.js); the sprite
+   itself is centred inside it. */
+.mk-hit { position: relative; }
+.mk {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55));
 }
 
-/* BUG 32: on a 390px phone the expanded category panel and the floor
-   panel together are wider than the map, so the floor panel opens over
-   the category panel and the right side of the category rows is hidden
-   and unreadable. Cap the panel at half the viewport (300px on
-   desktop, where it already fit) and let long rows wrap instead of
-   stretching the panel; cap the list height too, so wrapped rows stay
-   reachable by scrolling instead of being clipped by .map-wrap. */
-.map-wrap .leaflet-control-layers {
-  max-width: min(50vw, 300px);
-}
-.map-wrap .leaflet-control-layers label span { min-width: 0; }
-.map-wrap .leaflet-control-layers-list {
-  max-height: min(40vh, 380px);
-  overflow-y: auto;
-}
+/* ---------- Leaflet controls, identity-styled ---------- */
 
-/* Leaflet's own controls are 30px by default; bring them up to the
-   44px touch minimum. map.css loads after leaflet.css, and the
-   .map-wrap prefix outranks Leaflet's selectors. */
+/* Zoom +/- : Leaflet defaults are white 30px boxes. */
+.map-wrap .leaflet-bar {
+  border-radius: var(--radius-sm);
+  clip-path: var(--clip-tag);
+  overflow: hidden;
+}
 .map-wrap .leaflet-bar a {
   width: var(--touch-min);
   height: var(--touch-min);
   line-height: var(--touch-min);
+  background: transparent;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sans);
+}
+.map-wrap .leaflet-bar a:last-child { border-bottom: none; }
+.map-wrap .leaflet-bar a:hover,
+.map-wrap .leaflet-bar a:focus-visible {
+  background: var(--surface-3);
+  color: var(--accent-text);
+}
+.map-wrap .leaflet-bar a.leaflet-disabled {
+  background: transparent;
+  color: var(--text-faint);
 }
 
+/* Category (layers) panel. */
+.map-wrap .leaflet-control-layers {
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  /* BUG 32: on a 390px phone the expanded panel and the floor
+     panel together are wider than the map; cap at half the
+     viewport and let rows wrap/scroll instead of stretching. */
+  max-width: min(50vw, 300px);
+}
+.map-wrap .leaflet-control-layers-toggle {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  /* Leaflet's toggle glyph is dark-on-transparent; invert it on
+     the dark panel, keep it dark on the light theme. */
+  filter: invert(1);
+}
+:root[data-theme="light"] .map-wrap .leaflet-control-layers-toggle {
+  filter: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .map-wrap .leaflet-control-layers-toggle {
+    filter: none;
+  }
+}
+.map-wrap .leaflet-control-layers-expanded {
+  padding: 6px 10px;
+}
+.map-wrap .leaflet-control-layers-list {
+  max-height: min(40vh, 380px);
+  overflow-y: auto;
+}
 .map-wrap .leaflet-control-layers label {
   min-height: var(--touch-min);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  color: var(--text);
+  cursor: pointer;
+}
+.map-wrap .leaflet-control-layers label span { min-width: 0; }
+.map-wrap .leaflet-control-layers input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.map-wrap .leaflet-control-layers-separator {
+  border-top: 1px solid var(--border);
 }
 
-/* BUG 32: keep the floor panel narrow so it can never grow into the
-   category panel, whatever a future floor label says. The ground
-   button's label is short ("همکف", not "همکف (نقشه اصلی)") for the
-   same reason — see map.floors.ground. */
+/* Popup. */
+.map-wrap .leaflet-popup-content-wrapper {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+}
+.map-wrap .leaflet-popup-tip { background: var(--surface); }
+.map-wrap .leaflet-popup-close-button { color: var(--text-muted); }
+.leaflet-popup-content {
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
+
+/* Floor switcher. BUG 32: keep it narrow so it can never grow
+   into the category panel. */
 .floorctl {
-  background: rgba(20, 26, 22, .88);
-  border-radius: 3px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+  border-radius: var(--radius-md);
   padding: 6px;
-  color: #fff;
   font-family: var(--font-sans);
   min-width: 86px;
   max-width: 34vw;
@@ -183,9 +267,10 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
 
 .floorctl .ft {
   font-size: 11px;
-  color: #9db8a6;
+  color: var(--text-muted);
   text-align: center;
   margin-bottom: 4px;
+  letter-spacing: 0.08em;
 }
 
 .floorctl button {
@@ -194,32 +279,35 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
   margin: 2px 0;
   min-height: var(--touch-min);
   padding: 6px 8px;
-  border: none;
-  border-radius: 3px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: #dfeee4;
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: 13px;
   cursor: pointer;
   text-align: center;
 }
 
-.floorctl button:hover { background: rgba(255, 255, 255, .12); }
-.floorctl button.on { background: #ffb347; color: #222; font-weight: bold; }
-.floorctl button .ct { color: #8aa; font-size: 11px; }
-.floorctl button.on .ct { color: #555; }
+.floorctl button:hover { background: var(--surface-3); }
+.floorctl button.on {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  clip-path: var(--clip-tag);
+  font-weight: bold;
+}
+.floorctl button .ct { color: var(--text-muted); font-size: 11px; }
+.floorctl button.on .ct { color: var(--on-accent); }
 
 .map-routebar {
   position: absolute;
-  bottom: 14px;
+  bottom: 64px; /* above the category chips row */
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
-  background: rgba(20, 26, 22, .92);
-  color: #fff;
-  border-radius: 3px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
   display: none;
   text-align: center;
   max-width: 92%;
@@ -228,14 +316,15 @@ html[dir="rtl"] .leaflet-popup-content { direction: rtl; text-align: right; }
 
 html[dir="rtl"] .map-routebar { direction: rtl; }
 .map-routebar .rt { font-size: 13px; margin-bottom: 6px; }
-.map-routebar .rt b { color: #ffb347; }
-.map-routebar .rh { font-size: 11px; color: #9db8a6; margin-bottom: 6px; }
+.map-routebar .rt b { color: var(--accent-text); }
+.map-routebar .rh { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; }
 
 .map-routebar button {
-  background: #2c3a31;
-  color: #fff;
-  border: 1px solid #4a5a4f;
-  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  clip-path: var(--clip-btn);
   min-height: var(--touch-min);
   padding: 6px 12px;
   font-family: var(--font-sans);
@@ -244,39 +333,121 @@ html[dir="rtl"] .map-routebar { direction: rtl; }
   margin: 0 3px;
 }
 
-.map-routebar button:hover { background: #3a4a3f; }
+.map-routebar button:hover { background: var(--surface-3); }
 
 .wp {
-  background: #ffb347;
-  color: #222;
-  border: 2px solid #222;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--ink);
   border-radius: 50%;
   font-weight: bold;
   text-align: center;
   font-family: var(--font-sans);
-  box-shadow: 0 1px 5px rgba(0, 0, 0, .5);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.5);
 }
 
 .map-sbtn:focus-visible,
 .floorctl button:focus-visible,
 .map-routebar button:focus-visible,
-.map-search:focus-visible {
+.map-search:focus-visible,
+.map-wrap .leaflet-control-layers input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
-/* Narrow phones (390px): the side buttons move into a row under the
-   search card so the top bar can never push the page sideways. The
-   .map-wrap clips everything, so no horizontal overflow is possible. */
+/* Narrow phones (390px): the side buttons move into a row under
+   the search card so the top bar can never push the page sideways.
+   BUG 33: the search card leaves the 44px zoom strip clear
+   (margin-left: 54px = 44px button + 10px gap). */
 @media (max-width: 480px) {
-  /* BUG 33: on narrow phones the search card is 100% wide and its
-     hint text covers Leaflet's top-left zoom buttons. The card is the
-     element that covers them, so it — not the whole bar — leaves the
-     44px zoom strip clear (margin-left: 54px = 44px button + 10px
-     gap). Moving the whole bar right was tried first: it narrowed the
-     bar enough that the side buttons wrapped to two rows and the
-     taller bar covered the map instead. */
   .map-card { flex: 1 1 100%; max-width: 100%; margin-left: 54px; }
-  .map-sidebtns { flex-direction: row; flex-wrap: wrap; width: 100%; }
-  .map-sidebtns .map-sbtn { flex: 1 1 auto; }
+  .map-sidebtns { flex-direction: row; flex-wrap: nowrap; width: 100%; }
+  .map-sidebtns .map-sbtn { flex: 1 1 auto; padding: 9px 6px; font-size: 12px; }
+  .map-sidebtns #fsBtn { flex: 0 0 48px; font-size: 16px; }
+  .map-wrap .leaflet-control-layers-expanded { padding: 4px 8px; }
+}
+
+/* ---------- Category chips row (replaces layers panel) ---------- */
+.map-chips {
+  position: absolute;
+  bottom: 10px;
+  inset-inline: 10px;
+  /* Leave the floor switcher (bottom-right) its space. */
+  padding-right: 104px; /* floor panel is physical bottom-right */
+  z-index: 1000;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.map-chips::-webkit-scrollbar { display: none; }
+.map-chip {
+  flex: 0 0 auto;
+  min-height: var(--touch-min);
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  clip-path: var(--clip-chip);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.map-chip .ct { color: var(--text-faint); font-size: 11px; }
+.map-chip.on {
+  background: var(--surface-3);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.map-chip.on .ct { color: var(--accent-text); }
+.map-chip:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- Cluster badges (low-zoom declutter) ---------- */
+.cluster-badge {
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  color: var(--stencil-num);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 14px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.55), 0 0 0 4px rgb(255 122 26 / 0.18);
+  cursor: pointer;
+}
+
+/* ---------- Search highlight ring ---------- */
+.mk-highlight {
+  width: 54px;
+  height: 54px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgb(255 122 26 / 0.35);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mk-highlight { animation: mk-pulse 1.1s ease-out infinite; }
+  @keyframes mk-pulse {
+    0% { transform: scale(0.55); opacity: 1; }
+    100% { transform: scale(1.15); opacity: 0.25; }
+  }
+}
+
+/* ---------- Fullscreen map ---------- */
+.map-wrap:fullscreen { height: 100%; border-radius: 0; clip-path: none; }
+.map-wrap.map-pseudo-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 70; /* above drawer 60: fullscreen map owns the screen */
+  height: auto;
+  border-radius: 0;
+  clip-path: none;
 }

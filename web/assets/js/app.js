@@ -233,6 +233,7 @@
      service worker runtime-caches each track on first fetch, so
      after one play the playlist also works offline. */
   var MUSIC_KEY = "dft-music";
+  var MUSIC_STATE_KEY = "dft-music-state";
   var MUSIC_VOLUME = 0.7;
   var MUSIC_TRACKS = ["assets/audio/theme.mp3", "assets/audio/theme-2.mp3"];
   var musicOn = false;
@@ -242,6 +243,55 @@
   // any still-pending play() promise (its rejection is normal, not a
   // failure), so a stale rejection must never hide the bar.
   var musicPlayToken = 0;
+  var musicResumeArmed = false;
+  var musicLastSave = 0;
+
+  /* Persist playback across page navigations (MPA: every page is a
+     fresh document, so without this the playlist restarted from
+     0:00 on every menu tap — Spider, 2026-12-12). State: track
+     index, position, playing intent, volume. Saved on timeupdate
+     (throttled to 1s), play/pause, track advance, pagehide and
+     visibilitychange; restored on load. */
+  function saveMusicState() {
+    try {
+      localStorage.setItem(MUSIC_STATE_KEY, JSON.stringify({
+        track: musicTrack,
+        time: musicAudio ? musicAudio.currentTime || 0 : 0,
+        playing: !!musicOn,
+        volume: musicAudio ? musicAudio.volume : MUSIC_VOLUME
+      }));
+    } catch (e) { /* private mode */ }
+  }
+
+  function readMusicState() {
+    try {
+      var raw = localStorage.getItem(MUSIC_STATE_KEY);
+      if (!raw) return null;
+      var st = JSON.parse(raw);
+      if (!st || typeof st.track !== "number") return null;
+      st.track = Math.min(Math.max(0, st.track | 0), MUSIC_TRACKS.length - 1);
+      st.time = Math.max(0, Number(st.time) || 0);
+      st.volume = Math.min(1, Math.max(0,
+        typeof st.volume === "number" ? st.volume : MUSIC_VOLUME));
+      return st;
+    } catch (e) { return null; }
+  }
+
+  /* Autoplay policy: a restore play() may be rejected before any
+     gesture on the new page. Keep the intent (toggle stays on, bar
+     visible) and resume on the first interaction anywhere. */
+  function armMusicResume() {
+    if (musicResumeArmed) return;
+    musicResumeArmed = true;
+    var resume = function () {
+      document.removeEventListener("pointerdown", resume, true);
+      document.removeEventListener("keydown", resume, true);
+      musicResumeArmed = false;
+      if (musicOn && musicAudio && musicAudio.paused) tryPlay(true);
+    };
+    document.addEventListener("pointerdown", resume, true);
+    document.addEventListener("keydown", resume, true);
+  }
 
   function storedMusic() {
     try { return localStorage.getItem(MUSIC_KEY) === "on"; }
@@ -267,6 +317,12 @@
     audio.volume = MUSIC_VOLUME;
     audio.src = MUSIC_TRACKS[musicTrack];
     audio.addEventListener("ended", function () { advanceTrack(); });
+    audio.addEventListener("timeupdate", function () {
+      var now = Date.now();
+      if (now - musicLastSave >= 1000) { musicLastSave = now; saveMusicState(); }
+    });
+    audio.addEventListener("play", saveMusicState);
+    audio.addEventListener("pause", saveMusicState);
     musicAudio = audio;
     return audio;
   }
@@ -284,7 +340,7 @@
     if (navigator.onLine !== false) hideMusicBar();
   }
 
-  function tryPlay() {
+  function tryPlay(keepIntent) {
     var audio = musicAudio;
     if (!audio) return;
     var token = ++musicPlayToken;
@@ -294,6 +350,10 @@
       // pending play() of the previous track, aborted when the
       // playlist advanced and changed the source).
       if (token !== musicPlayToken) return;
+      // Restore-after-navigation rejection is usually just the
+      // autoplay policy: keep intent + toggle state, resume on
+      // first interaction instead of turning music off.
+      if (keepIntent && musicOn) { armMusicResume(); return; }
       handlePlayFailure();
     });
   }
@@ -302,7 +362,8 @@
     if (!musicOn || !musicAudio) return;
     musicTrack = (musicTrack + 1) % MUSIC_TRACKS.length;
     musicAudio.src = MUSIC_TRACKS[musicTrack];
-    tryPlay();
+    saveMusicState();
+    tryPlay(true);
   }
 
   /* Builds the fixed player bar with createElement/textContent only.
@@ -358,16 +419,13 @@
     try { localStorage.setItem(MUSIC_KEY, musicOn ? "on" : "off"); }
     catch (e) { /* private mode — choice just won't persist */ }
     updateMusicButton();
-    if (!musicOn) { hideMusicBar(); return; }
-    // Restart the playlist from the first track — but only touch
-    // the source when it actually changes, so a pending play()
-    // promise is never aborted for nothing.
-    if (musicTrack !== 0) {
-      musicTrack = 0;
-      if (musicAudio) musicAudio.src = MUSIC_TRACKS[0];
-    }
+    if (!musicOn) { saveMusicState(); hideMusicBar(); return; }
+    // Resume where the playlist left off (track + position are
+    // restored in initMusic / kept in the shared element) — never
+    // restart from the first track on a toggle or navigation.
     showMusicBar();
-    tryPlay();
+    saveMusicState();
+    tryPlay(true);
   }
 
   function initMusic() {
@@ -375,17 +433,42 @@
     if (!btn) return;
     updateMusicButton();
     btn.addEventListener("click", function () { setMusic(!musicOn); });
-    // Autoplay attempt on load, best-effort — and only while online,
-    // so an offline load never fires a doomed request (it would show
-    // up as a failed request in the browser smoke test's error gate).
-    // If the browser lets the first track play, the bar appears and
-    // the toggle turns on; if it blocks the attempt, nothing is shown
-    // and music stays off. A stored "on" choice is the same attempt —
-    // it cannot force playback without a user gesture either.
-    if (navigator.onLine !== false) {
-      musicTrack = 0;
+    // Save position when leaving the page (navigation, tab close,
+    // app switch) so the next page resumes seamlessly.
+    window.addEventListener("pagehide", saveMusicState);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") saveMusicState();
+    });
+    // Restore track/position/intent from the previous page. If
+    // music was playing, resume it at the saved position; if the
+    // browser blocks that (autoplay policy), the toggle stays on
+    // and playback resumes on the first interaction anywhere.
+    // With no saved state, keep the old best-effort autoplay of
+    // the first track; an explicit stored "off" stays off.
+    var st = readMusicState();
+    if (st) {
+      musicTrack = st.track;
       var audio = ensureAudio();
-      var p = audio.play();
+      audio.volume = st.volume;
+      if (st.time > 0) {
+        var seek = function () {
+          try { audio.currentTime = st.time; } catch (e) { /* not seekable yet */ }
+        };
+        if (audio.readyState >= 1) seek();
+        else audio.addEventListener("loadedmetadata", seek, { once: true });
+      }
+      if (st.playing || storedMusic()) {
+        musicOn = true;
+        updateMusicButton();
+        if (navigator.onLine !== false) {
+          showMusicBar();
+          tryPlay(true);
+        }
+      }
+    } else if (navigator.onLine !== false) {
+      musicTrack = 0;
+      var fresh = ensureAudio();
+      var p = fresh.play();
       if (p && p.then) {
         p.then(function () {
           musicOn = true;
@@ -393,6 +476,7 @@
           catch (e) { /* private mode */ }
           updateMusicButton();
           showMusicBar();
+          saveMusicState();
         }).catch(function () { /* blocked: stay off, show nothing */ });
       }
     }
