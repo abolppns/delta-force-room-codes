@@ -1,0 +1,660 @@
+{
+  "section": "warfare",
+  "status": "incomplete-posters-partially-supplied",
+  "generated_note": "Names/order supplied in the task. 19 posters supplied by Spider 2026-12-12: only the burning Roman colosseum poster is confidently assigned (Coliseum); the other 18 stay unassigned in unassigned_posters until Spider maps them. No other map fact is asserted; unknowns stay null.",
+  "known_from_current_site": {
+    "source": "github-push/public/web/i18n/{fa,en}.json wiki.modes_warfare_* , wiki.modes_note, wiki.season_body (read-only inspection)",
+    "summary_en": "The current home page describes Warfare as land, sea and air combat with tanks and helicopters in massive battles, and notes player counts differ by platform: 64 on PC, 24v24 on mobile, 48 in the App Store description. The same text introduces Zenith Port as the new Warfare map in Season 12. For the other 13 maps, no data or image was found in the current files.",
+    "summary_fa": "در صفحهٔ اصلی سایت فعلی نوشته شده وارفر نبرد زمینی، دریایی و هوایی با تانک و هلیکوپتر در میدان‌های بزرگ است و تعداد بازیکن‌ها بین پلتفرم‌ها فرق می‌کند: کامپیوتر ۶۴ نفر، موبایل ۲۴ در برابر ۲۴ و توضیحات اپ‌استور ۴۸ نفر. همین متن، Zenith Port را نقشهٔ تازهٔ وارفر در فصل ۱۲ معرفی می‌کند. برای ۱۳ نقشهٔ دیگر، در فایل‌های فعلی هیچ داده یا عکسی پیدا نشد."
+  },
+  "maps": [
+    {
+      "index": 1,
+      "id": "zenith-port",
+      "name_en": "Zenith Port",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/zenith-port.html",
+      "future_live_page": "warfare-zenith-port.html"
+    },
+    {
+      "index": 2,
+      "id": "ascension",
+      "name_en": "Ascension",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/ascension.html",
+      "future_live_page": "warfare-ascension.html"
+    },
+    {
+      "index": 3,
+      "id": "trench-lines",
+      "name_en": "Trench Lines",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/trench-lines.html",
+      "future_live_page": "warfare-trench-lines.html"
+    },
+    {
+      "index": 4,
+      "id": "threshold",
+      "name_en": "Threshold",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/threshold.html",
+      "future_live_page": "warfare-threshold.html"
+    },
+    {
+      "index": 5,
+      "id": "shafted",
+      "name_en": "Shafted",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/shafted.html",
+      "future_live_page": "warfare-shafted.html"
+    },
+    {
+      "index": 6,
+      "id": "the-mog",
+      "name_en": "The Mog",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/the-mog.html",
+      "future_live_page": "warfare-the-mog.html"
+    },
+    {
+      "index": 7,
+      "id": "coliseum",
+      "name_en": "Coliseum",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": "assets/img/maps/warfare-coliseum-banner.webp",
+      "image_note": "Spider-supplied poster (9620_21_7ale.jpg), WebP re-encode. Confident assignment: Roman colosseum in image.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [
+        "assets/img/maps/warfare-coliseum-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "spider-supplied-poster",
+          "file": "9620_21_7ale.jpg",
+          "date": "2026-12-12"
+        }
+      ],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/coliseum.html",
+      "future_live_page": "warfare-coliseum.html"
+    },
+    {
+      "index": 8,
+      "id": "monument",
+      "name_en": "Monument",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/monument.html",
+      "future_live_page": "warfare-monument.html"
+    },
+    {
+      "index": 9,
+      "id": "cyclone",
+      "name_en": "Cyclone",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/cyclone.html",
+      "future_live_page": "warfare-cyclone.html"
+    },
+    {
+      "index": 10,
+      "id": "fault",
+      "name_en": "Fault",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/fault.html",
+      "future_live_page": "warfare-fault.html"
+    },
+    {
+      "index": 11,
+      "id": "trainwreck",
+      "name_en": "Trainwreck",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/trainwreck.html",
+      "future_live_page": "warfare-trainwreck.html"
+    },
+    {
+      "index": 12,
+      "id": "knife-edge",
+      "name_en": "Knife Edge",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/knife-edge.html",
+      "future_live_page": "warfare-knife-edge.html"
+    },
+    {
+      "index": 13,
+      "id": "aftershock",
+      "name_en": "Aftershock",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/aftershock.html",
+      "future_live_page": "warfare-aftershock.html"
+    },
+    {
+      "index": 14,
+      "id": "cracked",
+      "name_en": "Cracked",
+      "name_fa": null,
+      "status": "incomplete",
+      "image": null,
+      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "overview": {
+        "fa": null,
+        "en": null
+      },
+      "modes": [],
+      "objectives": [],
+      "spawns": [],
+      "vehicles": null,
+      "vehicles_note": "null = unknown, not 'none'.",
+      "gallery": [],
+      "sources": [],
+      "needed_from_spider": [
+        "The map-select screen, with the map name readable; for the page banner.",
+        "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
+        "The list of modes this map appears in, with mode names readable.",
+        "For each objective or sector (if the game shows any): one screenshot with its name and map position readable.",
+        "The deployment / spawn screen for each side, showing the spawn points.",
+        "If this map has vehicles: the vehicle-select screen and vehicle pickup locations on the map; if not, confirmation that it has none.",
+        "The map loading screen, if it carries any description or tip.",
+        "Three to five screenshots of important places, ideally with the location name on screen; note where each one is.",
+        "A short note from you: platform played on, screenshot date, and the player count if you saw it in game.",
+        "Any preferred Persian spelling/pronunciation for the map name; for now the English name is kept untouched."
+      ],
+      "page": "maps/cracked.html",
+      "future_live_page": "warfare-cracked.html"
+    }
+  ],
+  "unassigned_posters": [
+    {
+      "poster": 1,
+      "file": "assets/img/maps/warfare-poster-01.webp",
+      "source_file": "9635_6_ku5z.jpg",
+      "description_fa": "نبرد در شهر ویران و آب‌گرفته با هلیکوپتر",
+      "description_en": "Battle in a flooded ruined city with helicopters",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 2,
+      "file": "assets/img/maps/warfare-poster-02.webp",
+      "source_file": "9634_7_3v45.jpg",
+      "description_fa": "سنگرهای کیسه‌شنی و توربین‌های بادی",
+      "description_en": "Sandbag trenches and wind turbines",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 3,
+      "file": "assets/img/maps/warfare-poster-03.webp",
+      "source_file": "9633_8_wnbr.jpg",
+      "description_fa": "پشت‌بام‌های صنعتی و ساختمان B2",
+      "description_en": "Industrial rooftops and a B2 building",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 4,
+      "file": "assets/img/maps/warfare-poster-04.webp",
+      "source_file": "9630_9_lqp7.jpg",
+      "description_fa": "میدان شهری با یادمان طلایی بلند و آسمان‌خراش‌ها",
+      "description_en": "City plaza with a tall golden monument and skyscrapers",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 5,
+      "file": "assets/img/maps/warfare-poster-05.webp",
+      "source_file": "9631_10_6y5t.jpg",
+      "description_fa": "قلعهٔ جزیره‌ای کنار آب و هلیکوپترها",
+      "description_en": "Island fortress by the water with helicopters",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 6,
+      "file": "assets/img/maps/warfare-poster-06.webp",
+      "source_file": "9632_11_m3rt.jpg",
+      "description_fa": "پل خرپایی فروریخته روی آوار",
+      "description_en": "Collapsed truss bridge over rubble",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 7,
+      "file": "assets/img/maps/warfare-poster-07.webp",
+      "source_file": "9629_12_7ucq.jpg",
+      "description_fa": "سرباز در حال فرود با طناب روی بام‌های شهر",
+      "description_en": "Soldier rappelling over town rooftops",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 8,
+      "file": "assets/img/maps/warfare-poster-08.webp",
+      "source_file": "9628_13_2lpj.jpg",
+      "description_fa": "هتل و استخر با نخل‌ها",
+      "description_en": "Hotel and pool with palm trees",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 9,
+      "file": "assets/img/maps/warfare-poster-09.webp",
+      "source_file": "9627_14_vgvo.jpg",
+      "description_fa": "فضای داخلی تونل و چاهک دایره‌ای با نورگیر سقفی",
+      "description_en": "Interior tunnel and circular shaft with skylights",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 10,
+      "file": "assets/img/maps/warfare-poster-10.webp",
+      "source_file": "9626_15_sbn0.jpg",
+      "description_fa": "مجتمع صنعتی و کامیون‌ها از بالا",
+      "description_en": "Industrial complex and trucks from above",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 11,
+      "file": "assets/img/maps/warfare-poster-11.webp",
+      "source_file": "9625_16_5heu.jpg",
+      "description_fa": "نبرد بیابانی جلوی هرم",
+      "description_en": "Desert battle in front of a pyramid",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 12,
+      "file": "assets/img/maps/warfare-poster-12.webp",
+      "source_file": "9624_17_nw7a.jpg",
+      "description_fa": "خیابان بندری و کارگاهی با جرثقیل‌های ساختمانی",
+      "description_en": "Port and works street with construction cranes",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 13,
+      "file": "assets/img/maps/warfare-poster-13.webp",
+      "source_file": "9623_18_hzmg.jpg",
+      "description_fa": "شهر روی صخره‌های دره و جنگنده",
+      "description_en": "Canyon cliff town and a jet",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 14,
+      "file": "assets/img/maps/warfare-poster-14.webp",
+      "source_file": "9622_19_pagf.jpg",
+      "description_fa": "مخزن‌های صنعتی ساحلی کنار دریا",
+      "description_en": "Coastal industrial tanks by the sea",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 15,
+      "file": "assets/img/maps/warfare-poster-15.webp",
+      "source_file": "9621_20_ypi7.jpg",
+      "description_fa": "شهر بیابانی با انبار و نخل",
+      "description_en": "Desert town with a warehouse and palms",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 17,
+      "file": "assets/img/maps/warfare-poster-17.webp",
+      "source_file": "9619_22_6vd2.jpg",
+      "description_fa": "تپه و کوه صنعتی و جادهٔ پیچ‌درپیچ",
+      "description_en": "Industrial hill and a winding road",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 18,
+      "file": "assets/img/maps/warfare-poster-18.webp",
+      "source_file": "9618_23_mhga.jpg",
+      "description_fa": "بندر و کشتی باری قرمز از بالا",
+      "description_en": "Port and a red cargo ship from above",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    },
+    {
+      "poster": 19,
+      "file": "assets/img/maps/warfare-poster-19.webp",
+      "source_file": "9617_24_amkh.jpg",
+      "description_fa": "خیابان شهر ویران و نبرد شهری",
+      "description_en": "Ruined city street and urban battle",
+      "map": null,
+      "note": "Awaiting Spider mapping; do not guess."
+    }
+  ]
+}

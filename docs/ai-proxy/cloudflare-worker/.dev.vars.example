@@ -1,0 +1,4 @@
+# Local development only (wrangler dev). Copy to .dev.vars, fill in,
+# NEVER commit .dev.vars. Production uses: npx wrangler secret put LLM_API_KEY
+# Only needed when PROVIDER = "upstream".
+LLM_API_KEY=replace-with-your-own-key

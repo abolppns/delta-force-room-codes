@@ -33,16 +33,27 @@ class TestAssistantStatic(unittest.TestCase):
         self.assertNotIn("http://", js)
         self.assertNotIn("https://", js)
 
-    def test_model_engine_disabled(self):
-        js = JS.read_text(encoding="utf-8")
-        self.assertIn("enabled: false", js)
+    def test_model_mode_disabled_by_default(self):
+        # Big-move wiring: config ships enabled:false + empty proxyUrl,
+        # so no external call is made; CSP stays connect-src 'self'.
+        cfg = (ROOT / "web" / "assets" / "js" /
+               "assistant-config.js").read_text(encoding="utf-8")
+        self.assertIn("enabled: false", cfg)
+        self.assertIn('proxyUrl: ""', cfg)
+        self.assertNotIn("api_key", cfg.lower())
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertIn("assets/js/assistant-config.js", html)
+        self.assertLess(html.index("assistant-config.js"),
+                        html.index("assets/js/assistant.js"))
+        self.assertIn("connect-src 'self'", html)
+        self.assertNotIn("workers.dev", html.split("connect-src")[1]
+                         .split('"')[0])
 
     def test_page_shell_and_disclaimer(self):
         html = PAGE.read_text(encoding="utf-8")
         self.assertIn("دستیار دلتا", html)
-        self.assertIn(
-            "پاسخ‌ها از داده‌های همین سایت است؛ اگر چیزی در داده‌ها "
-            "نباشد حدس نمی‌زند.", html)
+        self.assertIn("فقط دربارهٔ بازی دلتا فورس جواب می‌دهد", html)
+        self.assertIn("هیچ حساب یا هویتی فرستاده نمی‌شود", html)
         self.assertIn('id="chat-log"', html)
         self.assertIn('id="chat-form"', html)
         self.assertIn("assets/css/assistant.css", html)
@@ -124,12 +135,92 @@ class TestAssistantEngine(unittest.TestCase):
         for r in results:
             self.assertTrue(r["sources"], r)
 
+    def test_off_topic_refused_game_only(self):
+        results = self.ask([
+            ["قیمت بیت کوین چنده؟", "fa"],
+            ["What is the weather today?", "en"],
+        ])
+        self.assertEqual([r["intent"] for r in results],
+                         ["off-topic", "off-topic"])
+        self.assertIn("فقط دربارهٔ بازی دلتا فورس", results[0]["text"])
+        self.assertIn("only answer about the Delta Force game",
+                      results[1]["text"])
+
     def test_unknown_is_honest_fallback(self):
-        (result,) = self.ask([["قیمت بیت کوین چنده؟", "fa"]])
+        # Game question the data cannot answer (bitcoin is off-topic
+        # now and covered by the game-only test above).
+        (result,) = self.ask(
+            [["بهترین راه برای زنده ماندن در بازی چیست؟", "fa"]])
         self.assertEqual(result["intent"], "unknown")
         self.assertIn("حدس نمی‌زنم", result["text"])
         self.assertEqual(result["codes"], [])
         self.assertTrue(result["suggestions"])
+
+
+HYBRID_SCRIPT = r"""
+const A = require(process.argv[1] + "/web/assets/js/assistant.js");
+const fs = require("fs");
+const root = process.argv[1];
+const read = (p) => JSON.parse(fs.readFileSync(root + "/" + p, "utf8"));
+const data = { codes: read("data/room-codes.json"),
+  operators: read("data/operators.json"),
+  keycards: read("data/keycards.json") };
+const fa = read("web/i18n/fa.json");
+const look = (k) => { const v = k.split(".").reduce((c, p) => c && c[p], fa);
+  return v === undefined ? k : v; };
+(async () => {
+  const calls = [];
+  const okFetch = async (url, opts) => { calls.push([url, opts]);
+    return { ok: true, json: async () => ({ intent: "model",
+      text: "پاسخ مدل از روی دادهٔ سایت.",
+      sources: [{ label: "براکش", href: "ops-brakkesh.html" },
+                { label: "bad", href: "https://evil.example/x" }],
+      codes: [{ map: "X", code: "0000" }] }) }; };
+  const cfg = { enabled: true, proxyUrl: "https://proxy.example",
+    timeoutMs: 5000, maxContextItems: 8, maxContextChars: 6000 };
+  const engine = A.createAssistantEngine(data, look, cfg, okFetch);
+  const known = await engine.answer("کد امروز اسپیس سیتی چیه؟", "fa");
+  const callsAfterKnown = calls.length;
+  const unknown = await engine.answer("بهترین راه برای زنده ماندن در بازی چیست؟", "fa");
+  const off = await engine.answer("قیمت بیت کوین چنده؟", "fa");
+  const failEngine = A.createAssistantEngine(data, look, cfg,
+    async () => { throw new Error("down"); });
+  const fallback = await failEngine.answer("بهترین راه برای زنده ماندن در بازی چیست؟", "fa");
+  const localOnly = A.createAssistantEngine(data, look,
+    { enabled: false, proxyUrl: "" }, okFetch);
+  const localUnknown = await localOnly.answer("بهترین راه برای زنده ماندن در بازی چیست؟", "fa");
+  console.log(JSON.stringify({ known, callsAfterKnown, unknown, off,
+    fallback, localUnknown, totalCalls: calls.length,
+    lastBody: JSON.parse(calls[calls.length - 1][1].body) }));
+})();
+"""
+
+
+class TestAssistantHybrid(unittest.TestCase):
+    def test_hybrid_routing_fallback_and_game_only(self):
+        proc = subprocess.run(
+            ["node", "-e", HYBRID_SCRIPT, str(ROOT)],
+            capture_output=True, text=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = json.loads(proc.stdout)
+        # Known intent stays local: no model call, real code from data.
+        self.assertEqual(out["known"]["intent"], "code-map")
+        self.assertEqual(out["callsAfterKnown"], 0)
+        # Unknown intent goes to the model with grounded context;
+        # model codes are dropped and bad source hrefs filtered.
+        self.assertEqual(out["unknown"]["intent"], "model")
+        self.assertEqual(out["unknown"]["codes"], [])
+        self.assertEqual([s["href"] for s in out["unknown"]["sources"]],
+                         ["ops-brakkesh.html"])
+        self.assertTrue(out["lastBody"]["context"])
+        self.assertLessEqual(len(out["lastBody"]["context"]), 8)
+        self.assertLessEqual(
+            sum(len(c["text"]) for c in out["lastBody"]["context"]), 6000)
+        # Off-topic refused without a model call.
+        self.assertEqual(out["off"]["intent"], "off-topic")
+        # Proxy failure and disabled config fall back to LocalEngine.
+        self.assertEqual(out["fallback"]["intent"], "unknown")
+        self.assertEqual(out["localUnknown"]["intent"], "unknown")
 
 
 if __name__ == "__main__":

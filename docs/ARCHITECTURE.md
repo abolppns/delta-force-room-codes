@@ -870,7 +870,7 @@ Global search. `scripts/generate_search_index.py` (stdlib only)
 builds `data/search-index.json` from the static reference data:
 `schemas/search-index.schema.json` pins the shape (`n: {en, fa}`,
 `t: type`, `u: target page`, optional `a: aliases` — only operators
-carry aliases, their real names). 1,551 entries, 165 KB compact:
+carry aliases, their real names). 1,565 entries (incl. 14 Warfare maps), 166 KB compact:
 keycard 100, operator 18, weapon 70, ammo 124, fish 27, blacksite
 11, collectible 816, crafting 232, gear 115, consumable 38.
 `generated_at` is the newest source `generated_at`; re-running the

@@ -56,8 +56,8 @@ def _music_code():
 
 class TestMusicTogglePresent(unittest.TestCase):
     def test_page_count(self):
-        # Fixes 7 adds search.html (global search results page).
-        self.assertEqual(len(PAGES), 27, "expected 27 site pages (+ standalone miniapp.html)")
+        # Big-move adds the Warfare hub + 14 map pages (27 + 15).
+        self.assertEqual(len(PAGES), 42, "expected 42 site pages (+ standalone miniapp.html)")
 
     def test_toggle_on_every_page(self):
         for page in PAGES:
@@ -242,7 +242,7 @@ class TestMusicAppJs(unittest.TestCase):
 class TestMusicServiceWorker(unittest.TestCase):
     def test_cache_version_stays_dft_v8(self):
         sw = _read(SW_JS)
-        self.assertIn('CACHE = "dft-v11"', sw)
+        self.assertIn('CACHE = "dft-v13"', sw)
 
     def test_tracks_runtime_cached_never_precached(self):
         sw = _read(SW_JS)

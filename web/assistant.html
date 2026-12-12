@@ -11,6 +11,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
+<!-- CSP note (big-move): connect-src stays 'self' while model mode is
+     disabled (assistant-config.js enabled:false, proxyUrl:""). When
+     enabling, add ONLY the deployed Worker origin, e.g.
+     connect-src 'self' https://delta-assistant-proxy.<account>.workers.dev
+     here AND on every page (soft navigation keeps the entry CSP).
+     See docs/ai-assistant.md. -->
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
@@ -54,8 +60,7 @@
       <a class="nav-link nav-sub" href="ops-az3.html" data-i18n="maps.az3">AZ3</a>
     </div>
     <div class="drawer-group">
-      <p class="drawer-heading" data-i18n="nav.warfare">Warfare</p>
-      <span class="nav-link nav-disabled" aria-disabled="true"><span data-i18n="nav.warfare">Warfare</span> <span class="coming-soon" data-i18n="nav.coming_soon">Coming soon</span></span>
+      <a class="nav-link" href="warfare.html" data-i18n="nav.warfare">Warfare</a>
     </div>
     <div class="drawer-group">
       <a class="nav-link" href="builds.html" data-i18n="nav.builds">Builds</a>
@@ -90,7 +95,7 @@
 
   <div id="suggest" class="suggest"></div>
 
-  <p class="disclaimer" data-assistant-i18n="assistant.disclaimer">پاسخ‌ها از داده‌های همین سایت است؛ اگر چیزی در داده‌ها نباشد حدس نمی‌زند.</p>
+  <p class="disclaimer" data-assistant-i18n="assistant.disclaimer">پاسخ‌ها از داده‌های همین سایت است و اگر چیزی در داده‌ها نباشد حدس نمی‌زند. دستیار فقط دربارهٔ بازی دلتا فورس جواب می‌دهد؛ سؤال‌های باز ممکن است همراه با تکه‌هایی از داده‌های سایت به یک سرویس مدل فرستاده شوند و هیچ حساب یا هویتی فرستاده نمی‌شود.</p>
 
   <form id="chat-form" class="chat-form">
     <input id="chat-input" class="chat-input" type="text" autocomplete="off"
@@ -105,12 +110,14 @@
 
 
 <footer class="site-footer">
+  <span dir="ltr">© 2026 abolppns — All rights reserved</span> ·
   <span data-i18n="about.disclaimer_title">Unofficial fan project</span> ·
   <a href="about.html" data-i18n="nav.about">About</a>
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/assistant-config.js"></script>
 <script src="assets/js/assistant.js"></script>
 </body>
 </html>

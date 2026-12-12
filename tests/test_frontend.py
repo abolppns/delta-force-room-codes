@@ -63,14 +63,19 @@ def _png_size(path):
 # (codes.html — the old index.html content), the Operations hub,
 # one hub per map, and the unchanged general pages. map.html and
 # keycards.html are redirects to ops-zero-dam.html now, not pages.
-PAGES = ["index.html", "codes.html", "search.html", "operations.html",
+PAGES = (["index.html", "codes.html", "search.html", "operations.html",
          "ops-zero-dam.html", "ops-layali-grove.html", "ops-space-city.html",
          "ops-tide-prison.html", "ops-brakkesh.html", "ops-az3.html",
          "builds.html", "weapons.html", "news.html",
          "history.html", "about.html", "market.html",
          "operators.html", "ammo-chart.html", "fishing.html",
          "blacksite.html", "collectibles.html", "crafting.html",
-         "gear.html", "consumables.html"]
+         "gear.html", "consumables.html", "warfare.html"] +
+         [f"warfare-{s}.html" for s in
+          ("zenith-port", "ascension", "trench-lines", "threshold",
+           "shafted", "the-mog", "coliseum", "monument", "cyclone",
+           "fault", "trainwreck", "knife-edge", "aftershock",
+           "cracked")])
 PAGE_JS = {
     "index.html": "wiki.js",
     "codes.html": "codes.js",
@@ -96,6 +101,11 @@ PAGE_JS = {
     "crafting.html": "crafting.js",
     "gear.html": "gear.js",
     "consumables.html": "consumables.js",
+    "warfare.html": "warfare.js",
+    **{f"warfare-{s}.html": "warfare.js" for s in
+       ("zenith-port", "ascension", "trench-lines", "threshold",
+        "shafted", "the-mog", "coliseum", "monument", "cyclone",
+        "fault", "trainwreck", "knife-edge", "aftershock", "cracked")},
 }
 
 
@@ -252,7 +262,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v11"', sw)
+        self.assertIn('CACHE = "dft-v13"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":
@@ -454,7 +464,7 @@ class TestNewPagesNav(unittest.TestCase):
     """Phase 9 Part 1: all pages share one hierarchical drawer nav
     (replacing the flat 9-link bar). Home, codes, Operations hub +
     6 map hubs, builds, weapons, news, history, market, about;
-    Warfare is one disabled "coming soon" entry, never a link."""
+    Warfare is one hub link (no 14 drawer sub-links)."""
 
     NAV_HREFS = ["index.html", "codes.html", "search.html", "operations.html",
                  "ops-zero-dam.html", "ops-layali-grove.html",
@@ -464,7 +474,7 @@ class TestNewPagesNav(unittest.TestCase):
                  "history.html", "market.html", "about.html",
                  "operators.html", "ammo-chart.html", "fishing.html",
                  "blacksite.html", "collectibles.html", "crafting.html",
-                 "gear.html", "consumables.html"]
+                 "gear.html", "consumables.html", "warfare.html"]
 
     def test_every_page_links_all_pages(self):
         for page in PAGES:
@@ -472,7 +482,10 @@ class TestNewPagesNav(unittest.TestCase):
             for href in self.NAV_HREFS:
                 self.assertIn(f'href="{href}"', html, f"{page} misses {href}")
             self.assertEqual(html.count('aria-current="page"'), 1, page)
-            self.assertIn(f'href="{page}" aria-current="page"', html, page)
+            # Warfare map pages mark the hub link current (the drawer
+            # carries the hub only, no 14 sub-links — big-move call).
+            current = "warfare.html" if page.startswith("warfare-") else page
+            self.assertIn(f'href="{current}" aria-current="page"', html, page)
 
     def test_drawer_markup(self):
         for page in PAGES:
@@ -483,10 +496,13 @@ class TestNewPagesNav(unittest.TestCase):
             self.assertIn('id="drawer-backdrop"', html, page)
             self.assertIn('data-i18n="nav.operations"', html, page)
             self.assertIn('data-i18n="nav.warfare"', html, page)
-            # Warfare is disabled, not a link to an invented page.
-            self.assertNotIn('href="warfare', html, page)
-            self.assertIn('aria-disabled="true"', html, page)
-            self.assertIn('data-i18n="nav.coming_soon"', html, page)
+            # Warfare hub is a real link now (big-move); the drawer
+            # carries the hub only — no 14 map sub-links, no disabled
+            # "coming soon" entry.
+            self.assertIn('href="warfare.html"', html, page)
+            drawer = html.split('id="drawer"', 1)[1].split("</nav>", 1)[0]
+            self.assertNotIn('href="warfare-', drawer, page)
+            self.assertNotIn("nav-disabled", drawer, page)
             # The flat bar is gone.
             self.assertNotIn("main-nav", html, page)
             self.assertNotIn('href="map.html"', html, page)
@@ -526,11 +542,11 @@ class TestNewPagesI18n(unittest.TestCase):
             # Only data-i18n* attributes are key references in HTML —
             # href="keycards.html" must not be mistaken for one.
             refs.update(re.findall(
-                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav|wiki|ops|hub|common|home|maps|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables|search|title)\.[a-z0-9_.]+)"',
+                r'data-i18n(?:-placeholder|-aria)?="((?:keycards|market|map|nav|wiki|ops|hub|common|home|maps|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables|search|title|warfare)\.[a-z0-9_.]+)"',
                 text))
         for path in (WEB / "assets" / "js").glob("*.js"):
             text = path.read_text(encoding="utf-8")
-            refs.update(re.findall(r'"((?:keycards|market|map|wiki|ops|hub|common|home|status|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables|builds|news|search|title)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
+            refs.update(re.findall(r'"((?:keycards|market|map|wiki|ops|hub|common|home|status|operators|ammo|weapons|blacksite|fishing|collectibles|crafting|gear|consumables|builds|news|search|title|warfare)\.[a-z0-9_]+(?:\.[a-z0-9_]+)*)"', text))
         # Keys built dynamically in JS (prefix + data value) need
         # explicit refs: the static regexes cannot see them.
         refs.update("operators.classes." + c for c in

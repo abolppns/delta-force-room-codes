@@ -12,11 +12,16 @@
    with the existing 27); boss photos and the og-image are
    runtime-cached on first fetch, not precached. Mockup-13
    identity: cache bumped to dft-v11 and the six map banners join
-   the precache — the home hero slider needs them offline. */
+   the precache — the home hero slider needs them offline.
+   Big-move (2026-12-12): seamless music + all-rights-reserved
+   license + approved Telegram news + Warfare skeleton (hub + 14
+   typographic map pages) + assistant model wiring (disabled);
+   cache bumped to dft-v13 so phones drop the dft-v11/v12 shell
+   that cut the music on navigation. */
 
 "use strict";
 
-var CACHE = "dft-v11";
+var CACHE = "dft-v13";
 
 var SHELL = [
   "./",
@@ -31,6 +36,21 @@ var SHELL = [
   "./codes.html",
   "./search.html",
   "./operations.html",
+  "./warfare.html",
+  "./warfare-zenith-port.html",
+  "./warfare-ascension.html",
+  "./warfare-trench-lines.html",
+  "./warfare-threshold.html",
+  "./warfare-shafted.html",
+  "./warfare-the-mog.html",
+  "./warfare-coliseum.html",
+  "./warfare-monument.html",
+  "./warfare-cyclone.html",
+  "./warfare-fault.html",
+  "./warfare-trainwreck.html",
+  "./warfare-knife-edge.html",
+  "./warfare-aftershock.html",
+  "./warfare-cracked.html",
   "./ops-zero-dam.html",
   "./ops-layali-grove.html",
   "./ops-space-city.html",
@@ -51,8 +71,12 @@ var SHELL = [
   "./assets/css/app.css",
   "./assets/css/assistant.css",
   "./assets/css/news.css",
+  "./assets/css/warfare.css",
+  "./assets/img/maps/warfare-coliseum-banner.webp",
   "./assets/js/app.js",
   "./assets/js/assistant.js",
+  "./assets/js/assistant-config.js",
+  "./assets/js/warfare.js",
   "./assets/js/codes.js",
   "./assets/js/codes-shared.js",
   "./assets/js/search.js",

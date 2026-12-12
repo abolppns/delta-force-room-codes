@@ -541,8 +541,24 @@ links are the mitigation, and any channel can be removed on request.
 The assistant page (`web/assistant.html`) answers only from this site's
 own JSON data with a deterministic local engine — no external API, no
 key, nothing invented; unknown questions get an honest «not in the site
-data» fallback. The future model plug-in point and its proxy/key rules
-are documented in `docs/ai-assistant.md`; model choice is deferred.
+data» fallback. A hybrid model mode (GLM-4.7-Flash via Cloudflare Workers
+AI behind an owner-controlled Worker proxy, game-only scope, grounded in
+site-data slices) is wired but **disabled by default**
+(`assistant-config.js`: `enabled:false`, `proxyUrl:""` — no external call
+is made) pending confirmation of Cloudflare eligibility from Iran; see
+`docs/ai-assistant.md` and `docs/ai-proxy/decision.md`.
+
+Warfare posters (2026-12-12): 19 posters supplied by Spider, stored
+locally as WebP re-encodes under `web/assets/img/maps/`. Only the
+burning Roman colosseum poster is confidently assigned (Coliseum
+banner); the other 18 are shown neutrally in the Warfare hub gallery
+with no map name until Spider maps them — no assignment is guessed.
+
+Telegram news review (2026-12-12): of 35 drafts, 16 were approved and 19
+rejected (mostly duplicates of already-approved stories, ads, or
+insufficient text); 24 approved items now render, 0 drafts remain, and
+rejected items never render. New approved items without an official
+source keep `verified=false` and the «گزارش کانال» label.
 
 The 2026-12-12 visual identity (amber/orange tactical, clipped cards,
 stencil code badges, auto-rotating map hero) is an original design

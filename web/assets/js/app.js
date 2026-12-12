@@ -128,6 +128,21 @@
     "consumables.html": "title.consumables",
     "keycards.html": "title.keycards",
     "map.html": "title.map",
+    "warfare.html": "title.warfare",
+    "warfare-zenith-port.html": "title.warfare_zenith_port",
+    "warfare-ascension.html": "title.warfare_ascension",
+    "warfare-trench-lines.html": "title.warfare_trench_lines",
+    "warfare-threshold.html": "title.warfare_threshold",
+    "warfare-shafted.html": "title.warfare_shafted",
+    "warfare-the-mog.html": "title.warfare_the_mog",
+    "warfare-coliseum.html": "title.warfare_coliseum",
+    "warfare-monument.html": "title.warfare_monument",
+    "warfare-cyclone.html": "title.warfare_cyclone",
+    "warfare-fault.html": "title.warfare_fault",
+    "warfare-trainwreck.html": "title.warfare_trainwreck",
+    "warfare-knife-edge.html": "title.warfare_knife_edge",
+    "warfare-aftershock.html": "title.warfare_aftershock",
+    "warfare-cracked.html": "title.warfare_cracked",
     "assistant.html": "title.assistant"
   };
 
@@ -895,6 +910,252 @@
     }
   }
 
+  /* ---------- soft navigation (seamless music) ----------
+     Internal page-to-page moves swap only the page content; the
+     header, drawer, bottom nav and the music bar (with its <audio>
+     element) stay alive, so playback never cuts. Map pages
+     (ops-*.html, map.html) and the miniapp keep full navigation —
+     Leaflet teardown/re-init is not worth the risk — and fall back
+     to the localStorage music resume. Any error also falls back to
+     a full navigation. External links are never touched. */
+  var pageIntervals = [];
+  var nativeSetInterval = window.setInterval;
+  window.setInterval = function () {
+    var id = nativeSetInterval.apply(window, arguments);
+    pageIntervals.push(id);
+    return id;
+  };
+  function clearPageIntervals() {
+    pageIntervals.forEach(function (id) { window.clearInterval(id); });
+    pageIntervals = [];
+  }
+  var MAP_PAGE = /(^|\/)(ops-[^\/]+|map|miniapp)\.html$/;
+  var softNavBusy = false;
+
+  function isSoftTarget(url) {
+    if (url.origin !== window.location.origin) return false;
+    if (!/\.html$/.test(url.pathname) && url.pathname.slice(-1) !== "/") return false;
+    if (MAP_PAGE.test(url.pathname)) return false;
+    if (MAP_PAGE.test(window.location.pathname)) return false;
+    return true;
+  }
+  function shellNode(node) {
+    if (node.nodeType !== 1) return true;
+    if (node.tagName === "SCRIPT") return true;
+    return node.classList.contains("skip-link") ||
+      node.classList.contains("site-header") ||
+      node.classList.contains("drawer") ||
+      node.classList.contains("drawer-backdrop") ||
+      node.classList.contains("toast") ||
+      node.classList.contains("bottom-nav") ||
+      node.classList.contains("back-to-top") ||
+      node.classList.contains("music-bar") ||
+      node.id === "soft-nav-live";
+  }
+  function closeDrawerSoft() {
+    var drawer = document.getElementById("drawer");
+    var backdrop = document.getElementById("drawer-backdrop");
+    var navBtn = document.getElementById("nav-toggle");
+    if (drawer) drawer.classList.remove("open");
+    if (backdrop) { backdrop.classList.remove("show"); backdrop.hidden = true; }
+    if (navBtn) navBtn.setAttribute("aria-expanded", "false");
+  }
+  function markCurrent(file) {
+    document.querySelectorAll(".drawer a.nav-link").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").split("/").pop();
+      if (href === file) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    var MAPS = ["ops-zero-dam.html", "ops-layali-grove.html",
+      "ops-space-city.html", "ops-tide-prison.html", "ops-brakkesh.html",
+      "ops-az3.html", "operations.html", "map.html"];
+    document.querySelectorAll(".bottom-nav-link").forEach(function (a) {
+      var href = (a.getAttribute("href") || "").split("/").pop();
+      var on = href === file || (href === "ops-zero-dam.html" && MAPS.indexOf(file) !== -1);
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function syncStyles(doc) {
+    var want = [];
+    doc.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {
+      want.push(l.getAttribute("href"));
+    });
+    var jobs = [];
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(function (l) {
+      if (want.indexOf(l.getAttribute("href")) === -1) l.remove();
+    });
+    want.forEach(function (href) {
+      if (document.querySelector('link[rel="stylesheet"][href="' + href + '"]')) return;
+      jobs.push(new Promise(function (resolve) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = href;
+        link.onload = resolve;
+        link.onerror = resolve;
+        document.head.appendChild(link);
+      }));
+    });
+    return Promise.all(jobs);
+  }
+  function loadPageScripts(doc) {
+    var srcs = [];
+    doc.querySelectorAll("script[src]").forEach(function (s) {
+      var src = s.getAttribute("src");
+      if (src && src.indexOf("assets/js/app.js") === -1) srcs.push(src);
+    });
+    document.querySelectorAll("script[data-soft-page]").forEach(function (s) { s.remove(); });
+    var handlers = [];
+    var nativeAdd = document.addEventListener;
+    document.addEventListener = function (type, fn, opts) {
+      if (type === "DOMContentLoaded" && typeof fn === "function") {
+        handlers.push(fn);
+        return;
+      }
+      return nativeAdd.call(document, type, fn, opts);
+    };
+    var chain = Promise.resolve();
+    srcs.forEach(function (src) {
+      chain = chain.then(function () {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement("script");
+          s.src = src;
+          s.async = false;
+          s.setAttribute("data-soft-page", "1");
+          s.onload = resolve;
+          s.onerror = reject;
+          document.body.appendChild(s);
+        });
+      });
+    });
+    return chain.then(function () {
+      document.addEventListener = nativeAdd;
+      handlers.forEach(function (fn) {
+        try { fn(); } catch (e) { /* page init error: content still shown */ }
+      });
+    }, function (err) {
+      document.addEventListener = nativeAdd;
+      throw err;
+    });
+  }
+  function softNavigate(url, opts) {
+    opts = opts || {};
+    if (softNavBusy) return Promise.resolve(false);
+    softNavBusy = true;
+    document.body.classList.add("soft-nav-loading");
+    return fetch(url.href, { credentials: "same-origin",
+                             headers: { "Accept": "text/html" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error("soft nav " + r.status);
+        return r.text();
+      })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        if (!doc.querySelector("main") || !doc.querySelector(".site-header")) {
+          throw new Error("soft nav: unexpected page");
+        }
+        return syncStyles(doc).then(function () { return doc; });
+      })
+      .then(function (doc) {
+        clearPageIntervals();
+        if (window.DFT) window.DFT.onLanguageChange = null;
+        var anchor = document.getElementById("toast");
+        Array.prototype.slice.call(document.body.children).forEach(function (node) {
+          if (!shellNode(node)) node.remove();
+        });
+        Array.prototype.slice.call(doc.body.children).forEach(function (node) {
+          if (!shellNode(node)) {
+            document.body.insertBefore(document.importNode(node, true), anchor);
+          }
+        });
+        ["description", "og:title", "og:description"].forEach(function (name) {
+          var from = doc.querySelector('meta[name="' + name + '"], meta[property="' + name + '"]');
+          var to = document.querySelector('meta[name="' + name + '"], meta[property="' + name + '"]');
+          if (from && to) to.setAttribute("content", from.getAttribute("content") || "");
+        });
+        if (!opts.pop) {
+          try {
+            var cur = history.state || {};
+            cur.dftSoft = true;
+            cur.scroll = window.scrollY;
+            history.replaceState(cur, "");
+            history.pushState({ dftSoft: true, scroll: 0 }, "", url.href);
+          } catch (e) { /* history unavailable */ }
+        }
+        closeDrawerSoft();
+        markCurrent(url.pathname.split("/").pop() || "index.html");
+        applyStrings();
+        return loadPageScripts(doc);
+      })
+      .then(function () {
+        applyStrings();
+        var y = opts.pop && opts.scroll ? opts.scroll : 0;
+        window.scrollTo(0, y);
+        var main = document.querySelector("main");
+        if (main && !opts.pop) {
+          main.setAttribute("tabindex", "-1");
+          main.focus({ preventScroll: true });
+        }
+        var live = document.getElementById("soft-nav-live");
+        if (live) live.textContent = document.title;
+        softNavBusy = false;
+        document.body.classList.remove("soft-nav-loading");
+        return true;
+      })
+      .catch(function () {
+        softNavBusy = false;
+        document.body.classList.remove("soft-nav-loading");
+        window.location.href = url.href;
+        return false;
+      });
+  }
+  function initSoftNav() {
+    if (!window.fetch || !window.DOMParser || !history.pushState) return;
+    if (MAP_PAGE.test(window.location.pathname)) return;
+    var live = el("div", "visually-hidden");
+    live.id = "soft-nav-live";
+    live.setAttribute("aria-live", "polite");
+    document.body.appendChild(live);
+    try {
+      var st = history.state || {};
+      st.dftSoft = true;
+      if (typeof st.scroll !== "number") st.scroll = 0;
+      history.replaceState(st, "");
+    } catch (e) { /* ignore */ }
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var url;
+      try { url = new URL(a.href, window.location.href); } catch (err) { return; }
+      if (url.pathname === window.location.pathname && url.hash) return;
+      if (!isSoftTarget(url)) return;
+      e.preventDefault();
+      softNavigate(url);
+    });
+    document.addEventListener("submit", function (e) {
+      var form = e.target;
+      if (!form || (form.method && form.method.toLowerCase() !== "get")) return;
+      var url;
+      try { url = new URL(form.action || window.location.href, window.location.href); }
+      catch (err) { return; }
+      if (!isSoftTarget(url)) return;
+      var data = new FormData(form);
+      data.forEach(function (v, k) { url.searchParams.set(k, v); });
+      e.preventDefault();
+      softNavigate(url);
+    });
+    window.addEventListener("popstate", function (e) {
+      var url = new URL(window.location.href);
+      if (!isSoftTarget(url)) { window.location.reload(); return; }
+      softNavigate(url, { pop: true,
+                          scroll: e.state && e.state.scroll ? e.state.scroll : 0 });
+    });
+  }
+
+
   window.DFT = {
     el: el,
     icon: icon,
@@ -930,6 +1191,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initShell();
+    initSoftNav();
     // Screen modules wait on DFT.ready before their first render.
     DFT.ready = setLang(storedLang());
   });

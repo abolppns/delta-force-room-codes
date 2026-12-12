@@ -163,15 +163,17 @@ Adding a source means adding an adapter + a registry entry + a fixture + a test 
 
 ## Recent changes
 
+- **2026-12-12 — big move:** seamless music (soft navigation, music no longer cuts between pages) + all-rights-reserved license, 16 Telegram news drafts approved (24 approved total, 19 rejected), Warfare hub + 14 «در حال تکمیل» map pages, assistant hybrid model wiring (GLM-4.7-Flash via Cloudflare Workers AI proxy, **disabled by default** — Iran eligibility unconfirmed), BotFather + private-repo guides, CI root-cause fixes (frozen pipeline fixtures, runtime-derived browser smoke). SW cache `dft-v13`.
+
 - **2026-12-12 — data-pipeline hardening:** ASCII-only digit validation at every layer, history validated before it is written, a no-change guard for conflict runs, dfloadout date-order resolution, one shared provenance status vocabulary, and stable Steam news ids (PR #45, #46).
 - **2026-12-12 — pipeline cleanup + motion polish:** the core no longer depends on `tests/`, the hand-rolled YAML parser and retry/`Retry-After` handling were fixed, and the site gained skeleton shimmer, copy feedback on the code itself, a fading drawer backdrop with focus trap, a soft theme transition, and staggered card entrances — all respecting `prefers-reduced-motion`.
 - **2026-12-11 — photos + Fixes 7–9:** operator renders, map banners, boss photos, and an og:image; door codes and global search on the home page, bottom navigation, per-page titles/Open Graph, Persian numbers, pagination, and compact tap-to-expand cards.
 
 ## Roadmap
 
-- **Telegram Mini App** — a codes page for use inside Telegram (`web/miniapp.html`); bot menu connection is the remaining step.
+- **Telegram Mini App** — a codes page for use inside Telegram (`web/miniapp.html`); bot menu connection is the remaining step (`docs/BOTFATHER-FA.md`, starting with finding the bot username via `/mybots`).
 - **Telegram news + assistant** — categorized, deduplicated news from six public Telegram channels (draft-approved before publishing) and a site-data assistant page; see `docs/telegram-news-fa.md` and `docs/ai-assistant.md`.
-- **Warfare maps** — hubs for the 14 Warfare maps, following the Operations pattern.
+- **Warfare maps** — hub + 14 map pages shipped as an honest «در حال تکمیل» skeleton (typographic cards, no invented data); filling them waits on in-game screenshots (`docs/warfare-screenshots-fa.md`).
 - **Mobile map controls and header settings**, then a local Vazirmatn font, manifest shortcuts, and favorites.
 
 ## Contributing
@@ -180,7 +182,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and new-source suggestions a
 
 ## License
 
-Code and documentation: [MIT](LICENSE.md) — free to use, with attribution. Game assets, game names, and third-party data are **not** covered by that license.
+Copyright (c) 2026 abolppns (Spider). **All rights reserved** — see [LICENSE.md](LICENSE.md). No copying, redistribution, or reuse of the code, design, data compilations, or summaries without prior written permission. Game assets, game names, trademarks, and third-party data belong to their respective owners and are credited in `docs/SOURCES.md`.
 
 ## Takedown and contact
 

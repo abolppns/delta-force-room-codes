@@ -5,9 +5,9 @@
  * real site in Chrome for Testing via puppeteer-core:
  *  - every page loads with zero console errors and zero failed requests
  *  - wiki home renders the season, platforms and requirements, in Persian (RTL)
- *  - codes page renders 6 code cards with the Dec 10 codes
+ *  - codes page renders 6 code cards with the current data codes
  *  - copy button shows the toast
- *  - language toggle switches to English (LTR), theme toggle to dark
+ *  - language toggle switches to English (LTR), theme cycle dark->light->dark
  *  - drawer nav opens/closes (button, backdrop, Esc) and redirects land on the hub
  *  - map hubs render their code, keycards and interactive map
  *  - builds: class filter narrows the list; search narrows it
@@ -39,7 +39,7 @@
  *    status line and a copy-all button (toast confirms), the home
  *    search box submits to search.html (ak-12 -> 2 results in 2
  *    groups, a Persian query matches, no-results and empty states),
- *    the drawer has a Search link, and the bottom nav shows 5 links
+ *    the drawer has a Search link, and the bottom nav shows 6 links
  *    with aria-current moving between pages, sits below the music
  *    bar without overlapping it, and hides on wide screens
  *  - Fixes8: every page has its own tab title (fa on the wiki and
@@ -90,6 +90,22 @@ if (!fs.existsSync(CHROME) || !fs.statSync(CHROME).isFile()) {
   console.error(`Chrome binary not found: ${CHROME} (set CHROME_PATH to a chrome executable)`);
   process.exit(1);
 }
+
+// Runtime-derived expectations (CI root-cause fix 2026-12-12): door
+// codes, history days and news counts rotate via [skip ci] data
+// workflows, so the smoke reads them from data/ instead of hard-coding
+// a dated set. Assertions keep their strength; inputs are current.
+const readJson = (rel) => JSON.parse(fs.readFileSync(`${ROOT}/${rel}`, "utf8"));
+const roomCodes = readJson("data/room-codes.json");
+const EXPECTED_CODES = roomCodes.codes.map((c) => c.code);
+const codeFor = (map) => roomCodes.codes.find((c) => c.map === map)?.code || "";
+const historyIndex = readJson("data/history/index.json");
+const HISTORY_DAYS = historyIndex.months.flatMap(
+  (m) => readJson(`data/history/${m}.json`).days);
+const OFFICIAL_NEWS = readJson("data/news-feed.json").items.length;
+const TG_APPROVED = readJson("data/telegram-news.json").items
+  .filter((i) => i.status === "approved").length;
+const faDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
 
 let failures = 0;
 function check(name, ok, extra = "") {
@@ -169,7 +185,7 @@ try {
     skipLink: document.body.firstElementChild?.tagName + "|" + (document.body.firstElementChild?.className || "") + "|" + (document.body.firstElementChild?.getAttribute("href") || ""),
     mainId: document.querySelector("main")?.id || "",
     detailsOpen: [...document.querySelectorAll("main details.wiki-details")].map((d) => d.open),
-    searchCardMargin: getComputedStyle(document.querySelector("#home-codes + .card")).marginTop,
+    searchCardMargin: (() => { const search = document.querySelector(".home-search-bar"); const head = document.querySelector("#home-codes")?.previousElementSibling; if (!search || !head) return "0px"; return Math.round(head.getBoundingClientRect().top - search.getBoundingClientRect().bottom) + "px"; })(),
   }));
   check("wiki: dir=rtl, lang=fa", wiki.dir === "rtl" && wiki.lang === "fa", `${wiki.dir}/${wiki.lang}`);
   check("wiki: Persian heading", wiki.h1.includes("ویکی"), wiki.h1);
@@ -187,7 +203,7 @@ try {
   check("wiki: og tags present", wiki.ogTitle === "Game wiki — Delta Force Tracker" && wiki.ogDesc.includes("wiki") && wiki.ogType === "website" && wiki.twitterCard === "summary_large_image" && wiki.ogImage === "https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png", wiki.ogImage);
   check("wiki: skip link first in body, main has id", wiki.skipLink === "A|skip-link|#main" && wiki.mainId === "main", `${wiki.skipLink} main#${wiki.mainId}`);
   check("wiki: 5 accordions, all closed", wiki.detailsOpen.length === 5 && wiki.detailsOpen.every((o) => o === false), JSON.stringify(wiki.detailsOpen));
-  check("wiki: home search card has a gap below the codes card", parseInt(wiki.searchCardMargin, 10) >= 16, wiki.searchCardMargin);
+  check("wiki: gap between home search card and codes section", parseInt(wiki.searchCardMargin, 10) >= 16, wiki.searchCardMargin);
   // Fixes 8: the first accordion opens on click.
   await page.click("main details.wiki-details summary");
   await new Promise((r) => setTimeout(r, 300));
@@ -208,8 +224,8 @@ try {
     copyAll: document.getElementById("home-copy-all"),
     wrongLinks: [...document.querySelectorAll("#home-codes-list .wrong-code-link")].map((a) => a.href),
   }));
-  check("home codes: 6 codes, Dec 10 set (same as codes page)",
-    JSON.stringify(homeCodes.codes) === JSON.stringify(["0713", "0402", "0841", "0239", "0535", "0020"]), homeCodes.codes.join(","));
+  check("home codes: 6 codes, current data set (same as codes page)",
+    JSON.stringify(homeCodes.codes) === JSON.stringify(EXPECTED_CODES), homeCodes.codes.join(","));
   check("home codes: status line (chip + last-checked + countdown)",
     (homeCodes.status.includes("تأیید") || homeCodes.status.includes("Verified")) &&
     homeCodes.checked.length > 0 && /midnight UTC|نیمه‌شب/.test(homeCodes.countdown),
@@ -247,10 +263,10 @@ try {
     opsLink: !!document.querySelector('#drawer a[href="operations.html"]'),
     mapLink: !!document.querySelector('#drawer a[href="ops-zero-dam.html"]'),
     searchLink: !!document.querySelector('#drawer a[href="search.html"]'),
-    warfareDisabled: !!document.querySelector('#drawer [aria-disabled="true"]'),
+    warfareLink: !!document.querySelector('#drawer a[href="warfare.html"]'),
   }));
   check("drawer: opens, aria-expanded=true, backdrop shown", drawerOpen.expanded === "true" && drawerOpen.backdropHidden === false, JSON.stringify(drawerOpen));
-  check("drawer: Operations + map links present, Warfare disabled", drawerOpen.opsLink && drawerOpen.mapLink && drawerOpen.warfareDisabled, JSON.stringify(drawerOpen));
+  check("drawer: Operations + map + Warfare hub links present", drawerOpen.opsLink && drawerOpen.mapLink && drawerOpen.warfareLink, JSON.stringify(drawerOpen));
   check("drawer: Search link present (Fixes7)", drawerOpen.searchLink, JSON.stringify(drawerOpen));
   await page.keyboard.press("Escape");
   await page.waitForFunction(
@@ -340,7 +356,7 @@ try {
   }));
   check("codes: dir=rtl, lang=fa", home.dir === "rtl" && home.lang === "fa", `${home.dir}/${home.lang}`);
   check("codes: Persian heading", home.h1.includes("کد"), home.h1);
-  check("codes: 6 codes, Dec 10 set", JSON.stringify(home.codes) === JSON.stringify(["0713", "0402", "0841", "0239", "0535", "0020"]), home.codes.join(","));
+  check("codes: 6 codes, current data set", JSON.stringify(home.codes) === JSON.stringify(EXPECTED_CODES), home.codes.join(","));
   check("codes: verified chip", home.status.includes("تأیید") || home.status.includes("Verified"), home.status);
   check("codes: last-checked shown", home.checked.length > 0, home.checked);
   check("codes: countdown mentions midnight UTC", /midnight UTC|نیمه‌شب/.test(home.countdown), home.countdown.slice(0, 80));
@@ -376,14 +392,23 @@ try {
   check("lang toggle: verified chip in English", en.chip === "Verified", en.chip);
   check("lang toggle: tab title switches to English", en.title === "Door codes — Delta Force Tracker", en.title);
 
-  // Theme toggle -> dark
+  // Theme cycle: cinematic dark is the default, so one tap goes to
+  // light and the next back to dark. #42: the crossfade via View
+  // Transitions applies asynchronously.
+  const themeBefore = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   await page.click("#theme-toggle");
-  // #42: theme crossfade via View Transitions applies asynchronously.
+  await page.waitForFunction(
+    (before) => document.documentElement.getAttribute("data-theme") !== before,
+    { timeout: 5000 }, themeBefore).catch(() => {});
+  const themeAfter = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  check("theme toggle: dark default -> light", themeBefore === "dark" && themeAfter === "light", `${themeBefore} -> ${themeAfter}`);
+  await new Promise((r) => setTimeout(r, 700)); // let the crossfade finish
+  await page.click("#theme-toggle");
   await page.waitForFunction(
     () => document.documentElement.getAttribute("data-theme") === "dark",
     { timeout: 5000 }).catch(() => {});
   const theme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-  check("theme toggle: dark", theme === "dark", theme);
+  check("theme toggle: light -> dark", theme === "dark", theme);
 
   // BUG 35: the wiki codes button is an <a class="btn btn-primary">.
   // codes.html was visited above, so the link is :visited — the old
@@ -481,7 +506,15 @@ try {
   await page.waitForFunction(
     () => document.querySelectorAll("#news .card").length > 0, { timeout: 10000 });
   const nCount = await page.evaluate(() => document.querySelectorAll("#news .card").length);
-  check("news: 20 items render", nCount === 20, `got ${nCount}`);
+  check("news: official items render (runtime count)", nCount === Math.min(OFFICIAL_NEWS, 20), `got ${nCount} of ${OFFICIAL_NEWS}`);
+  const tg = await page.evaluate(() => ({
+    count: document.getElementById("tg-count")?.textContent || "",
+    cards: document.querySelectorAll("#tg-news .tg-card, #tg-news article").length,
+  }));
+  check("news: telegram tab shows approved only (runtime count)",
+    (tg.count.includes(faDigits(TG_APPROVED)) || tg.count.includes(String(TG_APPROVED))) &&
+    tg.cards === Math.min(TG_APPROVED, 8),
+    `${tg.count} approved=${TG_APPROVED} cards=${tg.cards}`);
   const ext = await page.evaluate(() => [...document.querySelectorAll("#news a")].every((a) => a.href.startsWith("https://")));
   check("news: links point to Steam (https)", ext);
 
@@ -490,10 +523,12 @@ try {
   await page.waitForFunction(
     () => document.querySelectorAll("#history .card").length > 0, { timeout: 10000 });
   const hCount = await page.evaluate(() => document.querySelectorAll("#history .card").length);
-  check("history: 2 day cards render (Dec 9 + Dec 10)", hCount === 2, `got ${hCount}`);
+  check("history: day cards render (runtime count)", hCount === HISTORY_DAYS.length, `got ${hCount} of ${HISTORY_DAYS.length}`);
   const hCodes = await page.evaluate(() => document.querySelector("#history").textContent);
-  check("history: Dec 10 codes present (0713)", hCodes.includes("0713"), hCodes.slice(0, 80));
-  check("history: Dec 9 codes present (9669)", hCodes.includes("9669"), hCodes.slice(0, 80));
+  const latestDay = HISTORY_DAYS[HISTORY_DAYS.length - 1];
+  check("history: latest day codes present",
+    Object.values(latestDay.codes).every((c) => hCodes.includes(c)),
+    `${latestDay.date} ${hCodes.slice(0, 80)}`);
 
   // --- About ---
   await page.goto(base + "about.html", { waitUntil: "networkidle0" });
@@ -514,7 +549,7 @@ try {
     count: document.getElementById("hub-count").textContent,
     boss: document.querySelector("main").textContent.includes("Saeed"),
   }));
-  check("hub zero-dam: today's code 0713 shown", hubCode.code === "0713", hubCode.code);
+  check("hub zero-dam: today's code shown (runtime)", hubCode.code === codeFor("Zero Dam"), hubCode.code);
   check("hub zero-dam: count says 19 keycards", /19/.test(hubCode.count), hubCode.count);
   check("hub zero-dam: Saeed boss section present", hubCode.boss);
   // Photo batch: banner with title overlay + boss photo, local + lazy.
@@ -551,7 +586,7 @@ try {
     boss: document.querySelector("main").textContent.includes("Hudson") ||
       document.querySelector("main").textContent.includes("هادسون"),
   }));
-  check("hub space-city: 15 keycards + code 0239 + Hudson boss", sc.cards === 15 && sc.code === "0239" && sc.boss, JSON.stringify(sc));
+  check("hub space-city: 15 keycards + current code + Hudson boss", sc.cards === 15 && sc.code === codeFor("Space City") && sc.boss, JSON.stringify(sc));
 
   // --- Market ---
   await page.goto(base + "market.html", { waitUntil: "networkidle0" });
@@ -795,7 +830,7 @@ try {
     { file: "fishing.html", sel: "#fish .card", n: 20, total: "۲۷", more: true },
     { file: "blacksite.html", sel: "#facilities .card", n: 11, total: "۱۱", more: false },
     { file: "builds.html", sel: "#builds .card", n: 20, total: "۳۹", more: true },
-    { file: "news.html", sel: "#news .card", n: 20, total: "۲۰", more: false },
+    { file: "news.html", sel: "#news .card", n: Math.min(OFFICIAL_NEWS, 20), total: faDigits(OFFICIAL_NEWS), more: OFFICIAL_NEWS > 20 },
     { file: "operators.html", sel: "#operators .card", n: 18, total: "۱۸", more: false },
     { file: "collectibles.html", sel: "#items .card", n: 40, total: "۸۱۶", more: false },
   ];
@@ -952,9 +987,9 @@ try {
       bodyPad: parseFloat(getComputedStyle(document.body).paddingBottom),
     };
   });
-  check("bottom nav: visible at 390px, 5 links, Home current",
+  check("bottom nav: visible at 390px, 6 links, Home current",
     navWithMusic.display !== "none" && navWithMusic.height >= 60 &&
-    navWithMusic.nLinks === 5 && navWithMusic.current === "index.html",
+    navWithMusic.nLinks === 6 && navWithMusic.current === "index.html",
     JSON.stringify(navWithMusic));
   check("bottom nav: music bar sits above it, no overlap",
     navWithMusic.barBottom <= navWithMusic.navTop + 1 &&
@@ -996,22 +1031,22 @@ try {
     return a && a.currentSrc.endsWith("assets/audio/theme.mp3");
   }, { timeout: 5000 });
   check("music: track 2 ends -> loops back to track 1", true);
-  // Reload: audible autoplay needs a gesture, so the stored "on"
-  // choice cannot restore playback — the bar stays hidden and the
-  // toggle stays off (the preference itself is still stored).
+  // Reload (seamless contract): the stored "on" intent restores the
+  // bar + pressed toggle and resumes playback (position/intent in
+  // localStorage; autoplay rejection keeps intent and resumes on
+  // first interaction). Soft navigation keeps the same <audio>
+  // element alive between pages — tests/soft_nav_check.mjs gates
+  // bottom-nav + drawer interception specifically.
   await page.goto(base + "index.html", { waitUntil: "domcontentloaded" });
-  await new Promise((r) => setTimeout(r, 800));
+  await new Promise((r) => setTimeout(r, 1200));
   const musicReload = await page.evaluate(() => ({
     bar: !!document.getElementById("music-bar"),
     pressed: document.getElementById("music-toggle")?.getAttribute("aria-pressed"),
     stored: localStorage.getItem("dft-music"),
   }));
-  check("music: reload stays off (autoplay blocked), preference stored",
-    !musicReload.bar && musicReload.pressed === "false" && musicReload.stored === "on",
+  check("music: reload restores bar + intent (seamless contract)",
+    musicReload.bar && musicReload.pressed === "true" && musicReload.stored === "on",
     JSON.stringify(musicReload));
-  // Close turns it off again — re-enable first so there is a bar.
-  await page.click("#music-toggle");
-  await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
   await page.click("#music-bar .music-close");
   await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
   const musicClosed = await page.evaluate(() => ({
@@ -1084,11 +1119,16 @@ try {
     };
     const inter = (a, b) => a && b && a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     return {
-      layersFloor: inter(r(".leaflet-control-layers"), r(".floorctl")),
+      // Chips container reserves floor-panel space via padding, so
+      // compare the floor panel against the actual chip buttons.
+      layersFloor: [...document.querySelectorAll(".map-chip")]
+        .some((chip) => { const b = chip.getBoundingClientRect();
+          return inter({ x: b.x, y: b.y, w: b.width, h: b.height },
+                       r(".floorctl")); }),
       topbarZoom: inter(r(".map-card"), r(".leaflet-control-zoom")),
     };
   });
-  check("map: floor panel does not overlap category panel", mapOverlap.layersFloor === false, JSON.stringify(mapOverlap));
+  check("map: floor panel does not overlap category chips row", mapOverlap.layersFloor === false, JSON.stringify(mapOverlap));
   check("map: help topbar does not cover zoom buttons", mapOverlap.topbarZoom === false, JSON.stringify(mapOverlap));
 
   // Search "safe" -> results, click one -> popup opens.
@@ -1102,15 +1142,31 @@ try {
     () => document.querySelector("#map .leaflet-popup"), { timeout: 10000 });
   check("map: clicking a result flies to it and opens a popup", true);
 
-  // Valuable-only on the ground floor -> 68 markers (83 across all floors).
+  // Valuable-only defaults ON (map UI fixes) and low zoom clusters
+  // markers into numeric badges: badge counts must sum to the real
+  // marker counts — 68 valuable on the ground floor, 457 all ground
+  // markers with valuable-only off, back to 68 when re-enabled.
+  const badgeSum = () => page.evaluate(() =>
+    [...document.querySelectorAll(".cluster-badge")]
+      .reduce((sum, e) => sum + Number(e.textContent.replace(/[۰-۹]/g,
+        (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))), 0));
   await page.click("#fitBtn");
-  await new Promise((r) => setTimeout(r, 500));
+  await new Promise((r) => setTimeout(r, 800));
+  // The search-result click above may have turned valuable-only off
+  // (non-valuable result); normalize to ON before asserting sums.
+  const valOn = await page.evaluate(() =>
+    document.getElementById("valBtn").classList.contains("on"));
+  if (!valOn) { await page.click("#valBtn"); await new Promise((r) => setTimeout(r, 800)); }
+  const valSum = await badgeSum();
+  check("map: valuable-only on, cluster badges sum to 68", valSum === 68, `got ${valSum}`);
   await page.click("#valBtn");
-  await page.waitForFunction(
-    () => document.querySelectorAll("#map .leaflet-marker-icon").length === 68, { timeout: 10000 });
-  const valCount = await page.evaluate(() => document.querySelectorAll("#map .leaflet-marker-icon").length);
-  check("map: valuable-only shows 68 markers on ground", valCount === 68, `got ${valCount}`);
+  await new Promise((r) => setTimeout(r, 800));
+  const allSum = await badgeSum();
+  check("map: valuable-only off, cluster badges sum to 457 ground markers", allSum === 457, `got ${allSum}`);
   await page.click("#valBtn");
+  await new Promise((r) => setTimeout(r, 800));
+  const valSum2 = await badgeSum();
+  check("map: valuable-only back on, cluster badges sum to 68", valSum2 === 68, `got ${valSum2}`);
 
   // Route mode: two map clicks -> two waypoints + distance shown.
   // Click points are on the clear right strip of the map: the
@@ -1171,6 +1227,29 @@ try {
   check("ops hub: 6 map links", opsHub.links.length === 6, opsHub.links.join(","));
   check("ops hub: global Master Keycard shown once (200,000)", opsHub.master);
   check("ops hub: shared code + keycard explainers present", opsHub.explainers);
+
+  // --- Warfare hub + one map page (big-move skeleton) ---
+  await page.goto(base + "warfare.html", { waitUntil: "networkidle0" });
+  const wf = await page.evaluate(() => ({
+    cards: document.querySelectorAll(".wf-card").length,
+    incomplete: document.body.textContent.includes("در حال تکمیل") ||
+      document.body.textContent.includes("Being completed"),
+    scrollW: document.documentElement.scrollWidth,
+    innerW: window.innerWidth,
+  }));
+  check("warfare hub: 14 typographic cards, honest incomplete label",
+    wf.cards === 14 && wf.incomplete, JSON.stringify(wf));
+  check("warfare hub: no horizontal overflow at 390px", wf.scrollW === wf.innerW, `scrollW=${wf.scrollW}`);
+  await page.goto(base + "warfare-zenith-port.html", { waitUntil: "networkidle0" });
+  const wfMap = await page.evaluate(() => ({
+    h1: document.querySelector("h1")?.textContent || "",
+    incomplete: document.body.textContent.includes("در حال تکمیل") ||
+      document.body.textContent.includes("Being completed"),
+    imgs: document.querySelectorAll("main img").length,
+  }));
+  check("warfare map: Zenith Port skeleton, no invented image",
+    wfMap.h1.includes("Zenith Port") && wfMap.incomplete && wfMap.imgs === 0,
+    JSON.stringify(wfMap));
 
   // Screenshots for the Phase 5 record (reviewed by the coordinator).
   await page.setViewport({ width: 390, height: 844 });

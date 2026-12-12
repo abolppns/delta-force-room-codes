@@ -25,30 +25,11 @@ All trademarks, service marks, and trade names in this project are the property 
 
 If you own content used here and want it removed or credited differently, open an issue in this repository (`github.com/abolppns/delta-force-room-codes/issues`) with the details. We will acknowledge within 7 days and remove or correct the disputed content promptly. We respect `robots.txt` and source terms: if a source asks us to stop fetching, we stop and remove that feed.
 
-## 5. License (proposed: MIT)
+## 5. License (all rights reserved, decided 2026-12-12)
 
-MIT is proposed for our code and docs. Spider's approval is part of Phase 1 acceptance. The MIT license does **not** cover game assets, trademarks, or third-party data, which remain their owners'.
-
-```
-MIT License
-
-Copyright (c) 2026 Delta Force Tracker contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+Copyright (c) 2026 abolppns (Spider). All rights reserved — see
+`LICENSE.md` at the repository root. No permission is granted to
+copy, redistribute, or reuse the code, design, data compilations,
+or summaries without prior written permission. This does not cover
+game assets, trademarks, or third-party data, which remain their
+owners' and are credited in `docs/SOURCES.md`.

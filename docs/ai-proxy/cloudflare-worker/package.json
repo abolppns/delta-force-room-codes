@@ -1,0 +1,1 @@
+{"name":"delta-assistant-proxy","private":true,"scripts":{"check":"node --check src/index.js","deploy":"npx wrangler deploy","test":"node --test test/*.test.mjs"},"type":"module"}

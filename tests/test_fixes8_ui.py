@@ -97,6 +97,21 @@ TITLE_PAGES = {
     "consumables.html": ("مواد مصرفی", "Consumables"),
     "keycards.html": ("کی‌کارت‌ها", "Keycards"),
     "map.html": ("نقشه", "Map"),
+    "warfare.html": ("وارفر", "Warfare"),
+    "warfare-zenith-port.html": ("Zenith Port", "Zenith Port"),
+    "warfare-ascension.html": ("Ascension", "Ascension"),
+    "warfare-trench-lines.html": ("Trench Lines", "Trench Lines"),
+    "warfare-threshold.html": ("Threshold", "Threshold"),
+    "warfare-shafted.html": ("Shafted", "Shafted"),
+    "warfare-the-mog.html": ("The Mog", "The Mog"),
+    "warfare-coliseum.html": ("Coliseum", "Coliseum"),
+    "warfare-monument.html": ("Monument", "Monument"),
+    "warfare-cyclone.html": ("Cyclone", "Cyclone"),
+    "warfare-fault.html": ("Fault", "Fault"),
+    "warfare-trainwreck.html": ("Trainwreck", "Trainwreck"),
+    "warfare-knife-edge.html": ("Knife Edge", "Knife Edge"),
+    "warfare-aftershock.html": ("Aftershock", "Aftershock"),
+    "warfare-cracked.html": ("Cracked", "Cracked"),
     "assistant.html": ("دستیار دلتا", "Delta Assistant"),
 }
 
@@ -127,6 +142,21 @@ TITLE_KEYS = {
     "consumables.html": "title.consumables",
     "keycards.html": "title.keycards",
     "map.html": "title.map",
+    "warfare.html": "title.warfare",
+    "warfare-zenith-port.html": "title.warfare_zenith_port",
+    "warfare-ascension.html": "title.warfare_ascension",
+    "warfare-trench-lines.html": "title.warfare_trench_lines",
+    "warfare-threshold.html": "title.warfare_threshold",
+    "warfare-shafted.html": "title.warfare_shafted",
+    "warfare-the-mog.html": "title.warfare_the_mog",
+    "warfare-coliseum.html": "title.warfare_coliseum",
+    "warfare-monument.html": "title.warfare_monument",
+    "warfare-cyclone.html": "title.warfare_cyclone",
+    "warfare-fault.html": "title.warfare_fault",
+    "warfare-trainwreck.html": "title.warfare_trainwreck",
+    "warfare-knife-edge.html": "title.warfare_knife_edge",
+    "warfare-aftershock.html": "title.warfare_aftershock",
+    "warfare-cracked.html": "title.warfare_cracked",
     "assistant.html": "title.assistant",
 }
 
@@ -171,8 +201,8 @@ class TestPageTitles(unittest.TestCase):
         # common.back_to_top, weapons/builds/news/operators.count).
         # Mockup-13 identity added 14 (home.hero_*/codes_sub/
         # operators_count/sections_title/tile_*/view_all, nav.primary).
-        self.assertEqual(len(en_keys), 817, f"en key count {len(en_keys)}")
-        self.assertEqual(len(fa_keys), 817, f"fa key count {len(fa_keys)}")
+        self.assertEqual(len(en_keys), 894, f"en key count {len(en_keys)}")
+        self.assertEqual(len(fa_keys), 894, f"fa key count {len(fa_keys)}")
         for page, key in TITLE_KEYS.items():
             self.assertIn(key, en_keys, f"missing in en: {key}")
             self.assertIn(key, fa_keys, f"missing in fa: {key}")
@@ -181,9 +211,11 @@ class TestPageTitles(unittest.TestCase):
             self.assertEqual(_flat(en)[key], en_value, key)
         # Persian titles start with a Persian word (RTL rule) — except
         # AZ3, whose established fa name is the Latin "AZ3" itself
-        # (maps.az3), a proper noun with no Persian form.
+        # (maps.az3), and the 14 Warfare map pages, whose names stay
+        # English in both languages until Spider confirms Persian
+        # spellings (no invented transliteration).
         for page, key in TITLE_KEYS.items():
-            if page == "ops-az3.html":
+            if page == "ops-az3.html" or page.startswith("warfare-"):
                 continue
             self.assertTrue(_is_persian_first(_flat(fa)[key]),
                             f"fa {key} does not start Persian: {_flat(fa)[key]!r}")
@@ -396,7 +428,7 @@ class TestI18nParity(unittest.TestCase):
         # test_frontend.py collects i18n refs with a prefix regex —
         # "title" must be in it, or the new keys are never verified.
         text = (ROOT / "tests" / "test_frontend.py").read_text(encoding="utf-8")
-        self.assertIn("|title)", text)
+        self.assertIn("|title|warfare)", text)
 
     def test_js_syntax(self):
         for module in ("app.js", "codes-shared.js", "crafting.js",

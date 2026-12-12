@@ -15,7 +15,7 @@ them, and Spider approved building the top batch — four items:
      `last_success_at` (falling back to `generated_at`) — nothing
      is invented.
   2. Global search. scripts/generate_search_index.py builds
-     data/search-index.json (1,551 entries, 165 KB compact) from the
+     data/search-index.json (1,565 entries incl. 14 Warfare maps, compact) from the
      static reference data; search.html + web/assets/js/search.js
      filter it client-side by substring on the name in both
      languages (plus operator real names), grouped by type. Map
@@ -63,6 +63,7 @@ EXPECTED_COUNTS = {
     "crafting": 232,
     "gear": 115,
     "consumable": 38,
+    "warfare": 14,
 }
 
 
@@ -82,7 +83,7 @@ class TestSearchIndex(unittest.TestCase):
         self.assertTrue(path.exists(), "search index missing — run scripts/generate_search_index.py")
         index = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(index["schema_version"], 1)
-        self.assertEqual(len(index["entries"]), 1551)
+        self.assertEqual(len(index["entries"]), 1565)
         counts = {}
         for entry in index["entries"]:
             counts[entry["t"]] = counts.get(entry["t"], 0) + 1
@@ -302,7 +303,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v11"', sw)
+        self.assertIn('CACHE = "dft-v13"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

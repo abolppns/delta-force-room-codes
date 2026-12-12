@@ -1,27 +1,26 @@
-MIT License
+# License — All Rights Reserved
 
-Copyright (c) 2026 abolppns
+Copyright (c) 2026 abolppns (Spider). All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Delta Force Tracker — including its source code, design and visual
+identity, page structure, data compilations, categorizations,
+summaries and translations, documentation, and original media — is
+the intellectual property of the copyright holder.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+No permission is granted to copy, reproduce, redistribute, publish,
+modify, create derivative works from, or otherwise use any part of
+this project, in whole or in part, for any purpose, without the
+prior written permission of the copyright holder. Viewing the public
+repository and the published website for personal, non-commercial
+reference does not grant any reuse rights.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Third-party material is not covered by this notice and remains the
+property of its respective owners: Delta Force game assets, names,
+and trademarks belong to their owners (this is an unofficial fan
+project, not affiliated with or endorsed by the game's publisher),
+and third-party sources credited in `docs/SOURCES.md` retain their
+own rights and terms. Those credits and attributions must not be
+removed.
 
----
-
-Note: this license covers the code and documentation of Delta Force Tracker
-only. Game assets, game names, trademarks, and third-party data shown by the
-tool are not covered — see README.md and docs/LEGAL_DRAFT.md.
+For permission requests or takedown requests, open an issue at
+<https://github.com/abolppns/delta-force-room-codes/issues>.

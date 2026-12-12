@@ -19,7 +19,8 @@
 (function () {
   var DFT = window.DFT;
   var GROUP_ORDER = ["keycard", "operator", "weapon", "ammo", "fish",
-    "blacksite", "collectible", "crafting", "gear", "consumable"];
+    "blacksite", "collectible", "crafting", "gear", "consumable",
+    "warfare"];
   var GROUP_NAV_KEY = {
     keycard: "keycards",
     operator: "operators",
@@ -30,7 +31,8 @@
     collectible: "collectibles",
     crafting: "crafting",
     gear: "gear",
-    consumable: "consumables"
+    consumable: "consumables",
+    warfare: "warfare"
   };
   var PER_GROUP = 20;
 

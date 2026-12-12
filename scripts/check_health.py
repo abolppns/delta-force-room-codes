@@ -113,6 +113,9 @@ def main(argv=None):
     parser.add_argument("--data-dir", default="data")
     parser.add_argument("--webhook-url", default=None,
                         help="Optional alert webhook (Discord/Telegram).")
+    parser.add_argument("--now", default=None,
+                        help="ISO-8601 UTC 'now' override (tests / "
+                             "replaying a check); default: real clock.")
     parser.add_argument("--state-file", default=None,
                         help="Failure-state file (default: "
                              "<data-dir>/failure-state.json).")
@@ -121,7 +124,9 @@ def main(argv=None):
     data_dir = Path(args.data_dir)
     state_path = Path(args.state_file) if args.state_file \
         else data_dir / "failure-state.json"
-    now = datetime.now(timezone.utc)
+    now = _parse_time(args.now) if args.now else datetime.now(timezone.utc)
+    if now is None:
+        parser.error(f"--now is not ISO-8601: {args.now}")
     now_iso = now.isoformat().replace("+00:00", "Z")
 
     results = check_feeds(data_dir, now=now)

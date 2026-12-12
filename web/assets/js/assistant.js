@@ -9,8 +9,8 @@
  *    The page only talks to this interface, so a future model-backed
  *    engine can replace the local one without touching the UI.
  *    See docs/ai-assistant.md — a model API key must NEVER ship in
- *    this static site; it needs a proxy. ModelEngine below is a
- *    disabled stub that documents that plug-in point.
+ *    this static site; it needs a proxy. Hybrid model mode below is
+ *    wired but OFF by default (assistant-config.js).
  *
  * 2. LocalEngine (the default, shipped engine): deterministic keyword
  *    matching over the site's own JSON data (room codes, operators,
@@ -117,6 +117,8 @@ var ASSISTANT_SECTIONS = [
     aliases: ["بازار", "market", "باس ها"] },
   { page: "history.html", labelKey: "nav.history",
     aliases: ["تاریخچه", "history", "کدهای قبلی"] },
+  { page: "warfare.html", labelKey: "nav.warfare",
+    aliases: ["وارفر", "warfare"] },
   { page: "about.html", labelKey: "nav.about",
     aliases: ["درباره", "about"] }
 ];
@@ -138,7 +140,8 @@ var ASSISTANT_STRINGS = {
     "assistant.placeholder": "سؤالت را بنویس…",
     "assistant.send": "فرستادن",
     "assistant.input_label": "سؤال تو از دستیار",
-    "assistant.disclaimer": "پاسخ‌ها از داده‌های همین سایت است؛ اگر چیزی در داده‌ها نباشد حدس نمی‌زند.",
+    "assistant.disclaimer": "پاسخ‌ها از داده‌های همین سایت است و اگر چیزی در داده‌ها نباشد حدس نمی‌زند. دستیار فقط دربارهٔ بازی دلتا فورس جواب می‌دهد؛ سؤال‌های باز ممکن است همراه با تکه‌هایی از داده‌های سایت به یک سرویس مدل فرستاده شوند و هیچ حساب یا هویتی فرستاده نمی‌شود.",
+    "assistant.off_topic": "من فقط دربارهٔ بازی دلتا فورس و داده‌های همین سایت جواب می‌دهم؛ این سؤال بیرون از بازی است، پس جوابش نمی‌دهم. دربارهٔ کدها، نقشه‌ها، باس‌ها، اپراتورها یا کی‌کارت‌ها بپرس.",
     "assistant.typing": "دستیار دارد جواب را آماده می‌کند",
     "assistant.copy": "کپی کن",
     "assistant.copied": "کپی شد.",
@@ -160,7 +163,8 @@ var ASSISTANT_STRINGS = {
     "assistant.placeholder": "Type your question…",
     "assistant.send": "Send",
     "assistant.input_label": "Your question for the assistant",
-    "assistant.disclaimer": "Answers come from this site's own data; if something is not in the data, it does not guess.",
+    "assistant.disclaimer": "Answers come from this site's own data; if something is not in the data, it does not guess. The assistant only answers about the Delta Force game; open-ended questions may be sent to a model service together with slices of the site data, and no account or identity is sent.",
+    "assistant.off_topic": "I only answer about the Delta Force game and this site's data; that question is outside the game, so I will not answer it. Ask me about codes, maps, bosses, operators or keycards.",
     "assistant.typing": "The assistant is preparing an answer",
     "assistant.copy": "Copy",
     "assistant.copied": "Copied.",
@@ -592,6 +596,9 @@ function createLocalEngine(data, translate) {
     lang = lang === "en" ? "en" : "fa";
     var q = normalizeText(query);
     if (!q) return Promise.resolve(unknown(lang));
+    if (isOffTopic(query)) {
+      return Promise.resolve(offTopicAnswer(lang, tr));
+    }
 
     var map = findMap(q);
     var op = findOperator(q);
@@ -633,28 +640,174 @@ function createLocalEngine(data, translate) {
 }
 
 /* ==================================================================
-   ModelEngine — DISABLED stub, the documented plug-in point for a
-   future model API. It must never be enabled as-is: this is a static
-   GitHub Pages site, so any API key in client JS would be public.
-   A model engine has to call a proxy the owner controls (which holds
-   the key, rate-limits, and grounds answers in the site JSON).
-   See docs/ai-assistant.md before touching this.
+   Hybrid model mode (big-move 2026-12-12) — OFF by default.
+
+   Chosen model: GLM-4.7-Flash via Cloudflare Workers AI behind the
+   Worker proxy in docs/ai-proxy/ (decision + Iran-eligibility caveat
+   there). web/assets/js/assistant-config.js ships enabled:false and
+   proxyUrl:"", so the page is LocalEngine-only and makes NO external
+   call. When Spider confirms eligibility, deploys the Worker and
+   fills the config, only questions LocalEngine returns
+   intent:"unknown" for go to the model, grounded in slices of the
+   site's own data; any proxy/model failure falls back to the
+   LocalEngine answer. Door codes are never model-generated.
+
+   GAME-ONLY scope, enforced twice: the client guard below refuses
+   clearly off-topic questions without any network call, and the
+   Worker system prompt refuses anything not about the Delta Force
+   game / this site. No API key exists in this file or the repo.
    ================================================================== */
 
-var ModelEngine = {
-  kind: "model",
-  enabled: false,
-  answer: function () {
-    return Promise.reject(new Error(
-      "ModelEngine is disabled: no proxy endpoint is configured. " +
-      "See docs/ai-assistant.md."));
-  }
-};
+var OFF_TOPIC_WORDS = [
+  "بیت کوین", "bitcoin", "crypto", "بورس", "stock market", "قیمت دلار",
+  "هوا چطور", "weather", "تکلیف مدرسه", "homework", "دستور پخت", "recipe",
+  "سیاست", "politics", "election", "انتخابات", "پزشک", "doctor",
+  "دارو", "medicine", "فال", "horoscope", "شعر بگو", "write a poem",
+  "ترجمه کن", "translate this", "برنامه نویسی", "write code",
+  "رابطه عاشقانه", "love advice"
+];
+var GAME_WORDS = [
+  "دلتا", "delta", "کد", "code", "نقشه", "map", "باس", "boss",
+  "اپراتور", "operator", "کی کارت", "کیکارت", "keycard", "سلاح",
+  "weapon", "بیلد", "build", "وارفر", "warfare", "عملیات", "operations"
+];
 
-/* The engine the page uses. Local by default; swapping this one line
-   (after a proxy exists) is the whole integration. */
-function createAssistantEngine(data, translate) {
-  return createLocalEngine(data, translate);
+function isOffTopic(query) {
+  var q = normalizeText(query);
+  if (!hasAny(q, OFF_TOPIC_WORDS)) return false;
+  return !hasAny(q, GAME_WORDS);
+}
+
+function offTopicAnswer(lang, translate) {
+  var v = typeof translate === "function"
+    ? translate("assistant.off_topic") : null;
+  var text = v && v !== "assistant.off_topic" ? v
+    : (ASSISTANT_STRINGS[lang] || ASSISTANT_STRINGS.fa)["assistant.off_topic"];
+  return { intent: "off-topic", text: text, sources: [], codes: [],
+           suggestions: [] };
+}
+
+/* Grounded context: score slices of the already-loaded site data by
+   token overlap with the question; keep the best few, capped. If no
+   slice is relevant, the model is not called at all. */
+function buildContextSlices(query, data, translate, config) {
+  var q = normalizeText(query);
+  var tokens = q.split(" ").filter(function (t) { return t.length > 2; });
+  var slices = [];
+  function add(label, href, text) {
+    if (!text) return;
+    var hay = normalizeText(label + " " + text);
+    var score = 0;
+    tokens.forEach(function (t) { if (hay.indexOf(t) !== -1) score++; });
+    if (score > 0) slices.push({ label: label, href: href,
+                                 text: String(text), score: score });
+  }
+  ASSISTANT_MAPS.forEach(function (map) {
+    var parts = [map.overviewKey, map.areasKey].concat(map.bossKeys)
+      .map(function (k) { return translate(k); })
+      .filter(function (v, i, a) {
+        return v && v.indexOf(".") !== -1 ? a.indexOf(v) === i && v.length > 20
+                                         : !!v;
+      });
+    add(map.en + " " + map.fa, map.page, parts.join("\n"));
+  });
+  ((data.operators && data.operators.operators) || []).forEach(function (op) {
+    var lines = [op.name.en, op.class];
+    if (op.description) lines.push(op.description.fa || "", op.description.en || "");
+    (op.abilities || []).forEach(function (ab) {
+      lines.push(ab.name.en);
+      if (ab.description) lines.push(ab.description.fa || "", ab.description.en || "");
+    });
+    add(op.name.en, "operators.html", lines.join("\n"));
+  });
+  ((data.keycards && data.keycards.cards) || []).forEach(function (c) {
+    add((c.name.en || "") + " " + (c.name.fa || ""), "keycards.html",
+        [c.name.en, c.name.fa, c.map, c.rarity,
+         c.area && c.area.fa, c.area && c.area.en].filter(Boolean).join(" — "));
+  });
+  slices.sort(function (a, b) { return b.score - a.score; });
+  var maxItems = (config && config.maxContextItems) || 8;
+  var maxChars = (config && config.maxContextChars) || 6000;
+  var out = [], total = 0;
+  for (var i = 0; i < slices.length && out.length < maxItems; i++) {
+    var text = slices[i].text.slice(0, 1200);
+    if (total + text.length > maxChars) break;
+    total += text.length;
+    out.push({ label: slices[i].label.slice(0, 80),
+               href: slices[i].href, text: text });
+  }
+  return out;
+}
+
+function createHybridEngine(local, data, translate, config, fetchFn) {
+  var doFetch = fetchFn ||
+    (typeof fetch !== "undefined" ? fetch : null);
+  return {
+    kind: "hybrid",
+    answer: function (query, lang) {
+      lang = lang === "en" ? "en" : "fa";
+      if (isOffTopic(query)) return Promise.resolve(offTopicAnswer(lang, translate));
+      return local.answer(query, lang).then(function (result) {
+        if (result.intent !== "unknown" || !doFetch) return result;
+        var context = buildContextSlices(query, data, translate, config);
+        if (!context.length) return result;
+        var url = String(config.proxyUrl).replace(/\/+$/, "") + "/ask";
+        var controller = typeof AbortController !== "undefined"
+          ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () {
+          controller.abort();
+        }, config.timeoutMs || 15000) : null;
+        return doFetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: String(query).slice(0, 300),
+                                 lang: lang, context: context }),
+          signal: controller ? controller.signal : undefined
+        }).then(function (r) {
+          if (timer) clearTimeout(timer);
+          if (!r.ok) throw new Error("proxy " + r.status);
+          return r.json();
+        }).then(function (body) {
+          if (!body || typeof body.text !== "string" || !body.text.trim()) {
+            return result;
+          }
+          var sources = (Array.isArray(body.sources) ? body.sources : [])
+            .filter(function (s) {
+              return s && typeof s.label === "string" &&
+                /^[a-z0-9][a-z0-9-]*\.html(#[a-z0-9-]+)?$/i.test(s.href || "");
+            })
+            .map(function (s) { return { label: s.label, href: s.href }; });
+          return { intent: "model", text: body.text.trim().slice(0, 2000),
+                   sources: sources, codes: [],
+                   suggestions: result.suggestions || [] };
+        }).catch(function () {
+          if (timer) clearTimeout(timer);
+          return result; /* fail-safe: LocalEngine answer */
+        });
+      });
+    }
+  };
+}
+
+/* The engine the page uses. LocalEngine unless the config explicitly
+   enables model mode with a proxy URL (see assistant-config.js). */
+function createAssistantEngine(data, translate, config, fetchFn) {
+  var local = createLocalEngine(data, translate);
+  var cfg = config ||
+    (typeof DFT_ASSISTANT_CONFIG !== "undefined" ? DFT_ASSISTANT_CONFIG : null);
+  if (!cfg || cfg.enabled !== true || !cfg.proxyUrl) {
+    return {
+      kind: "local",
+      answer: function (query, lang) {
+        lang = lang === "en" ? "en" : "fa";
+        if (isOffTopic(query)) {
+          return Promise.resolve(offTopicAnswer(lang, translate));
+        }
+        return local.answer(query, lang);
+      }
+    };
+  }
+  return createHybridEngine(local, data, translate, cfg, fetchFn);
 }
 
 /* Node export for tests (tests/test_assistant.py drives this). */
@@ -662,7 +815,9 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     createLocalEngine: createLocalEngine,
     createAssistantEngine: createAssistantEngine,
-    ModelEngine: ModelEngine,
+    createHybridEngine: createHybridEngine,
+    buildContextSlices: buildContextSlices,
+    isOffTopic: isOffTopic,
     normalizeText: normalizeText,
     ASSISTANT_MAPS: ASSISTANT_MAPS,
     ASSISTANT_STRINGS: ASSISTANT_STRINGS

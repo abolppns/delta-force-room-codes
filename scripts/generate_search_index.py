@@ -109,6 +109,18 @@ def build_index(data_dir):
             if aliases:
                 entry["a"] = aliases
             entries.append(entry)
+    # Warfare maps (big-move): name-only entries to each map page.
+    # name_fa is null until Spider chooses a Persian spelling, so fa
+    # repeats en (same rule as plain-string names). The file is
+    # optional for old data dirs; when present it must be valid.
+    wf_path = data_dir / "warfare-maps.json"
+    if wf_path.exists():
+        wf = json.loads(wf_path.read_text(encoding="utf-8"))
+        for m in wf.get("maps", []):
+            en = m["name_en"]
+            fa = m.get("name_fa") or en
+            entries.append({"n": {"en": en, "fa": fa}, "t": "warfare",
+                            "u": f"warfare-{m['id']}.html"})
     entries.sort(key=lambda e: (e["t"], e["n"]["en"].lower(), e["n"]["fa"]))
     return {
         "schema_version": 1,

@@ -1,14 +1,25 @@
 # دستیار دلتا — AI assistant environment
 
-Status: **environment built, model choice deferred by Spider.** The shipped
-engine is deterministic and local; no external API, no key, no backend.
+Status: **model chosen and wired, but OFF by default (big-move 2026-12-12).**
+Chosen model: **GLM-4.7-Flash via Cloudflare Workers AI** behind the Worker
+proxy in `docs/ai-proxy/` (decision, alternatives, privacy and the honest
+Iran-eligibility caveat: `docs/ai-proxy/decision.md`; deploy steps in
+Persian: `docs/ai-proxy/README-fa.md`). Cloudflare eligibility from Iran is
+**unconfirmed**, so `web/assets/js/assistant-config.js` ships
+`enabled: false` + `proxyUrl: ""`: the shipped engine is deterministic and
+local, makes **no external call**, and needs no key. Nothing changes for
+visitors until Spider confirms eligibility, deploys the Worker, fills
+`proxyUrl`, adds the Worker origin to the CSP `connect-src`, and flips
+`enabled: true`.
 
 ## Files
 
 | File | Role |
 |---|---|
 | `web/assistant.html` | Chat page (mockup-16 layout, site shell: header, static drawer, footer) |
-| `web/assets/js/assistant.js` | Adapter interface + `LocalEngine` + disabled `ModelEngine` stub + page UI |
+| `web/assets/js/assistant.js` | Adapter interface + `LocalEngine` + hybrid model mode (off by default) + page UI |
+| `web/assets/js/assistant-config.js` | Model config: `enabled:false`, `proxyUrl:""` by default; no key ever |
+| `docs/ai-proxy/` | Worker proxy template + tests, decision record, Persian deploy guide |
 | `web/assets/css/assistant.css` | Chat styling; colors only from `tokens.css` variables |
 | `tests/test_assistant.py` | Static checks + Node-driven engine tests against the real data files |
 
@@ -27,9 +38,9 @@ engine.answer(query, lang)  // lang: "fa" | "en"
      }>
 ```
 
-`createAssistantEngine(data, translate)` picks the engine. Today it returns
-`createLocalEngine(...)`; swapping that one function is the whole future
-integration — the UI does not change.
+`createAssistantEngine(data, translate, config, fetchFn)` picks the engine:
+LocalEngine unless the config explicitly enables model mode with a proxy
+URL, in which case the hybrid engine wraps it. The UI does not change.
 
 ### LocalEngine (default, shipped)
 
@@ -52,125 +63,48 @@ Anything else gets the honest fallback («در داده‌های سایت نیس
 The engine never invents a number, code, price or respawn time. All rendering
 is `textContent` / `createElement` (no `innerHTML` anywhere in the file).
 
-### ModelEngine (disabled stub — the plug-in point)
+### Hybrid model mode (wired, disabled by default)
 
-`ModelEngine` in `assistant.js` is `enabled: false` and its `answer()`
-rejects. It exists to document where a model-backed engine plugs in.
+Routing: LocalEngine answers everything it knows (codes, operators, bosses,
+keycards, navigation) deterministically. The model is called **only** when
+LocalEngine returns `intent: "unknown"`, and only with grounded context
+slices built client-side from the already-loaded site data (hub texts,
+operators, keycards; max 8 slices / 6,000 chars; no relevant slice = no
+model call). Any proxy/model failure (quota, 429, offline, timeout) falls
+back to the LocalEngine answer. `codes` is always `[]` from the model —
+door codes are copied from data, never generated.
 
-**Why it cannot be enabled as-is:** this is a static GitHub Pages site with
-no backend and a strict CSP (`connect-src 'self'`). Any model API key placed
-in client JS would be public to every visitor and would be abused within
-hours. A model engine therefore requires, before any code:
+**Game-only scope, enforced twice:** a client guard refuses clearly
+off-topic questions (crypto, weather, homework, politics, …) with a FA/EN
+refusal and no network call, and the Worker system prompt instructs the
+model to answer only about the Delta Force game / this site and to refuse
+everything else with the same wording. The disclaimer on the page (FA+EN)
+already says open-ended questions may be sent to a model service with
+site-data slices and that no account/identity is sent.
 
-1. **A proxy the owner controls** (e.g. a small serverless function) that
-   holds the key server-side, exposes one narrow endpoint
-   (`POST {query, lang}` → answer object in the shape above), and is added
-   to the CSP `connect-src` explicitly.
-2. **Grounding / RAG over the site JSON**: the proxy (or the client) must
-   retrieve the relevant slices of `room-codes.json`, `operators.json`,
-   `keycards.json` and hub texts and instruct the model to answer only from
-   them, cite the section, and say «در داده‌های سایت نیست» otherwise.
-   Door codes in particular must be copied from data, never generated —
-   safest is to keep code intents on `LocalEngine` and let the model handle
-   only open-ended questions (hybrid routing in `createAssistantEngine`).
-3. **Rate limiting / abuse controls** on the proxy: per-IP and global caps,
-   max query length (the input already caps at 300 chars), a daily spend
-   ceiling, and a kill switch that falls back to `LocalEngine`.
-4. **Privacy**: queries leave the device only in model mode; the disclaimer
-   text must be updated before enabling, and no account/identity is sent.
-5. **Offline**: model mode cannot work offline; `LocalEngine` stays the
-   fallback whenever the proxy is unreachable.
+**Why a proxy:** this is a static GitHub Pages site; any model API key in
+client JS would be public. The Worker holds access server-side (Workers AI
+binding = no key at all in the default mode; the optional upstream key is a
+Worker secret only), locks CORS to the site origin, and caps body/query/
+context/output sizes plus per-IP and global daily rates.
 
-Model/provider choice is **deferred** (Spider's decision) — no provider is
-named or wired here on purpose.
+**Enabling checklist (Spider, in order):**
 
-## Integration checklist for the coordinator / worker A
-
-The assistant page already contains its own drawer link. To make it
-reachable from everywhere (not done here — `app.js`, other pages' static
-drawer markup, `index.html` and `news.html` are other workers' files):
-
-1. **Drawer (static markup, every page):** add after the `codes.html` link
-   in the first `.drawer-group`:
-   ```html
-   <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">دستیار دلتا</a>
-   ```
-   (add `aria-current="page"` on `assistant.html` itself — already present
-   there via `data-assistant-i18n` until the key lands; switch it to
-   `data-i18n="nav.assistant"` once the key exists).
-2. **Bottom nav (`web/assets/js/app.js`, `BOTTOM_NAV` in `initShell`):**
-   mockup-16 shows خانه / خبرها / دستیار / جستجو. Either add
-   `{ href: "assistant.html", icon: "icon-spark", key: "nav.assistant",
-   match: ["assistant.html"] }` as a 6th item, or replace one item —
-   owner's call; `icon-spark` already exists in the sprite. Six items at
-   390px is tight but workable; check label truncation.
-3. **i18n:** add the `assistant.*` keys + `nav.assistant` + `title.assistant`
-   below to `web/i18n/fa.json` and `web/i18n/en.json`. Until then the page
-   falls back to the built-in table in `assistant.js` (same strings), so
-   nothing breaks if this lands later.
-4. **Page title (`app.js` `PAGE_TITLES`):** add
-   `"assistant.html": "title.assistant"`.
-5. **Service worker (`web/sw.js` `SHELL`):** add `./assistant.html`,
-   `./assets/js/assistant.js`, `./assets/css/assistant.css` so the page
-   works offline (data files are already runtime-cached by `fetchFeed`).
-
-## i18n keys to add
-
-```jsonc
-// fa.json
-"nav": { "assistant": "دستیار دلتا" },
-"title": { "assistant": "دستیار دلتا" },
-"assistant": {
-  "title": "دستیار دلتا",
-  "subtitle": "پاسخ از داده‌های همین سایت",
-  "heading": "از دستیار بپرس",
-  "heading_sub": "فارسی و انگلیسی",
-  "greeting": "سلام! درباره‌ی کدهای امروز، نقشه‌ها، باس‌ها، اپراتورها و کی‌کارت‌ها ازم بپرس. جواب‌ها را از داده‌های همین سایت می‌دهم و منبعش را هم نشانت می‌دهم.",
-  "placeholder": "سؤالت را بنویس…",
-  "send": "فرستادن",
-  "input_label": "سؤال تو از دستیار",
-  "disclaimer": "پاسخ‌ها از داده‌های همین سایت است؛ اگر چیزی در داده‌ها نباشد حدس نمی‌زند.",
-  "typing": "دستیار دارد جواب را آماده می‌کند",
-  "copy": "کپی کن",
-  "copied": "کپی شد.",
-  "chip_all_codes": "کدهای امروز همه‌ی نقشه‌ها",
-  "chip_space_city": "کد امروز اسپیس سیتی چیه؟",
-  "chip_luna": "لونا چه توانایی‌هایی دارد؟",
-  "chip_boss": "باس براکش کیه؟",
-  "chip_keycards": "زیرو دم چند کی‌کارت دارد؟",
-  "chip_help": "چه سؤال‌هایی می‌توانم بپرسم؟",
-  "unknown": "این را در داده‌های سایت پیدا نکردم، پس حدس نمی‌زنم. درباره‌ی کدهای امروز، نقشه‌ها، باس‌ها، اپراتورها و کی‌کارت‌ها می‌توانم از روی داده‌های سایت جواب بدهم؛ یکی از پیشنهادهای زیر را امتحان کن.",
-  "data_missing": "داده‌های سایت هنوز بارگذاری نشده‌اند، پس نمی‌توانم جواب بدهم. اتصالت را چک کن و دوباره امتحان کن."
-}
-```
-
-```jsonc
-// en.json
-"nav": { "assistant": "Delta Assistant" },
-"title": { "assistant": "Delta Assistant" },
-"assistant": {
-  "title": "Delta Assistant",
-  "subtitle": "Answers from this site's own data",
-  "heading": "Ask the assistant",
-  "heading_sub": "Persian and English",
-  "greeting": "Hi! Ask me about today's codes, maps, bosses, operators and keycards. I answer from this site's own data and show you the source.",
-  "placeholder": "Type your question…",
-  "send": "Send",
-  "input_label": "Your question for the assistant",
-  "disclaimer": "Answers come from this site's own data; if something is not in the data, it does not guess.",
-  "typing": "The assistant is preparing an answer",
-  "copy": "Copy",
-  "copied": "Copied.",
-  "chip_all_codes": "Today's codes for all maps",
-  "chip_space_city": "What is today's Space City code?",
-  "chip_luna": "What are Luna's abilities?",
-  "chip_boss": "Who is the Brakkesh boss?",
-  "chip_keycards": "How many keycards does Zero Dam have?",
-  "chip_help": "What can I ask?",
-  "unknown": "I could not find that in the site's data, so I will not guess. I can answer from the site data about today's codes, maps, bosses, operators and keycards — try one of the suggestions below.",
-  "data_missing": "The site data has not loaded yet, so I cannot answer. Check your connection and try again."
-}
-```
+1. Confirm Cloudflare eligibility from Iran by creating the free account
+   normally — if signup/activation is refused, stop; do not circumvent it.
+   The assistant simply stays LocalEngine-only (see decision.md).
+2. Deploy the Worker (`docs/ai-proxy/README-fa.md`), test `/` and `/ask`.
+3. Put the Worker origin in `assistant-config.js` `proxyUrl`.
+4. Add **only that origin** to the CSP `connect-src` on `assistant.html`
+   **and every other page** (soft navigation keeps the entry page's CSP,
+   so a visitor entering on the home page would otherwise be blocked).
+   While `enabled:false` / `proxyUrl:""`, CSP stays `connect-src 'self'`
+   and no external call is made — the placeholder is documented in an
+   HTML comment in `assistant.html`.
+5. Eyeball ~20 real Persian questions for grounding/refusals (Persian
+   quality is untested), then set `enabled: true`.
+6. Kill switch: `enabled: false` (or deleting the Worker) returns the
+   site to LocalEngine-only with no other change.
 
 ## Limitations (honest)
 

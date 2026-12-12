@@ -355,6 +355,14 @@ main { counter-reset: dft-section; }
    from 160px to ~140px. */
 .weapon-row .weapon-info p { margin: 0; }
 
+/* Collectibles first-load height (big-move CI fix): 40 cards at the
+   redesign's padding/gap measured 8,362px at 390px, over the
+   8,000px budget. Tighter vertical padding + grid gap on this list
+   only brings it back under budget without dropping the 40/page
+   pager or shrinking touch targets (summary stays 44px). */
+#items { gap: 8px; }
+#items .card { padding: 10px 14px; }
+
 /* Back-to-top button: fixed at the inline-end corner, hidden until
    the page has scrolled well past the first screen (the .show class
    comes from app.js). On phones it sits above the bottom nav, and
@@ -900,4 +908,11 @@ html[dir="rtl"] .hero-title .en { text-align: right; }
   .header-actions { gap: 6px; }
   .brand { gap: 8px; }
   .brand-name { font-size: 0.875rem; }
+}
+
+/* Soft navigation: subtle loading cue; content swap is instant and
+   the music bar/header/bottom nav never leave the DOM. */
+body.soft-nav-loading main { opacity: 0.55; transition: opacity 120ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  body.soft-nav-loading main { transition: none; }
 }

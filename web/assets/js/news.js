@@ -33,7 +33,11 @@
   var kindFilter = "all";
   var catFilter = "all";
   var shownCount = DFT.LIST_PAGE_SIZE;
-  var tgShownCount = DFT.LIST_PAGE_SIZE;
+  /* Telegram poster cards are ~600px tall at 390px, so the first
+     batch is 8 (20 measured 11,235px, over the 8,000px first-load
+     budget); "show more" adds 8 at a time. */
+  var TG_PAGE_SIZE = 8;
+  var tgShownCount = TG_PAGE_SIZE;
 
   /* i18n with a built-in fallback until the news.* keys land in
      fa.json/en.json (DFT.t returns the key itself when missing). */
@@ -87,7 +91,7 @@
                        value === catFilter ? "true" : "false");
       btn.addEventListener("click", function () {
         catFilter = value;
-        tgShownCount = DFT.LIST_PAGE_SIZE;
+        tgShownCount = TG_PAGE_SIZE;
         renderTelegram();
       });
       container.appendChild(btn);
@@ -213,7 +217,7 @@
     var pager = document.getElementById("tg-pager");
     if (pager) {
       DFT.renderShowMore(pager, shown.length, tgShownCount, function () {
-        tgShownCount += DFT.LIST_PAGE_SIZE;
+        tgShownCount += TG_PAGE_SIZE;
         renderTelegram();
       });
     }

@@ -740,9 +740,15 @@ class TestFailureState(unittest.TestCase):
 
 
 # ------------------------------------------------------------- v0 compat
+FROZEN = FIXTURES / "frozen-data"
+
+
 class TestCompat(unittest.TestCase):
+    # Frozen Dec-10 inputs (tests/fixtures/frozen-data/): the live
+    # data/ files rotate daily, so mirror-shape assertions must not
+    # read them. Same assertions, frozen input.
     def test_room_codes_mirror_shape(self):
-        v1 = json.loads((ROOT / "data" / "room-codes.json").read_text())
+        v1 = json.loads((FROZEN / "room-codes.json").read_text())
         mirror = compat.room_codes_v0(v1)
         self.assertEqual(set(mirror), {"updated_at", "source", "status",
                                        "rotation_note", "codes"})
@@ -751,13 +757,13 @@ class TestCompat(unittest.TestCase):
         self.assertEqual(mirror["status"], "verified")
 
     def test_news_mirror_shape(self):
-        v1 = json.loads((ROOT / "data" / "news-feed.json").read_text())
+        v1 = json.loads((FROZEN / "news-feed.json").read_text())
         mirror = compat.news_feed_v0(v1)
         self.assertEqual(len(mirror["items"]), 20)
         self.assertEqual(mirror["counts"]["items"], 20)
 
     def test_weapons_mirror_shape(self):
-        v1 = json.loads((ROOT / "data" / "weapons-feed.json").read_text())
+        v1 = json.loads((FROZEN / "weapons-feed.json").read_text())
         mirror = compat.weapons_feed_v0(v1)
         self.assertEqual(len(mirror["weapons"]), 70)
         self.assertEqual(len(mirror["top_builds"]), 39)
@@ -773,8 +779,18 @@ class RunnerCase(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.data_dir = self.tmp / "data"
         shutil.copytree(ROOT / "data", self.data_dir)
+        # Freeze the three rotating feeds to the Dec-10 fixtures: the
+        # live data/ copies change daily ([skip ci] workflows), and
+        # "previous codes kept" must mean the frozen previous set.
         for name in ("room-codes.json", "news-feed.json", "weapons-feed.json"):
-            shutil.copy2(ROOT / name, self.tmp / name)
+            shutil.copy2(FROZEN / name, self.data_dir / name)
+        # Root v0 mirrors seeded from the same frozen feeds, so a
+        # no-change publish does not leave live codes in the mirror.
+        for name, fn in (("room-codes.json", compat.room_codes_v0),
+                         ("news-feed.json", compat.news_feed_v0),
+                         ("weapons-feed.json", compat.weapons_feed_v0)):
+            v1 = json.loads((FROZEN / name).read_text())
+            (self.tmp / name).write_text(json.dumps(fn(v1)))
         self.fx = self.tmp / "fixtures"
         shutil.copytree(FIXTURES, self.fx)
 
@@ -1125,6 +1141,11 @@ class TestHealthCheck(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.data_dir = self.tmp / "data"
         shutil.copytree(ROOT / "data", self.data_dir)
+        # Freeze last_success_at: NOW is pinned to Dec 10, the live
+        # feeds move on daily.
+        for name in ("room-codes.json", "news-feed.json",
+                     "weapons-feed.json"):
+            shutil.copy2(FROZEN / name, self.data_dir / name)
         self.state_path = self.tmp / "failure-state.json"
 
     def tearDown(self):
@@ -1173,6 +1194,7 @@ class TestHealthCheck(unittest.TestCase):
         self._set_last_success("room-codes.json", "2026-12-08T01:08:33Z")
         cmd = [sys.executable, str(ROOT / "scripts" / "check_health.py"),
                "--data-dir", str(self.data_dir),
+               "--now", "2026-12-10T04:00:00Z",
                "--state-file", str(self.state_path)]
         for expected in (1, 2):
             proc = subprocess.run(cmd, capture_output=True, text=True,

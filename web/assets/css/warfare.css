@@ -1,0 +1,58 @@
+/* Warfare section (big-move 2026-12-12): typographic map cards.
+   All colours come from tokens.css — no copied token values, no
+   hard-coded colours. Classes are wf-prefixed so nothing collides
+   with app.css. No images: initials + coordinate pattern only,
+   until Spider sends real screenshots (docs/warfare-screenshots-fa.md). */
+
+.wf-proto { display: inline-block; background: var(--surface-2); color: var(--text-muted);
+  border-inline-start: 4px solid var(--accent); padding: 6px 12px; clip-path: var(--clip-tag); }
+.wf-hazard { height: 10px; margin: 18px 0;
+  background: repeating-linear-gradient(45deg, var(--accent) 0 14px, var(--ink) 14px 28px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.wf-panel { background: var(--surface); border: 1px solid var(--border);
+  clip-path: var(--clip-card); padding: 20px; margin: 16px 0; }
+.wf-search { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 16px 0; }
+.wf-search label { font-weight: 700; }
+.wf-search input { min-height: var(--touch-min); background: var(--surface-2);
+  border: 1px solid var(--border); color: var(--text); padding: 8px 12px; font: inherit;
+  min-width: min(320px, 85vw); }
+.wf-search input:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.wf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px; }
+.wf-card { background: var(--surface); border: 1px solid var(--border); clip-path: var(--clip-card);
+  padding: 20px; display: flex; flex-direction: column; gap: 10px; min-height: 220px;
+  position: relative; overflow: hidden; }
+.wf-card::after { content: attr(data-initials); position: absolute; inset-inline-end: 8px;
+  bottom: -18px; font-size: 5rem; font-weight: 900; line-height: 1; color: transparent;
+  -webkit-text-stroke: 1px var(--accent-text); opacity: 0.35; pointer-events: none; }
+.wf-num { font-family: var(--font-mono); color: var(--stencil-num); background: var(--ink);
+  border-inline-start: 3px solid var(--accent); align-self: flex-start; padding: 2px 10px;
+  clip-path: var(--clip-tag); }
+.wf-card h3 { margin: 4px 0; font-size: var(--text-xl); }
+.wf-chip { align-self: flex-start; background: var(--surface-2); color: var(--accent-text);
+  padding: 3px 10px; clip-path: var(--clip-tag); font-size: var(--text-sm); }
+.wf-muted { color: var(--text-muted); }
+.wf-open { margin-top: auto; font-weight: 800; min-height: var(--touch-min);
+  display: inline-flex; align-items: center; }
+.wf-banner { min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end;
+  gap: 8px; background: linear-gradient(135deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border); clip-path: var(--clip-card); padding: 24px;
+  position: relative; overflow: hidden; }
+.wf-banner::after { content: attr(data-initials); position: absolute; inset-inline-end: 10px;
+  top: -30px; font-size: 8rem; font-weight: 900; line-height: 1; color: transparent;
+  -webkit-text-stroke: 1px var(--accent-text); opacity: 0.3; pointer-events: none; }
+.wf-banner h1 { margin: 0; }
+.wf-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.wf-empty { border-inline-start: 4px dashed var(--accent); padding-inline-start: 12px; color: var(--text-muted); }
+.wf-need li { margin: 8px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .wf-card, .wf-banner { transition: none; animation: none; }
+}
+
+.wf-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.wf-banner-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+  border: 1px solid var(--border); clip-path: var(--clip-card); }
+.wf-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.wf-gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--border);
+  clip-path: var(--clip-card); padding: 10px; }
+.wf-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.wf-gallery figcaption { color: var(--text-muted); font-size: var(--text-sm); padding-top: 8px; }
