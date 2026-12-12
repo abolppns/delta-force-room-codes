@@ -1,33 +1,18 @@
 """Delta Force Tracker — schema validation wrapper (Phase 3).
 
-The canonical validator lives in tests/validate.py (Phase 2, stdlib-only
-JSON Schema subset). The runner imports it from there so there is exactly
-one implementation of validation, used by the runner, the tests, and CI.
+The canonical validator lives in scripts/core/jsonschema_check.py
+(stdlib-only JSON Schema subset, issue #16) so production code never
+depends on tests/. tests/validate.py wraps the same implementation.
 """
 
-import importlib.util
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent
-
-
-def _load_validator():
-    path = ROOT / "tests" / "validate.py"
-    spec = importlib.util.spec_from_file_location("dft_validate", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-_VALIDATOR = None
+from . import jsonschema_check as _validator_module
 
 
 def _validator():
-    global _VALIDATOR
-    if _VALIDATOR is None:
-        _VALIDATOR = _load_validator()
-    return _VALIDATOR
+    return _validator_module
 
 
 class ValidationError(Exception):

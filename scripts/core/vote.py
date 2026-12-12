@@ -35,6 +35,11 @@ def is_complete(codes):
     )
 
 
+
+def fresh_date(source_date, today):
+    """True when a source's own claimed date is today's UTC date."""
+    return source_date == today
+
 def classify_result(res, today):
     """The one status vocabulary for a fetched source result.
 
@@ -54,7 +59,7 @@ def classify_result(res, today):
         return "failed"
     if not is_complete(res.get("codes") or {}):
         return "incomplete"
-    if res.get("source_date") != today:
+    if not fresh_date(res.get("source_date"), today):
         return "stale"
     return "ok"
 
@@ -111,7 +116,3 @@ def vote_door_codes(results, today):
             return "conflict", None, detail
     return "verified", dict(first), detail
 
-
-def fresh_date(source_date, today):
-    """True when a source's own claimed date is today's UTC date."""
-    return source_date == today

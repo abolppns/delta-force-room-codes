@@ -204,7 +204,12 @@
   function cycleTheme() {
     var next = storedTheme() === "dark" ? "light" : "dark";
     try { localStorage.setItem("dft-theme", next); } catch (e) { /* ignore */ }
-    applyTheme(next);
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (document.startViewTransition && !reduce) {
+      document.startViewTransition(function () { applyTheme(next); });
+    } else {
+      applyTheme(next);
+    }
   }
 
   /* ---------- music (Fixes 2, item 3; Fixes 6: local playlist) ----------
@@ -752,14 +757,17 @@
       var openDrawer = function () {
         lastFocus = document.activeElement;
         drawer.classList.add("open");
-        if (backdrop) backdrop.hidden = false;
+        if (backdrop) { backdrop.hidden = false; void backdrop.offsetWidth; backdrop.classList.add("show"); }
         navBtn.setAttribute("aria-expanded", "true");
         var first = drawer.querySelector("a.nav-link");
         if (first) first.focus();
       };
       var closeDrawer = function () {
         drawer.classList.remove("open");
-        if (backdrop) backdrop.hidden = true;
+        if (backdrop) {
+          backdrop.classList.remove("show");
+          setTimeout(function () { if (!drawer.classList.contains("open")) backdrop.hidden = true; }, 160);
+        }
         navBtn.setAttribute("aria-expanded", "false");
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       };
@@ -774,6 +782,18 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && drawer.classList.contains("open")) {
           closeDrawer();
+        }
+        if (e.key === "Tab" && drawer.classList.contains("open")) {
+          // Focus trap (#42.3): wrap Tab inside the open drawer.
+          var focusables = drawer.querySelectorAll("a[href], button:not([disabled])");
+          if (!focusables.length) return;
+          var firstEl = focusables[0];
+          var lastEl = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === firstEl) {
+            e.preventDefault(); lastEl.focus();
+          } else if (!e.shiftKey && document.activeElement === lastEl) {
+            e.preventDefault(); firstEl.focus();
+          }
         }
       });
     }

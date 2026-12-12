@@ -14,7 +14,7 @@
 
 "use strict";
 
-var CACHE = "dft-v8";
+var CACHE = "dft-v9";
 
 var SHELL = [
   "./",

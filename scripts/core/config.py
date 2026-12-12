@@ -192,13 +192,17 @@ def _parse_block(lines, pos, indent):
             # Value may continue on following lines (quoted or plain scalar
             # folded with a space) while they are more indented and do not
             # start a new key.
-            value_text = rest
+            # Block scalar indicators (>, |, with chomping) carry no text.
+            value_text = "" if rest in (">", ">-", ">+", "|", "|-", "|+") else rest
             j = pos + 1
             while j < len(lines) and lines[j].indent > indent:
                 nxt = lines[j]
-                if re.match(r"^[A-Za-z0-9_.-]+:", nxt.text):
+                # A continuation line that looks like a new key ends the
+                # scalar -- but a URL (https://...) is not a key (#21).
+                if re.match(r"^[A-Za-z0-9_.-]+:", nxt.text) and not re.match(
+                        r"^[A-Za-z][A-Za-z0-9+.-]*://", nxt.text):
                     break
-                value_text += " " + nxt.text
+                value_text = (value_text + " " + nxt.text).strip()
                 j += 1
             result[key] = _unquote(value_text, line.number)
             pos = j

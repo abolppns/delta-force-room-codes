@@ -378,6 +378,10 @@ try {
 
   // Theme toggle -> dark
   await page.click("#theme-toggle");
+  // #42: theme crossfade via View Transitions applies asynchronously.
+  await page.waitForFunction(
+    () => document.documentElement.getAttribute("data-theme") === "dark",
+    { timeout: 5000 }).catch(() => {});
   const theme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   check("theme toggle: dark", theme === "dark", theme);
 

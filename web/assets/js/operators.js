@@ -180,6 +180,7 @@
       img.setAttribute("src", headPath);
       img.setAttribute("alt", op.name.en);
       img.setAttribute("loading", "lazy");
+      img.setAttribute("decoding", "async");
       thumb.appendChild(img);
     } else {
       thumb.appendChild(DFT.icon(CLASS_ICONS[op.class] || "icon-rifle"));
@@ -214,6 +215,7 @@
       shotImg.setAttribute("src", shotPath);
       shotImg.setAttribute("alt", op.name.en);
       shotImg.setAttribute("loading", "lazy");
+      shotImg.setAttribute("decoding", "async");
       shot.appendChild(shotImg);
       details.appendChild(shot);
     }

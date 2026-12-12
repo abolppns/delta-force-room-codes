@@ -59,6 +59,9 @@ CLASS_BY_SECTION = {
 MODE_CLASSES = {"warfare", "operations", "detonation"}
 
 
+MAX_GUN_PAGES = 120  # crawl cap per run (#37.6)
+
+
 class _HomeParser(TreeParser):
     """Weapon catalogue from the home page (one gun-card per weapon)."""
 
@@ -216,6 +219,11 @@ class DfBuildsAdapter(BaseAdapter):
         home_raw = self.fetch()
         weapons, _ = self.parse_home(home_raw)
         builds = []
+        if len(weapons) > MAX_GUN_PAGES:
+            print(f"[warn] dfbuilds: {len(weapons)} gun pages exceeds cap "
+                  f"{MAX_GUN_PAGES}; crawling first {MAX_GUN_PAGES} only (#37.6)",
+                  file=sys.stderr)
+            weapons = weapons[:MAX_GUN_PAGES]
         for weapon in weapons:
             try:
                 page_raw = self.fetcher.fetch(weapon["builds_url"])

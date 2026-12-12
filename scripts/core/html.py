@@ -61,8 +61,17 @@ class TreeParser(HTMLParser):
         return tuple(self._stack)
 
     # -- HTMLParser callbacks (final; subclasses use on_* hooks) --------
+    @staticmethod
+    def _attrs_first_wins(attrs):
+        # Browsers keep the FIRST duplicate attribute (#37.1).
+        out = {}
+        for k, v in attrs:
+            if k not in out:
+                out[k] = v
+        return out
+
     def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
+        attrs = self._attrs_first_wins(attrs)
         if tag in VOID_ELEMENTS:
             self.on_void(tag, attrs)
             return
@@ -73,7 +82,7 @@ class TreeParser(HTMLParser):
         # `<br/>` and `<div/>`: HTMLParser routes self-closing tags here.
         # Void elements stay void; a non-void self-closing tag opens and
         # immediately closes (it contributes no depth after the call).
-        attrs = dict(attrs)
+        attrs = self._attrs_first_wins(attrs)
         if tag in VOID_ELEMENTS:
             self.on_void(tag, attrs)
             return
@@ -95,6 +104,9 @@ class TreeParser(HTMLParser):
         # else: end tag with no open match — ignore it.
 
     def handle_data(self, data):
+        # script/style text is code, not page content (#37.2).
+        if "script" in self._stack or "style" in self._stack:
+            return
         if data.strip():
             self.on_text(data)
 

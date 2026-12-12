@@ -61,31 +61,35 @@ FEEDS = {
 # Max age after which a feed's last_success_at counts as stale on the
 # frontend (Phase 5 reads these constants from the feed files' own
 # max-age table; they are documented here for the runner's log lines).
-MAX_AGE_HOURS = {"room-codes": 36, "weapons-feed": 168, "news-feed": 48}
+from scripts.core.feedmeta import MAX_AGE_HOURS  # noqa: E402,F401  (single source, #37.8)
+
+# Fixtures were captured on FIXTURE_TODAY; offline runs/tests must pass
+# --today FIXTURE_TODAY so fixture dates vote as fresh (#37.9).
+FIXTURE_TODAY = "2026-12-10"
 
 # --fixtures manifest: registry URL -> fixture file (relative to the
 # fixtures dir). Gun pages map by URL prefix (see FixtureFetcher).
 FIXTURE_FILES = {
     "https://deltaforcetools.gg/":
-        "deltaforcetools/home-2026-12-10.html",
+        f"deltaforcetools/home-{FIXTURE_TODAY}.html",
     "https://www.aimsector.com/games/deltaforce/daily-door-codes":
-        "aimsector/daily-door-codes-2026-12-10.html",
+        f"aimsector/daily-door-codes-{FIXTURE_TODAY}.html",
     "https://dfloadout.gg/en/mat-khau-hang-ngay":
-        "dfloadout/daily-passwords-2026-12-10.html",
+        f"dfloadout/daily-passwords-{FIXTURE_TODAY}.html",
     "https://deltaforce.codes/":
-        "deltaforcecodes/home-2026-12-10.html",
+        f"deltaforcecodes/home-{FIXTURE_TODAY}.html",
     "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000":
-        "steam/news-2026-12-10.json",
+        f"steam/news-{FIXTURE_TODAY}.json",
     "https://senseos.gg/wiki/delta-force/weapon-builds/":
-        "senseos/weapon-builds-2026-12-10.html",
+        f"senseos/weapon-builds-{FIXTURE_TODAY}.html",
     "https://senseos.gg/wiki/delta-force/weapons/":
-        "senseos/weapons-2026-12-10.html",
+        f"senseos/weapons-{FIXTURE_TODAY}.html",
     "https://deltaforcebuilds.com/":
-        "dfbuilds/home-2026-12-10.html",
+        f"dfbuilds/home-{FIXTURE_TODAY}.html",
 }
 FIXTURE_PREFIXES = {
     "https://deltaforcebuilds.com/gun/":
-        "dfbuilds/gun-21-ak-12-2026-12-10.html",
+        f"dfbuilds/gun-21-ak-12-{FIXTURE_TODAY}.html",
 }
 
 

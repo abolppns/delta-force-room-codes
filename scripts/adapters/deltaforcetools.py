@@ -24,7 +24,7 @@ scripts/core/html.py).
 import json
 import re
 
-from ..core.html import TreeParser, has_class
+from ..core.html import TreeParser, has_class  # noqa: F401  (used for code element)
 from .base import BaseAdapter
 from .common import CODE_RE, MAPS, canonical_map, now_iso
 
@@ -39,8 +39,13 @@ class _DftParser(TreeParser):
         self.card_depth = None
         self.codes = {}
         self.card_dates = {}
+        self._in_code_el = False
+        self._fallback = {}
 
     def on_open(self, tag, attrs):
+        if tag == "div" and self.card is not None and (
+                has_class(attrs, "font-din") or has_class(attrs, "text-3xl")):
+            self._in_code_el = True
         if tag != "div":
             return
         if attrs.get("data-track-module") != "daily_codes":
@@ -58,6 +63,8 @@ class _DftParser(TreeParser):
             self.card_depth = self.depth
 
     def on_close(self, tag):
+        if tag == "div":
+            self._in_code_el = False
         if self.card is not None and self.depth < self.card_depth:
             self.card = None
             self.card_depth = None
@@ -68,8 +75,12 @@ class _DftParser(TreeParser):
         text = data.strip()
         if not text:
             return
-        if CODE_RE.match(text) and self.card not in self.codes:
+        if CODE_RE.match(text) and self._in_code_el and self.card not in self.codes:
+            # Prefer the code-scoped element (#37.5): a stray 4-digit
+            # price/count elsewhere in the card must not capture the slot.
             self.codes[self.card] = text
+        elif CODE_RE.match(text) and self.card not in self._fallback:
+            self._fallback[self.card] = text
         else:
             m = DATE_RE.match(text)
             if m and self.card not in self.card_dates:
@@ -86,6 +97,8 @@ class DeltaforceToolsAdapter(BaseAdapter):
         parser = _DftParser()
         parser.feed(html_text)
         parser.close()
+        for m, c in parser._fallback.items():
+            parser.codes.setdefault(m, c)
         dates = sorted(set(parser.card_dates.values()))
         metadata = {
             "fetched_at": now_iso(),

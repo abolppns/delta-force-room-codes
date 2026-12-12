@@ -137,6 +137,19 @@
         btn.addEventListener("click", function () {
           DFT.copyText(code.code, DFT.t("home.code_copied"));
           btn.setAttribute("aria-pressed", "true");
+          // Copy feedback on the code itself (#42.2) + temporary check icon.
+          value.classList.remove("copied");
+          void value.offsetWidth; // restart animation on repeat clicks
+          value.classList.add("copied");
+          value.addEventListener("animationend", function () {
+            value.classList.remove("copied");
+          }, { once: true });
+          var svg = btn.querySelector("svg");
+          if (svg) {
+            var check = DFT.icon("icon-check");
+            svg.replaceWith(check);
+            setTimeout(function () { check.replaceWith(DFT.icon("icon-copy")); }, 1500);
+          }
           setTimeout(function () { btn.removeAttribute("aria-pressed"); }, 2500);
         });
         row.appendChild(btn);

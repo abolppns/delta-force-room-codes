@@ -7,6 +7,8 @@ FetchError — the runner treats that as a failed source, never as empty data.
 """
 
 import time
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 import urllib.error
 import urllib.request
 
@@ -24,6 +26,38 @@ class PoliteFetcher:
         self.retries = retries
         self.delay = delay
         self._last_fetch_at = 0.0  # monotonic seconds of the last request
+
+    @staticmethod
+    def _retry_after_seconds(exc):
+        """Retry-After header as seconds (delta or HTTP-date), else None."""
+        raw = None
+        try:
+            raw = exc.headers.get("Retry-After") if exc.headers else None
+        except Exception:
+            raw = None
+        if not raw:
+            return None
+        raw = str(raw).strip()
+        if raw.isdigit():
+            return min(int(raw), 120)
+        try:
+            when = parsedate_to_datetime(raw)
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            return max(0, min((when - datetime.now(timezone.utc)).total_seconds(), 120))
+        except (TypeError, ValueError):
+            return None
+
+    def _backoff(self, attempt, exc=None):
+        """Sleep before the NEXT attempt only (#22: never after the last)."""
+        if attempt >= self.retries:
+            return
+        wait = 2 ** attempt
+        if exc is not None:
+            ra = self._retry_after_seconds(exc)
+            if ra is not None:
+                wait = max(wait, ra)
+        time.sleep(wait)
 
     def _wait_turn(self):
         wait = self.delay - (time.monotonic() - self._last_fetch_at)
@@ -51,12 +85,12 @@ class PoliteFetcher:
             except urllib.error.HTTPError as exc:
                 last_error = FetchError(f"{url}: HTTP {exc.code}")
                 if exc.code in (429, 500, 502, 503, 504):
-                    time.sleep(2 ** attempt)  # backoff: 1s, 2s, 4s
+                    self._backoff(attempt, exc)
                     continue
                 raise last_error from exc
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 last_error = FetchError(f"{url}: {exc}")
-                time.sleep(2 ** attempt)
+                self._backoff(attempt)
         raise last_error
 
     def fetch_text(self, url, encoding="utf-8"):

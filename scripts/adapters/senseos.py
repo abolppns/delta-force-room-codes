@@ -82,20 +82,17 @@ class _BuildsParser(TreeParser):
             if m:
                 card["slug"] = m.group(1)
             self._in_fw = True
-        elif tag == "span" and has_class(attrs, "dbt-mode"):
-            card = self._ensure_card()
+        elif tag == "span" and has_class(attrs, "dbt-mode") and self.card is not None:
+            card = self.card
             for cls in (attrs.get("class") or "").split():
                 m = MODE_RE.match(cls)
                 if m and m.group(1) not in card["modes"]:
                     card["modes"].append(m.group(1))
-        elif tag == "span" and has_class(attrs, "dbt-chip"):
-            self._ensure_card()
+        elif tag == "span" and has_class(attrs, "dbt-chip") and self.card is not None:
             self._in_chip = True
-        elif tag == "h3" and has_class(attrs, "dbt-flabel"):
-            self._ensure_card()
+        elif tag == "h3" and has_class(attrs, "dbt-flabel") and self.card is not None:
             self._in_flabel = True
-        elif tag == "p" and has_class(attrs, "dbt-why"):
-            self._ensure_card()
+        elif tag == "p" and has_class(attrs, "dbt-why") and self.card is not None:
             self._in_why = True
         elif tag == "code" and "data-df-code" in attrs:
             self._ensure_card()

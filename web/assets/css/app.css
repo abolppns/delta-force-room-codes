@@ -103,7 +103,10 @@ html[dir="rtl"] .drawer.open { transform: translateX(0); pointer-events: auto; }
   position: fixed; inset: 0;
   background: rgba(0, 0, 0, 0.45);
   z-index: 55;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity var(--motion-fast), visibility 0s linear 150ms;
 }
+.drawer-backdrop.show { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity var(--motion-fast), visibility 0s; }
 .drawer-backdrop[hidden] { display: none; }
 .drawer-inner { padding: 12px 8px 24px; }
 .drawer-group { padding: 8px 0; border-bottom: 1px solid var(--border); }
@@ -315,12 +318,14 @@ main { max-width: 1060px; margin: 0 auto; padding: 16px 16px 48px; }
 .back-to-top {
   position: fixed; inset-inline-end: 16px; bottom: 24px; z-index: 30;
   width: 48px; height: 48px; min-width: 48px; min-height: 48px;
-  display: none; align-items: center; justify-content: center;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none;
+  transition: opacity var(--motion-fast), transform var(--motion-fast), visibility 0s linear 150ms;
   background: var(--surface-2); color: var(--text);
   border: 1px solid var(--border-strong); border-radius: 50%;
   box-shadow: var(--shadow-pop);
 }
-.back-to-top.show { display: flex; }
+.back-to-top.show { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity var(--motion-fast), transform var(--motion-fast), visibility 0s; }
 @media (min-width: 720px) {
   body.has-music .back-to-top { bottom: 126px; }
 }
@@ -553,4 +558,33 @@ body.has-music { padding-bottom: 110px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .toast { transition: none; }
+}
+
+/* ---------- Category 4 / issue #42: motion polish ----------
+   Every animation lives inside no-preference; the global reduced-motion
+   kill switch in tokens.css also still applies. */
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-shine) 50%, var(--skeleton) 75%);
+    background-size: 200% 100%;
+    animation: dft-shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes dft-shimmer { to { background-position: -200% 0; } }
+  .code-value.copied { animation: dft-copied-pulse 600ms ease; }
+  @keyframes dft-copied-pulse { 40% { color: var(--success); transform: scale(1.03); } }
+  .code-card { animation: dft-card-in 250ms ease both; }
+  .code-card:nth-child(2) { animation-delay: 60ms; }
+  .code-card:nth-child(3) { animation-delay: 120ms; }
+  .code-card:nth-child(4) { animation-delay: 180ms; }
+  .code-card:nth-child(5) { animation-delay: 240ms; }
+  .code-card:nth-child(6) { animation-delay: 300ms; }
+  @keyframes dft-card-in { from { opacity: 0; transform: translateY(8px); } }
+  .chip:active, .btn:active { transform: scale(0.97); }
+}
+/* Long-list rendering performance (#42.7): off-screen cards skip layout.
+   Code cards excluded (entrance animation + always near top). */
+.cards .card:not(.code-card) { content-visibility: auto; contain-intrinsic-size: auto 140px; }
+@media (prefers-contrast: more) {
+  .card, .btn-ghost, .nav-link { border-width: 2px; }
+  a { text-decoration-thickness: 2px; }
 }

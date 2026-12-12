@@ -27,6 +27,7 @@ class _AimParser(TreeParser):
     def __init__(self):
         super().__init__()
         self.in_section = False
+        self.section_depth = None
         self.in_h2 = False
         self.in_code_p = False
         self.current_map = None
@@ -34,8 +35,9 @@ class _AimParser(TreeParser):
         self.page_updated = None
 
     def on_open(self, tag, attrs):
-        if tag == "section" and (attrs.get("id") or "").startswith("door-"):
+        if tag == "section" and (attrs.get("id") or "").startswith("door-") and not self.in_section:
             self.in_section = True
+            self.section_depth = self.depth
             self.current_map = None
         elif tag == "h2" and self.in_section:
             self.in_h2 = True
@@ -45,8 +47,11 @@ class _AimParser(TreeParser):
             self.page_updated = attrs["datetime"]
 
     def on_close(self, tag):
-        if tag == "section":
+        if tag == "section" and self.in_section and self.depth < (self.section_depth or 0):
+            # Only the matching close ends the card; nested sections (#37.3)
+            # close at a greater depth and must not reset state early.
             self.in_section = False
+            self.section_depth = None
             self.current_map = None
         elif tag == "h2":
             self.in_h2 = False

@@ -300,7 +300,7 @@ class TestStickyAndBackToTopCss(unittest.TestCase):
         self.assertIsNotNone(m, "no .back-to-top rule")
         body = m.group(1)
         self.assertIn("position: fixed", body)
-        self.assertIn("display: none", body)
+        self.assertIn("visibility: hidden", body)  # #42: fade, not display toggle
         self.assertIn("var(--surface-2)", body)
         self.assertIn(".back-to-top.show {", css)
         # Above the bottom nav on phones, and above the music bar too.

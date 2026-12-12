@@ -97,6 +97,7 @@
       img.setAttribute("width", "96");
       img.setAttribute("height", "96");
       img.setAttribute("loading", "lazy");
+      img.setAttribute("decoding", "async");
       article.appendChild(img);
     }
 

@@ -43,13 +43,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scripts.core import failure  # noqa: E402
+from scripts.core.feedmeta import MAX_AGE_HOURS  # noqa: E402
 from scripts.core.write import atomic_write, canonical_json, read_json  # noqa: E402
 
-FEEDS = {
-    "room-codes": {"file": "room-codes.json", "max_age_hours": 36},
-    "weapons-feed": {"file": "weapons-feed.json", "max_age_hours": 168},
-    "news-feed": {"file": "news-feed.json", "max_age_hours": 48},
-}
+FEEDS = {name: {"file": f"{name}.json", "max_age_hours": hours}
+         for name, hours in MAX_AGE_HOURS.items()}
 
 BAD_STATUSES = ("conflict",)
 
