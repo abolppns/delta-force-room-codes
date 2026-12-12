@@ -9,7 +9,10 @@ Interface (ARCHITECTURE.md §4):
   parse(raw) -> (items, metadata)   structure-based parsing only
   normalize(items) -> list | dict   map raw items onto the v1 model;
                               never invent a field, leave it null
-  run()    -> (normalized, metadata)   the runner's only entry point
+  run(today=None) -> (normalized, metadata)   the runner's only entry
+                              point; today is passed through only to
+                              adapters that opt in (accepts_today), for
+                              freshness resolution (issue #2)
 """
 
 from .common import now_iso
@@ -20,6 +23,10 @@ class BaseAdapter:
 
     source_id = ""
     kind = ""
+    # Opt-in: when True, run(today=...) forwards `today` to parse()
+    # (an adapter that must disambiguate a date against the freshness
+    # reference; see the dfloadout adapter, issue #2).
+    accepts_today = False
 
     def __init__(self, entry, fetcher):
         self.entry = entry          # config.SourceEntry
@@ -29,10 +36,13 @@ class BaseAdapter:
         """One polite GET of the registry URL. Returns raw bytes."""
         return self.fetcher.fetch(self.entry.url)
 
-    def run(self):
+    def run(self, today=None):
         """fetch -> parse -> normalize. Returns (items, metadata)."""
         raw = self.fetch()
-        items, metadata = self.parse(raw)
+        if self.accepts_today:
+            items, metadata = self.parse(raw, today=today)
+        else:
+            items, metadata = self.parse(raw)
         metadata.setdefault("fetched_at", now_iso())
         return self.normalize(items), metadata
 

@@ -26,9 +26,14 @@ stable slugs. The adapter keys on the panel id and cross-checks the
 visible name — if the two disagree, the item is skipped (a page change
 must fail loudly, not publish a guessed mapping).
 
-The "Updated" stamp is the source's own date (M/D/YY, site timezone
-unknown — interpreted as a calendar date; the vote is the real freshness
-check, because a stale page would disagree with the other two sources).
+The "Updated" stamp is the source's own date. The site is Vietnamese
+and governing law is Vietnam, so the day/month ORDER is not verifiable
+from the page itself (M/D/YY vs D/M/YY — the docstring used to assume
+M/D, issue #2). The parser therefore keeps BOTH interpretations and the
+adapter resolves them against the runner's UTC `today`: if exactly one
+interpretation equals today, that one is the source_date; otherwise
+source_date is None (the freshness vote then treats the source as
+stale — the safe failure mode) and a warning is logged.
 """
 
 import re
@@ -54,6 +59,7 @@ class _DfLoadoutParser(TreeParser):
         self.codes = {}
         self.warnings = []
         self.source_date = None
+        self.date_candidates = None
 
     def on_open(self, tag, attrs):
         if tag == "div" and "data-daily-passwords" in attrs:
@@ -109,11 +115,19 @@ class _DfLoadoutParser(TreeParser):
         text = data.strip()
         if not text:
             return
-        if self.in_date_p and self.source_date is None:
+        if self.in_date_p and self.date_candidates is None:
             m = DATE_RE.search(text)
             if m:
-                month, day, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
-                self.source_date = f"20{year:02d}-{month:02d}-{day:02d}"
+                # Keep BOTH readings (M/D/YY and D/M/YY): the site is
+                # Vietnamese and the page itself does not say which
+                # order it uses (issue #2). The adapter resolves the
+                # ambiguity against `today`.
+                first, second, year = (
+                    int(m.group(1)), int(m.group(2)), int(m.group(3)))
+                self.date_candidates = {
+                    f"20{year:02d}-{first:02d}-{second:02d}",
+                    f"20{year:02d}-{second:02d}-{first:02d}",
+                }
         elif self.in_map_span:
             self.current_name = text
         elif self.in_code_b:
@@ -123,15 +137,27 @@ class _DfLoadoutParser(TreeParser):
 class DfLoadoutAdapter(BaseAdapter):
     source_id = "dfloadout"
     kind = "door-codes"
+    accepts_today = True  # parse() needs `today` to resolve the date order
 
-    def parse(self, raw):
+    def parse(self, raw, today=None):
         html_text = raw.decode("utf-8", errors="replace")
         parser = _DfLoadoutParser()
         parser.feed(html_text)
         parser.close()
+        source_date = None
+        if parser.date_candidates:
+            matches = parser.date_candidates & {today}
+            if len(matches) == 1:
+                # Exactly one interpretation equals today: unambiguous.
+                source_date = matches.pop()
+            elif today is not None:
+                parser.warnings.append(
+                    "date order ambiguous: neither "
+                    f"{sorted(parser.date_candidates)} matches today "
+                    f"({today}); treated as stale")
         metadata = {
             "fetched_at": now_iso(),
-            "source_date": parser.source_date,
+            "source_date": source_date,
             "warnings": parser.warnings,
         }
         return parser.codes, metadata

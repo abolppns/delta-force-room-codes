@@ -14,8 +14,8 @@ An item is accepted only with a title, a URL, and a date. The summary
 is the API text with HTML stripped, collapsed to one line, cut to ~600
 characters at a word boundary. `kind` is a best-effort label guessed
 from the title (event / update / news) — never presented as official
-metadata. The stable id is the Steam announcement id (the trailing
-number of the URL).
+metadata. The stable id is the Steam announcement id (the last numeric
+path segment of the URL; see stable_id, issue #29).
 """
 
 import datetime
@@ -35,8 +35,9 @@ UPDATE_WORDS = [
     "maintenance", "dev blog",
 ]
 
-MIN_OFFICIAL_ITEMS = 10  # registry expected_counts.items
-KEEP_ITEMS = 20
+KEEP_ITEMS = 20  # published item cap; the minimum lives in the registry
+                 # (expected_counts.items) — the runner enforces it, so
+                 # this adapter no longer duplicates the value (issue #29)
 
 
 def clean_text(text):
@@ -63,13 +64,24 @@ def classify(title):
     return "news"
 
 
-def stable_id(url, title, date):
-    """Steam announcement id (trailing number of the URL), else a slug."""
-    m = re.search(r"(\d+)(?:[/?#]|$)", url or "")
-    if m:
-        return m.group(1)
-    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40]
-    return f"{slug}-{date[:10]}"
+def stable_id(url):
+    """Steam announcement id: the LAST numeric path segment of the URL.
+
+    Steam announcement URLs end in the id
+      .../news/externalpost/<feed>/<id>
+      steamcommunity.com/games/<appid>/announcements/detail/<id>
+      store.steampowered.com/news/app/<appid>/view/<id>
+    The old "first number in the URL" heuristic matched the APP id on
+    the /games/<appid>/ and /news/app/<appid>/ shapes — every item then
+    shared one id, and any URL change silently minted new ids (issue
+    #29). Taking the last numeric path segment fixes both shapes.
+
+    Returns None when the URL carries no numeric path segment: the
+    caller drops the item (fail loud) instead of minting an unstable
+    slug that pretends to be a stable id.
+    """
+    ids = re.findall(r"/(\d{3,})(?=[/?#]|$)", url or "")
+    return ids[-1] if ids else None
 
 
 class SteamNewsAdapter(BaseAdapter):
@@ -83,6 +95,7 @@ class SteamNewsAdapter(BaseAdapter):
             raise ValueError(f"Steam API returned invalid JSON: {exc}") from exc
         raw_items = (data.get("appnews") or {}).get("newsitems") or []
         items = []
+        warnings = []
         for raw_item in raw_items:
             if raw_item.get("feed_type") != 1:
                 continue
@@ -99,8 +112,15 @@ class SteamNewsAdapter(BaseAdapter):
             summary = summarize(raw_item.get("contents") or "")
             if not summary:
                 continue
+            item_id = stable_id(url)
+            if item_id is None:
+                # Fail loud: no stable id -> drop the item, never mint
+                # a slug that pretends to be stable (issue #29).
+                warnings.append(
+                    f"no announcement id in URL; item skipped: {url[:80]!r}")
+                continue
             items.append({
-                "id": stable_id(url, title, date.strftime("%Y-%m-%dT%H:%M:%SZ")),
+                "id": item_id,
                 "title": title,
                 "date": date.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "url": url,
@@ -109,7 +129,8 @@ class SteamNewsAdapter(BaseAdapter):
                 "feed": raw_item.get("feedlabel") or "Community Announcements",
             })
         items.sort(key=lambda i: i["date"], reverse=True)
-        metadata = {"fetched_at": now_iso(), "source_date": None}
+        metadata = {"fetched_at": now_iso(), "source_date": None,
+                    "warnings": warnings}
         return items, metadata
 
     def normalize(self, items):

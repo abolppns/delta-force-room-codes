@@ -210,10 +210,37 @@ class TestDoorCodeParsers(unittest.TestCase):
         self.assertEqual(meta["source_date"], TODAY)
 
     def test_dfloadout(self):
-        items, meta = adapter("dfloadout", door_fetcher()).run()
+        # run(today=...) is required: the M/D vs D/M date order is
+        # ambiguous on the Vietnamese site (issue #2) and is resolved
+        # against the freshness reference date.
+        items, meta = adapter("dfloadout", door_fetcher()).run(today=TODAY)
         self.assertEqual({i["map"]: i["code"] for i in items}, DEC10_CODES)
         self.assertEqual(meta["source_date"], TODAY)
         self.assertEqual(meta.get("warnings") or [], [])
+
+    def test_dfloadout_date_order_resolved_differently(self):
+        # Issue #2: the page says "Updated 10/12/26". The M/D reading
+        # (2026-10-12) and the D/M reading (2026-12-10) both exist; the
+        # D/M reading matches today, so that one wins.
+        raw = fixture("dfloadout/daily-passwords-2026-12-10.html").replace(
+            b"Updated 12/10/26", b"Updated 10/12/26")
+        fetcher = StubFetcher({registry().get("dfloadout").url: raw})
+        items, meta = adapter("dfloadout", fetcher).run(today=TODAY)
+        self.assertEqual({i["map"]: i["code"] for i in items}, DEC10_CODES)
+        self.assertEqual(meta["source_date"], TODAY)  # D/M reading won
+        self.assertEqual(meta.get("warnings") or [], [])
+
+    def test_dfloadout_date_neither_reading_matches_today(self):
+        # Issue #2: neither interpretation equals today -> source_date
+        # is None (the vote then treats the source as stale — the safe
+        # failure mode) and a warning names both candidates.
+        raw = fixture("dfloadout/daily-passwords-2026-12-10.html").replace(
+            b"Updated 12/10/26", b"Updated 5/10/26")
+        fetcher = StubFetcher({registry().get("dfloadout").url: raw})
+        items, meta = adapter("dfloadout", fetcher).run(today=TODAY)
+        self.assertIsNone(meta["source_date"])
+        self.assertTrue(any("date order ambiguous" in w
+                            for w in meta.get("warnings") or []))
 
     def test_deltaforcecodes(self):
         # Phase 8 demo adapter: aria-label + visible text must agree.
@@ -456,6 +483,35 @@ class TestVote(unittest.TestCase):
              self._result("c", None, ok=False)], TODAY)
         self.assertEqual((outcome, codes), ("verified", DEC10_CODES))
 
+    def test_classify_result_mirrors_vote_buckets(self):
+        # Issue #26: one classifier for the vote AND the feed's
+        # published sources array — the two must never disagree.
+        self.assertEqual(
+            vote.classify_result(
+                {"ok": False, "codes": None, "source_date": None}, TODAY),
+            "failed")
+        incomplete = {"Zero Dam": "0713"}
+        self.assertEqual(
+            vote.classify_result(
+                {"ok": True, "codes": incomplete,
+                 "source_date": TODAY}, TODAY),
+            "incomplete")  # incomplete BEFORE stale, like the vote
+        self.assertEqual(
+            vote.classify_result(
+                {"ok": True, "codes": incomplete,
+                 "source_date": "2020-01-01"}, TODAY),
+            "incomplete")  # stale date + incomplete -> incomplete
+        self.assertEqual(
+            vote.classify_result(
+                {"ok": True, "codes": DEC10_CODES,
+                 "source_date": "2026-12-09"}, TODAY),
+            "stale")
+        self.assertEqual(
+            vote.classify_result(
+                {"ok": True, "codes": DEC10_CODES, "source_date": TODAY},
+                TODAY),
+            "ok")
+
 
 # ------------------------------------------------------- unicode digits (#1)
 class TestUnicodeDigits(unittest.TestCase):
@@ -464,7 +520,7 @@ class TestUnicodeDigits(unittest.TestCase):
     voting, history and schema validation and reach users. Every layer
     must reject them."""
 
-    BAD_CODES = ("۰۷۱۳", "⁰⁷¹٣", "０７１۳")  # Persian, mixed superscript/Indic, fullwidth
+    BAD_CODES = ("۰۷۱۳", "⁰⁷¹٣", "０７۱٣")  # Persian, mixed superscript/Indic, fullwidth
 
     def test_vote_rejects_non_ascii_digits(self):
         for bad in self.BAD_CODES:
@@ -538,6 +594,43 @@ class TestMutatedFixtures(unittest.TestCase):
             registry().get("steam-news").url:
                 json.dumps(raw).encode()})).run()
         self.assertEqual(items, [])
+
+    def test_steam_id_is_last_numeric_path_segment(self):
+        # Issue #29: the "first number in the URL" heuristic matched the
+        # APP id on steamcommunity/store shapes; the id must be the
+        # LAST numeric path segment.
+        from scripts.adapters.steam_news import stable_id
+        self.assertEqual(
+            stable_id("https://steamstore-a.akamaihd.net/news/externalpost/"
+                      "steam_community_announcements/1851095567586660"),
+            "1851095567586660")
+        self.assertEqual(
+            stable_id("https://steamcommunity.com/games/2507950/"
+                      "announcements/detail/37248959369339344400"),
+            "37248959369339344400")
+        self.assertEqual(
+            stable_id("https://store.steampowered.com/news/app/2507950/"
+                      "view/37248959369339344400"),
+            "37248959369339344400")
+        # No numeric path segment -> None (fail loud, no invented slug).
+        self.assertIsNone(
+            stable_id("https://example.com/announcements/latest"))
+
+    def test_steam_item_without_id_is_skipped_with_warning(self):
+        # Issue #29: an official item whose URL carries no numeric id is
+        # dropped with a warning — never published with a slug id.
+        raw = json.loads(fixture("steam/news-2026-12-10.json"))
+        official = [i for i in raw["appnews"]["newsitems"]
+                    if i.get("feed_type") == 1][:3]  # under the KEEP cap
+        official[0]["url"] = "https://example.com/announcements/latest"
+        raw["appnews"]["newsitems"] = official
+        items, meta = adapter("steam-news", StubFetcher({
+            registry().get("steam-news").url:
+                json.dumps(raw).encode()})).run()
+        self.assertEqual(len(items), 2)
+        self.assertTrue(any("no announcement id" in w
+                            for w in meta.get("warnings") or []))
+        self.assertNotIn(official[0]["url"], [i["url"] for i in items])
 
 
 # ------------------------------------------------------------- official HQ
@@ -764,6 +857,26 @@ class RunnerCase(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         after = (self.data_dir / "room-codes.json").read_bytes()
         self.assertEqual(before, after)  # byte-identical: nothing written
+
+    def test_provenance_labels_incomplete_source(self):
+        # Issue #26: a source that fetched fine but lost one code is
+        # "incomplete" in the published sources array — not "failed"
+        # (which would suggest a network problem that never happened).
+        mutated = (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+                   ).read_bytes().replace(b">0713<", b">071<", 1)
+        (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+         ).write_bytes(mutated)
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)  # 2 fresh voters agree
+        v1 = self.read_v1("room-codes.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertEqual({c["map"]: c["code"] for c in v1["codes"]},
+                         DEC10_CODES)
+        statuses = {s["id"]: s["status"] for s in v1["sources"]}
+        self.assertEqual(statuses["dfloadout"], "incomplete")
+        self.assertEqual(statuses["deltaforcetools"], "ok")
+        self.assertEqual(statuses["aimsector"], "ok")
+        self.validate_all()  # "incomplete" must pass the schema enum
 
     def test_monitor_disagreement_does_not_block_publish(self):
         # The monitor disagrees on Zero Dam while the three voters agree:
