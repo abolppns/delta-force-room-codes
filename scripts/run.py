@@ -267,11 +267,20 @@ class Runner:
             if previous is not None:
                 new_data = copy.deepcopy(previous)
                 new_data["status"] = "conflict"
-                new_data["generated_at"] = self.now
                 new_data["sources"] = provenance
                 for code in new_data["codes"]:
                     code["status"] = "conflict"
-                self._write_feed(feed, new_data, "conflict, previous data kept")
+                # No-change guard (issue #9): a persisting conflict must
+                # not produce a commit on every scheduled run. Compare
+                # with the volatile timestamps (generated_at + per-source
+                # fetched_at) removed; write only when something real
+                # changed (e.g. a different source state, not just time).
+                if self._volatile_changed(previous, new_data):
+                    new_data["generated_at"] = self.now
+                    self._write_feed(feed, new_data,
+                                     "conflict, previous data kept")
+                else:
+                    log(f"[skip] {feed}: conflict unchanged; nothing written")
             return 2
 
         # stale / no-data: keep the previous file, mark it stale if we have one.
@@ -331,20 +340,38 @@ class Runner:
             {s for c in previous.get("codes", []) for s in c.get("sources", [])})
         return old_sources != sorted(agreeing)
 
+    @staticmethod
+    def _volatile_changed(old, new):
+        """True when two feed envelopes differ beyond volatile timestamps.
+
+        Used by the conflict branch (issue #9): generated_at and the
+        per-source fetched_at change on every run by design, so they are
+        stripped from both sides before comparing canonical JSON. If the
+        remaining state is identical, a persisting conflict writes
+        nothing instead of committing timestamp-only churn.
+        """
+        def normalized(doc):
+            data = copy.deepcopy(doc or {})
+            data.pop("generated_at", None)
+            for src in data.get("sources") or []:
+                if isinstance(src, dict):
+                    src.pop("fetched_at", None)
+            return core_write.canonical_json(data)
+        return normalized(old) != normalized(new)
+
     def _record_history(self, status, codes, sources):
         if self.dry_run:
             log("[dry-run] room-codes: would record history")
             return
+        # update_history() schema-validates the month document BEFORE the
+        # atomic write (issue #3), so a ValidationError is raised before
+        # anything lands on disk — no write-then-validate ordering.
         path = core_write.update_history(
             self.data_dir / "history", self.today, status, codes, sources)
         if path is None:
             log("[ok] room-codes: history already recorded for today")
             return
-        history_path = self.data_dir / "history" / f"{self.today[:7]}.json"
-        validate.check_or_raise(
-            core_write.read_json(history_path),
-            ROOT / "schemas" / "history.schema.json")
-        log(f"[ok] room-codes: history updated ({history_path})")
+        log(f"[ok] room-codes: history updated ({path})")
 
     # -- builds ----------------------------------------------------------
     def run_builds(self, fetcher):

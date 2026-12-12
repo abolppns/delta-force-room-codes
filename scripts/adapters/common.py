@@ -10,7 +10,9 @@ import re
 
 MAPS = ["Zero Dam", "Layali Grove", "Brakkesh", "Space City", "Tide Prison", "AZ3"]
 
-CODE_RE = re.compile(r"^\d{4}$")
+# ASCII-only: Python's \d is Unicode-aware and would also accept
+# Persian/Arabic-Indic or superscript digits (issue #1).
+CODE_RE = re.compile(r"^[0-9]{4}$")
 
 # Canonical map -> every spelling seen on the mirrors (lowercased).
 MAP_ALIASES = {

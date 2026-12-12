@@ -457,6 +457,52 @@ class TestVote(unittest.TestCase):
         self.assertEqual((outcome, codes), ("verified", DEC10_CODES))
 
 
+# ------------------------------------------------------- unicode digits (#1)
+class TestUnicodeDigits(unittest.TestCase):
+    """Issue #1: Python's \\d and str.isdigit() are Unicode-aware, so
+    Persian/Arabic-Indic or superscript digits could pass parsing,
+    voting, history and schema validation and reach users. Every layer
+    must reject them."""
+
+    BAD_CODES = ("۰۷۱۳", "⁰⁷¹٣", "０７１۳")  # Persian, mixed superscript/Indic, fullwidth
+
+    def test_vote_rejects_non_ascii_digits(self):
+        for bad in self.BAD_CODES:
+            self.assertFalse(vote.is_complete(
+                dict(DEC10_CODES, **{"Zero Dam": bad})), bad)
+        # The real codes still pass.
+        self.assertTrue(vote.is_complete(DEC10_CODES))
+
+    def test_history_rejects_non_ascii_digits(self):
+        for bad in self.BAD_CODES:
+            with self.assertRaises(ValueError, msg=bad):
+                core_write.update_history(
+                    Path(self.mkdtemp()), TODAY, "verified",
+                    dict(DEC10_CODES, **{"Zero Dam": bad}), ["a"])
+
+    def test_adapter_regex_is_ascii_only(self):
+        from scripts.adapters.common import CODE_RE
+        for bad in self.BAD_CODES:
+            self.assertIsNone(CODE_RE.match(bad), bad)
+        self.assertIsNotNone(CODE_RE.match("0713"))
+
+    def test_schema_validator_pattern_is_ascii_only(self):
+        schema = json.loads(
+            (ROOT / "schemas" / "room-codes.schema.json").read_text())
+        code_schema = (schema["properties"]["codes"]["items"]
+                       ["properties"]["code"])
+        schema_path = self.mkdtemp() / "code.schema.json"
+        schema_path.write_text(json.dumps(code_schema))
+        self.assertEqual(validate.validate_data("0713", schema_path), [])
+        for bad in self.BAD_CODES:
+            self.assertTrue(validate.validate_data(bad, schema_path), bad)
+
+    def mkdtemp(self):
+        path = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, path, ignore_errors=True)
+        return path
+
+
 # --------------------------------------------------- mutated page fixtures
 class TestMutatedFixtures(unittest.TestCase):
     """A source that changed its page layout must fail loudly, not
@@ -555,6 +601,25 @@ class TestCoreWrite(unittest.TestCase):
         self.assertEqual(index["months"], ["2026-12", "2027-01"])
         # Writing the index twice with the same months is a no-op.
         self.assertIsNone(core_write.write_history_index(hist))
+
+    def test_history_validated_before_write(self):
+        # Issue #3: the full month document (including pre-existing
+        # days) is schema-validated BEFORE the atomic write. An invalid
+        # payload raises and history stays byte-identical — no
+        # write-then-validate ordering that could pollute the file.
+        hist = self.tmp / "history"
+        hist.mkdir(parents=True)
+        bad_old = {"schema_version": 1, "month": "2026-12", "days": [
+            # Pre-existing day that violates the schema (no "codes").
+            {"date": "2026-12-01", "status": "verified"}]}
+        (hist / "2026-12.json").write_text(json.dumps(bad_old))
+        with self.assertRaises(validate.ValidationError):
+            core_write.update_history(hist, TODAY, "verified",
+                                      DEC10_CODES, ["a", "b", "c"])
+        self.assertEqual(json.loads((hist / "2026-12.json").read_text()),
+                         bad_old)
+        # No temp file left behind by the aborted write.
+        self.assertEqual([p.name for p in hist.iterdir()], ["2026-12.json"])
 
 
 # ------------------------------------------------------------- failure state
@@ -745,6 +810,33 @@ class RunnerCase(unittest.TestCase):
                          DEC10_CODES)  # previous codes kept, never guessed
         self.assertIn("conflict", proc.stderr)
         self.validate_all()
+
+    def test_room_codes_conflict_noop_on_no_change(self):
+        # Issue #9: while a conflict persists, a second run with the
+        # same disagreeing sources must not write a new feed file — no
+        # timestamp-only churn, no commit spam.
+        mutated = (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+                   ).read_bytes().replace(b">0713<", b">9999<", 1)
+        (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+         ).write_bytes(mutated)
+        first = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(first.returncode, 2, first.stderr)
+        self.assertIn("wrote v1 + v0 mirror", first.stderr)  # conflict starts
+        before = (self.data_dir / "room-codes.json").read_bytes()
+        second = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(second.returncode, 2, second.stderr)
+        self.assertIn("conflict unchanged; nothing written", second.stderr)
+        self.assertNotIn("wrote v1 + v0 mirror", second.stderr)
+        self.assertEqual((self.data_dir / "room-codes.json").read_bytes(),
+                         before)  # byte-identical: nothing written
+        # A real change (the disagreement ends) still writes.
+        (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+         ).write_bytes(
+            (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
+             ).read_bytes().replace(b">9999<", b">0713<", 1))
+        third = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(third.returncode, 0, third.stderr)
+        self.assertIn("wrote v1 + v0 mirror", third.stderr)
 
     def test_room_codes_stale_keeps_previous(self):
         # Tomorrow: every source's own date is yesterday -> stale, exit 1.
