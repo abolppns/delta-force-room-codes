@@ -16,12 +16,12 @@
    Big-move (2026-12-12): seamless music + all-rights-reserved
    license + approved Telegram news + Warfare skeleton (hub + 14
    typographic map pages) + assistant model wiring (disabled);
-   cache bumped to dft-v13 so phones drop the dft-v11/v12 shell
+   cache bumped to dft-v14 so phones drop the dft-v11/v12 shell
    that cut the music on navigation. */
 
 "use strict";
 
-var CACHE = "dft-v13";
+var CACHE = "dft-v14";
 
 var SHELL = [
   "./",

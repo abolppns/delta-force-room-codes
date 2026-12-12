@@ -16,12 +16,12 @@
 "use strict";
 
 var DFT_ASSISTANT_CONFIG = {
-  enabled: false,
-  proxyUrl: "",
+  enabled: true,
+  proxyUrl: "https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev",
   provider: "workers-ai",
   model: "@cf/zai-org/glm-4.7-flash",
   mode: "hybrid",
-  timeoutMs: 15000,
+  timeoutMs: 60000,
   maxContextItems: 8,
   maxContextChars: 6000
 };

@@ -182,7 +182,7 @@ async function callWorkersAi(env, messages) {
   const model = env.WORKERS_AI_MODEL || "@cf/zai-org/glm-4.7-flash";
   const result = await env.AI.run(model, {
     messages,
-    max_tokens: intEnv(env, "MAX_OUTPUT_TOKENS", 400),
+    max_tokens: intEnv(env, "MAX_OUTPUT_TOKENS", 2000),
     temperature: 0.2,
   });
   // Workers AI returns { response } for chat models; some models return
@@ -209,7 +209,7 @@ async function callUpstream(env, messages) {
       body: JSON.stringify({
         model,
         messages,
-        max_tokens: intEnv(env, "MAX_OUTPUT_TOKENS", 400),
+        max_tokens: intEnv(env, "MAX_OUTPUT_TOKENS", 2000),
         temperature: 0.2,
         stream: false,
       }),
