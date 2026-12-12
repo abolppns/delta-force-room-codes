@@ -537,6 +537,21 @@ class TestCoreWrite(unittest.TestCase):
                                           DEC10_CODES, ["a", "b", "c"])
         self.assertIsNone(again)  # already recorded identically
 
+    def test_build_history_update_writes_nothing(self):
+        # Issue #5: the builder is pure, so the runner can validate the
+        # payload against the schema before anything reaches data/.
+        hist = self.tmp / "history"
+        built = core_write.build_history_update(
+            hist, TODAY, "verified", DEC10_CODES, ["a", "b", "c"])
+        self.assertIsNotNone(built)
+        self.assertFalse((hist / "2026-12.json").exists())
+        self.assertFalse((hist / "index.json").exists())
+        # Writing is a separate step.
+        path = core_write.write_history_atomic(built)
+        self.assertEqual(path, hist / "2026-12.json")
+        self.assertEqual(core_write.read_json(path)["days"][0]["codes"],
+                         DEC10_CODES)
+
     def test_history_index_written(self):
         # Phase 8: update_history also writes data/history/index.json
         # (the list of months, so the frontend can fetch them).
@@ -663,6 +678,19 @@ class RunnerCase(unittest.TestCase):
         return path
 
     # -- room codes -------------------------------------------------------
+    def test_history_is_validated_before_it_is_written(self):
+        # Issue #5: _record_history used to write history/YYYY-MM.json and
+        # only then validate it, so a payload the schema rejects was left
+        # on disk for the next commit. Nothing may be written first.
+        from scripts.run import Runner
+        runner = Runner(load_registry(ROOT / "config" / "sources.yml"),
+                        self.data_dir, self.tmp, today=TODAY)
+        hist_file = self.data_dir / "history" / "2026-12.json"
+        before = hist_file.read_bytes()
+        with self.assertRaises(validate.ValidationError):
+            runner._record_history("verified", DEC10_CODES, [5])  # sources: int
+        self.assertEqual(hist_file.read_bytes(), before)
+
     def test_room_codes_verified_publish(self):
         proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
         self.assertEqual(proc.returncode, 0, proc.stderr)
