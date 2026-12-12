@@ -35,6 +35,30 @@ def is_complete(codes):
     )
 
 
+def classify_result(res, today):
+    """The one status vocabulary for a fetched source result.
+
+    Mirrors vote_door_codes()'s bucketing exactly (issue #26): the vote
+    detail and the feed's published sources array must never disagree
+    about the same run.
+
+      "failed"      fetch/parse crashed (res.ok is False)
+      "incomplete"  answered, but not all six maps have 4-digit ASCII
+                    codes (checked BEFORE freshness, like the vote)
+      "stale"       complete, but the source's own date is not today
+      "ok"          complete and fresh — a full vote
+
+    Returns one of those four strings.
+    """
+    if not res.get("ok"):
+        return "failed"
+    if not is_complete(res.get("codes") or {}):
+        return "incomplete"
+    if res.get("source_date") != today:
+        return "stale"
+    return "ok"
+
+
 def vote_door_codes(results, today):
     """Vote across door-code sources.
 
@@ -52,14 +76,15 @@ def vote_door_codes(results, today):
     fresh = []
     for res in results:
         sid = res["source_id"]
-        if not res.get("ok"):
+        status = classify_result(res, today)
+        if status == "failed":
             detail["failed"].append({"source": sid, "error": res.get("error")})
             continue
-        codes = res.get("codes") or {}
-        if not is_complete(codes):
-            detail["incomplete"].append({"source": sid, "got": sorted(codes)})
+        if status == "incomplete":
+            detail["incomplete"].append(
+                {"source": sid, "got": sorted(res.get("codes") or {})})
             continue
-        if res.get("source_date") != today:
+        if status == "stale":
             detail["stale"].append(
                 {"source": sid, "source_date": res.get("source_date")})
             continue
