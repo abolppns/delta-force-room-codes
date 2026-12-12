@@ -179,7 +179,10 @@ class Runner:
         for entry in sources:
             try:
                 adapter = create_adapter(entry, fetcher)
-                items, metadata = adapter.run()
+                # `today` is forwarded only to adapters that opt in
+                # (accepts_today) — the dfloadout adapter needs it to
+                # resolve the M/D vs D/M date-order ambiguity (#2).
+                items, metadata = adapter.run(today=self.today)
                 codes = {i["map"]: i["code"] for i in items}
                 results.append({
                     "source_id": entry.id, "ok": True, "codes": codes,
@@ -212,14 +215,10 @@ class Runner:
         self._log_monitors(monitor_results, codes)
         provenance = []
         for res in results:
-            status = "failed"
-            if res["ok"]:
-                if res["source_date"] == self.today and vote.is_complete(res["codes"]):
-                    status = "ok"
-                elif res["source_date"] is None or res["source_date"] != self.today:
-                    status = "stale"
-                else:
-                    status = "failed"
+            # One shared classifier for vote + provenance (#26): the
+            # published sources array must use the same vocabulary as
+            # the vote detail (ok / stale / incomplete / failed).
+            status = vote.classify_result(res, self.today)
             provenance.append({
                 "id": res["source_id"],
                 "url": self.registry.get(res["source_id"]).url,
