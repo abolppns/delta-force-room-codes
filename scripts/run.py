@@ -335,15 +335,19 @@ class Runner:
         if self.dry_run:
             log("[dry-run] room-codes: would record history")
             return
-        path = core_write.update_history(
-            self.data_dir / "history", self.today, status, codes, sources)
-        if path is None:
+        history_dir = self.data_dir / "history"
+        # Build, validate, then write (issue #5): an invalid payload must
+        # never reach data/history/ for the next run or commit to pick up.
+        built = core_write.build_history_update(
+            history_dir, self.today, status, codes, sources)
+        if built is None:
+            core_write.write_history_index(history_dir)
             log("[ok] room-codes: history already recorded for today")
             return
-        history_path = self.data_dir / "history" / f"{self.today[:7]}.json"
+        history_path, new_data = built
         validate.check_or_raise(
-            core_write.read_json(history_path),
-            ROOT / "schemas" / "history.schema.json")
+            new_data, ROOT / "schemas" / "history.schema.json")
+        core_write.write_history_atomic(built)
         log(f"[ok] room-codes: history updated ({history_path})")
 
     # -- builds ----------------------------------------------------------

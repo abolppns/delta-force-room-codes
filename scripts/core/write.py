@@ -64,12 +64,16 @@ def content_changed(path, new_data):
     return canonical_json(old) != canonical_json(new_data)
 
 
-def update_history(history_dir, date, status, codes, sources):
-    """Upsert one day in data/history/YYYY-MM.json.
+def build_history_update(history_dir, date, status, codes, sources):
+    """The history document one day would produce — no writes (issue #5).
 
     date: "YYYY-MM-DD". codes: {map: code}. sources: [source ids].
-    Returns the history file path, or None when nothing was written
-    (the day was already recorded identically).
+    Returns (path, data) for the caller to validate against
+    schemas/history.schema.json before write_history_atomic() writes it,
+    or None when the day is already recorded identically.
+
+    The checks here are cheap shape checks only; the schema is the
+    authority, and it must run before anything reaches the disk.
     """
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date or ""):
         raise ValueError(f"bad history date: {date!r}")
@@ -92,7 +96,6 @@ def update_history(history_dir, date, status, codes, sources):
     for i, day in enumerate(days):
         if day.get("date") == date:
             if day == entry:
-                write_history_index(history_dir)
                 return None
             days[i] = entry
             break
@@ -100,9 +103,30 @@ def update_history(history_dir, date, status, codes, sources):
         days.append(entry)
     days.sort(key=lambda d: d["date"])
     new_data = {"schema_version": 1, "month": month, "days": days}
+    return path, new_data
+
+
+def write_history_atomic(built):
+    """Write a (path, data) pair from build_history_update, plus the index."""
+    path, new_data = built
     atomic_write(path, canonical_json(new_data))
-    write_history_index(history_dir)
+    write_history_index(Path(path).parent)
     return path
+
+
+def update_history(history_dir, date, status, codes, sources):
+    """Upsert one day in data/history/YYYY-MM.json.
+
+    Convenience wrapper for callers that have no schema at hand (the
+    runner validates between the two steps instead, see issue #5).
+    Returns the history file path, or None when nothing was written
+    (the day was already recorded identically).
+    """
+    built = build_history_update(history_dir, date, status, codes, sources)
+    if built is None:
+        write_history_index(Path(history_dir))
+        return None
+    return write_history_atomic(built)
 
 
 def write_history_index(history_dir):
