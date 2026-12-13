@@ -1,169 +1,143 @@
+# Delta Watch
+
+**A Persian/English companion for Delta Force players — daily door codes, interactive maps, live map rotation, keycards and operators, raid-planning tools, categorized news, and an AI assistant. Free, unofficial, and usable without an account.**
+
+[![Live site](https://img.shields.io/badge/site-live-2ea44f)](https://abolppns.github.io/delta-force-room-codes/)
+[![Languages: FA | EN](https://img.shields.io/badge/languages-FA%20%7C%20EN-blue)](#فارسی)
+[![PWA: offline-ready](https://img.shields.io/badge/PWA-offline--ready-orange)](#privacy-and-offline)
+[![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-red)](LICENSE.md)
+
+### 👉 Use it now: **[abolppns.github.io/delta-force-room-codes](https://abolppns.github.io/delta-force-room-codes/)**
+
+| Home dashboard | AI assistant | News |
+|---|---|---|
+| ![Home on mobile](docs/screenshots/home-mobile-fa.png) | ![Chatting with the assistant](docs/screenshots/assistant-mobile-fa.png) | ![News](docs/screenshots/news-mobile-fa.png) |
+
+> **Unofficial fan project.** Delta Watch is built by a player, for players. It is not affiliated with or endorsed by Team Jade, TiMi Studio, or Tencent. The game name, artwork, and trademarks belong to their respective owners. See [License](#license) and [Takedown and contact](#takedown-and-contact).
+
 <div dir="rtl">
 
-# دیده‌بان دلتا
+## فارسی
 
-**ویکی و دستیار فارسی/انگلیسی بازی دلتا فورس — کدهای روزانه‌ی درها، نقشه‌های عملیات و وارفر، کی‌کارت‌ها، اپراتورها، پایگاه‌های داده، ابزارهای کاربردی، خبرهای دسته‌بندی‌شده و دستیار هوش مصنوعی. رایگان، غیررسمی و بدون نیاز به حساب کاربری.**
+**دیده‌بان دلتا** همراه فارسی/انگلیسی بازیکن دلتا فورس است: کدهای روزانه‌ی درها، نقشه‌های تعاملی، چرخش نقشه‌ها، کی‌کارت و اپراتور، ابزار برنامه‌ریزی عملیات، خبرها و دستیار هوش مصنوعی — رایگان و بدون حساب کاربری. سایت به‌صورت پیش‌فرض فارسی و راست‌چین است و با یک دکمه انگلیسی می‌شود: **[ورود به سایت](https://abolppns.github.io/delta-force-room-codes/)**
 
-[![سایت زنده](https://img.shields.io/badge/site-live-2ea44f)](https://abolppns.github.io/delta-force-room-codes/)
-[![مجوز: همه‌ی حقوق محفوظ](https://img.shields.io/badge/license-all%20rights%20reserved-red)](LICENSE.md)
-[![زبان‌ها: فارسی و انگلیسی](https://img.shields.io/badge/languages-FA%20%7C%20EN-blue)](#english-summary)
-[![برنامه‌ی وب آفلاین](https://img.shields.io/badge/PWA-offline--ready-orange)](#حریم-خصوصی-و-حالت-آفلاین)
+</div>
 
-**سایت زنده: https://abolppns.github.io/delta-force-room-codes/**
+## Contents
 
-| خانه | دستیار | خبرها |
-|---|---|---|
-| ![خانه روی موبایل](docs/screenshots/home-mobile-fa.png) | ![گفت‌وگو با دستیار](docs/screenshots/assistant-mobile-fa.png) | ![خبرها](docs/screenshots/news-mobile-fa.png) |
+- [Quick start for players](#quick-start-for-players)
+- [Features at a glance](#features-at-a-glance)
+- [Data trust](#data-trust)
+- [Delta Assistant — four layers](#delta-assistant--four-layers)
+- [Privacy and offline](#privacy-and-offline)
+- [How data is updated](#how-data-is-updated)
+- [Sources and credits](#sources-and-credits)
+- [Architecture](#architecture)
+- [Local run and tests](#local-run-and-tests)
+- [Repository structure](#repository-structure)
+- [Roadmap and honest limits](#roadmap-and-honest-limits)
+- [FAQ](#faq)
+- [Contributing](#contributing) · [Security](#security) · [License](#license) · [Takedown and contact](#takedown-and-contact)
 
-> **پروژه‌ی طرفداری غیررسمی.** دیده‌بان دلتا را یک بازیکن برای بازیکن‌ها ساخته است و هیچ ارتباط یا تأییدی از طرف تیم جید، استودیوی تیمی یا تنسنت ندارد. نام بازی، تصویرها و نشان‌های تجاری متعلق به صاحبان خودشان هستند. بخش [مجوز](#مجوز) و [حذف محتوا و تماس](#حذف-محتوا-و-تماس) را ببینید.
+## Quick start for players
 
-## فهرست
+No install, no account — under a minute to what you need:
 
-- [قابلیت‌ها](#قابلیت‌ها)
-- [دستیار دلتا — چهار لایه](#دستیار-دلتا--چهار-لایه)
-- [فارسی و انگلیسی](#فارسی-و-انگلیسی)
-- [حریم خصوصی و حالت آفلاین](#حریم-خصوصی-و-حالت-آفلاین)
-- [نحوه‌ی به‌روزرسانی داده‌ها](#نحوه‌ی-بهروزرسانی-دادهها)
-- [منبع‌ها و اعتبارها](#منبعها-و-اعتبارها)
-- [داده‌ی عمومی](#دادهی-عمومی)
-- [معماری](#معماری)
-- [اجرای محلی و تست](#اجرای-محلی-و-تست)
-- [ساختار مخزن](#ساختار-مخزن)
-- [نقشه‌ی راه و محدودیت‌های صادقانه](#نقشهی-راه-و-محدودیتهای-صادقانه)
-- [پرسش‌های پرتکرار](#پرسشهای-پرتکرار)
-- [مشارکت](#مشارکت)
-- [امنیت](#امنیت)
-- [مجوز](#مجوز)
-- [حذف محتوا و تماس](#حذف-محتوا-و-تماس)
-- [English summary](#english-summary)
+1. **Get today's code** — the home hero auto-rotates through all six maps with today's door code on it; tap to copy. The codes page lists all six with freshness badges.
+2. **See what's active now** — the rotation page shows active, always-open, and weekend maps with a countdown to the next change; timezone defaults to Tehran and is selectable.
+3. **Plan before you raid** — draw a suggested route on the map and download it as an image, calculate loot profit, and build your squad.
+4. **Ask the assistant** — for example "What is today's Space City code?" or "What gear should I take to Zero Dam?" Answers come from site data with map links.
+5. **Install it on your phone** — it is a web app; use "Add to Home Screen" in your browser and it keeps working offline with the latest data.
 
-## قابلیت‌ها
+The mobile bottom bar holds the five most-used sections: **Home, Map, Raid, Loadout, Assistant**. Everything else lives in the drawer menu and global search — nothing was removed. Persian (RTL) is the default; one tap switches to English (LTR) without losing your place.
 
-### داشبورد و تم شیشه‌ای
+## Features at a glance
 
-- خانه یک داشبورد تصمیم‌گیری است: اسلایدر خودکار شش نقشه با کد امروز و دکمه‌ی کپی، کارت‌های تصویری دسترسی سریع (کد درها، نقشه‌های تاکتیکی، تجهیزات و دستیار)، بخش «اطلاعات امروز» با برچسب اعتماد به داده، نقشه‌های پرکاربرد و کارت دستیار هوشمند.
-- تم شیشه‌ای در همه‌ی صفحه‌ها: سربرگ و منوی پایین کپسول‌های شیشه‌ای شناور با بلور و سایه‌ی کوچک‌اند و کارت‌ها و دکمه‌ها و نشان‌ها هم همان حالت شیشه‌ای ریز را دارند؛ در تم روشن و تیره هر دو خوانا می‌مانند.
-- منوی پایین موبایل پنج بخش پرکاربرد دارد: خانه، نقشه، عملیات، تجهیزات و دستیار؛ بقیه‌ی بخش‌ها در منوی همبرگری و جست‌وجوی سراسری هستند و هیچ قابلیتی حذف نشده است.
-- موسیقی پس‌زمینه هنگام جابه‌جایی بین صفحه‌ها قطع نمی‌شود و نسخه‌ی تازه‌ی سایت خودکار روی گوشی به‌روز می‌شود.
-
-### کدهای درها
-
-- شش کد روزانه، یکی برای هر نقشه‌ی عملیات، فقط وقتی منتشر می‌شود که دست‌کم دو منبع عمومی مستقل از سه منبع روی آن توافق داشته باشند.
-- نشان تازگی برای هر کد: «کد امروز»، «کد امروز، تأیید کامل نشده»، «دریافت تازه نشد» یا «قدیمی — کد امروز نیست»؛ کد قدیمی کم‌رنگ می‌شود و هشدار روشن دارد، نه حدس.
-- زمان آخرین دریافت موفق به وقت تهران و به‌صورت نسبی، شمارش معکوس تا چرخش بعدی و تازه‌سازی خودکار صفحه‌ی باز.
-- کپی با یک ضربه، کپی همه‌ی کدها و پیام صادقانه اگر کپی در مرورگر انجام نشد.
-- تاریخچه‌ی روزهای گذشته با جدول هفت روز اخیر؛ روزهای گذشته دست نخورده می‌مانند و چیزی برایشان ساخته نمی‌شود.
-- راهنمای اتاق کد هر شش نقشه با متن خودمان و برچسب صادقانه‌ی بخش‌هایی که هنوز تأیید داخل بازی می‌خواهند.
-
-### نقشه‌ها و عملیات
-
-- هاب شش نقشه‌ی عملیات: زیرو دم، لایالی گروو، اسپیس سیتی، تاید پریزون، براکش و ای‌زی‌۳؛ هرکدام با نمای کلی، لوت، کد، باس و نقشه‌ی تعاملی نشانگرها.
-- در مجموع ۱٬۳۲۷ نشانگر با خوشه‌بندی، فیلتر دسته، جست‌وجو، حالت تمام‌صفحه و لینک مستقیم روی نشانگر با طبقه‌ی درست.
-- هاب وارفر با چهارده صفحه‌ی نقشه: زنیت پورت، اسنشن، ترنچ لاینز، ترشولد، شفتد، د موگ، کولوسئوم، مانیومنت، سایکلون، فالت، ترین‌رک، نایف اج، افترشاک و کرکت؛ فقط با داده‌ی تأییدشده و برچسب صادقانه‌ی جاهای ناقص.
-- صفحه‌ی چرخش نقشه‌ها: «الان چه نقشه‌ای فعاله؟» با نقشه‌های چرخشی و همیشه‌باز و آخرهفته، جدول بیست‌وچهار ساعته با نشان «الان»، شمارش معکوس تغییر بعدی و انتخاب منطقه‌ی زمانی با پیش‌فرض تهران.
-
-### کی‌کارت‌ها، اپراتورها و پایگاه‌های داده
-
-- هر صد کی‌کارت با کمیابی، ارزش و اتاقی که باز می‌کند؛ کارت راهنمای هر اتاق قفل‌دار با کی‌کارت لازم، مسیر از داده‌ی خودمان و دکمه‌ی «نشانم بده روی نقشه» برای کارت‌های دارای مختصات.
-- هر هجده اپراتور در چهار کلاس با پرتره و چهار توانایی هرکدام، با توضیح دقیق داخل بازی به انگلیسی و فارسی؛ عددی که اعلام نشده، «اعلام نشده» می‌ماند.
-- پایگاه‌های داده: هفتاد سلاح با آمار، مهمات، تجهیزات، مصرفی‌ها، ساخت‌وساز، کلکسیونی‌ها، ماهی‌گیری و بلک سایت، با فیلتر و صفحه‌بندی.
-- بازار و آیتم‌های باارزش؛ قیمت‌ها مرجع‌اند و قیمت زنده‌ی بازار وجود ندارد، چون منبع عمومی قابل اعتماد برایش نیست.
-- جست‌وجوی سراسری در همه‌ی داده‌ها و صفحه‌های سایت با کارت‌های دسته‌بندی‌شده و پیشنهاد هنگام خالی بودن نتیجه.
-
-### ابزارها
-
-- ماشین‌حساب سود لوت: ارزش لوت، هزینه‌ی تجهیزات و ورود؛ سود خالص، نقطه‌ی سربه‌سر و ذخیره‌ی سناریو در مرورگر. همه‌ی رقم‌ها از خود کاربر است و عددی ساخته نمی‌شود.
-- برنامه‌ریز مسیر: نقشه، هدف، زمان و ریسک؛ توقف‌ها از نشانگرهای واقعی سایت، مسیر روی خود نقشه با خط و پین‌های شماره‌دار کشیده می‌شود و عکس نقشه با مسیر رسم‌شده قابل دانلود است. ذخیره‌ی مسیر و اشتراک با لینک هم دارد.
-- مقایسه‌ی دو بیلد با برجسته‌سازی تفاوت‌ها، ستاره‌ی علاقه‌مندی، کپی کد و وارد کردن کد اشتراک به‌عنوان بیلد شخصی.
-- مقایسه‌ی دو اسلحه از آمار موجود؛ فقط برتری‌های بی‌ابهام برجسته می‌شود و داده‌ی گمشده «نامشخص» است.
-- بیلدهای برتر گان‌اسمیت با جست‌وجو و فیلتر و کپی یک‌ضربه‌ای؛ هر کارت منبع و تاریخ دارد و کهنه بودنشان صادقانه هشدار داده می‌شود.
-
-### تیم، علاقه‌مندی‌ها و اعلان‌ها
-
-- برنامه‌ریز تیم: یک تا چهار عضو، انتخاب اپراتور از داده‌ی واقعی، پوشش کلاس‌ها و کمبودها، هشدار اپراتور تکراری، ذخیره‌ی تیم و لینک قابل اشتراک.
-- مرکز علاقه‌مندی‌ها: اپراتور و کی‌کارت ستاره‌دار، بیلد و مسیر و سناریوی ذخیره‌شده، همه یکجا.
-- بخش مأموریت‌ها با سه دسته‌ی رسمی فصل و چک انجام‌شده در مرورگر کاربر؛ فهرست مأموریت‌ها فعلاً صادقانه خالی است، چون فقط داخل خود بازی دیده می‌شود.
-- اعلان کد روزانه و خبر با اجازه‌ی مرورگر هنگام باز بودن سایت؛ سرور اعلان نداریم و این محدودیت روی خود صفحه نوشته شده است.
-- خروجی و ورودی داده‌های شخصی در یک فایل؛ کلیدها و داده‌های حساس هرگز صادر نمی‌شوند.
-
-### خبرها
-
-- خلاصه‌های فارسی/انگلیسی دسته‌بندی‌شده از شش کانال عمومی تلگرام به‌همراه اعلام‌های رسمی استیم.
-- یک خبر از چند کانال در یک مورد ادغام می‌شود، رسمی‌ترین منبع اصلی است، اختلاف‌ها نشان داده می‌شوند و گزارش‌های غیررسمی برچسب دارند.
-- هیچ خبری بدون تأیید پیش‌نویس منتشر نمی‌شود و هر خبر لینک منبع خودش را دارد.
-
-### تجربه‌ی کاربری
-
-- طراحی موبایل‌محور راست‌چین/چپ‌چین با اعداد و زمان‌های فارسی و دکمه‌ی تغییر زبان که جای کاربر را نگه می‌دارد، حتی وسط گفت‌وگو با دستیار.
-- موسیقی پس‌زمینه‌ی پیوسته که بین بخش‌ها بدون شروع دوباره ادامه پیدا می‌کند، با نوار پخش روشن.
-- صفحه‌ی سبک کدها برای استفاده داخل تلگرام (`miniapp.html`).
-- به‌روزرسانی خودکار با اعلان «نسخه‌ی تازه آماده است» و کارکرد آفلاین با آخرین داده‌ی دریافت‌شده.
-
-## دستیار دلتا — چهار لایه
-
-دستیار فقط درباره‌ی بازی و فقط از داده‌های همین سایت جواب می‌دهد. سؤال خارج از موضوع و تلاش برای دور زدن قواعد، محلی و بدون تماس شبکه‌ای رد می‌شود. کد در هرگز از مدل نمی‌آید و همیشه از داده خوانده می‌شود. اگر داده جواب را نداشته باشد، دستیار صادقانه می‌گوید. کاربر حالت را انتخاب می‌کند (پیش‌فرض خودکار) و زیر هر پاسخ نوشته می‌شود کدام لایه جواب داده است.
-
-| لایه | چیست | هزینه و سهمیه | حریم خصوصی |
-|---|---|---|---|
-| ۱. موتور محلی | پاسخ قطعی از همه‌ی داده‌های سایت: کدها، نقشه‌ها، باس‌ها، اپراتورها، کی‌کارت‌ها، سلاح‌ها، ماهی‌گیری، خبرها و وارفر، با تحمل غلط تایپی فارسی/انگلیسی، مقایسه‌ها، پیشنهاد مسیر و تجهیزات و ترکیب تیم و پاسخ همراه لینک نقشه | رایگان و بعد از بارگذاری داده آفلاین هم کار می‌کند | هیچ‌چیز از دستگاه خارج نمی‌شود |
-| ۲. زنجیره‌ی مدل رایگان | چند مدل رایگان هوش مصنوعی کلادفلر پشت پروکسی خودمان، با جابه‌جایی خودکار هنگام محدودیت یا کندی یا پاسخ خالی، منوی سهمیه‌ی تخمینی و نام مدل پاسخ‌دهنده | سهمیه‌ی روزانه‌ی رایگان و مشترک؛ رقم‌های سهمیه تخمینی‌اند | سؤال و برش‌های کوچکی از داده‌ی عمومی سایت به پروکسی می‌رود؛ بدون حساب و هویت |
-| ۳. مدل روی دستگاه | مدل کوچکی که کاربر صریحاً دانلود و در مرورگر نصب می‌کند، متناسب با توان دستگاه | یک دانلود، بعد بدون سهمیه | سؤال‌ها روی دستگاه می‌مانند |
-| ۴. کلید شخصی کاربر | کلید خود کاربر برای یک ارائه‌دهنده‌ی پشتیبانی‌شده | سهمیه‌ی خود کاربر | کلید فقط در مرورگر کاربر می‌ماند و مستقیم به همان ارائه‌دهنده می‌رود؛ هرگز به این سایت یا پروکسی‌اش نمی‌رسد |
-
-## فارسی و انگلیسی
-
-پشتیبانی کامل راست‌چین/چپ‌چین با فارسی به‌عنوان پیش‌فرض: اعداد و زمان‌های فارسی، متن راست‌چین و تغییر زبان بدون از دست رفتن جای کاربر. هر متن روبه‌روی کاربر در هر دو زبان وجود دارد و برابری کلیدهای ترجمه با تست خودکار بررسی می‌شود.
-
-## حریم خصوصی و حالت آفلاین
-
-- **بدون حساب، بدون ورود، بدون ردیابی شخصی.** شمارش تجمیعی و بدون کوکی بازدید صفحه با گوت‌کانتر انجام می‌شود: بدون کوکی، بدون اثر انگشت و با احترام به تنظیم «ردیابی نکن» مرورگر؛ فقط مسیر صفحه، ارجاع‌دهنده، خانواده‌ی مرورگر و سیستم‌عامل و تجمیع در سطح کشور ثبت می‌شود.
-- تنظیم‌ها (زبان، پوسته، موسیقی، حالت دستیار، علاقه‌مندی‌ها) و کلید شخصی کاربر فقط در مرورگر خودش ذخیره می‌شوند.
-- **برنامه‌ی وب آفلاین:** پوسته‌ی برنامه و آخرین داده‌ی دریافت‌شده آفلاین در دسترس می‌ماند و به‌روزرسانی‌ها خودکار نصب و اعلام می‌شوند.
-- **بدون راز در صفحه:** پروکسی مدل رایگان کلیدی در سمت کاربر ندارد و کلید شخصی کاربر هرگز به زیرساخت ما نمی‌رسد. فایل [`SECURITY.md`](SECURITY.md) را ببینید.
-
-## نحوه‌ی به‌روزرسانی داده‌ها
-
-سایت سرور و پایگاه داده ندارد. کارهای زمان‌بندی‌شده صفحه‌ها و رابط‌های عمومی را می‌خوانند، نتیجه را با طرح‌های نسخه‌دار اعتبارسنجی می‌کنند و فقط وقتی محتوا واقعاً عوض شده باشد داده‌ی تازه منتشر می‌کنند. سایت همان فایل‌ها را می‌خواند.
-
-| خوراک | زمان‌بندی | قاعده |
-|---|---|---|
-| کدهای درها | هر سی دقیقه | فقط با **توافق دو منبع از سه منبع**؛ هنگام اختلاف، کدهای تأییدشده‌ی قبلی می‌مانند و خوراک «در تعارض» علامت می‌خورد |
-| خبرهای تلگرام | هر شش ساعت | دسته‌بندی، حذف تکراری و خلاصه‌ی فارسی/انگلیسی؛ **تأیید پیش‌نویس پیش از انتشار** |
-| خبرهای رسمی | هر شش ساعت | اعلام‌های استیم |
-| سلاح‌ها و بیلدها | متوقف | خوراک سلاح فعلاً خاموش است؛ آخرین محتوای سالم می‌ماند و همین را می‌گوید |
-
-**ایمن در برابر خرابی:** در هر خطای دریافت یا خواندن یا اعتبارسنجی، داده‌ی قبلی می‌ماند و اجرا با خطای روشن متوقف می‌شود. داده‌ی خراب هرگز منتشر نمی‌شود. یک بررسی سلامت، خوراک‌های کهنه و چرخش ازدست‌رفته‌ی کدها را همان صبح تشخیص می‌دهد.
-
-**محدودیت صادقانه:** زمان دقیق چرخش روزانه‌ی کدها رسماً اعلام نشده است (حدود نیمه‌شب به وقت جهانی دیده شده) و سایت همین را می‌گوید. قیمت زنده‌ی بازار و زمان برگشت باس وجود ندارد، چون منبع عمومی قابل اعتمادی برای هیچ‌کدام نیست و چیزی ساخته نمی‌شود.
-
-**جداسازی مخزن:** این مخزن عمومی سایت منتشرشده و داده‌ی منتشرشده‌اش را دارد. بخش‌های حساس داخلی — خط لوله‌ی جمع‌آوری داده، پیش‌نویس خبرها، جزئیات پروکسی دستیار و سندهای داخلی — در مخزن خصوصی هستند. آنچه اینجا می‌بینید محصول است، نه کارگاه.
-
-## منبع‌ها و اعتبارها
-
-| داده | منبع |
+| Area | What you get |
 |---|---|
-| کدهای درها | [deltaforcetools.gg](https://deltaforcetools.gg/) و [aimsector.com](https://www.aimsector.com/games/deltaforce/daily-door-codes) و [dfloadout.gg](https://dfloadout.gg/en/mat-khau-hang-ngay)، با بررسی در برابر [ایستگاه ابزار رسمی بازی](https://www.playdeltaforce.com/events/hq/) |
-| خبرها | شش کانال عمومی تلگرام (رسمی، روسی، موبایل و کانال‌های فارسی) به‌همراه [رابط خبر استیم](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950) |
-| بیلدها و تصویرها | [SenseOS](https://senseos.gg/) و [DF Builds](https://deltaforcebuilds.com/) |
-| کاشی‌های نقشه | `cdn.th.gl` (تنها استثنای مستند بارگذاری از بیرون) |
+| **Home dashboard** | Auto-rotating six-map hero with today's code and one-tap copy, image quick-access cards, a "today's intelligence" section with data-trust badges, popular maps, and an assistant card; floating glass theme on every page, light and dark |
+| **Door codes** | Six daily codes published only on 2-of-3 source agreement; per-code freshness badges, stale/conflict warnings, last-fetch time, auto-refresh, 7-day history, and code-room guides for all six maps |
+| **Operations maps** | Six maps (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with 1,327 interactive markers, clustering, filters, search, fullscreen, and deep links to markers |
+| **Warfare** | 14 map pages with verified data and honest labels where data is incomplete |
+| **Map rotation** | Maps active right now, a 24-hour table with a "now" marker, next-change countdown, and timezone selection |
+| **Keycards & operators** | All 100 keycards with their rooms and locked-room guide cards; all 18 operators with portraits, four abilities each, and verbatim in-game descriptions in English and Persian |
+| **Databases** | 70 weapons with stats, ammo, gear, consumables, crafting, collectibles, fishing, Black Site, and a reference-price market |
+| **Tools** | Loot profit calculator, route planner that draws the route on the map and downloads it as an image, build and weapon comparison, Gunsmith builds with search and filters |
+| **Squad & personal** | Squad planner with class coverage and share links, favorites hub, missions with done-checks, code/news notifications, personal data export/import without keys |
+| **News** | Categorized FA/EN summaries from six public Telegram channels plus official Steam announcements; duplicates merged, disagreements shown, unofficial reports labeled |
+| **Assistant** | Four layers (local engine, free model chain, on-device model, your own API key); answers only from site data and never generates door codes |
+| **Experience** | Mobile-first RTL/LTR, Persian numerals and times, continuous background music across pages, a light in-Telegram page, automatic updates, offline support |
 
-اعتبار منبع‌ها در [`docs/SOURCES.md`](docs/SOURCES.md) است. تصویرها محلی و با اعتبار نگه داشته می‌شوند و سایت جز استثنای مستند کاشی نقشه، از تصویر سایت‌های دیگر بارگذاری نمی‌کند.
+## Data trust
 
-## داده‌ی عمومی
+The project's core rule is simple: **uncertain data is never presented as certain, and nothing is guessed.**
 
-خوراک‌های منتشرشده فایل‌های ساده‌ی داده زیر پوشه‌ی `data/` هستند و هرکدام طرح نسخه‌دار خودشان را در `schemas/` دارند؛ مثل کدهای درها، خبرهای تلگرام، اپراتورها و کی‌کارت‌ها. خوراک‌های خبر در `feeds/` هستند. خواندن داده آزاد است؛ استفاده‌ی دوباره از پروژه نه — بخش [مجوز](#مجوز) را ببینید.
+| Status | Meaning |
+|---|---|
+| **Today's code** | Confirmed by agreement of at least two independent sources |
+| **Today's code, not fully confirmed** | Current, but without full confirmation — use with care |
+| **Fresh fetch failed / Stale** | The last confirmed code, shown dimmed with a clear warning — never as today's code |
+| **In conflict** | Sources disagree; the previous code stays until fresh agreement arrives |
+| **Unknown / Not announced** | No reliable public data; left empty instead of invented |
 
-## معماری
+Prices are reference-only — there are no live market prices, because no reliable public source exists. Boss respawn timers are not published. Builds are a dated snapshot with a staleness warning.
 
-- **رابط کاربری:** صفحه‌های ایستای بدون مرحله‌ی ساخت، جاوااسکریپت ساده و ماژولار، طراحی موبایل‌محور و دسترس‌پذیری سطح AA. متن داده‌ها همیشه به‌صورت متن امن نمایش داده می‌شود، نه کد اجرایی.
-- **داده:** فایل‌های داده‌ی نسخه‌دار با طرح اعتبارسنجی؛ انتشار فقط هنگام تغییر واقعی محتوا و با نوشتن امن و یکپارچه.
-- **خودکارسازی:** گردش‌کارهای زمان‌بندی‌شده برای کدها، خبرها، بررسی سلامت، انتشار سایت و استقرار پروکسی دستیار؛ تست‌های خودکار در هر ارسال اجرا می‌شوند.
-- **دستیار:** موتور محلی قطعی روی داده‌ی سایت، پروکسی مدل رایگان بدون کلید در صفحه، مدل روی دستگاه با انتخاب صریح کاربر و کلید شخصی فقط در مرورگر کاربر.
-- **حفاظت:** سیاست امنیتی محتوا روی همه‌ی صفحه‌ها، بدون راز در مخزن عمومی و جداسازی بخش‌های حساس در مخزن خصوصی.
+## Delta Assistant — four layers
 
-## اجرای محلی و تست
+The assistant answers only about the game and only from this site's data. Off-topic questions are rejected locally without any network call. If the data does not contain the answer, it says so. You choose the mode (automatic by default), and every answer states which layer produced it.
 
-نیازمندی: پایتون ۳٫۱۲ و یک مرورگر. مرحله‌ی ساخت وجود ندارد.
+| Layer | What it is | Cost and quota | Privacy |
+|---|---|---|---|
+| 1. Local engine | Deterministic answers from all site data, with typo tolerance, comparisons, route/gear/squad suggestions, and map-linked answers | Free; works offline | Nothing leaves the device |
+| 2. Free model chain | Several free Cloudflare AI models behind our own proxy, with automatic failover and an estimated-quota menu | Shared free daily quota; figures are estimates | Your question and small slices of public site data go to the proxy; no account or identity |
+| 3. On-device model | A small model you explicitly download and install in the browser | One download, then no quota | Questions stay on the device |
+| 4. Your own API key | Your key for a supported provider | Your own quota | The key stays in your browser and goes directly to that provider; it never reaches this site |
+
+## Privacy and offline
+
+- **No account, no login, no personal tracking.** Aggregate, cookie-free page-view counting via GoatCounter: no cookies, no fingerprinting, and the browser's Do Not Track setting is respected.
+- Settings, favorites, and your personal API key are stored only in your own browser.
+- **Offline-ready PWA:** the app shell and latest fetched data remain available offline; new versions install automatically and are announced.
+- **No secrets in the page:** the free-model proxy holds no client-side key. See [`SECURITY.md`](SECURITY.md).
+
+## How data is updated
+
+There is no server or database. Scheduled jobs read public pages and APIs, validate results against versioned schemas, and publish fresh data only when content actually changed.
+
+| Feed | Schedule | Rule |
+|---|---|---|
+| Door codes | Every 30 minutes | Only on **2-of-3 source agreement**; on disagreement the previous codes stay and the feed is marked "in conflict" |
+| Telegram news | Every 6 hours | Categorized, deduplicated, FA/EN summaries, **draft approval before publishing** |
+| Official news | Every 6 hours | Steam announcements |
+| Weapons & builds | Paused | The weapons feed is off; the last healthy content stays and says so |
+
+**Fail-safe:** on any fetch or validation error, previous data is kept and the run stops with a clear error — broken data is never published. A health check detects stale feeds and a missed code rotation the same morning.
+
+**Honest limit:** the exact daily code-rotation time is not officially announced (observed around midnight UTC), and the site says so.
+
+**Repository split:** this public repository holds the published site and its data. The collection pipeline, news drafts, proxy details, and internal documents live in a private repository. What you see here is the product, not the workshop.
+
+## Sources and credits
+
+| Data | Source |
+|---|---|
+| Door codes | [deltaforcetools.gg](https://deltaforcetools.gg/), [aimsector.com](https://www.aimsector.com/games/deltaforce/daily-door-codes), and [dfloadout.gg](https://dfloadout.gg/en/mat-khau-hang-ngay), checked against the [official HQ tool station](https://www.playdeltaforce.com/events/hq/) |
+| News | Six public Telegram channels (official, Russian, mobile, and Persian channels) plus the [Steam News API](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950) |
+| Builds and images | [SenseOS](https://senseos.gg/) and [DF Builds](https://deltaforcebuilds.com/) |
+| Map tiles | `cdn.th.gl` (the single documented external-load exception) |
+
+Full credits are in [`docs/SOURCES.md`](docs/SOURCES.md). Images are kept locally with credit; apart from the documented map-tile exception, the site does not hotlink images. Published feeds are plain data files under `data/` with versioned schemas in `schemas/`; reading the data is fine, reusing the project is not — see [License](#license).
+
+## Architecture
+
+- **Frontend:** static pages with no build step, plain modular JavaScript, mobile-first design, WCAG AA accessibility; data text is always rendered as safe text, never as executable code.
+- **Data:** versioned files with validation schemas; publishing only on real change, with safe atomic writes.
+- **Automation:** scheduled workflows for codes, news, health checks, site deployment, and proxy deployment; automated tests on every push.
+- **Protection:** a Content Security Policy on every page, no secrets in the public repository, and sensitive parts kept private.
+
+## Local run and tests
+
+Requirements: Python 3.12 and a browser. There is no build step.
 
 ```bash
 git clone https://github.com/abolppns/delta-force-room-codes.git
@@ -172,73 +146,59 @@ python3 -m http.server 8000
 # open http://localhost:8000/web/index.html
 ```
 
-مجموعه‌ی تست خودکار (خط لوله‌ی داده، طراحی و دسترس‌پذیری، رابط کاربری و مرورگر واقعی، اعتبارسنجی طرح‌ها) در هر ارسال و درخواست ادغام اجرا می‌شود؛ جزئیاتش در گردش‌کار CI مخزن است. تست‌های مرورگر به کروم نیاز دارند و اگر نصب نباشد با پیام روشن رد می‌شوند.
+The automated test suite (data pipeline, design and accessibility, UI and real-browser checks, schema validation, and translation-key parity) runs on every push. Browser tests need Chrome and skip with a clear message when it is absent.
 
-## ساختار مخزن
+## Repository structure
 
 ```text
-web/            صفحه‌ها، اسکریپت‌ها، پوسته و فایل برنامه‌ی وب آفلاین
-data/           خوراک‌های داده‌ی منتشرشده
-schemas/        طرح‌های نسخه‌دار اعتبارسنجی داده
-feeds/          خوراک‌های خبر
-docs/           اعتبار منبع‌ها و اسکرین‌شات‌ها
-tests/          تست‌های خودکار
-.github/        گردش‌کارهای خودکارسازی و انتشار
+web/            Pages, scripts, styles, and the offline web-app files
+data/           Published data feeds
+schemas/        Versioned data-validation schemas
+feeds/          News feeds
+docs/           Source credits and screenshots
+tests/          Automated tests
+.github/        Automation and deployment workflows
 ```
 
-## نقشه‌ی راه و محدودیت‌های صادقانه
+## Roadmap and honest limits
 
-انجام‌شده: کدهای تازه با نشان تازگی و تاریخچه، چرخش نقشه‌ها، راهنمای اتاق‌های قفل‌دار، ابزارها (ماشین‌حساب لوت، برنامه‌ریز مسیر با عکس نقشه، مقایسه‌ی بیلد و اسلحه)، برنامه‌ریز تیم، علاقه‌مندی‌ها، اعلان‌ها و دستیار پاسخ‌همراه‌نقشه.
+Done: glass dashboard, fresh codes with badges and history, map rotation, locked-room guides, tools, squad planner, favorites, notifications, and map-linked assistant answers.
 
-در انتظار داده‌ی داخل بازی یا منبع معتبر، و تا آن وقت صادقانه خالی یا برچسب‌دار:
+Awaiting in-game data or a reliable source — honestly empty or labeled until then:
 
-- فهرست مأموریت‌های فصل، که فقط داخل خود بازی دیده می‌شود.
-- عکس ورودی اتاق‌های قفل‌دار و مسیر دقیق داخل ساختمان برای هر شش نقشه.
-- مختصات دقیق کی‌کارت‌های پنج نقشه‌ی دیگر؛ فعلاً چهارده کی‌کارت زیرو دم مختصات دارند.
-- نشانگرهای گمشده‌ی نقشه‌های کم‌نشانگر (گاوصندوق و خروجی و جعبه) و نام و شرط خروجی‌ها.
-- عکس‌های نام‌گذاری‌نشده‌ی نقشه‌های وارفر.
-- منبع زنده و معتبر برای بیلدها و قیمت بازار؛ تا آن وقت بیلدها عکس لحظه‌ای با هشدار کهنگی‌اند و قیمت زنده ساخته نمی‌شود.
+- The season mission list, visible only inside the game.
+- Locked-room entrance photos and exact in-building routes for all six maps.
+- Precise keycard coordinates for the other five maps; 14 Zero Dam keycards have coordinates today.
+- Missing markers on low-marker maps, plus extraction names and conditions.
+- Unlabeled Warfare map photos.
+- A live, reliable source for builds and market prices.
 
-تغییرهای هر نسخه در [`CHANGELOG.md`](CHANGELOG.md) ثبت می‌شود.
+Changes per release are recorded in [`CHANGELOG.md`](CHANGELOG.md).
 
-## پرسش‌های پرتکرار
+## FAQ
 
-**رسمی است؟** نه؛ پروژه‌ی طرفداری غیررسمی است (یادداشت بالای صفحه را ببینید).
+**Is this official?** No — it is an unofficial fan project.
 
-**چرا کدی «قدیمی» یا «در تعارض» علامت خورده؟** چون منبع‌ها اختلاف داشتند یا تأیید تازه ممکن نشد. سایت آخرین کد تأییدشده را با هشدار نشان می‌دهد، نه حدس.
+**Why is a code marked "stale" or "in conflict"?** Sources disagreed or fresh confirmation failed. The site shows the last confirmed code with a warning, never a guess.
 
-**دستیار پاسخ می‌سازد؟** ساخته شده که نسازد: پاسخ از داده‌ی سایت با منبع می‌آید، کد هرگز از مدل نمی‌آید و ندانستن صادقانه گفته می‌شود.
+**Does the assistant make answers up?** It is built not to: answers come from site data with sources, codes never come from a model, and not knowing is stated honestly.
 
-**کلید شخصی من کجا می‌رود؟** هیچ‌جا جز مرورگر خودتان و ارائه‌دهنده‌ای که انتخاب کرده‌اید؛ هرگز به این سایت یا پروکسی‌اش فرستاده نمی‌شود.
+**Where does my personal API key go?** Nowhere except your browser and the provider you chose.
 
-**می‌توانم از این پروژه یا داده‌هایش کپی کنم؟** نه؛ همه‌ی حقوق محفوظ است. دیدن سایت و مخزن برای مرجع شخصی هیچ حق استفاده‌ی دوباره‌ای نمی‌دهد.
+**Can I copy this project or its data?** No — all rights are reserved, and viewing the site or repository grants no reuse rights.
 
-## مشارکت
+## Contributing
 
-گزارش خرابی، کد اشتباه و اصلاح داده با ثبت مسئله در گیت‌هاب خوش‌آمد است؛ فایل [`CONTRIBUTING.md`](CONTRIBUTING.md) را ببینید. این پروژه متن‌باز نیست و مشارکت کدی فقط با دعوت نگه‌دارنده است.
+Bug reports, wrong codes, and data corrections via GitHub issues are welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md). This project is not open source, and code contributions are by maintainer invitation only.
 
-## امنیت
+## Security
 
-گزارش آسیب‌پذیری و قاعده‌های امنیتی در [`SECURITY.md`](SECURITY.md) آمده است. هیچ کلید یا رازی را در مسئله‌ی عمومی نفرستید.
+Vulnerability reporting and security rules are in [`SECURITY.md`](SECURITY.md). Never send a key or secret in a public issue.
 
-## مجوز
+## License
 
-حق نشر ۲۰۲۶ متعلق به سازنده است و **همه‌ی حقوق محفوظ است**؛ فایل [`LICENSE.md`](LICENSE.md) را ببینید. کپی، بازنشر یا استفاده‌ی دوباره از کد، طراحی، گردآوری داده، دسته‌بندی‌ها، خلاصه‌ها، ترجمه‌ها و مستندات بدون اجازه‌ی کتبی قبلی مجاز نیست. دارایی‌های بازی، نام‌ها، نشان‌های تجاری و محتوای شخص ثالث متعلق به صاحبان خودشان هستند و در [`docs/SOURCES.md`](docs/SOURCES.md) اعتبار داده شده‌اند.
+Copyright (c) 2026 abolppns (Spider). **All rights reserved** — see [`LICENSE.md`](LICENSE.md). Copying, republishing, or reusing the code, design, data compilations, categorizations, summaries, translations, or documentation without prior written permission is not allowed. Game assets and third-party content belong to their owners and are credited in [`docs/SOURCES.md`](docs/SOURCES.md).
 
-## حذف محتوا و تماس
+## Takedown and contact
 
-اگر صاحب محتوای نمایش‌داده‌شده هستید و حذفش را می‌خواهید، یا درخواست دیگری دارید، در نشانی <https://github.com/abolppns/delta-force-room-codes/issues> مسئله ثبت کنید؛ ظرف هفت روز پاسخ می‌دهیم.
-
-</div>
-
----
-
-## English summary
-
-**Delta Watch** is a mobile-first Persian/English wiki and assistant for Delta Force, live at https://abolppns.github.io/delta-force-room-codes/ — free, unofficial, and usable without an account.
-
-It includes: a glass dashboard home — an auto-rotating six-map hero slider with today's code, image quick-access cards, a today's-intelligence section with data-trust badges, popular maps, and an assistant card — with floating glass pill header and a five-item bottom navigation (Home, Map, Raid, Loadout, Assistant) across every page, the rest reachable from the drawer menu and global search; the six daily door codes published only on 2-of-3 source agreement, with per-code freshness badges, stale/conflict warnings, auto-refresh, and a 7-day history; six Operations hubs with 1,327 interactive map markers and locked-room guide cards; 14 Warfare map pages; a live map-rotation page with timezone selection; all 100 keycards and 18 operators with verbatim ability descriptions; databases for weapons, ammo, gear, consumables, crafting, collectibles, fishing, and Black Site; tools — a loot profit calculator, a route planner that draws the route on the map and downloads it as an image, build and weapon comparison; a squad planner, favorites hub, missions section, and browser notifications; categorized FA/EN news from six public Telegram channels plus Steam, merged and deduplicated with draft approval before publishing; and a four-layer assistant (local engine, free model chain, on-device model, user's own API key) that answers only from site data and never generates door codes.
-
-The site is an offline-ready PWA with full RTL/LTR support, cookie-free aggregate analytics, and no secrets in the page. Scheduled jobs validate public data against versioned schemas and fail safe: previous data is kept and garbage is never published. Known limits are stated honestly — mission lists, room photos, and some map markers await in-game verification, builds are a dated snapshot with a staleness warning, and there are no live market prices or boss respawn timers because no reliable public source exists.
-
-This is an unofficial fan project, not affiliated with Team Jade, TiMi Studio, or Tencent. Copyright (c) 2026 abolppns (Spider); **all rights reserved** — see [`LICENSE.md`](LICENSE.md). Source credits are in [`docs/SOURCES.md`](docs/SOURCES.md), contribution guidance in [`CONTRIBUTING.md`](CONTRIBUTING.md), and security reporting in [`SECURITY.md`](SECURITY.md). Takedown or other requests: open an issue at <https://github.com/abolppns/delta-force-room-codes/issues>.
+If you own content shown here and want it removed, or have another request, open an issue at <https://github.com/abolppns/delta-force-room-codes/issues>; we reply within seven days.
