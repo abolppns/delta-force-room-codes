@@ -137,6 +137,22 @@
       article.appendChild(DFT.el("p", "muted", loc(card.note)));
     }
 
+    /* Locked-room guide (roadmap Phase 1): route from our own area
+       data, loot value honestly unknown, entrance-photo slot
+       pending Spider's in-game screenshots, deep link to the room
+       marker when coordinates are verified. */
+    article.appendChild(DFT.el("p", "muted", DFT.t("hub.guide_keycard_needed")));
+    article.appendChild(DFT.el("p", "muted",
+      DFT.t("hub.guide_route", { area: loc(card.area) })));
+    article.appendChild(DFT.el("p", "muted", DFT.t("hub.guide_loot_unknown")));
+    article.appendChild(DFT.el("p", "muted", DFT.t("hub.guide_photo_pending")));
+    if (typeof card.lat === "number" && typeof card.lng === "number") {
+      var show = DFT.el("a", "btn btn-ghost", DFT.t("hub.guide_show_map"));
+      show.href = window.location.pathname.split("/").pop() +
+        "?focus=" + card.lat + "," + card.lng;
+      article.appendChild(show);
+    }
+
     var copyBtn = DFT.el("button", "btn btn-ghost", DFT.t("common.copy"));
     copyBtn.type = "button";
     copyBtn.addEventListener("click", function () {

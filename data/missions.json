@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-13T00:00:00Z",
+  "status": "empty",
+  "season": "12-aurora",
+  "sources": [
+    {"id": "official-structure", "url": "https://store.steampowered.com/news/app/2507950", "note": "Official posts document the season-mission structure and event missions; the full per-season list is only on the in-game Season Missions screen."}
+  ],
+  "data_note": "No verified mission list is published yet. Entries are added only from checked sources (in-game screenshots transcribed by hand); unknown fields stay null.",
+  "missions": []
+}

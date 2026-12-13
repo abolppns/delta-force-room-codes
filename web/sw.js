@@ -53,7 +53,7 @@
 
 "use strict";
 
-var CACHE = "dft-v27";
+var CACHE = "dft-v28";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -83,6 +83,7 @@ var SHELL = [
   "./keycards.html",
   "./codes.html",
   "./rotation.html",
+  "./missions.html",
   "./search.html",
   "./operations.html",
   "./warfare.html",
@@ -130,6 +131,7 @@ var SHELL = [
   "./assets/js/warfare.js",
   "./assets/js/codes.js",
   "./assets/js/rotation.js",
+  "./assets/js/missions.js",
   "./assets/js/codes-shared.js",
   "./assets/js/search.js",
   "./assets/js/builds.js",

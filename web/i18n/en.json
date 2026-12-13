@@ -536,7 +536,12 @@
     "title_layali_grove": "Layali Grove — Operations",
     "title_space_city": "Space City — Operations",
     "title_tide_prison": "Tide Prison — Operations",
-    "title_zero_dam": "Zero Dam — Operations"
+    "title_zero_dam": "Zero Dam — Operations",
+    "guide_route": "Route: the room is in the “{area}” area; turn on the keycard-room markers on the map.",
+    "guide_loot_unknown": "Room loot value: unknown — no verified figure.",
+    "guide_photo_pending": "Entrance photo: waiting for an in-game screenshot.",
+    "guide_show_map": "Show on map",
+    "guide_keycard_needed": "Keycard needed: this card — each card opens its own room."
   },
   "keycards": {
     "aria_filter": "Filter by rarity",
@@ -747,7 +752,8 @@
     "search": "Search",
     "skip_link": "Skip to content",
     "warfare": "Warfare",
-    "weapons": "Weapons"
+    "weapons": "Weapons",
+    "missions": "Missions"
   },
   "news": {
     "categories": {
@@ -972,7 +978,8 @@
     "warfare_trainwreck": "Trainwreck",
     "warfare_trench_lines": "Trench Lines",
     "warfare_zenith_port": "Zenith Port",
-    "weapons": "Weapons"
+    "weapons": "Weapons",
+    "missions": "Missions & Quests"
   },
   "warfare": {
     "back": "Back to the Warfare hub",
@@ -1126,5 +1133,22 @@
     "title": "Delta Force — game wiki",
     "what_body": "A free-to-play, operator-based tactical first-person shooter by Team Jade and TiMi Studio Group, built in Unreal Engine 5. Play as elite Operators, customize an ever-expanding arsenal, and deploy across multiple modes — with cross-platform play across PC, mobile and console.",
     "what_title": "What Delta Force is"
+  },
+  "missions": {
+    "title": "Missions & Quests",
+    "subtitle": "Verified mission steps, map, prerequisites and rewards — only from checked sources.",
+    "honest_note": "No verified mission data is published yet, so this page stays empty instead of guessing.",
+    "empty_title": "No missions recorded yet",
+    "empty_body": "The full season-mission list only shows inside the game. When in-game screenshots arrive, missions land here with steps and rewards.",
+    "error_title": "Missions could not be loaded",
+    "cat_operation-directive": "Operation Directive",
+    "cat_operation-directive_body": "Main and side season missions across four phases; stars unlock the next phase.",
+    "cat_collector": "Collector",
+    "cat_collector_body": "Hand in the requested items; sets refresh daily.",
+    "cat_fate-contract": "Fate Contracts",
+    "cat_fate-contract_body": "Hard challenges, in any order you like.",
+    "map_label": "Map",
+    "phase_label": "Phase",
+    "done_label": "Done"
   }
 }

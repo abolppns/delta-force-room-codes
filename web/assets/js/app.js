@@ -105,6 +105,7 @@
     "index.html": "title.index",
     "codes.html": "title.codes",
     "rotation.html": "title.rotation",
+    "missions.html": "title.missions",
     "search.html": "title.search",
     "operations.html": "title.operations",
     "ops-zero-dam.html": "title.ops_zero_dam",
@@ -884,6 +885,21 @@
     var navBtn = document.getElementById("nav-toggle");
     var drawer = document.getElementById("drawer");
     var backdrop = document.getElementById("drawer-backdrop");
+    /* Roadmap Phase 1: missions link injected once here instead of
+       editing the static drawer markup on every page. */
+    if (drawer && !drawer.querySelector('a[href="missions.html"]')) {
+      var rot = drawer.querySelector('a[href="rotation.html"]');
+      if (rot) {
+        var ml = el("a", "nav-link", null);
+        ml.href = "missions.html";
+        ml.setAttribute("data-i18n", "nav.missions");
+        ml.textContent = t("nav.missions");
+        if (window.location.pathname.split("/").pop() === "missions.html") {
+          ml.setAttribute("aria-current", "page");
+        }
+        rot.parentNode.insertBefore(ml, rot.nextSibling);
+      }
+    }
     if (navBtn && drawer) {
       navBtn.insertBefore(icon("icon-menu"), navBtn.firstChild);
       var lastFocus = null;

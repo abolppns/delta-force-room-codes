@@ -793,6 +793,23 @@
 
     setFloor("ground");
     applyValuable(); // valuable-only starts ON: clean first view
+    /* Locked-room guide deep link: ?focus=<lat>,<lng> pans to the
+       room marker and rings it. Coordinates come from our own
+       keycard data; anything unparseable is ignored. */
+    try {
+      var focus = new URLSearchParams(window.location.search).get("focus");
+      var parts = focus ? focus.split(",").map(Number) : [];
+      if (parts.length === 2 && parts.every(isFinite)) {
+        valuableOnly = false;
+        applyValuable();
+        map.setView([parts[0], parts[1]], Math.max(map.getZoom(), 2));
+        L.circleMarker([parts[0], parts[1]], {
+          radius: 22, color: "#f59e0b", weight: 3, fillOpacity: 0.15
+        }).addTo(map);
+        var wrap = document.querySelector(".map-wrap");
+        if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    } catch (e) { /* deep link is best-effort */ }
     addFullscreenButton();
     updateRoutePanel();
     /* hub.js registers its render on the same hook before the map

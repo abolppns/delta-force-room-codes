@@ -86,6 +86,11 @@ var ASSISTANT_MAPS = [
 
 /* Persian spellings users type for operators (data names are Latin).
    Matching aids only. */
+/* Extract markers in our own map data (audit 2026-12-13): only
+   Zero Dam and Space City carry extract markers; other maps have
+   none in the data yet — the assistant says so, never invents. */
+var EXTRACT_COUNTS = { "zero-dam": 9, "space-city": 4 };
+
 var OPERATOR_ALIASES_FA = {
   "d-wolf": ["دی وولف", "دیوولف"], "martelo": ["مارتلو"],
   "nox": ["ناکس", "نکس"], "tempest": ["تمپست"], "vyron": ["وایرون"],
@@ -118,6 +123,8 @@ var ASSISTANT_SECTIONS = [
     aliases: ["سلاح", "weapon", "تفنگ"] },
   { page: "builds.html", labelKey: "nav.builds",
     aliases: ["بیلد", "build"] },
+  { page: "missions.html", labelKey: "nav.missions",
+    aliases: ["مأموریت", "ماموریت", "کوئست", "missions", "quests"] },
   { page: "news.html", labelKey: "nav.news",
     aliases: ["خبر", "news"] },
   { page: "operations.html", labelKey: "nav.operations",
@@ -797,6 +804,26 @@ function createLocalEngine(data, translate) {
       sources: [{ label: mapName(map, lang), href: map.page },
                 { label: lang === "fa" ? "بازار و باس" : "Market & boss",
                   href: "market.html" }],
+      suggestions: suggestions(lang)
+    };
+  }
+
+  function answerExtracts(map, lang) {
+    var n = EXTRACT_COUNTS[map.slug] || 0;
+    var text = n
+      ? (lang === "fa"
+        ? "تو داده‌های نقشه‌ی " + mapName(map, lang) + " " + n +
+          " نقطه‌ی خروج ثبت شده (معمولی، شرطی، پولی و تصادفی). روی نقشه‌ی تعاملی لایه‌ی «خروج و شروع» رو روشن کن تا جاشون رو ببینی."
+        : "The " + mapName(map, lang) + " map data lists " + n +
+          " extract points (regular, conditional, paid and random). Turn on the extraction layer on the interactive map to see them.")
+      : (lang === "fa"
+        ? "برای " + mapName(map, lang) +
+          " هنوز نقطه‌ی خروجی تو داده‌های سایت ثبت نشده، پس حدس نمی‌زنم. نقشه‌ی تعاملی و نشانگرهاش رو تو صفحه‌ی خود نقشه ببین."
+        : "No extract points are recorded in the site data for " +
+          mapName(map, lang) + " yet, so I won't guess. See the interactive map on its page.");
+    return {
+      intent: "extracts", text: text, codes: [],
+      sources: [{ label: mapName(map, lang), href: map.page }],
       suggestions: suggestions(lang)
     };
   }
@@ -2683,6 +2710,8 @@ function createLocalEngine(data, translate) {
     var wantsCode = hasAny(q, ["کد", "کدش", "رمزش", "code", "رمز در",
                                "door code"]);
     var wantsBoss = hasAny(q, ["باس", "boss", "باسش"]);
+    var wantsExtract = hasAny(q, ["خروجی", "نقطه خروج", "extract",
+                                  "extraction"]);
     var wantsKeycard = hasAny(q, ["کی کارت", "کیکارت", "keycard",
                                   "key card"]);
     var wantsHelp = hasAny(q, ["کمک", "help", "چه سؤال", "چه سوال",
@@ -2964,6 +2993,7 @@ function createLocalEngine(data, translate) {
     if (!result && wantsMaps && wantsList && !map && !wantsCode && !op) {
       result = answerMapList(lang);
     }
+    if (!result && wantsExtract && map) result = answerExtracts(map, lang);
     if (!result && wantsBossList) result = answerBossList(lang);
     if (!result && wantsHelp) result = answerHelp(lang);
     if (!result && wantsCode && !wantsKeycard) {
