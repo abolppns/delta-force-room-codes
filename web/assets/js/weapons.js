@@ -1,13 +1,67 @@
 /* Delta Force Tracker — Weapons screen (Phase 5).
    New weapons first, then the full catalogue. Weapon images are
    class placeholders (own SVG) — the feed's SenseOS CDN image URLs
-   are NEVER rendered (no hotlinking). */
+   are NEVER rendered (no hotlinking).
+
+   Phase 2 part B adds a two-weapon compare panel over the existing
+   weapon-stats data. A value is highlighted as better ONLY where
+   the direction is unambiguous (higher damage / armor damage /
+   capacity, lower weight); fire rate and reference price are shown
+   without a winner, and missing stats render as "unknown" — never
+   an invented number. */
 
 "use strict";
 
 (function () {
-  var DFT = window.DFT;
+  var DFT = typeof window !== "undefined" ? window.DFT : null;
   var CLASSES = ["all", "assault", "smg", "lmg", "marksman", "sniper", "shotgun", "pistol", "special", "other"];
+
+  /* Compare rows: [stats field, i18n label key, direction].
+     direction "high"/"low" = that side is unambiguously better;
+     null = shown side by side with no winner claimed. */
+  var COMPARE_ROWS = [
+    ["class", "weapons.stats_class", null],
+    ["damage", "weapons.stats_damage", "high"],
+    ["armor_damage", "weapons.stats_armor_damage", "high"],
+    ["fire_rate_rpm", "weapons.stats_fire_rate", null],
+    ["capacity", "weapons.stats_capacity", "high"],
+    ["ammo", "weapons.stats_ammo", null],
+    ["firing_modes", "weapons.stats_firing_modes", null],
+    ["weight_kg", "weapons.stats_weight", "low"],
+    ["size", "weapons.stats_size", null],
+    ["reference_price", "weapons.stats_reference_price", null],
+    ["source", "weapons.stats_source", null]
+  ];
+
+  function statValue(weapon, field) {
+    if (!weapon) return null;
+    var v = weapon[field];
+    if (v === null || v === undefined || v === "") return null;
+    if (Array.isArray(v)) return v.length ? v.join(" · ") : null;
+    return v;
+  }
+
+  /* 0 = first weapon better, 1 = second, -1 = no winner (tie,
+     missing value, or ambiguous direction). */
+  function betterSide(a, b, field, direction) {
+    if (!direction) return -1;
+    var va = statValue(a, field);
+    var vb = statValue(b, field);
+    if (typeof va !== "number" || typeof vb !== "number" || va === vb) {
+      return -1;
+    }
+    var firstWins = direction === "high" ? va > vb : va < vb;
+    return firstWins ? 0 : 1;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      COMPARE_ROWS: COMPARE_ROWS,
+      statValue: statValue,
+      betterSide: betterSide
+    };
+  }
+  if (!DFT || typeof document === "undefined") return;
 
   var lastResult = null;
   var lastStats = null;
@@ -18,6 +72,11 @@
      (LIST_PAGE_SIZE = 20); the "show more" button adds the next
      batch. The small "new weapons" section above it is not paged. */
   var shownCount = DFT.LIST_PAGE_SIZE;
+  /* Compare selection (slugs into weapon-stats); null until the
+     stats feed lands, then defaulted to the first two weapons with
+     stats so the panel is never an empty shell. */
+  var compareSlugs = [null, null];
+  var compareLang = null;
 
   function matches(weapon) {
     if (classFilter !== "all" && (weapon.class || "other") !== classFilter) return false;
@@ -175,10 +234,126 @@
     return card;
   }
 
+  function compareCellText(field, value) {
+    if (value === null) return null;
+    if (field === "class") return DFT.t("builds.classes." + value);
+    if (field === "fire_rate_rpm") {
+      return DFT.t("weapons.stats_rpm", { n: fmtNum(value) });
+    }
+    if (field === "weight_kg") {
+      return DFT.t("weapons.stats_kg", { n: fmtNum(value) });
+    }
+    if (typeof value === "number") return fmtNum(value);
+    return String(value);
+  }
+
+  function renderCompareTable(box) {
+    box.textContent = "";
+    var picked = compareSlugs.map(function (slug) {
+      return statsBySlug[slug] || null;
+    });
+    if (!picked[0] || !picked[1]) return;
+    var table = DFT.el("table", "compare-table");
+    var body = DFT.el("tbody");
+    var head = DFT.el("tr", "compare-head");
+    head.appendChild(DFT.el("th"));
+    picked.forEach(function (w) {
+      var th = DFT.el("th");
+      th.appendChild(DFT.el("bdi", null, w.name));
+      head.appendChild(th);
+    });
+    body.appendChild(head);
+    COMPARE_ROWS.forEach(function (row) {
+      var field = row[0];
+      var winner = betterSide(picked[0], picked[1], field, row[2]);
+      var tr = DFT.el("tr");
+      tr.appendChild(DFT.el("th", null, DFT.t(row[1])));
+      picked.forEach(function (w, i) {
+        var td = DFT.el("td", winner === i ? "compare-better" : null);
+        var text = compareCellText(field, statValue(w, field));
+        if (text === null) {
+          td.appendChild(DFT.el("span", "muted",
+            DFT.t("weapons.unknown")));
+        } else {
+          td.appendChild(DFT.el("bdi", null, text));
+          if (winner === i) {
+            td.appendChild(document.createTextNode(" ✓"));
+          }
+        }
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    var wrap = DFT.el("div", "compare-wrap");
+    wrap.appendChild(table);
+    box.appendChild(wrap);
+    box.appendChild(DFT.el("p", "muted compare-note",
+      DFT.t("weapons.compare_better_note")));
+    box.appendChild(DFT.el("p", "muted",
+      DFT.t("weapons.stats_guide_note")));
+  }
+
+  function renderCompare() {
+    var panel = document.getElementById("compare-panel");
+    if (!panel || !lastStats) return;
+    var statsWeapons = lastStats.weapons || [];
+    if (!compareSlugs[0] || !compareSlugs[1]) {
+      var withStats = statsWeapons.filter(function (w) {
+        return w.stats_available;
+      });
+      if (withStats.length >= 2) {
+        compareSlugs = [withStats[0].slug, withStats[1].slug];
+      }
+    }
+    /* Rebuild the shell only when empty or the language changed, so
+       changing a select does not steal focus mid-interaction. */
+    if (panel.childNodes.length && compareLang === DFT.lang) {
+      var box = document.getElementById("compare-table-box");
+      if (box) renderCompareTable(box);
+      return;
+    }
+    compareLang = DFT.lang;
+    panel.textContent = "";
+    panel.appendChild(DFT.el("h2", "section-title",
+      DFT.t("weapons.compare_title")));
+    panel.appendChild(DFT.el("p", "muted",
+      DFT.t("weapons.compare_hint")));
+    var pickers = DFT.el("div", "compare-pickers");
+    [0, 1].forEach(function (side) {
+      var wrap = DFT.el("div", "compare-picker");
+      var label = DFT.el("label", "field-label",
+        DFT.t(side === 0 ? "weapons.compare_first"
+                         : "weapons.compare_second"));
+      var select = DFT.el("select", "compare-select");
+      select.id = "compare-weapon-" + side;
+      label.setAttribute("for", select.id);
+      statsWeapons.forEach(function (w) {
+        var opt = DFT.el("option", null, w.name);
+        opt.value = w.slug;
+        if (w.slug === compareSlugs[side]) opt.selected = true;
+        select.appendChild(opt);
+      });
+      select.addEventListener("change", function () {
+        compareSlugs[side] = select.value;
+        renderCompareTable(document.getElementById("compare-table-box"));
+      });
+      wrap.appendChild(label);
+      wrap.appendChild(select);
+      pickers.appendChild(wrap);
+    });
+    panel.appendChild(pickers);
+    var tableBox = DFT.el("div");
+    tableBox.id = "compare-table-box";
+    panel.appendChild(tableBox);
+    renderCompareTable(tableBox);
+  }
+
   function render() {
     renderFilters();
     if (!lastResult || !lastResult.data) return;
     renderStatus(lastResult);
+    renderCompare();
     var data = lastResult.data;
 
     var newBox = document.getElementById("new-weapons");

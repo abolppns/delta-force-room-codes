@@ -47,13 +47,17 @@
    rotation schedule precached via the layout-aware entry below.
    dft-v27 (2026-12-13): opaque sticky header (title no longer
    ghosts through), search result cards + page entries in index.
+   dft-v29 (2026-12-13): tools page (loot profit calculator +
+   marker-based route planner) joins the shell; route markers are
+   the existing data/maps/*.json files, runtime-cached on fetch
+   like the map pages, so no new data entries are precached.
    The on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v28";
+var CACHE = "dft-v29";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -84,6 +88,7 @@ var SHELL = [
   "./codes.html",
   "./rotation.html",
   "./missions.html",
+  "./tools.html",
   "./search.html",
   "./operations.html",
   "./warfare.html",
@@ -132,6 +137,7 @@ var SHELL = [
   "./assets/js/codes.js",
   "./assets/js/rotation.js",
   "./assets/js/missions.js",
+  "./assets/js/tools.js",
   "./assets/js/codes-shared.js",
   "./assets/js/search.js",
   "./assets/js/builds.js",

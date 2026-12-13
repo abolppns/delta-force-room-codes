@@ -235,6 +235,41 @@ add("اتاق کد کجاست؟", "fa", "code-room");
 add("where is the code room in Brakkesh?", "en", "code-room",
     ["screenshot"]);
 
+/* --- tools + compare guidance (Phase 2, 2026-12-13) --- */
+add("ماشین‌حساب سود لوت چطور کار می‌کنه؟", "fa", "tools-calculator",
+    ["سر‌به‌سر", "850k"]);
+add("سود خالص و سر به سر یعنی چی؟", "fa", "tools-calculator",
+    ["سود خالص"]);
+add("how does the loot profit calculator work?", "en",
+    "tools-calculator", ["break-even", "850k"]);
+add("what is break even loot?", "en", "tools-calculator",
+    ["Break-even"]);
+add("برنامه‌ریز مسیر چطور کار می‌کنه؟", "fa", "tools-route",
+    ["tools.html?map=zero-dam&goal=valuable&time=15&risk=med"]);
+add("مسیر پیشنهادی اسپیس سیتی رو چطور بگیرم؟", "fa", "tools-route",
+    ["tools.html?map=space-city&goal=valuable&time=15&risk=med"]);
+add("how does the route planner work?", "en", "tools-route",
+    ["tools.html?map=zero-dam", "nearest-neighbour"]);
+add("suggested route for Brakkesh", "en", "tools-route",
+    ["map=brakkesh"]);
+add("چطور دو بیلد رو مقایسه کنم؟", "fa", "compare-guide",
+    ["افزودن به مقایسه", "علاقه‌مندی"]);
+add("مقایسه بیلدها چطوره؟", "fa", "compare-guide",
+    ["بررسی‌نشده"]);
+add("how do I compare two builds?", "en", "compare-guide",
+    ["Add to compare", "Favorites only"]);
+add("چطور دو سلاح رو مقایسه کنم؟", "fa", "compare-guide",
+    ["سلاح اول", "نامشخص"]);
+add("how to compare weapons?", "en", "compare-guide",
+    ["clear-cut", "Unknown"]);
+add("ابزارها کجاست؟", "fa", ["navigation", "tools-calculator",
+    "tools-route"]);
+/* Guidance must not hijack the data answers it sits next to. */
+add("M4A1 و AK-12 رو مقایسه کن", "fa", "weapon-compare",
+    ["M4A1", "AK-12"]);
+add("بیلد M4A1", "fa", "builds", ["M4A1"]);
+add("مسیر اتاق کد زیرو دم چطوره؟", "fa", "code-room");
+
 /* --- navigation / help / greeting --- */
 add("سلام", "fa", "greeting");
 add("ممنون", "fa", "greeting");

@@ -1068,3 +1068,148 @@ body.soft-nav-loading main { opacity: 0.55; transition: opacity 120ms ease; }
   font-family: var(--font-mono); font-weight: 700;
   letter-spacing: 0.14em; unicode-bidi: isolate; opacity: 0.75;
 }
+
+/* ---------- Phase 2 part B: build/weapon compare, favorites,
+   personal builds ---------- */
+.compare-panel { margin-bottom: 20px; scroll-margin-top: 76px; }
+.compare-panel:empty { margin-bottom: 0; }
+.compare-wrap { overflow-x: auto; margin-top: 12px; }
+.compare-table {
+  width: 100%; border-collapse: collapse; font-size: var(--text-sm);
+  background: var(--surface); border: 1px solid var(--border);
+}
+.compare-table th, .compare-table td {
+  text-align: start; padding: 8px; vertical-align: top;
+  border-bottom: 1px solid var(--border); overflow-wrap: anywhere;
+}
+.compare-table tbody th { color: var(--text-muted); width: 24%; overflow-wrap: normal; }
+.compare-table .compare-head th {
+  color: var(--text); font-size: var(--text-base);
+  background: var(--surface-2);
+}
+/* Builds compare: a row known on both sides and different. */
+.compare-table tr.compare-diff td { background: var(--warning-bg); }
+/* Weapons compare: the unambiguously better value. */
+.compare-table td.compare-better {
+  background: var(--success-bg); color: var(--success); font-weight: 700;
+}
+.compare-code { margin: 0 0 8px; }
+.compare-note { margin-top: 8px; }
+.compare-pickers {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+@media (max-width: 480px) {
+  .compare-pickers { grid-template-columns: 1fr; }
+}
+.field-label {
+  display: block; font-size: var(--text-sm); font-weight: 700;
+  color: var(--text-muted); margin: 10px 0 4px;
+}
+.compare-select {
+  width: 100%; min-height: 44px; padding: 8px 12px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  font-size: var(--text-base);
+}
+.star-btn {
+  flex-shrink: 0; width: 44px; height: 44px; padding: 0;
+  background: none; border: none; cursor: pointer;
+  font-size: 1.4rem; line-height: 1; color: var(--text-muted);
+}
+.star-btn[aria-pressed="true"] { color: var(--accent-text); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.btn-danger { color: var(--danger); }
+.badge-personal { background: var(--warning-bg); color: var(--warning); }
+.card-personal { border-color: var(--warning); }
+.import-build {
+  background: var(--surface); border: 1px solid var(--border);
+  clip-path: var(--clip-card); padding: 14px; margin-bottom: 16px;
+}
+.import-build summary {
+  cursor: pointer; font-weight: 700; min-height: 44px;
+  display: flex; align-items: center;
+}
+.import-build .btn { margin-top: 12px; }
+.code-input { font-family: var(--font-mono); font-size: var(--text-sm); }
+
+/* Tools page (Phase 2): loot profit calculator + route planner.
+   Inputs/selects reuse the search-box clip; outputs are three stat
+   tiles whose profit/loss state is carried by a text label as well
+   as colour; route stops are a numbered list with the number in an
+   accent tag so the order reads at a glance on a phone. */
+.tools-card { margin-bottom: 16px; }
+.tools-card h2 { margin-bottom: 4px; }
+.tools-card .muted { margin-top: 0; }
+.tools-subhead { margin: 18px 0 8px; font-size: var(--text-base); }
+.tools-grid {
+  display: grid; gap: 12px; grid-template-columns: 1fr;
+  margin: 12px 0;
+}
+.tools-field { display: flex; flex-direction: column; gap: 6px; }
+.tools-field label { font-weight: 700; font-size: var(--text-sm); }
+.tools-field-grow { flex: 1; min-width: 0; }
+.tools-input {
+  width: 100%; min-height: 44px; padding: 8px 16px;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border-strong);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  font: inherit; font-size: var(--text-base);
+}
+.tools-input[aria-invalid="true"] { border-color: var(--danger); }
+.tools-input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--focus-ring);
+}
+.tools-outputs {
+  display: grid; gap: 12px; grid-template-columns: 1fr; margin: 12px 0;
+}
+.tools-out {
+  display: flex; flex-direction: column; gap: 2px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  clip-path: var(--clip-card); padding: 12px 16px;
+}
+.tools-out-label { color: var(--text-muted); font-size: var(--text-sm); font-weight: 700; }
+.tools-out-value { font-size: var(--text-xl); font-weight: 800; unicode-bidi: isolate; }
+.tools-out-note { color: var(--text-muted); font-size: var(--text-sm); }
+.tools-out.is-profit { border-color: var(--success); }
+.tools-out.is-profit .tools-out-value { color: var(--success); }
+.tools-out.is-loss { border-color: var(--danger); }
+.tools-out.is-loss .tools-out-value { color: var(--danger); }
+.tools-save-row, .tools-actions {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0;
+}
+.tools-actions .btn { flex: 1 1 auto; }
+.tools-empty { margin: 4px 0; }
+.tools-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+}
+.tools-row:last-child { border-bottom: none; }
+.tools-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tools-row-main .muted { font-size: var(--text-sm); }
+.tools-row-btn { min-height: 44px; padding: 8px 14px; }
+.tools-note {
+  background: var(--warning-bg); color: var(--warning);
+  border: 1px solid var(--warning); clip-path: var(--clip-tag);
+  padding: 10px 14px; font-size: var(--text-sm); font-weight: 600;
+}
+.route-stops { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.route-stop {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  clip-path: var(--clip-card); padding: 10px 14px;
+}
+.route-stop.is-extract { border-color: var(--success); }
+.route-stop-num {
+  flex-shrink: 0; min-width: 36px; min-height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--on-accent);
+  clip-path: var(--clip-tag); font-weight: 800;
+}
+.route-stop.is-extract .route-stop-num { background: var(--success); color: var(--on-success, #062b18); }
+@media (min-width: 640px) {
+  .tools-grid { grid-template-columns: repeat(3, 1fr); }
+  .tools-grid-route { grid-template-columns: repeat(4, 1fr); }
+  .tools-outputs { grid-template-columns: repeat(3, 1fr); }
+}

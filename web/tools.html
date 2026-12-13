@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Delta Force Tracker — loot profit calculator and marker-based route planner for Operations maps.">
+<meta property="og:title" content="Tools — Delta Force Tracker">
+<meta property="og:description" content="Delta Force Tracker — loot profit calculator and marker-based route planner for Operations maps.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://gc.zgo.at https://esm.run https://cdn.jsdelivr.net 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' https://*.goatcounter.com https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev https://openrouter.ai https://api.groq.com https://freemodel.in https://generativelanguage.googleapis.com https://esm.run https://cdn.jsdelivr.net https://huggingface.co https://cdn-lfs.huggingface.co https://*.hf.co https://raw.githubusercontent.com http://localhost:* http://127.0.0.1:*; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#0b0e0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<title>Tools — Delta Force Tracker</title>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="nav.skip_link">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-name" data-i18n="app.name">Delta Force Tracker</span>
+    </a>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" data-i18n-aria="common.theme" aria-label="Theme"></button>
+      <button id="music-toggle" class="icon-btn" type="button" data-i18n-aria="music.toggle_label" aria-label="Music" aria-pressed="false"></button>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Language">EN</button>
+    </div>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Main">
+  <div class="drawer-inner">
+    <div class="drawer-group">
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="rotation.html" data-i18n="nav.rotation">Map rotation</a>
+      <a class="nav-link" href="missions.html" data-i18n="nav.missions">Missions</a>
+      <a class="nav-link" href="tools.html" aria-current="page" data-i18n="nav.tools">Tools</a>
+      <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">دستیار دلتا</a>
+      <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
+      <a class="nav-link nav-sub" href="ops-zero-dam.html" data-i18n="maps.zero_dam">Zero Dam</a>
+      <a class="nav-link nav-sub" href="ops-layali-grove.html" data-i18n="maps.layali">Layali Grove</a>
+      <a class="nav-link nav-sub" href="ops-space-city.html" data-i18n="maps.space_city">Space City</a>
+      <a class="nav-link nav-sub" href="ops-tide-prison.html" data-i18n="maps.tide_prison">Tide Prison</a>
+      <a class="nav-link nav-sub" href="ops-brakkesh.html" data-i18n="maps.brakkesh">Brakkesh</a>
+      <a class="nav-link nav-sub" href="ops-az3.html" data-i18n="maps.az3">AZ3</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="warfare.html" data-i18n="nav.warfare">Warfare</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="builds.html" data-i18n="nav.builds">Builds</a>
+      <a class="nav-link" href="weapons.html" data-i18n="nav.weapons">Weapons</a>
+      <a class="nav-link" href="news.html" data-i18n="nav.news">News</a>
+      <a class="nav-link" href="history.html" data-i18n="nav.history">History</a>
+      <a class="nav-link" href="market.html" data-i18n="nav.market">Market &amp; boss</a>
+      <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+    </div>
+    <div class="drawer-group">
+      <p class="drawer-heading" data-i18n="nav.database">Database</p>
+      <a class="nav-link" href="operators.html" data-i18n="nav.operators">Operators</a>
+      <a class="nav-link" href="ammo-chart.html" data-i18n="nav.ammo_chart">Ammo chart</a>
+      <a class="nav-link" href="fishing.html" data-i18n="nav.fishing">Fishing</a>
+      <a class="nav-link" href="blacksite.html" data-i18n="nav.blacksite">Black Site</a>
+      <a class="nav-link" href="collectibles.html" data-i18n="nav.collectibles">Collectibles</a>
+      <a class="nav-link" href="crafting.html" data-i18n="nav.crafting">Crafting</a>
+      <a class="nav-link" href="gear.html" data-i18n="nav.gear">Gear</a>
+      <a class="nav-link" href="consumables.html" data-i18n="nav.consumables">Consumables</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="page-head">
+    <h1 data-i18n="tools.title">Tools</h1>
+    <p data-i18n="tools.subtitle">Two simple tools for before you queue: a loot profit calculator and a suggested route on each map.</p>
+  </div>
+
+  <section class="card tools-card" aria-labelledby="calc-heading">
+    <h2 id="calc-heading" data-i18n="tools.calc_title">Loot profit calculator</h2>
+    <p class="muted" data-i18n="tools.calc_hint">Type your loot value and costs; net profit updates as you type.</p>
+    <div class="tools-grid">
+      <div class="tools-field">
+        <label for="calc-loot" data-i18n="tools.loot_label">Loot value (Tekla)</label>
+        <input id="calc-loot" class="tools-input" type="text" inputmode="numeric" autocomplete="off" data-i18n-placeholder="tools.loot_ph" placeholder="e.g. 850,000">
+      </div>
+      <div class="tools-field">
+        <label for="calc-gear" data-i18n="tools.gear_label">Gear cost (Tekla)</label>
+        <input id="calc-gear" class="tools-input" type="text" inputmode="numeric" autocomplete="off" data-i18n-placeholder="tools.gear_ph" placeholder="e.g. 400,000">
+      </div>
+      <div class="tools-field">
+        <label for="calc-other" data-i18n="tools.other_label">Entry and other costs (Tekla)</label>
+        <input id="calc-other" class="tools-input" type="text" inputmode="numeric" autocomplete="off" data-i18n-placeholder="tools.other_ph" placeholder="e.g. 50,000">
+      </div>
+    </div>
+    <div class="tools-outputs" aria-live="polite">
+      <div class="tools-out" id="calc-net-box">
+        <span class="tools-out-label" data-i18n="tools.net_label">Net profit</span>
+        <strong class="tools-out-value" id="calc-net">۰</strong>
+        <span class="tools-out-note" id="calc-net-note"></span>
+      </div>
+      <div class="tools-out">
+        <span class="tools-out-label" data-i18n="tools.breakeven_label">Loot needed to break even</span>
+        <strong class="tools-out-value" id="calc-breakeven">۰</strong>
+        <span class="tools-out-note" id="calc-breakeven-note"></span>
+      </div>
+      <div class="tools-out">
+        <span class="tools-out-label" data-i18n="tools.margin_label">Profit margin on cost</span>
+        <strong class="tools-out-value" id="calc-margin">—</strong>
+      </div>
+    </div>
+    <div class="tools-save-row">
+      <div class="tools-field tools-field-grow">
+        <label for="scenario-name" data-i18n="tools.scenario_name_label">Scenario name</label>
+        <input id="scenario-name" class="tools-input" type="text" autocomplete="off" maxlength="60" data-i18n-placeholder="tools.scenario_name_ph" placeholder="e.g. Budget Zero Dam run">
+      </div>
+      <button id="scenario-save" class="btn btn-primary" type="button" data-i18n="tools.scenario_save">Save scenario</button>
+    </div>
+    <h3 class="tools-subhead" data-i18n="tools.scenarios_title">Saved scenarios</h3>
+    <div id="scenario-list"></div>
+  </section>
+
+  <section class="card tools-card" aria-labelledby="route-heading">
+    <h2 id="route-heading" data-i18n="tools.route_title">Route planner</h2>
+    <p class="muted" data-i18n="tools.route_note">A suggested route based on markers, not an in-building path.</p>
+    <div class="tools-grid tools-grid-route">
+      <div class="tools-field">
+        <label for="route-map" data-i18n="tools.map_label">Map</label>
+        <select id="route-map" class="tools-input">
+          <option value="zero-dam" data-i18n="maps.zero_dam">Zero Dam</option>
+          <option value="layali-grove" data-i18n="maps.layali">Layali Grove</option>
+          <option value="space-city" data-i18n="maps.space_city">Space City</option>
+          <option value="tide-prison" data-i18n="maps.tide_prison">Tide Prison</option>
+          <option value="brakkesh" data-i18n="maps.brakkesh">Brakkesh</option>
+          <option value="az3" data-i18n="maps.az3">AZ3</option>
+        </select>
+      </div>
+      <div class="tools-field">
+        <label for="route-goal" data-i18n="tools.goal_label">Goal</label>
+        <select id="route-goal" class="tools-input">
+          <option value="valuable" data-i18n="tools.goal_valuable">Valuable loot</option>
+          <option value="keycard" data-i18n="tools.goal_keycard">Keycard rooms</option>
+          <option value="safes" data-i18n="tools.goal_safes">Safes</option>
+          <option value="extract" data-i18n="tools.goal_extract">Safe extract</option>
+        </select>
+      </div>
+      <div class="tools-field">
+        <label for="route-time" data-i18n="tools.time_label">Time budget</label>
+        <select id="route-time" class="tools-input">
+          <option value="10" data-i18n="tools.time_10">10 min</option>
+          <option value="15" selected data-i18n="tools.time_15">15 min</option>
+          <option value="25" data-i18n="tools.time_25">25 min</option>
+          <option value="40" data-i18n="tools.time_40">40 min</option>
+        </select>
+      </div>
+      <div class="tools-field">
+        <label for="route-risk" data-i18n="tools.risk_label">Risk level</label>
+        <select id="route-risk" class="tools-input">
+          <option value="low" data-i18n="tools.risk_low">Low</option>
+          <option value="med" selected data-i18n="tools.risk_med">Medium</option>
+          <option value="high" data-i18n="tools.risk_high">High</option>
+        </select>
+      </div>
+    </div>
+    <div id="route-result" aria-live="polite"></div>
+    <div class="tools-actions">
+      <button id="route-copy" class="btn btn-ghost" type="button" data-i18n="tools.copy_link">Copy route link</button>
+      <button id="route-save" class="btn btn-primary" type="button" data-i18n="tools.save_route">Save route</button>
+      <a id="route-open-map" class="btn btn-ghost" href="ops-zero-dam.html"></a>
+    </div>
+    <h3 class="tools-subhead" data-i18n="tools.favorites_title">Saved routes</h3>
+    <div id="favorite-list"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span dir="ltr">© 2026 abolppns — All rights reserved</span> ·
+  <span data-i18n="about.disclaimer_title">Unofficial fan project</span> ·
+  <a href="about.html" data-i18n="nav.about">About</a>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/analytics-config.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/tools.js"></script>
+</body>
+</html>

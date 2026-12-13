@@ -188,6 +188,19 @@ PAGES = [
      ["نقشه", "maps", "عملیات"], "All six Operations maps", "هر شش نقشه عملیات"),
     ("Warfare", "وارفر", "warfare.html", ["وارفر", "warfare"],
      "14 Warfare maps", "چهارده نقشه وارفر"),
+    ("Tools", "ابزارها", "tools.html",
+     ["ابزار", "tools", "ماشین حساب", "calculator"],
+     "Loot profit calculator + route planner",
+     "ماشین‌حساب سود لوت و برنامه‌ریز مسیر"),
+    ("Loot profit calculator", "ماشین‌حساب سود لوت", "tools.html",
+     ["سود لوت", "سود", "ضرر", "سر به سر", "loot profit", "break even",
+      "تکلا", "tekla"],
+     "Net profit, break-even loot, margin",
+     "سود خالص، لوت سر‌به‌سر و حاشیه سود"),
+    ("Route planner", "برنامه‌ریز مسیر", "tools.html",
+     ["مسیر", "روت", "route", "برنامه مسیر", "خروج امن", "extract"],
+     "Suggested stops from map markers",
+     "توقف‌های پیشنهادی از نشانگرهای نقشه"),
 ]
 
 

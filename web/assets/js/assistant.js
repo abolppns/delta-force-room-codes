@@ -152,7 +152,9 @@ var ASSISTANT_SECTIONS = [
   { page: "consumables.html", labelKey: "nav.consumables",
     aliases: ["مصرفی", "consumable"] },
   { page: "blacksite.html", labelKey: "nav.blacksite",
-    aliases: ["بلک سایت", "black site", "blacksite"] }
+    aliases: ["بلک سایت", "black site", "blacksite"] },
+  { page: "tools.html", labelKey: "nav.tools",
+    aliases: ["ابزارها", "ابزار", "tools page", "tools"] }
 ];
 
 /* ==================================================================
@@ -1258,6 +1260,7 @@ function createLocalEngine(data, translate) {
           "• دستور ساخت، کلکتیبل‌ها، ماهی‌گیری و بلک سایت\n" +
           "• آخرین خبرها، نقشه‌های وارفر و تاریخچه‌ی کدها\n" +
           "• نقشه‌ی فعال الان و چرخش نقشه‌ها، کد ساخت بیلد هر سلاح و راهنمای اتاق کد\n" +
+          "• ماشین‌حساب سود لوت و برنامه‌ریز مسیر، و راهنمای مقایسه‌ی بیلدها و سلاح‌ها\n" +
           "• پیدا کردن بخش‌های سایت\n" +
           "اگه چیزی تو داده‌ها نباشه، صادقانه می‌گم و حدس نمی‌زنم. خب، از کجا شروع کنیم؟"
         : "Sure! Here's what I can answer from the site data:\n" +
@@ -1269,6 +1272,7 @@ function createLocalEngine(data, translate) {
           "• Crafting recipes, collectibles, fishing and Black Site\n" +
           "• Latest news, Warfare maps and code history\n" +
           "• Which map is active now, weapon build codes and code-room guides\n" +
+          "• The loot profit calculator and route planner, and how to compare builds and weapons\n" +
           "• Finding sections of the site\n" +
           "If something isn't in the data, I'll say so honestly instead of guessing. So, where shall we start?",
       codes: [],
@@ -2688,6 +2692,99 @@ function createLocalEngine(data, translate) {
                pending };
   }
 
+  /* Phase 2 tools/compare guidance (2026-12-13): deterministic
+     how-it-works answers for the tools page and the build/weapon
+     compare panels. These explain the site's own features and
+     link to them; no price, stat or route is invented here — the
+     calculator runs on the reader's numbers and the route planner
+     on the map markers, both on tools.html. */
+  function answerCalculator(lang) {
+    var lines = lang === "fa" ? [
+      "ماشین‌حساب سود لوت تو بخش «ابزارها»ست و با عددهای خودت کار می‌کنه؛ سایت قیمت زنده‌ی بازار نداره، پس هر عددی رو خودت وارد می‌کنی.",
+      "سه تا عدد می‌دی: ارزش لوت، هزینه‌ی تجهیزات و هزینه‌ی ورود و بقیه (همه به تکلا). سود خالص یعنی ارزش لوت منهای مجموع هر دو هزینه.",
+      "لوت سر‌به‌سر همون مجموع هزینه‌هاست؛ یعنی دست‌کم همون‌قدر لوت باید بیاری تا نه سود کنی نه ضرر. اگه لوتت کمتر باشه، صفحه می‌گه چقدر دیگه لازم داری، و حاشیه‌ی سود هم سود خالص نسبت به هزینه‌ست.",
+      "یه مثال ساده: لوت ۸۵۰ هزار، تجهیزات ۴۰۰ هزار و هزینه‌ی دیگه ۵۰ هزار یعنی سود خالص ۴۰۰ هزار و لوت سر‌به‌سر ۴۵۰ هزار تکلا.",
+      "عدد فارسی هم قبوله و می‌تونی بنویسی 850k یعنی ۸۵۰ هزار. سناریوها رو هم می‌تونی با اسم ذخیره کنی؛ فقط توی همین مرورگر می‌مونن. لینک ابزارها پایینه."
+    ] : [
+      "The loot profit calculator is in the Tools section and runs on your own numbers — the site has no live market feed, so every figure is one you type in.",
+      "You enter three numbers: loot value, gear cost, and entry/other costs (all in Tekla). Net profit is the loot value minus both costs together.",
+      "Break-even loot is exactly that total cost: bring at least that much loot and you neither gain nor lose. If your loot is below it, the page says how much more you still need, and the margin is net profit as a share of cost.",
+      "A quick example: 850k loot, 400k gear and 50k other costs give 400k net profit and a 450k break-even.",
+      "Persian digits work too, and 850k means 850,000. You can save named scenarios; they stay in this browser only. The Tools link is below."
+    ];
+    return { intent: "tools-calculator", codes: [],
+             sources: [{ label: lang === "fa" ? "ماشین‌حساب سود لوت"
+                                             : "Loot profit calculator",
+                         href: "tools.html#calc-heading" }],
+             suggestions: suggestions(lang),
+             text: opener("tools-calculator", lang) + lines.join("\n") };
+  }
+
+  function answerRoutePlanner(lang, map) {
+    var slug = map ? map.slug : "zero-dam";
+    var example = "tools.html?map=" + slug +
+      "&goal=valuable&time=15&risk=med";
+    var lines = lang === "fa" ? [
+      "برنامه‌ریز مسیر تو بخش «ابزارها»ست: نقشه، هدف، وقت و میزان ریسک رو انتخاب می‌کنی و یه ترتیب پیشنهادی از توقف‌ها می‌گیری.",
+      "هدف‌ها این‌هاست: لوت ارزشمند، اتاق‌های کی‌کارت، گاوصندوق‌ها یا خروج امن؛ وقت هم ۱۰، ۱۵، ۲۵ یا ۴۰ دقیقه‌ست و ریسک کم، متوسط یا زیاد. وقت بیشتر و ریسک بالاتر یعنی توقف‌های بیشتر.",
+      "توقف‌ها از نشانگرهای واقعی همون نقشه توی سایت انتخاب و به ترتیب نزدیک‌ترین همسایه چیده می‌شن؛ مسیر داخل ساختمان نیست و در و دیوار و دشمن توی حسابش نیست. اگه نقشه‌ای برای هدفت نشانگر کافی نداشته باشه، صفحه صادقانه می‌گه و از نزدیک‌ترین لوت‌های موجود استفاده می‌کنه.",
+      "لینک مسیرت رو می‌تونی کپی و برای بقیه بفرستی؛ مثلاً این لینک: " + example +
+        " — یعنی نقشه‌ی " + (map ? mapName(map, "fa") : "زیرو دم") +
+        "، هدف لوت ارزشمند، ۱۵ دقیقه و ریسک متوسط. مسیرهای دلخواهت رو هم می‌تونی ذخیره کنی؛ فقط توی همین مرورگر می‌مونن."
+    ] : [
+      "The route planner is in the Tools section: pick a map, a goal, a time budget and a risk level, and you get a suggested order of stops.",
+      "Goals are valuable loot, keycard rooms, safes or a safe extract; time is 10, 15, 25 or 40 minutes and risk is low, medium or high. More time and higher risk mean more stops.",
+      "Stops come from that map's real markers on this site, ordered nearest-neighbour; it is not an in-building path, and doors, walls and enemies are not part of the math. If a map has too few markers for your goal, the page says so honestly and falls back to the nearest valuable loot that exists.",
+      "You can copy your route link and share it; for example " + example +
+        " means " + (map ? mapName(map, "en") : "Zero Dam") +
+        ", valuable-loot goal, 15 minutes, medium risk. Favorite routes can be saved too; they stay in this browser only."
+    ];
+    return { intent: "tools-route", codes: [],
+             sources: [{ label: lang === "fa" ? "برنامه‌ریز مسیر"
+                                             : "Route planner",
+                         href: example }],
+             suggestions: suggestions(lang),
+             text: opener("tools-route", lang) + lines.join("\n") };
+  }
+
+  function answerCompareGuide(lang, kind) {
+    var buildsLines = lang === "fa" ? [
+      "برای مقایسه‌ی بیلدها برو بخش «بیلدها» و روی دو بیلد دکمه‌ی «افزودن به مقایسه» رو بزن؛ جدول مقایسه بالای صفحه میاد و تفاوت‌ها برجسته می‌شن. انتخاب سومی قدیمی‌ترین انتخاب رو کنار می‌زنه.",
+      "با ستاره‌ی هر بیلد می‌تونی علاقه‌مندی‌اش کنی و با فیلتر «فقط علاقه‌مندی‌ها» فقط همونا رو ببینی.",
+      "اگه کد بیلدی از یه بازیکن دیگه گرفتی، پایین همون صفحه توی «افزودن بیلد با کد» بچسبونش و یه اسم براش بذار؛ به‌عنوان بیلد شخصی و بررسی‌نشده فقط توی همین مرورگر ذخیره می‌شه و اون رو هم می‌تونی مقایسه و ستاره‌دار کنی."
+    ] : [
+      "To compare builds, open the Builds section and tap “Add to compare” on two builds; the compare table appears at the top of the page with the differences highlighted. Picking a third build replaces the oldest pick.",
+      "Star any build to favorite it, then use the “Favorites only” filter to see just those.",
+      "If another player gave you a build code, paste it under “Add a build by code” on the same page and give it a name; it is saved as a personal, unverified build in this browser only, and you can compare and star it like the rest."
+    ];
+    var weaponsLines = lang === "fa" ? [
+      "برای مقایسه‌ی سلاح‌ها برو بخش «سلاح‌ها»؛ بالای صفحه دو سلاح رو به‌عنوان سلاح اول و دوم انتخاب کن تا آمار پایه‌شون کنار هم بیاد.",
+      "فقط جاهایی برجسته می‌شن که بهتر بودنشون روشنه: آسیب، آسیب به زره و ظرفیت بیشتر و وزن کمتر. نرخ شلیک و قیمت راهنما برجسته نمی‌شن، چون بیشتر یا کمتر بودنشون همیشه بهتر نیست؛ هرجا داده‌ای نباشه «نامشخص» نوشته می‌شه.",
+      "اگه اسم دو سلاح رو همین‌جا بهم بگی، آمارشون رو از داده‌های سایت کنار هم برات می‌چینم."
+    ] : [
+      "To compare weapons, open the Weapons section and pick a first and a second weapon at the top of the page to see their base stats side by side.",
+      "Only clear-cut wins are highlighted: higher damage, armor damage and capacity, and lower weight. Fire rate and reference price are not highlighted, because more or less is not always better; missing data is shown as “Unknown”.",
+      "Name two weapons here and I will line their stats up from the site data for you."
+    ];
+    var lines = kind === "builds" ? buildsLines
+      : kind === "weapons" ? weaponsLines
+      : buildsLines.concat(weaponsLines);
+    var sources = [];
+    if (kind !== "weapons") {
+      sources.push({ label: lang === "fa" ? "مقایسه‌ی بیلدها"
+                                         : "Compare builds",
+                     href: "builds.html#compare-panel" });
+    }
+    if (kind !== "builds") {
+      sources.push({ label: lang === "fa" ? "مقایسه‌ی سلاح‌ها"
+                                         : "Compare weapons",
+                     href: "weapons.html#compare-panel" });
+    }
+    return { intent: "compare-guide", codes: [], sources: sources,
+             suggestions: suggestions(lang),
+             text: opener("compare-guide", lang) + lines.join("\n") };
+  }
+
   /* ---------- router ---------- */
 
   function answer(query, lang, options) {
@@ -2747,6 +2844,19 @@ function createLocalEngine(data, translate) {
       "کد ساخت", "کد بیلد", "build code", "loadout code"]);
     var wantsCodeRoom = hasAny(q, ["اتاق کد", "code room",
       "مسیر اتاق", "راه اتاق کد", "code room route"]);
+    var wantsCalculator = hasAny(q, ["ماشین حساب", "ماشینحساب",
+      "حساب سود", "سود لوت", "سر به سر", "سربه سر", "calculator",
+      "loot profit", "break even", "breakeven", "net profit"]);
+    var wantsRoutePlanner = hasAny(q, ["برنامه ریز مسیر",
+      "برنامهریز مسیر", "مسیر پیشنهادی", "route planner",
+      "suggested route", "route plan"]);
+    /* Compare guidance: how to use the compare panels. Two named
+       weapons/operators still get the data comparison below, and a
+       plain build-code ask («بیلد M4A1») still gets the code. */
+    var wantsCompareGuide = wantsCompare &&
+      (hasAny(q, ["بیلد", "build", "builds", "سلاح", "weapon",
+                  "weapons", "تفنگ"]) ||
+       hasAny(q, ["چطور", "چطوری", "چگونه", "how"]));
     var wantsWeapon = hasAny(q, ["سلاح", "weapon", "weapons", "تفنگ",
                                  "رایفل", "اسنایپر", "sniper", "shotgun",
                                  "شاتگان", "کلت", "pistol", "smg"]);
@@ -2803,6 +2913,27 @@ function createLocalEngine(data, translate) {
        answers that must win over the generic code, map-list and
        weapon-entity routes («اتاق کد کجاست» is not a door-code
        question, «کد ساخت AK-12» is not a crafting recipe). */
+    /* «ابزارها کجاست» is section navigation, not the collectible
+       whose name contains ابزار. */
+    if (!result && hasAny(q, ["ابزارها", "tools page"]) &&
+        hasAny(q, ["کجاست", "کجا هست", "where is", "where are"])) {
+      result = answerNavigation(q, lang);
+    }
+    if (!result && wantsCalculator) result = answerCalculator(lang);
+    if (!result && wantsRoutePlanner && !wantsCodeRoom) {
+      result = answerRoutePlanner(lang, map);
+      if (map) result.entity = remember("map", map.slug, map.en);
+    }
+    if (!result && wantsCompareGuide) {
+      var namedWeapons = findEntities(q, ["weapon"]);
+      var namedOps = findEntities(q, ["operator"]);
+      if (wantsBuild) {
+        result = answerCompareGuide(lang, "builds");
+      } else if (namedWeapons.length < 2 && namedOps.length < 2) {
+        result = answerCompareGuide(lang,
+          wantsWeapon ? "weapons" : null);
+      }
+    }
     if (!result && wantsCodeRoom) {
       result = answerCodeRoom(lang, map);
       if (map) result.entity = remember("map", map.slug, map.en);
@@ -3123,7 +3254,9 @@ var GAME_WORDS = [
   "کرفتینگ", "crafting", "دستور ساخت", "مهمات", "ammo", "فشنگ",
   "تجهیزات", "gear", "کلکتیبل", "collectible", "مصرفی", "consumable",
   "ماهیگیری", "fishing", "بلک سایت", "blacksite", "کلاه", "جلیقه",
-  "چرخش", "rotation", "اتاق کد", "code room"
+  "چرخش", "rotation", "اتاق کد", "code room", "ابزارها", "ابزار",
+  "ماشین حساب", "سود لوت", "مسیر پیشنهادی", "tools", "calculator",
+  "route planner", "loot profit"
 ];
 
 function isOffTopic(query) {

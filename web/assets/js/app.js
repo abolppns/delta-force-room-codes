@@ -106,6 +106,7 @@
     "codes.html": "title.codes",
     "rotation.html": "title.rotation",
     "missions.html": "title.missions",
+    "tools.html": "title.tools",
     "search.html": "title.search",
     "operations.html": "title.operations",
     "ops-zero-dam.html": "title.ops_zero_dam",
@@ -898,6 +899,22 @@
           ml.setAttribute("aria-current", "page");
         }
         rot.parentNode.insertBefore(ml, rot.nextSibling);
+      }
+    }
+    /* Phase 2: tools link injected the same way, right after the
+       missions link (or rotation where missions is static). */
+    if (drawer && !drawer.querySelector('a[href="tools.html"]')) {
+      var anchor = drawer.querySelector('a[href="missions.html"]') ||
+        drawer.querySelector('a[href="rotation.html"]');
+      if (anchor) {
+        var tl = el("a", "nav-link", null);
+        tl.href = "tools.html";
+        tl.setAttribute("data-i18n", "nav.tools");
+        tl.textContent = t("nav.tools");
+        if (window.location.pathname.split("/").pop() === "tools.html") {
+          tl.setAttribute("aria-current", "page");
+        }
+        anchor.parentNode.insertBefore(tl, anchor.nextSibling);
       }
     }
     if (navBtn && drawer) {

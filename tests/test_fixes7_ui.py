@@ -64,7 +64,8 @@ EXPECTED_COUNTS = {
     "gear": 115,
     "consumable": 38,
     "warfare": 14,
-    "page": 8,
+    # 12 page entries: 8 original + missions + tools/calculator/route.
+    "page": 12,
 }
 
 
@@ -84,7 +85,7 @@ class TestSearchIndex(unittest.TestCase):
         self.assertTrue(path.exists(), "search index missing — run scripts/generate_search_index.py")
         index = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(index["schema_version"], 1)
-        self.assertEqual(len(index["entries"]), 1573)
+        self.assertEqual(len(index["entries"]), 1577)
         counts = {}
         for entry in index["entries"]:
             counts[entry["t"]] = counts.get(entry["t"], 0) + 1
@@ -306,7 +307,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v27"', sw)
+        self.assertIn('CACHE = "dft-v29"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

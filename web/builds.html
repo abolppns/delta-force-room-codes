@@ -89,9 +89,24 @@
   <div id="statusbar" class="statusbar" aria-live="polite"></div>
   <div id="banner-slot"></div>
 
+  <section id="compare-panel" class="compare-panel" aria-live="polite"></section>
+
+  <details class="import-build">
+    <summary data-i18n="builds.import_title">Add a build by code</summary>
+    <p class="muted" data-i18n="builds.import_hint">Paste a code you got from another player and give it a name; it is stored only in this browser and is not verified.</p>
+    <label class="field-label" for="import-name" data-i18n="builds.import_name_label">Build name</label>
+    <input id="import-name" class="search-box" type="text" maxlength="80" data-i18n-placeholder="builds.import_name_placeholder" placeholder="e.g. My Warfare build">
+    <label class="field-label" for="import-code" data-i18n="builds.import_code_label">Share code</label>
+    <input id="import-code" class="search-box code-input" type="text" dir="ltr" autocomplete="off" spellcheck="false" data-i18n-placeholder="builds.import_code_placeholder" placeholder="Paste the build code here…">
+    <button id="import-add" class="btn btn-primary" type="button" data-i18n="builds.import_add">Add personal build</button>
+  </details>
+
   <div class="list-tools">
     <div class="toolbar">
       <input id="search" class="search-box" type="search" data-i18n-placeholder="builds.search_placeholder" data-i18n-aria="builds.search_placeholder" placeholder="Search weapons…" aria-label="Search weapons">
+      <div class="chip-row">
+        <button id="fav-filter" class="filter-chip" type="button" aria-pressed="false" data-i18n="builds.favorites_filter">Favorites only</button>
+      </div>
       <div id="class-chips" class="chip-row" role="group" data-i18n-aria="builds.filter_class" aria-label="Weapon class"></div>
       <div id="mode-chips" class="chip-row" role="group" data-i18n-aria="builds.filter_mode" aria-label="Game mode"></div>
       <div id="tag-chips" class="chip-row" role="group" data-i18n-aria="builds.filter_tag" aria-label="Build tag"></div>
