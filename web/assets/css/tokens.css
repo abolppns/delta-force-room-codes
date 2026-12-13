@@ -179,6 +179,9 @@
 
   --shadow-card: 0 1px 3px rgb(33 26 18 / 0.14);
   --shadow-pop: 0 8px 24px rgb(33 26 18 / 0.2);
+  --glass-bg: rgb(255 253 248 / 0.86);
+  --glass-line: rgb(122 106 79 / 0.38);
+  --glass-shadow: 0 8px 20px rgb(33 26 18 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.65);
 }
 
 /* System preference when the user has not chosen a theme. */
@@ -230,6 +233,9 @@
 
     --shadow-card: 0 1px 3px rgb(33 26 18 / 0.14);
     --shadow-pop: 0 8px 24px rgb(33 26 18 / 0.2);
+    --glass-bg: rgb(255 253 248 / 0.86);
+    --glass-line: rgb(122 106 79 / 0.38);
+    --glass-shadow: 0 8px 20px rgb(33 26 18 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.65);
   }
 }
 

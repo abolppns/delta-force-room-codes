@@ -39,6 +39,13 @@
 
 ## قابلیت‌ها
 
+### داشبورد و تم شیشه‌ای
+
+- خانه یک داشبورد تصمیم‌گیری است: اسلایدر خودکار شش نقشه با کد امروز و دکمه‌ی کپی، کارت‌های تصویری دسترسی سریع (کد درها، نقشه‌های تاکتیکی، تجهیزات و دستیار)، بخش «اطلاعات امروز» با برچسب اعتماد به داده، نقشه‌های پرکاربرد و کارت دستیار هوشمند.
+- تم شیشه‌ای در همه‌ی صفحه‌ها: سربرگ و منوی پایین کپسول‌های شیشه‌ای شناور با بلور و سایه‌ی کوچک‌اند و کارت‌ها و دکمه‌ها و نشان‌ها هم همان حالت شیشه‌ای ریز را دارند؛ در تم روشن و تیره هر دو خوانا می‌مانند.
+- منوی پایین موبایل پنج بخش پرکاربرد دارد: خانه، نقشه، عملیات، تجهیزات و دستیار؛ بقیه‌ی بخش‌ها در منوی همبرگری و جست‌وجوی سراسری هستند و هیچ قابلیتی حذف نشده است.
+- موسیقی پس‌زمینه هنگام جابه‌جایی بین صفحه‌ها قطع نمی‌شود و نسخه‌ی تازه‌ی سایت خودکار روی گوشی به‌روز می‌شود.
+
 ### کدهای درها
 
 - شش کد روزانه، یکی برای هر نقشه‌ی عملیات، فقط وقتی منتشر می‌شود که دست‌کم دو منبع عمومی مستقل از سه منبع روی آن توافق داشته باشند.
@@ -230,7 +237,7 @@ tests/          تست‌های خودکار
 
 **Delta Watch** is a mobile-first Persian/English wiki and assistant for Delta Force, live at https://abolppns.github.io/delta-force-room-codes/ — free, unofficial, and usable without an account.
 
-It includes: the six daily door codes published only on 2-of-3 source agreement, with per-code freshness badges, stale/conflict warnings, auto-refresh, and a 7-day history; six Operations hubs with 1,327 interactive map markers and locked-room guide cards; 14 Warfare map pages; a live map-rotation page with timezone selection; all 100 keycards and 18 operators with verbatim ability descriptions; databases for weapons, ammo, gear, consumables, crafting, collectibles, fishing, and Black Site; tools — a loot profit calculator, a route planner that draws the route on the map and downloads it as an image, build and weapon comparison; a squad planner, favorites hub, missions section, and browser notifications; categorized FA/EN news from six public Telegram channels plus Steam, merged and deduplicated with draft approval before publishing; and a four-layer assistant (local engine, free model chain, on-device model, user's own API key) that answers only from site data and never generates door codes.
+It includes: a glass dashboard home — an auto-rotating six-map hero slider with today's code, image quick-access cards, a today's-intelligence section with data-trust badges, popular maps, and an assistant card — with floating glass pill header and a five-item bottom navigation (Home, Map, Raid, Loadout, Assistant) across every page, the rest reachable from the drawer menu and global search; the six daily door codes published only on 2-of-3 source agreement, with per-code freshness badges, stale/conflict warnings, auto-refresh, and a 7-day history; six Operations hubs with 1,327 interactive map markers and locked-room guide cards; 14 Warfare map pages; a live map-rotation page with timezone selection; all 100 keycards and 18 operators with verbatim ability descriptions; databases for weapons, ammo, gear, consumables, crafting, collectibles, fishing, and Black Site; tools — a loot profit calculator, a route planner that draws the route on the map and downloads it as an image, build and weapon comparison; a squad planner, favorites hub, missions section, and browser notifications; categorized FA/EN news from six public Telegram channels plus Steam, merged and deduplicated with draft approval before publishing; and a four-layer assistant (local engine, free model chain, on-device model, user's own API key) that answers only from site data and never generates door codes.
 
 The site is an offline-ready PWA with full RTL/LTR support, cookie-free aggregate analytics, and no secrets in the page. Scheduled jobs validate public data against versioned schemas and fail safe: previous data is kept and garbage is never published. Known limits are stated honestly — mission lists, room photos, and some map markers await in-game verification, builds are a dated snapshot with a staleness warning, and there are no live market prices or boss respawn timers because no reliable public source exists.
 

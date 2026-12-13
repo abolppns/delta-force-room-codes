@@ -9,17 +9,17 @@
    Colors come ONLY from tokens.css variables. --accent is a fill
    (paired with --on-accent); amber text/links use --accent-text. */
 
-.assistant-main { max-width: 760px; padding-top: 8px; }
+.assistant-main { max-width: 760px; padding-top: 20px; }
 
 .chat-shell {
   display: flex; flex-direction: column;
   max-width: 720px; margin: 0 auto;
-  min-height: calc(100dvh - 230px);
+  min-height: calc(100dvh - 300px);
 }
 
 /* ---------- Empty state / greeting hero ---------- */
 .chat-empty {
-  margin: auto 0; padding: 32px 8px 20px;
+  margin: auto 0; padding: 24px 8px 20px;
   text-align: center;
 }
 .chat-shell.has-msgs .chat-empty { display: none; }

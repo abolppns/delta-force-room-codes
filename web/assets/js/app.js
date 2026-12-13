@@ -1184,6 +1184,8 @@
             history.pushState({ dftSoft: true, scroll: 0 }, "", url.href);
           } catch (e) { /* history unavailable */ }
         }
+        document.documentElement.classList.toggle(
+          "has-hero", !!doc.getElementById("hero-slider"));
         closeDrawerSoft();
         markCurrent(url.pathname.split("/").pop() || "index.html");
         applyStrings();
@@ -1285,6 +1287,7 @@
     setMusic: setMusic,
     storedMusic: storedMusic,
     fetchFeed: fetchFeed,
+    readFeedCache: readCache,
     relativeTime: relativeTime,
     timeToMidnightUTC: timeToMidnightUTC,
     statusChip: statusChip,

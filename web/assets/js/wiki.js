@@ -62,7 +62,7 @@
       title.textContent = DFT.t("maps." + MAPS[idx].key);
       titleEn.textContent = MAPS[idx].map.toUpperCase();
       var code = currentCode();
-      codeEl.textContent = code || "----";
+      codeEl.textContent = code || (feedData ? "----" : "\u2026");
       badge.disabled = !code;
       /* The badge must never call yesterday's code "today's code":
          the label follows the same freshness rule as the cards. */
@@ -71,9 +71,11 @@
         ? DFT.codeFreshness(entry, feedData, feedFromCache) : "fresh";
       var label = document.getElementById("hero-code-label");
       if (label) {
-        label.textContent = fresh === "fresh"
-          ? DFT.t("home.hero_today_code")
-          : DFT.t("home." + fresh + "_badge");
+        label.textContent = !code && !feedData
+          ? DFT.t("common.loading")
+          : fresh === "fresh"
+            ? DFT.t("home.hero_today_code")
+            : DFT.t("home." + fresh + "_badge");
       }
       badge.classList.toggle("is-stale", fresh === "stale");
       copyBtn.disabled = !code;
@@ -203,6 +205,10 @@
         }
       }
     });
+    if (hero && DFT.readFeedCache) {
+      var cached = DFT.readFeedCache("room-codes");
+      if (cached && cached.codes) hero.setCodes(cached.codes, cached, true);
+    }
     DFT.ready.then(function () { view.load(); });
     DFT.onLanguageChange = function () {
       view.render();

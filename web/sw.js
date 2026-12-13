@@ -61,7 +61,7 @@
    search and in-chat build/gear comparison. The six map marker
    files load as lazy assistant extras and stay runtime-cached,
    so the precache list is unchanged.
-   dft-v34 (2026-12-13): project renamed Delta Force Tracker ->
+   dft-v35 (2026-12-13): project renamed Delta Force Tracker ->
    Delta Watch (FA: دیده‌بان دلتا); brand text only, URLs and
    storage keys unchanged.
    The on-device model itself lives in WebLLM's own caches, which the
@@ -70,7 +70,10 @@
 
 "use strict";
 
-var CACHE = "dft-v34";
+/* dft-v35 (2026-12-13): glass-theme bugfixes — has-hero home-only
+   on soft nav, opaque-enough glass header/nav, light glass tokens,
+   cache-first hero codes. */
+var CACHE = "dft-v35";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
