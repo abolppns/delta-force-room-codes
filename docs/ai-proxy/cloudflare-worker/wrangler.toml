@@ -14,7 +14,7 @@ workers_dev = true
 [observability]
 enabled = true
 
-# Workers AI binding (default provider; GLM-4.7-Flash, free daily
+# Workers AI binding (default provider; free-model chain, free daily
 # Neuron allocation on the Workers Free plan — see ../decision.md).
 [ai]
 binding = "AI"
@@ -23,7 +23,15 @@ binding = "AI"
 # "workers-ai" (default, no API key) or "upstream" (OpenAI-compatible
 # endpoint + LLM_API_KEY secret).
 PROVIDER = "workers-ai"
-WORKERS_AI_MODEL = "@cf/zai-org/glm-4.7-flash"
+# Free-model fallback chain (comma-separated, tried in order; any
+# error/empty/timeout switches to the next automatically). The daily
+# 10,000-Neuron free quota is shared by all models. See README-fa.md.
+WORKERS_AI_MODELS = "@cf/zai-org/glm-5.3-flash,@cf/qwen/qwen3-30b-a3b-fp8,@cf/google/gemma-4-26b-a4b-it,@cf/zai-org/glm-4.7-flash"
+# Max attempts/day on the first (priciest) model before the chain
+# starts from the cheaper second model, preserving the free quota.
+FIRST_MODEL_DAILY_CAP = "150"
+MODEL_TIMEOUT_MS = "15000"
+MODEL_TOTAL_TIMEOUT_MS = "50000"
 # Only used when PROVIDER = "upstream". Example (Z.AI international):
 # UPSTREAM_BASE_URL = "https://api.z.ai/api/paas/v4"
 # UPSTREAM_MODEL = "glm-4.7-flash"

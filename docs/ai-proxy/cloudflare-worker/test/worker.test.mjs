@@ -20,7 +20,7 @@ function ask(body, { origin = ORIGIN, env = {}, headers = {} } = {}) {
   const fullEnv = {
     AI: {
       run: async (model, input) => {
-        assert.equal(model, "@cf/zai-org/glm-4.7-flash");
+        assert.ok(_test.DEFAULT_MODEL_CHAIN.includes(model), model);
         assert.ok(input.messages[0].content.includes("ONLY on the CONTEXT"));
         return { response: "<think>reasoning</think>باس براکش عقاب آبی است." };
       },
@@ -144,4 +144,64 @@ test("grounded prompt: not-found sentence + injection guard present", () => {
   assert.ok(messages[0].content.includes("GAME-ONLY SCOPE"));
   assert.ok(messages[0].content.includes(
     "I only answer about the Delta Force game"));
+});
+
+test("model chain: first model errors -> second answers, model reported", async () => {
+  const calls = [];
+  const res = await ask(GOOD, { env: { AI: { run: async (model) => {
+    calls.push(model);
+    if (calls.length === 1) throw new Error("429 quota");
+    return { response: "جواب مدل دوم" };
+  } } } });
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.text, "جواب مدل دوم");
+  assert.equal(data.model, _test.DEFAULT_MODEL_CHAIN[1]);
+  assert.deepEqual(calls, _test.DEFAULT_MODEL_CHAIN.slice(0, 2));
+});
+
+test("model chain: empty answers fall through to third model", async () => {
+  let n = 0;
+  const res = await ask(GOOD, { env: { AI: { run: async () => {
+    n += 1;
+    return n < 3 ? { response: "  " } : { choices: [{ message: { content: "سومی" } }] };
+  } } } });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).model, _test.DEFAULT_MODEL_CHAIN[2]);
+});
+
+test("model chain: all models fail -> 502 fallback, codes never invented", async () => {
+  const res = await ask(GOOD, { env: { AI: { run: async () => {
+    throw new Error("503");
+  } } } });
+  assert.equal(res.status, 502);
+  assert.equal((await res.json()).fallback, true);
+});
+
+test("model chain: slow first model times out, second answers", async () => {
+  let n = 0;
+  const res = await ask(GOOD, { env: {
+    MODEL_TIMEOUT_MS: "30",
+    AI: { run: async () => {
+      n += 1;
+      if (n === 1) await new Promise((r) => setTimeout(r, 200));
+      return { response: "بعد از تایم‌اوت" };
+    } },
+  } });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).text, "بعد از تایم‌اوت");
+});
+
+test("model chain: WORKERS_AI_MODELS env overrides order", async () => {
+  assert.deepEqual(
+    _test.modelChain({ WORKERS_AI_MODELS: "@cf/a/one, @cf/b/two ,@cf/a/one" }),
+    ["@cf/a/one", "@cf/b/two"]);
+  assert.deepEqual(_test.modelChain({ WORKERS_AI_MODEL: "@cf/x/y" }), ["@cf/x/y"]);
+  const seen = [];
+  const res = await ask(GOOD, { env: {
+    WORKERS_AI_MODELS: "@cf/custom/first,@cf/custom/second",
+    AI: { run: async (model) => { seen.push(model); throw new Error("x"); } },
+  } });
+  assert.equal(res.status, 502);
+  assert.deepEqual(seen, ["@cf/custom/first", "@cf/custom/second"]);
 });

@@ -5,9 +5,12 @@
  * ../../README-fa.md for deploy steps.
  *
  * Two provider modes (env.PROVIDER):
- *   "workers-ai" (default, recommended): GLM-4.7-Flash through the
- *     Workers AI binding `env.AI`. No upstream API key at all; usage is
- *     metered against the account's free daily Neuron allocation.
+ *   "workers-ai" (default, recommended): a chain of free Workers AI
+ *     models through the binding `env.AI` (see DEFAULT_MODEL_CHAIN).
+ *     No upstream API key at all; usage is metered against the
+ *     account's free daily Neuron allocation (10,000/day, shared by
+ *     ALL models — switching models does not reset the quota, cheaper
+ *     models only stretch it further).
  *   "upstream": any OpenAI-compatible chat-completions endpoint
  *     (e.g. Z.AI https://api.z.ai/api/paas/v4). The key is read ONLY
  *     from the Worker secret env.LLM_API_KEY (`wrangler secret put
@@ -181,20 +184,85 @@ function cleanAnswer(raw) {
     .slice(0, MAX_ANSWER_CHARS);
 }
 
+/* Free-model fallback chain, quality-first but quota-aware.
+ * Neuron prices (official pricing page, checked 2026-12-13), per M
+ * input/output tokens:
+ *   glm-5.3-flash     13,636 / 45,455  newer, likely best Persian
+ *   qwen3-30b-a3b-fp8  4,625 / 30,475  cheap MoE, strong multilingual
+ *   gemma-4-26b-a4b    9,091 / 27,273  cheap output
+ *   glm-4.7-flash      5,500 / 36,400  proven live on this site
+ * At ~1,200 input + ~400 output tokens per answer that is roughly
+ * 35 / 18 / 22 / 21 Neurons per answer, i.e. ~290 / 565 / 459 / 470
+ * answers if a model spent the whole 10,000-Neuron free day alone.
+ * The first (priciest) model is capped per day so it cannot eat the
+ * whole quota early; after the cap the chain starts at model two.
+ * Any error (quota, rate limit, 5xx, paid-only model, empty answer,
+ * timeout) falls through to the next model automatically. */
+const DEFAULT_MODEL_CHAIN = [
+  "@cf/zai-org/glm-5.3-flash",
+  "@cf/qwen/qwen3-30b-a3b-fp8",
+  "@cf/google/gemma-4-26b-a4b-it",
+  "@cf/zai-org/glm-4.7-flash",
+];
+
+function modelChain(env) {
+  const list = String(env.WORKERS_AI_MODELS || "")
+    .split(",").map((m) => m.trim()).filter(Boolean);
+  if (list.length) return [...new Set(list)];
+  if (env.WORKERS_AI_MODEL) return [env.WORKERS_AI_MODEL];
+  return DEFAULT_MODEL_CHAIN;
+}
+
+// Per-isolate daily attempt counter for the first chain model.
+let firstModelDay = { start: 0, count: 0 };
+
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("model timeout")), ms)),
+  ]);
+}
+
 async function callWorkersAi(env, messages) {
   if (!env.AI || typeof env.AI.run !== "function") {
     throw new Error("Workers AI binding (env.AI) is not configured");
   }
-  const model = env.WORKERS_AI_MODEL || "@cf/zai-org/glm-4.7-flash";
-  const result = await env.AI.run(model, {
-    messages,
-    max_tokens: intEnv(env, "MAX_OUTPUT_TOKENS", 2000),
-    temperature: 0.2,
-  });
-  // Workers AI returns { response } for chat models; some models return
-  // an OpenAI-style { choices: [...] }. Accept both.
-  return cleanAnswer(
-    result?.response ?? result?.choices?.[0]?.message?.content ?? "");
+  const chain = modelChain(env);
+  const perModelMs = intEnv(env, "MODEL_TIMEOUT_MS", 15_000);
+  const deadline = Date.now() + intEnv(env, "MODEL_TOTAL_TIMEOUT_MS", 50_000);
+  const firstCap = intEnv(env, "FIRST_MODEL_DAILY_CAP", 150);
+  const dayStart = Math.floor(Date.now() / 86_400_000) * 86_400_000;
+  if (firstModelDay.start !== dayStart) {
+    firstModelDay = { start: dayStart, count: 0 };
+  }
+  let lastError = null;
+  for (let i = 0; i < chain.length; i += 1) {
+    if (i === 0 && chain.length > 1 && firstModelDay.count >= firstCap) {
+      continue; // preserve quota: start from the cheaper models
+    }
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break;
+    if (i === 0) firstModelDay.count += 1;
+    try {
+      const result = await withTimeout(env.AI.run(chain[i], {
+        messages,
+        // Thinking models burn tokens before the visible answer;
+        // 2000 was proven necessary for GLM-4.7-Flash.
+        max_tokens: intEnv(env, "MAX_OUTPUT_TOKENS", 2000),
+        temperature: 0.2,
+      }), Math.min(perModelMs, remaining));
+      // Workers AI returns { response } for chat models; some models
+      // return an OpenAI-style { choices: [...] }. Accept both.
+      const text = cleanAnswer(
+        result?.response ?? result?.choices?.[0]?.message?.content ?? "");
+      if (text) return { text, model: chain[i] };
+      lastError = new Error("empty model answer");
+    } catch (err) {
+      lastError = err; // quota / rate / 5xx / timeout -> next model
+    }
+  }
+  throw lastError || new Error("all models unavailable");
 }
 
 async function callUpstream(env, messages) {
@@ -222,7 +290,7 @@ async function callUpstream(env, messages) {
     });
     if (!res.ok) throw new Error(`upstream HTTP ${res.status}`);
     const data = await res.json();
-    return cleanAnswer(data?.choices?.[0]?.message?.content ?? "");
+    return { text: cleanAnswer(data?.choices?.[0]?.message?.content ?? ""), model };
   } finally {
     clearTimeout(timer);
   }
@@ -274,11 +342,12 @@ export default {
     if (!payload) return fail(400, "invalid payload", origin);
 
     let text;
+    let model;
     try {
       const messages = buildMessages(payload);
-      text = (env.PROVIDER || "workers-ai") === "upstream"
+      ({ text, model } = (env.PROVIDER || "workers-ai") === "upstream"
         ? await callUpstream(env, messages)
-        : await callWorkersAi(env, messages);
+        : await callWorkersAi(env, messages));
     } catch {
       // Deliberately no provider error detail to the client.
       return fail(502, "model unavailable", origin);
@@ -294,10 +363,10 @@ export default {
       }
     }
     return json(
-      { intent: "model", text, codes: [], sources, suggestions: [] },
+      { intent: "model", text, model, codes: [], sources, suggestions: [] },
       200, origin);
   },
 };
 
 // Exported for unit tests only.
-export const _test = { validatePayload, buildMessages, cleanAnswer };
+export const _test = { validatePayload, buildMessages, cleanAnswer, modelChain, DEFAULT_MODEL_CHAIN };

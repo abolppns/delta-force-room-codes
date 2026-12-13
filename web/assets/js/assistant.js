@@ -130,7 +130,7 @@ var ASSISTANT_SECTIONS = [
   { page: "collectibles.html", labelKey: "nav.collectibles",
     aliases: ["کلکتیبل", "collectible", "کلکسیون"] },
   { page: "fishing.html", labelKey: "nav.fishing",
-    aliases: ["ماهیگیری", "fishing"] },
+    aliases: ["ماهیگیری", "ماهی گیری", "ماهی", "fishing", "fish"] },
   { page: "gear.html", labelKey: "nav.gear",
     aliases: ["تجهیزات", "gear", "زره"] },
   { page: "consumables.html", labelKey: "nav.consumables",
@@ -713,6 +713,100 @@ function createLocalEngine(data, translate) {
     };
   }
 
+  var FISH_RARITY = ["white", "green", "blue", "purple", "gold", "red"];
+  function fishList() {
+    return (data.fishing && data.fishing.fish) || [];
+  }
+  function fishName(f, lang) {
+    return (lang === "fa" ? f.name.fa : f.name.en) || f.name.en || f.name.fa;
+  }
+  function fishTopTier(f) {
+    var best = null;
+    (f.tiers || []).forEach(function (t) {
+      if (!best || FISH_RARITY.indexOf(t.rarity) >
+          FISH_RARITY.indexOf(best.rarity) ||
+          (t.rarity === best.rarity &&
+           (t.weight_kg || 0) > (best.weight_kg || 0))) best = t;
+    });
+    return best;
+  }
+  function answerFishing(q, lang) {
+    var fish = fishList();
+    var src = [{ label: lang === "fa" ? "بخش ماهی‌گیری" : "Fishing",
+                 href: "fishing.html" }];
+    if (!fish.length) {
+      return { intent: "fishing", codes: [], sources: src,
+               suggestions: suggestions(lang),
+               text: lang === "fa"
+                 ? "بخش ماهی‌گیری سایت فهرست ماهی‌ها، مکان‌ها و طعمه‌ها را دارد؛ روی لینک زیر بزن."
+                 : "The site's fishing section lists the fish, spots and bait — tap the link below." };
+    }
+    var named = fish.filter(function (f) {
+      return (f.name.en && q.indexOf(normalizeText(f.name.en)) !== -1) ||
+             (f.name.fa && q.indexOf(normalizeText(f.name.fa)) !== -1);
+    });
+    if (named.length) {
+      var f0 = named[0], top0 = fishTopTier(f0);
+      var spots = (f0.distribution || []).map(function (d) {
+        var m = ASSISTANT_MAPS.filter(function (x) {
+          return x.slug === d.map; })[0];
+        return (m ? mapName(m, lang) : d.map) +
+          (d.spot ? " — " + (lang === "fa" ? d.spot.fa : d.spot.en) : "");
+      });
+      return { intent: "fishing", codes: [], sources: src,
+               suggestions: suggestions(lang),
+               text: fishName(f0, lang) +
+                 (top0 ? (lang === "fa"
+                   ? ": بالاترین رده‌اش در داده‌ها " + top0.rarity +
+                     " با وزن " + top0.weight_kg + " کیلوگرم است."
+                   : ": top tier in the data is " + top0.rarity +
+                     " at " + top0.weight_kg + " kg.") : ".") +
+                 (spots.length ? "\n" + (lang === "fa" ? "مکان‌ها: "
+                   : "Spots: ") + spots.join(lang === "fa" ? "، " : ", ")
+                   : "") };
+    }
+    var wantsBest = hasAny(q, ["بهترین", "best", "قوی ترین", "نایاب ترین",
+                               "rarest", "گران ترین"]);
+    if (wantsBest) {
+      var reds = fish.filter(function (f) {
+        var t = fishTopTier(f); return t && t.rarity === "red";
+      }).sort(function (a, b) {
+        return (fishTopTier(b).weight_kg || 0) -
+               (fishTopTier(a).weight_kg || 0);
+      });
+      var lines = reds.map(function (f) {
+        return "• " + fishName(f, lang) + " — " +
+          fishTopTier(f).weight_kg + (lang === "fa" ? " کیلوگرم" : " kg");
+      });
+      return { intent: "fishing", codes: [], sources: src,
+               suggestions: suggestions(lang),
+               text: (lang === "fa"
+                 ? "در داده‌های سایت رتبه‌بندی «بهترین ماهی» نیست، ولی نایاب‌ترین رده قرمز است و " +
+                   reds.length + " ماهی به آن می‌رسند (سنگین‌ترین اول):\n"
+                 : "The site data has no single \"best fish\" ranking, but red is the rarest tier and " +
+                   reds.length + " fish reach it (heaviest first):\n") +
+                 lines.join("\n") };
+    }
+    var mapsWithFish = [];
+    fish.forEach(function (f) {
+      (f.distribution || []).forEach(function (d) {
+        if (mapsWithFish.indexOf(d.map) === -1) mapsWithFish.push(d.map);
+      });
+    });
+    var mapNames = mapsWithFish.map(function (slug) {
+      var m = ASSISTANT_MAPS.filter(function (x) {
+        return x.slug === slug; })[0];
+      return m ? mapName(m, lang) : slug;
+    });
+    return { intent: "fishing", codes: [], sources: src,
+             suggestions: suggestions(lang),
+             text: lang === "fa"
+               ? "در داده‌های سایت " + fish.length + " ماهی ثبت شده و در این نقشه‌ها می‌شود ماهی گرفت: " +
+                 mapNames.join("، ") + ". اسم هر ماهی را بگو تا رده و مکان‌هایش را بدهم؛ فهرست کامل با طعمه و چوب در بخش ماهی‌گیری است."
+               : "The site data lists " + fish.length + " fish, catchable on: " +
+                 mapNames.join(", ") + ". Name any fish for its tier and spots; the full list with bait and rods is in the fishing section." };
+  }
+
   function answerNavigation(q, lang) {
     var found = null;
     ASSISTANT_SECTIONS.forEach(function (sec) {
@@ -798,9 +892,21 @@ function createLocalEngine(data, translate) {
       "best", "better", "recommend", "compare", "comparison",
       "versus", "vs", "strategy", "survive", "tips", "نکته"]) &&
       !wantsCode;
+    var wantsFishing = hasAny(q, ["ماهی", "ماهیگیری", "ماهی گیری",
+                                  "fish", "fishing"]);
+    var wantsGuardian = hasAny(q, ["نگهبان", "guardian"]) ||
+      (openQuestion && wantsBoss);
     var result;
     if (greetingOnly) {
       result = answerGreeting(lang, greetingKind);
+    } else if (wantsFishing) {
+      result = answerFishing(q, lang);
+    } else if (wantsGuardian) {
+      result = answerBossList(lang);
+      result.text = (lang === "fa"
+        ? "در داده‌های سایت رتبه‌بندی قدرت باس‌ها نیست، پس «قوی‌ترین» را حدس نمی‌زنم. باس هر نقشه این‌هاست:\n"
+        : "The site data has no boss strength ranking, so I will not guess the \"strongest\". Each map's boss:\n") +
+        result.text.split("\n").slice(1).join("\n");
     } else if (openQuestion) {
       result = unknown(lang);
     } else if (hasAny(q, ["تاریخچه", "history", "کدهای قبلی"])) {
@@ -975,7 +1081,7 @@ function buildContextSlices(query, data, translate, config) {
     if (roster) slices.push({ label: "Operators list", href: "operators.html",
                               text: roster, score: 99 });
   }
-  if (hasAny(q, ["نقشه", "مپ", "map", "باس", "boss"])) {
+  if (hasAny(q, ["نقشه", "مپ", "map", "باس", "boss", "نگهبان", "guardian"])) {
     var mapList = ASSISTANT_MAPS.map(function (m) {
       var boss = translate(m.bossKeys[0]);
       return (m.en === m.fa ? m.en : m.en + " / " + m.fa) +
@@ -1053,7 +1159,9 @@ function createHybridEngine(local, data, translate, config, fetchFn) {
           if (!body || typeof body.text !== "string" || !body.text.trim()) {
             return result;
           }
-          var sources = (Array.isArray(body.sources) ? body.sources : [])
+          var notFoundText = /پیدا نکردم|could not find/i.test(body.text);
+          var sources = notFoundText ? []
+            : (Array.isArray(body.sources) ? body.sources : [])
             .filter(function (s) {
               return s && typeof s.label === "string" &&
                 /^[a-z0-9][a-z0-9-]*\.html(#[a-z0-9-]+)?$/i.test(s.href || "");
@@ -1229,27 +1337,21 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       return row;
     }
 
+    var msgSeq = 0;
     function addUserMessage(text, restoring) {
+      var id = null;
       if (!restoring) {
-        history.push({ role: "user", text: text });
+        id = "m" + (++msgSeq) + "-" + Date.now();
+        history.push({ role: "user", text: text, id: id });
         saveHistory();
       }
       addMessage("user", function (bubble) {
         bubble.appendChild(document.createTextNode(text));
       }, restoring);
+      return id;
     }
 
-    function addBotAnswer(result, restoring) {
-      /* Persist BEFORE rendering: if the user soft-navigated away
-         while the answer was in flight, the DOM is gone but the
-         answer must still land in sessionStorage history. */
-      if (!restoring) {
-        history.push({ role: "bot", text: result.text || "",
-                       codes: result.codes || [],
-                       sources: result.sources || [] });
-        saveHistory();
-      }
-      addMessage("bot", function (bubble) {
+    function fillBotBubble(bubble, result) {
         String(result.text || "").split("\n").forEach(function (line) {
           if (line) bubble.appendChild(DFT.el("p", "bubble-line", line));
         });
@@ -1297,11 +1399,65 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           actions.appendChild(copyAns);
           bubble.appendChild(actions);
         }
-      }, restoring);
+    }
+
+    function addBotAnswer(result, restoring, placeholderRow, afterId) {
+      /* Persist BEFORE rendering, inserted directly after ITS OWN
+         question in history — rapid-fire questions must never
+         restore as Q1 Q2 Q3 A1 A2 A3. */
+      if (!restoring) {
+        var entry = { role: "bot", text: result.text || "",
+                      codes: result.codes || [],
+                      sources: result.sources || [] };
+        var idx = -1;
+        if (afterId) {
+          for (var i = 0; i < history.length; i++) {
+            if (history[i].id === afterId) idx = i;
+          }
+        }
+        if (idx >= 0) history.splice(idx + 1, 0, entry);
+        else history.push(entry);
+        saveHistory();
+      }
+      if (placeholderRow && placeholderRow.isConnected) {
+        placeholderRow.classList.remove("pending");
+        var bubble = placeholderRow.querySelector(".bubble");
+        bubble.textContent = "";
+        fillBotBubble(bubble, result);
+        scrollToEnd();
+      } else if (!restoring && placeholderRow) {
+        /* Soft-navigated away mid-answer: history above has it. */
+      } else {
+        addMessage("bot", function (b) { fillBotBubble(b, result); },
+                   restoring);
+      }
       if (!restoring) {
         renderChips(result.suggestions && result.suggestions.length
           ? result.suggestions : defaultChips());
       }
+    }
+
+    /* Pending answer row created WITH its question, filled in place
+       when the (possibly slow model) answer lands — strict FIFO
+       visual order regardless of latency. */
+    function addPendingRow() {
+      var log = document.getElementById("chat-log");
+      if (!log) return null;
+      var row = DFT.el("div", "msg bot pending");
+      var ava = DFT.el("span", "ava");
+      ava.setAttribute("aria-hidden", "true");
+      ava.appendChild(DFT.el("i", null, "D"));
+      row.appendChild(ava);
+      var bubble = DFT.el("div", "bubble");
+      var typing = DFT.el("div", "typing");
+      typing.setAttribute("role", "status");
+      typing.setAttribute("aria-label", str("assistant.typing"));
+      for (var i = 0; i < 3; i++) typing.appendChild(DFT.el("span"));
+      bubble.appendChild(typing);
+      row.appendChild(bubble);
+      log.appendChild(row);
+      scrollToEnd();
+      return row;
     }
 
     function renderChips(questions) {
@@ -1317,52 +1473,20 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       });
     }
 
-    function showTyping() {
-      var log = document.getElementById("chat-log");
-      if (!log) return;
-      hideTyping();
-      var row = DFT.el("div", "msg bot");
-      row.id = "typing-row";
-      var ava = DFT.el("span", "ava");
-      ava.setAttribute("aria-hidden", "true");
-      ava.appendChild(DFT.el("i", null, "D"));
-      row.appendChild(ava);
-      var typing = DFT.el("div", "typing");
-      typing.setAttribute("role", "status");
-      typing.setAttribute("aria-label", str("assistant.typing"));
-      for (var i = 0; i < 3; i++) typing.appendChild(DFT.el("span"));
-      row.appendChild(typing);
-      log.appendChild(row);
-      scrollToEnd();
-    }
-
-    function hideTyping() {
-      var row = document.getElementById("typing-row");
-      if (row) row.remove();
-    }
-
-    /* Keep the typing row last when a queued question's bubble is
-       appended while an answer is still in flight. */
-    function keepTypingAtEnd() {
-      var log = document.getElementById("chat-log");
-      var row = document.getElementById("typing-row");
-      if (log && row) log.appendChild(row);
-    }
-
     function ask(question) {
       var text = String(question || "").trim();
       if (!text) return;
       markStarted();
       /* The user bubble appears immediately — that is the feedback
          when the question has to queue (engine loading or busy). */
-      addUserMessage(text);
+      var id = addUserMessage(text);
+      var row = addPendingRow();
       var input = document.getElementById("chat-input");
       if (input && input.value.trim() === text) {
         input.value = "";
         saveDraft("");
       }
-      queue.push(text);
-      keepTypingAtEnd();
+      queue.push({ text: text, row: row, id: id });
       refreshComposer();
       processQueue();
     }
@@ -1374,24 +1498,21 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       }
       busy = true;
       refreshComposer();
-      var text = queue.shift();
-      showTyping();
+      var item = queue.shift();
       var reduce = window.matchMedia(
         "(prefers-reduced-motion: reduce)").matches;
       var delay = reduce ? 60 : 450;
       Promise.all([
-        engine.answer(text, DFT.lang),
+        engine.answer(item.text, DFT.lang),
         new Promise(function (r) { setTimeout(r, delay); })
       ]).then(function (results) {
-        hideTyping();
-        addBotAnswer(results[0]);
+        addBotAnswer(results[0], false, item.row, item.id);
       }, function () {
-        hideTyping();
         addBotAnswer({
           text: (ASSISTANT_STRINGS[DFT.lang] ||
                  ASSISTANT_STRINGS.fa)["assistant.unknown"],
           sources: [], codes: [], suggestions: []
-        });
+        }, false, item.row, item.id);
       }).then(function () {
         busy = false;
         refreshComposer();
@@ -1496,13 +1617,15 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
         return Promise.all([
           DFT.fetchFeed("room-codes"),
           DFT.fetchFeed("operators"),
-          DFT.fetchFeed("keycards")
+          DFT.fetchFeed("keycards"),
+          DFT.fetchFeed("fishing")
         ]);
       }).then(function (feeds) {
         engine = createAssistantEngine({
           codes: feeds[0].data,
           operators: feeds[1].data,
-          keycards: feeds[2].data
+          keycards: feeds[2].data,
+          fishing: feeds[3] ? feeds[3].data : null
         }, DFT.t);
       }).catch(function () {
         try {

@@ -275,3 +275,22 @@ body.has-music .back-to-top { bottom: 150px; }
   .typing span { animation: none; opacity: 0.7; }
   .chat-send { transition: none; }
 }
+
+/* Fixes chat-order (2026-12-13, Spider screenshot): composer/music/
+   nav stack must never cover the last answer or clip disclaimer;
+   back-to-top hidden here (chat scrolls to end itself). */
+.back-to-top { display: none !important; }
+.chat-log { padding-bottom: 26px; }
+.msg { scroll-margin-bottom: 190px; }
+.disclaimer { margin-bottom: 26px; }
+@media (max-width: 719px) {
+  body.has-bottom-nav .msg { scroll-margin-bottom: 300px; }
+  body.has-bottom-nav.has-music .msg { scroll-margin-bottom: 400px; }
+  body.has-bottom-nav .disclaimer {
+    margin-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-bottom-nav.has-music .disclaimer {
+    margin-bottom: calc(215px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-bottom-nav .chat-log { padding-bottom: 34px; }
+}

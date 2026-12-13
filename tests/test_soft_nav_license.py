@@ -25,7 +25,7 @@ class SoftNav(unittest.TestCase):
 
     def test_sw_cache_bumped(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v18";', sw)
+        self.assertIn('var CACHE = "dft-v19";', sw)
 
 
 class License(unittest.TestCase):

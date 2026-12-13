@@ -92,6 +92,7 @@ const data = {
   codes: read("data/room-codes.json"),
   operators: read("data/operators.json"),
   keycards: read("data/keycards.json"),
+  fishing: read("data/fishing.json"),
 };
 const fa = read("web/i18n/fa.json"), en = read("web/i18n/en.json");
 const look = (o, k) => {
@@ -184,6 +185,34 @@ class TestAssistantEngine(unittest.TestCase):
             ["greeting", "map-info", "operator-list", "map-list",
              "map-list", "code-map", "boss-list", "operator-list"])
 
+    def test_fishing_and_guardian_local(self):
+        # Spider screenshot 2026-12-13: these must answer locally,
+        # never model not-found with a stray map chip.
+        best, how, guardian = self.ask([
+            ["بهترین ماهی اسمش چیه؟", "fa"],
+            ["چطوری ماهی گیری میشه کرد؟", "fa"],
+            ["قوی‌ترین نگهبان کیه؟", "fa"],
+        ])
+        self.assertEqual(best["intent"], "fishing")
+        self.assertIn("قرمز", best["text"])
+        self.assertEqual([x["href"] for x in best["sources"]],
+                         ["fishing.html"])
+        self.assertEqual(how["intent"], "fishing")
+        self.assertIn("27", how["text"])
+        self.assertEqual(guardian["intent"], "boss-list")
+        self.assertIn("رتبه‌بندی قدرت", guardian["text"])
+        self.assertNotIn("پیدا نکردم", guardian["text"])
+
+    def test_pending_row_ordering_static(self):
+        # Rapid-fire order: placeholder row per question, filled in
+        # place; history bot entry spliced after its own question.
+        js = JS.read_text(encoding="utf-8")
+        self.assertIn("addPendingRow", js)
+        self.assertIn("history.splice(idx + 1, 0, entry)", js)
+        self.assertNotIn("keepTypingAtEnd", js)
+        css = CSS.read_text(encoding="utf-8")
+        self.assertIn(".back-to-top { display: none !important; }", css)
+
     def test_open_questions_go_to_model_not_lists(self):
         # Deep battery 2026-12-13: recommendation/strategy questions
         # must be unknown (model), not an operator/map list dump;
@@ -196,11 +225,18 @@ class TestAssistantEngine(unittest.TestCase):
             ["مهمات کجاست", "fa"],
             ["ماهیگیری", "fa"],
             ["لونا تو کدوم مپ خوبه", "fa"],
+            # Spaced/ZWNJ spelling must stay local (2026-12-13 live
+            # test: it went to the model and came back not-found).
+            ["چطوری ماهی گیری میشه کرد؟", "fa"],
+            ["ماهی‌گیری کجاست؟", "fa"],
         ])
         self.assertEqual(
             [r["intent"] for r in results],
             ["unknown", "unknown", "unknown", "navigation",
-             "navigation", "navigation", "operator"])
+             "navigation", "fishing", "operator",
+             "fishing", "fishing"])
+        self.assertEqual(results[-2]["sources"][0]["href"],
+                         "fishing.html")
 
 
 HYBRID_SCRIPT = r"""
@@ -210,7 +246,7 @@ const root = process.argv[1];
 const read = (p) => JSON.parse(fs.readFileSync(root + "/" + p, "utf8"));
 const data = { codes: read("data/room-codes.json"),
   operators: read("data/operators.json"),
-  keycards: read("data/keycards.json") };
+  keycards: read("data/keycards.json"), fishing: read("data/fishing.json") };
 const fa = read("web/i18n/fa.json");
 const look = (k) => { const v = k.split(".").reduce((c, p) => c && c[p], fa);
   return v === undefined ? k : v; };
