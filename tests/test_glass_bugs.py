@@ -9,7 +9,7 @@
 - Hero code badge: cache-first codes, honest loading label, no
   bare dashes while the feed is still loading.
 - Bottom-nav active pill text uses --on-accent (contrast).
-- Cache bumped to dft-v35 so phones drop the mixed shell.
+- Cache bumped to dft-v36 so phones drop the mixed shell.
 """
 import pathlib
 import unittest
@@ -51,7 +51,7 @@ class GlassBugs(unittest.TestCase):
         self.assertIn('.bottom-nav-link[aria-current="page"] span { color: var(--on-accent); }', css)
 
     def test_cache_bumped(self):
-        self.assertIn('var CACHE = "dft-v35";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v36";', read("web/sw.js"))
 
 
 if __name__ == "__main__":

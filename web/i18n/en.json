@@ -865,6 +865,7 @@
     "subtitle": "Official announcements from the game, refreshed automatically.",
     "tab_official": "Official announcements",
     "tab_telegram": "Telegram channels",
+    "telegram_note": "The latest game news from community channels, summarized and categorized. Unverified items are labeled as channel reports, and the original post is always linked.",
     "title": "News and events"
   },
   "operators": {

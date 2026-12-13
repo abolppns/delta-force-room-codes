@@ -11,7 +11,7 @@
 
 | Home dashboard | AI assistant | News |
 |---|---|---|
-| ![Home on mobile](docs/screenshots/home-mobile-fa.png) | ![Chatting with the assistant](docs/screenshots/assistant-mobile-fa.png) | ![News](docs/screenshots/news-mobile-fa.png) |
+| ![Delta Watch home dashboard in English](docs/screenshots/home-mobile-en.webp) | ![Delta Assistant in English](docs/screenshots/assistant-mobile-en.webp) | ![Delta Watch news in English](docs/screenshots/news-mobile-en.webp) |
 
 > **Unofficial fan project.** Delta Watch is built by a player, for players. It is not affiliated with or endorsed by Team Jade, TiMi Studio, or Tencent. The game name, artwork, and trademarks belong to their respective owners. See [License](#license) and [Takedown and contact](#takedown-and-contact).
 
