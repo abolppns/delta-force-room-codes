@@ -67,7 +67,7 @@
 
 "use strict";
 
-var CACHE = "dft-v31";
+var CACHE = "dft-v32";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

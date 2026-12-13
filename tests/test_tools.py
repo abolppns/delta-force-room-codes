@@ -9,7 +9,7 @@ data/maps/*.json markers (every stop must be a marker that exists;
 no invented safes/extracts on the four sparse maps — the honest
 fallback notes must fire instead). Plus the page markup, drawer
 nav injection, i18n parity for the tools keys, search-index page
-entries and the service-worker shell (cache dft-v31).
+entries and the service-worker shell (cache dft-v32).
 """
 
 import json
@@ -201,7 +201,7 @@ class TestToolsPage(unittest.TestCase):
         self.assertEqual(fa["title"]["tools"], "ابزارها")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v31";', self.sw)
+        self.assertIn('var CACHE = "dft-v32";', self.sw)
         self.assertIn('"./tools.html"', self.sw)
         self.assertIn('"./assets/js/tools.js"', self.sw)
 
@@ -217,3 +217,40 @@ class TestToolsPage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRouteMapImage(unittest.TestCase):
+    """Route drawn on map + PNG download (2026-12-13)."""
+
+    def test_projection_inside_bounds(self):
+        out = node_eval("""
+const fs = require("fs");
+const T = require("./web/assets/js/tools.js");
+const res = {};
+for (const slug of T.MAPS) {
+  const d = JSON.parse(fs.readFileSync("data/maps/" + slug + ".json", "utf8"));
+  const plan = T.planRoute(d.markers, d.bounds, "valuable", 15, "high");
+  res[slug] = plan.stops.map(s => T.projectStop(s, d.bounds, d.transformation));
+}
+console.log(JSON.stringify(res));
+""")
+        for slug, pts in out.items():
+            self.assertTrue(pts, slug)
+            for pt in pts:
+                self.assertIsNotNone(pt, slug)
+                self.assertTrue(-0.02 <= pt["u"] <= 1.02, (slug, pt))
+                self.assertTrue(-0.02 <= pt["v"] <= 1.02, (slug, pt))
+
+    def test_download_ui_and_csp(self):
+        html = read("web/tools.html")
+        self.assertIn('id="route-download"', html)
+        self.assertIn("https://cdn.th.gl", html)
+        js = read("web/assets/js/tools.js")
+        for needle in ("drawRouteMap", "downloadRouteImage",
+                       "route-map-canvas", "toBlob", "image/png"):
+            self.assertIn(needle, js)
+        for lang in ("fa", "en"):
+            tools = load(f"web/i18n/{lang}.json")["tools"]
+            for key in ("download_image", "route_map_alt",
+                        "route_image_saved", "image_credit"):
+                self.assertIn(key, tools, (lang, key))

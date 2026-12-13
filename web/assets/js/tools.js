@@ -248,7 +248,26 @@
     return { stops: stops, notes: notes, poolSize: pool.length };
   }
 
+  /* Marker (game lat/lng = row x/y) -> normalized map position
+     using the same th.gl transformation Leaflet uses:
+     px = trans[0]*lng + trans[1], py = trans[2]*lat + trans[3].
+     Returns {u, v} in 0..1 across the map bounds, or null when
+     the data carries no usable transformation/bounds. */
+  function projectStop(stop, bounds, trans) {
+    if (!stop || !Array.isArray(bounds) || bounds.length !== 2 ||
+        !Array.isArray(trans) || trans.length !== 4) return null;
+    var px = trans[0] * stop.y + trans[1];
+    var py = trans[2] * stop.x + trans[3];
+    var px0 = trans[0] * bounds[0][1] + trans[1];
+    var px1 = trans[0] * bounds[1][1] + trans[1];
+    var py0 = trans[2] * bounds[0][0] + trans[3];
+    var py1 = trans[2] * bounds[1][0] + trans[3];
+    if (px1 === px0 || py1 === py0) return null;
+    return { u: (px - px0) / (px1 - px0), v: (py - py0) / (py1 - py0) };
+  }
+
   var api = {
+    projectStop: projectStop,
     parseAmount: parseAmount,
     calcLoot: calcLoot,
     stopCount: stopCount,
@@ -394,6 +413,7 @@
   var routeSelects = {};
   var mapCache = {};
   var routeSeq = 0;
+  var currentRoute = null; /* {params, plan, data} for image export */
 
   function routeParams() {
     return {
@@ -424,7 +444,8 @@
             DFT.t("tools.risk_" + p.risk)].join(" · ");
   }
 
-  function renderRouteResult(p, plan) {
+  function renderRouteResult(p, plan, data) {
+    currentRoute = { params: p, plan: plan, data: data };
     var root = document.getElementById("route-result");
     root.textContent = "";
     root.appendChild(DFT.el("h3", "tools-subhead", DFT.t(
@@ -433,6 +454,13 @@
       root.appendChild(DFT.el("p", "tools-note", DFT.t(
         "tools.note_" + code, { n: DFT.fmtNum(plan.stops.length) })));
     });
+    var canvas = document.createElement("canvas");
+    canvas.className = "route-map-canvas";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", DFT.t("tools.route_map_alt",
+      { map: DFT.t(MAP_NAME_KEY[p.map] || "maps.zero_dam") }));
+    root.appendChild(canvas);
+    drawRouteMap(canvas, p, plan, data, 900, false);
     var list = DFT.el("ol", "route-stops");
     plan.stops.forEach(function (s, i) {
       var li = DFT.el("li", "route-stop" + (s.isExtract ? " is-extract" : ""));
@@ -456,6 +484,200 @@
       { map: DFT.t(MAP_NAME_KEY[p.map] || "maps.zero_dam") });
   }
 
+
+  /* ---------- route map drawing + PNG export ---------- */
+
+  function loadTile(url) {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.referrerPolicy = "no-referrer";
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = url;
+    });
+  }
+
+  /* Draw map tiles (zoom 2) cropped to bounds, then the route
+     polyline + numbered pins. When `exportMode`, a header and a
+     stop legend are added so the downloaded PNG stands alone.
+     Tile failures (offline) leave the dark background and the
+     route still draws — the pins use marker coordinates, not
+     the tiles. Returns a Promise resolving when drawn. */
+  function drawRouteMap(canvas, p, plan, data, width, exportMode) {
+    var bounds = data && data.bounds;
+    var trans = data && data.transformation;
+    var pts = plan.stops.map(function (s) {
+      return projectStop(s, bounds, trans);
+    });
+    /* Crop to the route (min 38% of the map) so a compact loop
+       is readable instead of five pins in one corner. */
+    var view = { u0: 0, v0: 0, u1: 1, v1: 1 };
+    var valid = pts.filter(Boolean);
+    if (valid.length) {
+      var us = valid.map(function (q) { return q.u; });
+      var vs = valid.map(function (q) { return q.v; });
+      var cu = (Math.min.apply(null, us) + Math.max.apply(null, us)) / 2;
+      var cv = (Math.min.apply(null, vs) + Math.max.apply(null, vs)) / 2;
+      var spanU = Math.max(0.38, (Math.max.apply(null, us) - Math.min.apply(null, us)) * 1.7);
+      var spanV = Math.max(0.38, (Math.max.apply(null, vs) - Math.min.apply(null, vs)) * 1.7);
+      var span = Math.min(1, Math.max(spanU, spanV));
+      view.u0 = Math.min(Math.max(0, cu - span / 2), 1 - span);
+      view.v0 = Math.min(Math.max(0, cv - span / 2), 1 - span);
+      view.u1 = view.u0 + span; view.v1 = view.v0 + span;
+    }
+    var ratio = 1;
+    if (bounds && trans) {
+      var wpx = Math.abs(trans[0] * (bounds[1][1] - bounds[0][1]));
+      var hpx = Math.abs(trans[2] * (bounds[1][0] - bounds[0][0]));
+      if (wpx > 0) ratio = hpx / wpx;
+    }
+    var mapH = Math.round(width * Math.min(1.15, Math.max(0.55, ratio)));
+    var headH = exportMode ? 150 : 0;
+    var legendH = exportMode ? plan.stops.length * 56 + 96 : 0;
+    canvas.width = width;
+    canvas.height = headH + mapH + legendH;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#101418";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    function paintRoute() {
+      var xy = pts.map(function (pt) {
+        return pt ? { x: (pt.u - view.u0) / (view.u1 - view.u0) * width,
+          y: headH + (pt.v - view.v0) / (view.v1 - view.v0) * mapH } : null;
+      }).filter(Boolean);
+      if (xy.length > 1) {
+        ctx.beginPath();
+        xy.forEach(function (pt, i) {
+          if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.strokeStyle = "rgba(0,0,0,0.65)";
+        ctx.lineWidth = Math.max(7, width / 110);
+        ctx.lineJoin = "round"; ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.strokeStyle = "#ff8a2a";
+        ctx.lineWidth = Math.max(4, width / 170);
+        ctx.stroke();
+      }
+      var r = Math.max(17, width / 42);
+      xy.forEach(function (pt, i) {
+        var stop = plan.stops[i];
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = stop && stop.isExtract ? "#2fbf71" : "#ff8a2a";
+        ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = "#101418"; ctx.stroke();
+        ctx.fillStyle = "#14100a";
+        ctx.font = "800 " + Math.round(r * 1.05) + "px system-ui, sans-serif";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(String(i + 1), pt.x, pt.y + 1);
+      });
+      if (!exportMode) return;
+      var rtl = document.documentElement.lang === "fa";
+      ctx.fillStyle = "#f5f0e8";
+      ctx.textAlign = rtl ? "right" : "left";
+      var tx = rtl ? width - 36 : 36;
+      ctx.font = "800 44px system-ui, sans-serif";
+      ctx.textBaseline = "middle";
+      ctx.fillText(DFT.t("tools.route_title") + " · " +
+        DFT.t(MAP_NAME_KEY[p.map] || "maps.zero_dam"), tx, 52);
+      ctx.font = "500 30px system-ui, sans-serif";
+      ctx.fillStyle = "#c9c2b4";
+      var date = new Date().toLocaleDateString(
+        rtl ? "fa-IR" : "en-GB",
+        { year: "numeric", month: "long", day: "numeric" });
+      ctx.fillText(routeLabel(p) + " · " + date, tx, 108);
+      var ly = headH + mapH + 44;
+      plan.stops.forEach(function (s, i) {
+        var name = DFT.t("map.names." + s.type);
+        if (s.floor && s.floor !== "ground") {
+          name += " · " + DFT.t("map.floors." + s.floor);
+        }
+        ctx.beginPath();
+        ctx.arc(rtl ? width - 52 : 52, ly, 19, 0, Math.PI * 2);
+        ctx.fillStyle = s.isExtract ? "#2fbf71" : "#ff8a2a";
+        ctx.fill();
+        ctx.fillStyle = "#14100a";
+        ctx.font = "800 24px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(String(i + 1), rtl ? width - 52 : 52, ly + 1);
+        ctx.fillStyle = "#f5f0e8";
+        ctx.font = "600 31px system-ui, sans-serif";
+        ctx.textAlign = rtl ? "right" : "left";
+        ctx.fillText(name, rtl ? width - 92 : 92, ly);
+        ly += 56;
+      });
+      ctx.fillStyle = "#9a937f";
+      ctx.font = "500 24px system-ui, sans-serif";
+      ctx.textAlign = rtl ? "right" : "left";
+      ctx.fillText(DFT.t("tools.image_credit"), tx, ly + 6);
+    }
+
+    if (!data || !data.tile_template || !bounds || !trans) {
+      paintRoute();
+      return Promise.resolve(false);
+    }
+    var z = 2, scale = Math.pow(2, z), tile = data.tile_size || 512;
+    var left = (trans[0] * bounds[0][1] + trans[1]) * scale;
+    var right = (trans[0] * bounds[1][1] + trans[1]) * scale;
+    var top = (trans[2] * bounds[0][0] + trans[3]) * scale;
+    var bottom = (trans[2] * bounds[1][0] + trans[3]) * scale;
+    if (right < left) { var tmp = left; left = right; right = tmp; }
+    if (bottom < top) { var tmp2 = top; top = bottom; bottom = tmp2; }
+    var jobs = [];
+    for (var ty = Math.floor(top / tile); ty <= Math.floor(bottom / tile); ty++) {
+      for (var tx2 = Math.floor(left / tile); tx2 <= Math.floor(right / tile); tx2++) {
+        (function (tx2, ty) {
+          var url = data.tile_template
+            .replace("{z}", z).replace("{x}", tx2).replace("{y}", ty);
+          jobs.push(loadTile(url).then(function (img) {
+            if (!img) return false;
+            ctx.drawImage(img,
+              ((tx2 * tile - left) / (right - left) - view.u0) /
+                (view.u1 - view.u0) * width,
+              headH + ((ty * tile - top) / (bottom - top) - view.v0) /
+                (view.v1 - view.v0) * mapH,
+              tile / (right - left) / (view.u1 - view.u0) * width,
+              tile / (bottom - top) / (view.v1 - view.v0) * mapH);
+            return true;
+          }));
+        })(tx2, ty);
+      }
+    }
+    return Promise.all(jobs).then(function (ok) {
+      /* Slight dark veil so the orange route reads on bright tiles. */
+      ctx.fillStyle = "rgba(10,12,14,0.18)";
+      ctx.fillRect(0, headH, width, mapH);
+      paintRoute();
+      return ok.some(Boolean);
+    });
+  }
+
+  function downloadRouteImage() {
+    if (!currentRoute || !currentRoute.plan.stops.length) {
+      DFT.showToast(DFT.t("tools.route_image_none"));
+      return;
+    }
+    var canvas = document.createElement("canvas");
+    drawRouteMap(canvas, currentRoute.params, currentRoute.plan,
+      currentRoute.data, 1400, true).then(function () {
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          DFT.showToast(DFT.t("tools.route_image_failed"));
+          return;
+        }
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "delta-force-route-" + currentRoute.params.map + ".png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        DFT.showToast(DFT.t("tools.route_image_saved"));
+      }, "image/png");
+    });
+  }
+
   function renderRoute() {
     var p = routeParams();
     syncRouteUrl(p);
@@ -464,7 +686,7 @@
     function show(data) {
       if (seq !== routeSeq) return; /* a newer selection won */
       renderRouteResult(p,
-        planRoute(data.markers, data.bounds, p.goal, p.time, p.risk));
+        planRoute(data.markers, data.bounds, p.goal, p.time, p.risk), data);
     }
     if (mapCache[p.map]) { show(mapCache[p.map]); return; }
     root.textContent = "";
@@ -601,6 +823,8 @@
     });
     document.getElementById("route-save")
       .addEventListener("click", saveRoute);
+    var dl = document.getElementById("route-download");
+    if (dl) dl.addEventListener("click", downloadRouteImage);
     document.getElementById("route-copy")
       .addEventListener("click", function () {
         syncRouteUrl(routeParams());

@@ -59,7 +59,7 @@ class MapUiFixes(unittest.TestCase):
         self.assertIn("z-index: 45", self.app_css)  # nav 40 < 45 < backdrop 55
 
     def test_sw_cache_bumped(self):
-        self.assertIn('CACHE = "dft-v31"', read("web/sw.js"))
+        self.assertIn('CACHE = "dft-v32"', read("web/sw.js"))
 
 
 if __name__ == "__main__":

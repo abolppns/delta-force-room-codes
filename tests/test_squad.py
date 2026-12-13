@@ -9,7 +9,7 @@ operators, 4 classes), shared-link parsing, the backup allowlist
 imported), merge semantics and notification signatures. Plus the
 page markup, drawer nav on every page, i18n parity for the squad
 keys, the search-index page entry and the service-worker shell
-(cache dft-v31).
+(cache dft-v32).
 """
 
 import json
@@ -192,12 +192,14 @@ class TestSquadPage(unittest.TestCase):
         self.assertIn('src="assets/js/app.js"', self.html)
         self.assertIn('href="squad.html" aria-current="page"', self.html)
         self.assertEqual(self.html.count('aria-current="page"'), 1)
-        # Same CSP as the tools shell it was cloned from.
+        # Same CSP as the tools shell it was cloned from, except
+        # tools now also allows map tiles (route map preview).
         tools = read("web/tools.html")
         csp = 'http-equiv="Content-Security-Policy"'
         self.assertEqual(
             self.html.split(csp, 1)[1].split(">", 1)[0],
-            tools.split(csp, 1)[1].split(">", 1)[0])
+            tools.split(csp, 1)[1].split(">", 1)[0]
+            .replace(" https://cdn.th.gl", ""))
         for el_id in ("squad-slots", "squad-add", "squad-remove",
                       "squad-coverage", "squad-name", "squad-save",
                       "squad-copy", "squad-saved", "fav-operator",
@@ -258,7 +260,7 @@ class TestSquadPage(unittest.TestCase):
         self.assertEqual(fa["title"]["squad"], "تیم من")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v31";', self.sw)
+        self.assertIn('var CACHE = "dft-v32";', self.sw)
         self.assertIn('"./squad.html"', self.sw)
         self.assertIn('"./assets/js/squad.js"', self.sw)
 

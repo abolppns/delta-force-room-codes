@@ -1194,6 +1194,7 @@ body.soft-nav-loading main { opacity: 0.55; transition: opacity 120ms ease; }
   border: 1px solid var(--warning); clip-path: var(--clip-tag);
   padding: 10px 14px; font-size: var(--text-sm); font-weight: 600;
 }
+.route-map-canvas { width: 100%; height: auto; display: block; margin: 12px 0; border: 1px solid var(--border); clip-path: var(--clip-card); background: #101418; }
 .route-stops { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
 .route-stop {
   display: flex; align-items: center; gap: 12px;
