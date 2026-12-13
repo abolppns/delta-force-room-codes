@@ -1173,6 +1173,21 @@ class TestHealthCheck(unittest.TestCase):
         self.assertTrue(results["news-feed"][0])
         self.assertTrue(results["weapons-feed"][0])
 
+    def test_news_quiet_stretch_is_healthy(self):
+        # 2026-12-13 false alarm: no new official announcement since
+        # Dec 10, so last_success_at was 57.7 h old and the old 48 h
+        # threshold recorded failures during a normal quiet stretch.
+        self._set_last_success("news-feed.json", "2026-12-07T20:00:00Z")
+        ok, _ = check_health.check_feeds(
+            self.data_dir, now=self.NOW)["news-feed"]
+        self.assertTrue(ok)
+        # Beyond 14 days it is still caught.
+        self._set_last_success("news-feed.json", "2026-11-20T04:00:00Z")
+        ok, reason = check_health.check_feeds(
+            self.data_dir, now=self.NOW)["news-feed"]
+        self.assertFalse(ok)
+        self.assertIn("max 336h", reason)
+
     def test_missing_file_is_unhealthy(self):
         (self.data_dir / "news-feed.json").unlink()
         ok, reason = check_health.check_feeds(

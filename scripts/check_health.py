@@ -27,8 +27,10 @@ Run locally:
 
 Max ages (ARCHITECTURE.md §7): room-codes 36 h, weapons-feed 168 h
 (7 days — the feed only refreshes daily and may be paused), news-feed
-48 h. A feed is also unhealthy when its status is "conflict" or when
-its file is missing or unreadable.
+336 h (14 days — official announcements are sparse and
+`last_success_at` only moves on a new item, see feedmeta.py). A feed is
+also unhealthy when its status is "conflict" or when its file is
+missing or unreadable.
 
 Room codes get one sharper check (2026-12-13, reviewer suggestion):
 codes rotate around midnight UTC, so if every code's valid_from is

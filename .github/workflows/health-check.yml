@@ -5,7 +5,7 @@ name: Health check
 # broken), or a feed that went stale without a failing run. Runs
 # scripts/check_health.py, which checks every feed's status and the age
 # of its last_success_at against the feed's max age (room-codes 36 h,
-# weapons-feed 168 h, news-feed 48 h — see docs/ARCHITECTURE.md §7).
+# weapons-feed 168 h, news-feed 336 h — see docs/ARCHITECTURE.md §7).
 #
 # An unhealthy feed records a failure in data/failure-state.json, so
 # the normal Issue path (scripts/report_failure.py) opens an Issue
