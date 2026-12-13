@@ -19,8 +19,9 @@
  * 2. LocalEngine (the deterministic first layer): keyword
  *    matching over the site's own JSON data (room codes, operators,
  *    keycards, fishing, weapons, ammo, gear, consumables, crafting,
- *    collectibles, Black Site, news, Warfare maps, code history and
- *    the search index) plus the hub texts already in i18n (map
+ *    collectibles, Black Site, news, Warfare maps, code history,
+ *    the search index, the map rotation and weapon build codes)
+ *    plus the hub texts already in i18n (map
  *    areas, bosses). Core feeds load first; extras merge in via
  *    engine.setData (see ASSISTANT_DATASETS / loadAssistantData).
  *    It never invents a number or a code: every figure in an answer is
@@ -107,6 +108,8 @@ var CLASS_WORDS = {
 var ASSISTANT_SECTIONS = [
   { page: "codes.html", labelKey: "nav.codes",
     aliases: ["کد در", "کدها", "door code", "codes page"] },
+  { page: "rotation.html", labelKey: "nav.rotation",
+    aliases: ["چرخش نقشه", "چرخش", "rotation", "map rotation"] },
   { page: "operators.html", labelKey: "nav.operators",
     aliases: ["اپراتورها", "operators page"] },
   { page: "operations.html", labelKey: "nav.keycards",
@@ -1227,6 +1230,7 @@ function createLocalEngine(data, translate) {
           "• مشخصات و مقایسه‌ی سلاح‌ها و مهمات، تجهیزات و مصرفی‌ها\n" +
           "• دستور ساخت، کلکتیبل‌ها، ماهی‌گیری و بلک سایت\n" +
           "• آخرین خبرها، نقشه‌های وارفر و تاریخچه‌ی کدها\n" +
+          "• نقشه‌ی فعال الان و چرخش نقشه‌ها، کد ساخت بیلد هر سلاح و راهنمای اتاق کد\n" +
           "• پیدا کردن بخش‌های سایت\n" +
           "اگه چیزی تو داده‌ها نباشه، صادقانه می‌گم و حدس نمی‌زنم. خب، از کجا شروع کنیم؟"
         : "Sure! Here's what I can answer from the site data:\n" +
@@ -1237,6 +1241,7 @@ function createLocalEngine(data, translate) {
           "• Weapon and ammo stats and comparisons, gear and consumables\n" +
           "• Crafting recipes, collectibles, fishing and Black Site\n" +
           "• Latest news, Warfare maps and code history\n" +
+          "• Which map is active now, weapon build codes and code-room guides\n" +
           "• Finding sections of the site\n" +
           "If something isn't in the data, I'll say so honestly instead of guessing. So, where shall we start?",
       codes: [],
@@ -1254,7 +1259,8 @@ function createLocalEngine(data, translate) {
      gear, consumables, crafting, collectibles, blacksite,
      news (telegram-news.json), newsFeed (news-feed.json),
      warfare (warfare-maps.json), searchIndex (search-index.json),
-     history (data/history/<month>.json or {days:[...]}). */
+     history (data/history/<month>.json or {days:[...]}),
+     rotation (rotation.json), buildsFeed (weapons-feed.json). */
 
   var lastEntity = null; /* {kind, id, name} for follow-ups */
   function remember(kind, id, name) {
@@ -2409,6 +2415,252 @@ function createLocalEngine(data, translate) {
     }
   }
 
+  /* ----- rotation / builds / code-room guides (2026-12-13) -----
+     Three deterministic local answers over the newest site data:
+     data.rotation (data/rotation.json, transcribed seasonal
+     schedule), data.buildsFeed (data/weapons-feed.json top_builds,
+     a paused 2026-12-10 snapshot) and the code-room guide cards on
+     codes.html. Same honesty rules as the rest of the engine:
+     build codes are copied verbatim, the rotation hours carry
+     their UTC-assumption caveat, and no in-building code-room
+     route is ever invented — that part stays pending in-game
+     screenshot confirmation, exactly as the guide cards say. */
+
+  function rotationLabel(entry, lang) {
+    var name = tr("maps." + entry.map_key);
+    if (!name || name === "maps." + entry.map_key) name = entry.map;
+    var variant = tr("rotation.variant_" +
+      String(entry.variant || "").toLowerCase());
+    if (!variant || variant.indexOf("rotation.") === 0) {
+      variant = entry.variant || "";
+    }
+    return variant ? name + " (" + variant + ")" : name;
+  }
+  function rotationLabels(entries, lang) {
+    return (entries || []).map(function (e) {
+      return rotationLabel(e, lang);
+    }).join(lang === "fa" ? "، " : ", ");
+  }
+  function answerRotation(lang) {
+    var src = [{ label: lang === "fa" ? "چرخش نقشه‌ها" : "Map rotation",
+                 href: "rotation.html" }];
+    var rot = data.rotation;
+    var blocks = rot && rot.rotating && rot.rotating.blocks;
+    if (!blocks || !blocks.length) {
+      return { intent: "rotation", codes: [], sources: src,
+               suggestions: suggestions(lang),
+               text: lang === "fa"
+                 ? "برنامه‌ی چرخش نقشه‌ها تو بخش «چرخش نقشه‌ها» هست؛ روی لینک پایین بزن تا نقشه‌های فعال الان رو ببینی."
+                 : "The map rotation schedule is in the Map rotation section — tap the link below to see which maps are active now." };
+    }
+    /* Same UTC block math as web/assets/js/rotation.js stateAt:
+       block boundaries and weekend days are decided in UTC. */
+    var now = new Date();
+    var blockHours = rot.rotating.block_hours || 2;
+    var startHour = Math.floor(now.getUTCHours() / blockHours) *
+      blockHours;
+    function blockAt(hour) {
+      var best = null;
+      blocks.forEach(function (b) {
+        if (b.start_utc <= hour &&
+            (!best || b.start_utc > best.start_utc)) best = b;
+      });
+      return best || blocks[blocks.length - 1];
+    }
+    var current = blockAt(startHour);
+    var nextHour = (startHour + blockHours) % 24;
+    var next = blockAt(nextHour);
+    function hh(h) { return (h < 10 ? "0" : "") + h + ":00"; }
+    var weekendDays = (rot.weekend && rot.weekend.days_utc) || [];
+    var isWeekend = weekendDays.indexOf(now.getUTCDay()) !== -1;
+    var weekendMaps = (rot.weekend && rot.weekend.maps) || [];
+    var lines = [];
+    lines.push(lang === "fa"
+      ? "نقشه‌های چرخشی الان (بازه‌ی " + hh(startHour) + " تا " +
+        hh(nextHour) + " به وقت جهانی): " +
+        rotationLabels(current.maps, lang) + "."
+      : "Rotating maps right now (" + hh(startHour) + "–" +
+        hh(nextHour) + " UTC): " +
+        rotationLabels(current.maps, lang) + ".");
+    if (rot.permanent && rot.permanent.length) {
+      lines.push(lang === "fa"
+        ? "همیشه بازن: " + rotationLabels(rot.permanent, lang) + "."
+        : "Always open: " + rotationLabels(rot.permanent, lang) + ".");
+    }
+    if (weekendMaps.length) {
+      lines.push(isWeekend
+        ? (lang === "fa"
+          ? "آخر هفته‌ست (به وقت جهانی)، پس این‌ها هم بازن: " +
+            rotationLabels(weekendMaps, lang) + "."
+          : "It is the weekend in UTC, so these are open too: " +
+            rotationLabels(weekendMaps, lang) + ".")
+        : (lang === "fa"
+          ? "الان آخر هفته نیست (به وقت جهانی)، پس نقشه‌های آخر هفته بسته‌ان: " +
+            rotationLabels(weekendMaps, lang) +
+            "؛ از جمعه باز می‌شن."
+          : "It is not the weekend in UTC right now, so the weekend maps are closed: " +
+            rotationLabels(weekendMaps, lang) +
+            "; they open on Friday."));
+    }
+    lines.push(lang === "fa"
+      ? "تغییر بعدی ساعت " + hh(nextHour) +
+        " به وقت جهانیه و نقشه‌های بعدی " +
+        rotationLabels(next.maps, lang) + " هستن."
+      : "The next change is at " + hh(nextHour) +
+        " UTC, and next up is " + rotationLabels(next.maps, lang) +
+        ".");
+    lines.push(lang === "fa"
+      ? "فقط یه نکته: ساعت‌ها با فرض وقت جهانی (UTC) حساب شدن و روی پوستر رسمی فصل منطقه‌ی زمانی چاپ نشده؛ داخل بازی هم چک کن."
+      : "One heads-up: the hours assume UTC — the official season graphic prints no time zone — so check in game too.");
+    return { intent: "rotation", codes: [], sources: src,
+             suggestions: suggestions(lang),
+             text: opener("rotation", lang) + lines.join("\n") };
+  }
+
+  function buildsStaleNote(feed, lang) {
+    var date = feed && feed.generated_at
+      ? String(feed.generated_at).slice(0, 10) : "2026-12-10";
+    return lang === "fa"
+      ? "فقط حواست باشه: این بیلدها نسخه‌ی ذخیره‌شده‌ی " + date +
+        " هستن و به‌روزرسانی‌شون متوقفه؛ بعد از آپدیت‌های بازی ممکنه بعضی کدها دیگه کار نکنن."
+      : "One heads-up: these builds are a saved snapshot from " +
+        date + " and updates are paused, so after game updates " +
+        "some codes may stop working.";
+  }
+  function answerBuilds(q, lang) {
+    var src = [{ label: lang === "fa" ? "بخش بیلدها" : "Builds",
+                 href: "builds.html" }];
+    var feed = data.buildsFeed;
+    var top = (feed && feed.top_builds) || [];
+    if (!top.length) {
+      return { intent: "builds", codes: [], sources: src,
+               suggestions: suggestions(lang),
+               text: lang === "fa"
+                 ? "کدهای ساخت سلاح‌ها تو بخش «بیلدها» هستن؛ روی لینک پایین بزن تا ببینیشون. " +
+                   buildsStaleNote(feed, lang)
+                 : "Weapon build codes are in the Builds section — tap the link below to see them. " +
+                   buildsStaleNote(feed, lang) };
+    }
+    /* Weapon pool: top-build weapons plus every weapon in the
+       feed, so «بیلد Vector» gets an honest no-build answer
+       instead of a generic list. Longest name match wins. */
+    var pool = {};
+    top.forEach(function (b) {
+      pool[b.slug] = { slug: b.slug, weapon: b.weapon };
+    });
+    (feed.weapons || []).forEach(function (w) {
+      if (!pool[w.slug]) pool[w.slug] = { slug: w.slug, weapon: w.name };
+    });
+    var qc = q.replace(/ /g, "");
+    var best = null;
+    Object.keys(pool).forEach(function (slug) {
+      var item = pool[slug];
+      var names = [item.weapon, item.slug,
+        String(item.weapon || "").replace(
+          /\s+(Assault Rifle|Battle Rifle|Submachine Gun|Compact Assault Rifle|Light Machine Gun|General Machine Gun|Double-Barrel Shotgun|Shotgun|Marksman Rifle|Sniper Rifle|Pistol|SMG)$/i,
+          "")]
+        .concat(WEAPON_ALIASES_FA[slug] || []);
+      names.forEach(function (n) {
+        var nn = normalizeText(n);
+        if (!nn) return;
+        var hit = containsWord(q, nn) ||
+          (nn.replace(/ /g, "").length >= 4 &&
+           qc.indexOf(nn.replace(/ /g, "")) !== -1);
+        if (hit && (!best || nn.length > best.len)) {
+          best = { item: item, len: nn.length };
+        }
+      });
+    });
+    if (!best && lastEntity && lastEntity.kind === "weapon" &&
+        pool[lastEntity.id]) {
+      best = { item: pool[lastEntity.id], len: 0 };
+    }
+    if (!best) {
+      var weaponCount = {};
+      top.forEach(function (b) { weaponCount[b.slug] = 1; });
+      return { intent: "builds", codes: [], sources: src,
+               suggestions: suggestions(lang),
+               text: opener("builds", lang) + (lang === "fa"
+                 ? "تو داده‌های سایت " + top.length +
+                   " بیلد برتر برای " +
+                   Object.keys(weaponCount).length +
+                   " سلاح هست؛ اسم سلاح رو بگو تا کد ساختش رو همین‌جا برات بیارم، یا فهرست کامل رو تو بخش بیلدها ببین.\n"
+                 : "The site data has " + top.length +
+                   " top builds for " +
+                   Object.keys(weaponCount).length +
+                   " weapons; name a weapon and I'll bring its build code here, or see the full list in the Builds section.\n") +
+                 buildsStaleNote(feed, lang) };
+    }
+    var builds = top.filter(function (b) {
+      return b.slug === best.item.slug;
+    });
+    var ent = remember("weapon", best.item.slug, best.item.weapon);
+    if (!builds.length) {
+      return { intent: "builds", codes: [], sources: src,
+               suggestions: suggestions(lang), entity: ent,
+               text: lang === "fa"
+                 ? "راستش برای " + best.item.weapon +
+                   " تو نسخه‌ی ذخیره‌شده‌ی بیلدها بیلد برتری ثبت نشده، پس کدی براش حدس نمی‌زنم. بیلدهای بقیه‌ی سلاح‌ها تو بخش بیلدهاست.\n" +
+                   buildsStaleNote(feed, lang)
+                 : "Honestly, the saved builds snapshot has no top build for " +
+                   best.item.weapon +
+                   ", so I won't guess a code for it. Other weapons' builds are in the Builds section.\n" +
+                   buildsStaleNote(feed, lang) };
+    }
+    var lines = [lang === "fa"
+      ? "کدهای ساخت " + best.item.weapon +
+        " تو داده‌های سایت این‌هاست:"
+      : "Here are the " + best.item.weapon +
+        " build codes from the site data:"];
+    builds.forEach(function (b) {
+      lines.push("• " + (b.label || b.weapon) + "\n" + b.code);
+    });
+    lines.push(buildsStaleNote(feed, lang));
+    return { intent: "builds", codes: [], sources: src,
+             suggestions: suggestions(lang), entity: ent,
+             text: opener("builds", lang) + lines.join("\n") };
+  }
+
+  var GUIDE_KEYS = { "zero-dam": "zero_dam", "layali-grove": "layali",
+    "space-city": "space_city", "tide-prison": "tide_prison",
+    "brakkesh": "brakkesh", "az3": "az3" };
+  function answerCodeRoom(lang, map) {
+    var pending = lang === "fa"
+      ? "مسیر دقیق داخل ساختمان هنوز نیازمند تأیید با اسکرین‌شات داخل بازیه، پس قدم‌های داخل ساختمان رو حدس نمی‌زنم که گمراهت کنم."
+      : "The exact route inside the building still needs in-game screenshot confirmation, so I won't guess the steps inside and mislead you.";
+    if (map) {
+      var verified = tr("guides.verified_" + GUIDE_KEYS[map.slug]);
+      var lines = [lang === "fa"
+        ? "راهنمای رسیدن به اتاق کد " + mapName(map, lang) +
+          " تو بخش کدها هست؛ لینکش پایینه."
+        : "The code-room guide for " + mapName(map, lang) +
+          " is in the codes section — its link is below."];
+      if (verified && verified.indexOf("guides.") !== 0) {
+        lines.push(verified);
+      }
+      lines.push(pending);
+      return { intent: "code-room", codes: [],
+               sources: [
+                 { label: lang === "fa"
+                     ? "راهنمای اتاق کد " + mapName(map, lang)
+                     : mapName(map, lang) + " code-room guide",
+                   href: "codes.html#guide-" + map.slug },
+                 { label: mapName(map, lang), href: map.page }],
+               suggestions: suggestions(lang),
+               text: opener("code-room", lang) + lines.join("\n") };
+    }
+    return { intent: "code-room", codes: [],
+             sources: [{ label: lang === "fa"
+                           ? "راهنمای رسیدن به اتاق کد"
+                           : "How to reach the code room",
+                         href: "codes.html#code-guides" }],
+             suggestions: suggestions(lang),
+             text: opener("code-room", lang) + (lang === "fa"
+               ? "برای هر شش نقشه یه کارت راهنمای اتاق کد تو بخش کدها هست؛ اسم نقشه رو بگی، مستقیم می‌برمت سر کارت خودش.\n"
+               : "There is a code-room guide card for each of the six maps in the codes section; name a map and I'll take you straight to its card.\n") +
+               pending };
+  }
+
   /* ---------- router ---------- */
 
   function answer(query, lang, options) {
@@ -2454,6 +2706,18 @@ function createLocalEngine(data, translate) {
     var wantsWarfare = hasAny(q, ["وارفر", "warfare"]);
     var wantsFishing = hasAny(q, ["ماهی", "ماهیگیری", "ماهی گیری",
                                   "fish", "fishing"]);
+    var wantsRotation = hasAny(q, ["چرخش", "rotation",
+      "چه نقشه ای فعاله", "چه نقشه ای فعال", "کدوم نقشه فعاله",
+      "کدوم نقشه فعال", "کدام نقشه فعال", "نقشه فعاله",
+      "نقشه فعال", "کدوم مپ بازه", "کدوم مپ باز", "چه مپی بازه",
+      "چه مپی باز", "کدوم نقشه بازه", "کدوم نقشه باز", "مپ بازه",
+      "نقشه بازه", "مپ الان باز", "نقشه الان باز", "الان بازه",
+      "نقشه های آخر هفته", "which map is active", "active map",
+      "rotating map", "weekend map"]);
+    var wantsBuild = hasAny(q, ["بیلد", "build", "builds",
+      "کد ساخت", "کد بیلد", "build code", "loadout code"]);
+    var wantsCodeRoom = hasAny(q, ["اتاق کد", "code room",
+      "مسیر اتاق", "راه اتاق کد", "code room route"]);
     var wantsWeapon = hasAny(q, ["سلاح", "weapon", "weapons", "تفنگ",
                                  "رایفل", "اسنایپر", "sniper", "shotgun",
                                  "شاتگان", "کلت", "pistol", "smg"]);
@@ -2505,6 +2769,17 @@ function createLocalEngine(data, translate) {
     if (greetingOnly) {
       result = answerGreeting(lang, greetingKind);
     }
+
+    /* Rotation / builds / code-room guides: deterministic local
+       answers that must win over the generic code, map-list and
+       weapon-entity routes («اتاق کد کجاست» is not a door-code
+       question, «کد ساخت AK-12» is not a crafting recipe). */
+    if (!result && wantsCodeRoom) {
+      result = answerCodeRoom(lang, map);
+      if (map) result.entity = remember("map", map.slug, map.en);
+    }
+    if (!result && wantsRotation) result = answerRotation(lang);
+    if (!result && wantsBuild) result = answerBuilds(q, lang);
 
     /* Comparisons: two named entities of one kind, or one named +
        the remembered entity («با لونا مقایسه‌اش کن»). */
@@ -2817,7 +3092,8 @@ var GAME_WORDS = [
   "weapon", "بیلد", "build", "وارفر", "warfare", "عملیات", "operations",
   "کرفتینگ", "crafting", "دستور ساخت", "مهمات", "ammo", "فشنگ",
   "تجهیزات", "gear", "کلکتیبل", "collectible", "مصرفی", "consumable",
-  "ماهیگیری", "fishing", "بلک سایت", "blacksite", "کلاه", "جلیقه"
+  "ماهیگیری", "fishing", "بلک سایت", "blacksite", "کلاه", "جلیقه",
+  "چرخش", "rotation", "اتاق کد", "code room"
 ];
 
 function isOffTopic(query) {
@@ -3023,7 +3299,9 @@ var ASSISTANT_DATASETS = [
   { key: "news", feed: "telegram-news" },
   { key: "newsFeed", feed: "news-feed" },
   { key: "warfare", feed: "warfare-maps" },
-  { key: "searchIndex", feed: "search-index" }
+  { key: "searchIndex", feed: "search-index" },
+  { key: "rotation", feed: "rotation" },
+  { key: "buildsFeed", feed: "weapons-feed" }
 ];
 
 function loadAssistantData(fetchFeed, onData) {
@@ -3973,6 +4251,9 @@ function createLayeredEngine(local, data, translate, config, fetchFn,
            help still come from the local engine. */
         var alwaysLocal = result.intent === "code-map" ||
           result.intent === "code-all" ||
+          result.intent === "rotation" ||
+          result.intent === "builds" ||
+          result.intent === "code-room" ||
           result.intent === "greeting" ||
           result.intent === "goodbye" ||
           result.intent === "thanks" ||

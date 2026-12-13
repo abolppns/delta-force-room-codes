@@ -1,0 +1,248 @@
+{
+  "confidence": "medium-high",
+  "confidence_note_en": "The rotating blocks, the permanent maps and the weekend-only maps agree across dezmathio's transcription and timesaver.gg's reading of the same official graphic (official Steam post, 2026-11-07). Two things are less certain: the UTC reading of the hours (see timezone_note_en) and the exact weekend days — Fri-Sun UTC comes from dezmathio; the graphic itself only says weekends. The schedule is subject to change after launch, and the graphic also flags AZ3 Hard arriving 2026-12-18, which may change this rotation.",
+  "confidence_note_fa": "نقشه‌های چرخشی، نقشه‌های همیشگی و نقشه‌های آخر هفته در هر دو منبع یکی هستند. دو چیز کمتر قطعی است: خواندن ساعت‌ها به وقت جهانی، و دقیق بودن روزهای آخر هفته (جمعه تا یکشنبه به وقت جهانی). برنامه ممکن است بعد از شروع فصل عوض شود و از ۱۸ دسامبر هم حالت سخت AZ3 می‌آید که شاید این چرخش را تغییر دهد؛ پس قبل از بازی، داخل خود بازی چک کن.",
+  "permanent": [
+    {
+      "map": "Zero Dam",
+      "map_key": "zero_dam",
+      "variant": "Easy"
+    },
+    {
+      "map": "Layali Grove",
+      "map_key": "layali",
+      "variant": "Easy"
+    },
+    {
+      "map": "Zero Dam",
+      "map_key": "zero_dam",
+      "variant": "Normal"
+    },
+    {
+      "map": "Brakkesh",
+      "map_key": "brakkesh",
+      "variant": "Normal"
+    },
+    {
+      "map": "AZ3",
+      "map_key": "az3",
+      "variant": "Normal"
+    },
+    {
+      "map": "Space City",
+      "map_key": "space_city",
+      "variant": "Normal"
+    }
+  ],
+  "rotating": {
+    "block_hours": 2,
+    "blocks": [
+      {
+        "maps": [
+          {
+            "map": "AZ3",
+            "map_key": "az3",
+            "variant": "Easy"
+          },
+          {
+            "map": "Tide Prison",
+            "map_key": "tide_prison",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 0
+      },
+      {
+        "maps": [
+          {
+            "map": "Space City",
+            "map_key": "space_city",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 2
+      },
+      {
+        "maps": [
+          {
+            "map": "AZ3",
+            "map_key": "az3",
+            "variant": "Easy"
+          },
+          {
+            "map": "Tide Prison",
+            "map_key": "tide_prison",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 4
+      },
+      {
+        "maps": [
+          {
+            "map": "Space City",
+            "map_key": "space_city",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 6
+      },
+      {
+        "maps": [
+          {
+            "map": "AZ3",
+            "map_key": "az3",
+            "variant": "Easy"
+          },
+          {
+            "map": "Tide Prison",
+            "map_key": "tide_prison",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 8
+      },
+      {
+        "maps": [
+          {
+            "map": "Space City",
+            "map_key": "space_city",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 10
+      },
+      {
+        "maps": [
+          {
+            "map": "AZ3",
+            "map_key": "az3",
+            "variant": "Easy"
+          },
+          {
+            "map": "Tide Prison",
+            "map_key": "tide_prison",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 12
+      },
+      {
+        "maps": [
+          {
+            "map": "Space City",
+            "map_key": "space_city",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 14
+      },
+      {
+        "maps": [
+          {
+            "map": "AZ3",
+            "map_key": "az3",
+            "variant": "Easy"
+          },
+          {
+            "map": "Tide Prison",
+            "map_key": "tide_prison",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 16
+      },
+      {
+        "maps": [
+          {
+            "map": "Space City",
+            "map_key": "space_city",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 18
+      },
+      {
+        "maps": [
+          {
+            "map": "AZ3",
+            "map_key": "az3",
+            "variant": "Easy"
+          },
+          {
+            "map": "Tide Prison",
+            "map_key": "tide_prison",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 20
+      },
+      {
+        "maps": [
+          {
+            "map": "Space City",
+            "map_key": "space_city",
+            "variant": "Hard"
+          }
+        ],
+        "start_utc": 22
+      }
+    ]
+  },
+  "schema_version": 1,
+  "season": {
+    "id": "S12",
+    "live_since": "2026-11-10",
+    "name_en": "Season Aurora",
+    "name_fa": "فصل آرورا"
+  },
+  "sources": [
+    {
+      "accessed_at": "2026-12-13",
+      "claim_en": "Transcribed from the official promotional graphic (UTC+0); alternates every 2 hours between AZ3 Easy + Tide Prison Hard and Space City Hard; weekend maps permanent Fri-Sun UTC; Brakkesh Hard schedule subject to change after launch.",
+      "license": "MIT",
+      "name": "dezmathio/delta-force-map-tracker (rotation.json)",
+      "url": "https://raw.githubusercontent.com/dezmathio/delta-force-map-tracker/master/rotation.json"
+    },
+    {
+      "accessed_at": "2026-12-13",
+      "claim_en": "Independent reading of Team Jade's official Season Aurora rotation graphic (official Steam post, 2026-11-07): blocks starting 00/04/08/12/16/20 UTC run Tide Prison Hard + AZ3 Easy, blocks starting 02/06/10/14/18/22 run Space City Hard; same permanent and weekend-only maps; graphic prints no time zone, hours read as UTC.",
+      "license": null,
+      "name": "timesaver.gg — Delta Force Map Rotation Schedule (Season Aurora)",
+      "url": "https://timesaver.gg/blog/delta-force-map-rotation-schedule"
+    }
+  ],
+  "stale_notice_en": "This is a transcribed seasonal schedule, not live game data. It can go stale when the season or a mid-season update changes the rotation — always verify in game.",
+  "stale_notice_fa": "این جدول از پوستر فصل نوشته شده و داده‌ی زنده‌ی بازی نیست؛ با عوض شدن فصل یا آپدیت وسط فصل ممکن است قدیمی شود، پس همیشه داخل بازی چک کن.",
+  "timezone": "UTC",
+  "timezone_confidence": "assumed",
+  "timezone_note_en": "The official Season Aurora rotation graphic does not print a time zone. dezmathio labels the schedule UTC, and timesaver.gg reads the blocks as UTC because last season's graphic used UTC. Treat the hour boundaries as UTC until Team Jade confirms otherwise.",
+  "timezone_note_fa": "ساعت‌های این جدول به وقت جهانی (UTC) حساب شده‌اند، ولی روی پوستر رسمی فصل آرورا منطقه‌ی زمانی چاپ نشده است؛ پس تا وقتی تأیید رسمی نیامده، مرز ساعت‌ها را تقریبی بدان و داخل بازی چک کن.",
+  "verified_at": "2026-12-13",
+  "weekend": {
+    "day_names_en": [
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "days_utc": [
+      5,
+      6,
+      0
+    ],
+    "maps": [
+      {
+        "map": "Layali Grove",
+        "map_key": "layali",
+        "variant": "Normal"
+      },
+      {
+        "map": "Brakkesh",
+        "map_key": "brakkesh",
+        "variant": "Hard"
+      }
+    ],
+    "note_en": "Permanent on weekends (Fri-Sun UTC). Brakkesh Hard's schedule is subject to change after launch.",
+    "note_fa": "نقشه‌های آخر هفته از جمعه تا یکشنبه به وقت جهانی باز هستند و برنامه‌ی حالت سخت براکش ممکن است عوض شود."
+  }
+}

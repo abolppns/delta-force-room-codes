@@ -428,6 +428,9 @@ html[dir="ltr"] .chip { letter-spacing: 0.02em; }
 }
 .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border-strong); }
 .btn[aria-pressed="true"] { background: var(--success-bg); color: var(--success); border-color: var(--success); }
+/* .btn's inline-flex would otherwise override the hidden attribute
+   (builds clear-filters button stayed visible after clearing). */
+.btn[hidden] { display: none; }
 
 /* ---------- Filters / search ---------- */
 
@@ -946,6 +949,8 @@ html[dir="ltr"] .hero-title { letter-spacing: -0.01em; }
 /* Narrow phones: keep the full brand name next to the three
    header buttons instead of truncating it. */
 @media (max-width: 480px) {
+  .rotation-table th, .rotation-table td { padding: 6px 4px; }
+  .rotation-table { font-size: var(--text-xs); }
   .header-inner { gap: 8px; padding-inline: 10px; }
   .header-actions { gap: 6px; }
   .brand { gap: 8px; }
@@ -957,4 +962,83 @@ html[dir="ltr"] .hero-title { letter-spacing: -0.01em; }
 body.soft-nav-loading main { opacity: 0.55; transition: opacity 120ms ease; }
 @media (prefers-reduced-motion: reduce) {
   body.soft-nav-loading main { transition: none; }
+}
+
+/* Map rotation (Season Aurora): now card, map chips, 24h table and
+   the compact home widget. Chips reuse the tag clip; the active
+   block is amber-outlined, closed weekend maps are dimmed, and the
+   current timeline row is highlighted with a "now" badge so the
+   state never depends on colour alone. */
+#rotation-root .card { margin-bottom: 12px; }
+#rotation-root .card h3 { margin-top: 12px; font-size: var(--text-base, 1rem); }
+.rotation-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.rotation-chip {
+  display: inline-flex; align-items: center; min-height: 32px;
+  padding: 4px 14px 4px 12px; clip-path: var(--clip-tag);
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-weight: 700; font-size: var(--text-sm);
+}
+.rotation-chip.is-now {
+  border-color: var(--accent); color: var(--accent-text);
+  background: var(--surface-3);
+}
+.rotation-chip.is-off { opacity: 0.55; font-weight: 400; }
+.rotation-countdown { font-weight: 800; color: var(--accent-text); margin: 8px 0 4px; }
+.rotation-table-wrap { overflow-x: auto; margin-bottom: 16px; }
+.rotation-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.rotation-table th, .rotation-table td {
+  text-align: start; padding: 8px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.rotation-table th { color: var(--text-muted); }
+.rotation-table .rotation-time { font-family: var(--font-mono); white-space: nowrap; unicode-bidi: isolate; }
+.rotation-row-now { background: var(--surface-2); font-weight: 700; }
+.rotation-row-past { color: var(--text-muted); }
+.rotation-now-badge { min-height: 22px; padding: 0 10px; font-size: var(--text-xs, 0.75rem); }
+.rotation-sources { margin: 0 0 16px; padding-inline-start: 20px; font-size: var(--text-sm); }
+.home-rotation { margin-bottom: 16px; }
+.home-rotation .rotation-home-line { font-weight: 700; margin: 4px 0; }
+.home-rotation-actions { margin: 10px 0 0; }
+.rotation-tz-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; font-weight: 700; font-size: var(--text-sm); }
+.rotation-tz {
+  min-height: 40px; padding: 6px 10px; clip-path: var(--clip-tag);
+  background: var(--surface-2); color: inherit;
+  border: 1px solid var(--border); font: inherit;
+}
+
+/* Code-room route guides (codes page) + last-7-days table (history
+   page), 2026-12-13. Guide cards reuse .card/.freshness-badge; the
+   pending badge is warning-coloured like a stale code, because an
+   unverified route must never look confirmed. The table scrolls
+   inside its wrapper on a phone (7 day columns + map names), with
+   the map column pinned so a scrolled code keeps its map. */
+.guide-card { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 76px; }
+/* Only six guide cards: render them all so anchor jumps land right
+   (the generic .cards rule skips off-screen cards). */
+.cards .guide-card { content-visibility: visible; }
+.guide-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-verified-label { margin: 0; font-weight: 700; font-size: var(--text-sm); }
+.guide-verified { margin: 0; }
+.guide-steps { margin: 0; padding-inline-start: 22px; display: grid; gap: 6px; }
+.guide-card .muted { margin: 0; }
+.guide-map-link, .guide-card-link { font-size: var(--text-sm); font-weight: 700; }
+#last-7-days { margin-bottom: 20px; scroll-margin-top: 76px; }
+.history-table-wrap { overflow-x: auto; margin: 10px 0 12px; }
+/* No fixed min-width: with few recorded days the table fits the
+   phone; at seven nowrap day columns it outgrows the wrapper and
+   scrolls there instead of overflowing the page. */
+.history-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.history-table caption { text-align: start; color: var(--text-muted); padding: 0 0 6px; }
+.history-table th, .history-table td {
+  text-align: start; padding: 8px; border-bottom: 1px solid var(--border);
+  vertical-align: middle; white-space: nowrap;
+}
+.history-table thead th { color: var(--text-muted); }
+.history-table tbody th {
+  position: sticky; inset-inline-start: 0;
+  background: var(--surface); font-weight: 700;
+}
+.history-table .history-code {
+  font-family: var(--font-mono); font-weight: 700;
+  letter-spacing: 0.14em; unicode-bidi: isolate; opacity: 0.75;
 }

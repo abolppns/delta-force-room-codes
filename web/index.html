@@ -41,6 +41,7 @@
     <div class="drawer-group">
       <a class="nav-link" href="index.html" aria-current="page" data-i18n="nav.home">Home</a>
       <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="rotation.html" data-i18n="nav.rotation">Map rotation</a>
       <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">دستیار دلتا</a>
       <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
     </div>
@@ -129,6 +130,12 @@
       <button id="home-copy-all" class="btn btn-ghost" type="button" disabled data-i18n="home.copy_all">Copy all codes</button>
       <a class="btn btn-primary" href="codes.html" data-i18n="wiki.codes_link">See today's codes</a>
     </div>
+  </article>
+
+  <article class="card home-rotation" id="home-rotation">
+    <h2 data-i18n="rotation.home_title">Which map is active now?</h2>
+    <div id="home-rotation-body" aria-live="polite"></div>
+    <p class="home-rotation-actions"><a class="btn btn-ghost" href="rotation.html" data-i18n="rotation.home_link">See the full schedule</a></p>
   </article>
 
   <div class="sec-head"><span class="sec-idx" aria-hidden="true">02</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="nav.operators">Operators</h2><span class="sec-sub" data-i18n="home.operators_count">18 operators</span><a class="sec-all" href="operators.html" data-i18n="home.view_all">View all</a></div>
@@ -257,5 +264,6 @@
 <script src="assets/js/app.js"></script>
 <script src="assets/js/codes-shared.js"></script>
 <script src="assets/js/wiki.js"></script>
+<script src="assets/js/rotation.js"></script>
 </body>
 </html>

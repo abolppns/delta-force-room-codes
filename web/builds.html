@@ -41,6 +41,7 @@
     <div class="drawer-group">
       <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
       <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="rotation.html" data-i18n="nav.rotation">Map rotation</a>
       <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">دستیار دلتا</a>
       <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
     </div>
@@ -90,9 +91,11 @@
 
   <div class="list-tools">
     <div class="toolbar">
-      <input id="search" class="search-box" type="search" data-i18n-placeholder="builds.search_placeholder" placeholder="Search weapons…" aria-label="Search weapons">
-      <div id="class-chips" class="chip-row" role="group" aria-label="Weapon class"></div>
-      <div id="mode-chips" class="chip-row" role="group" aria-label="Game mode"></div>
+      <input id="search" class="search-box" type="search" data-i18n-placeholder="builds.search_placeholder" data-i18n-aria="builds.search_placeholder" placeholder="Search weapons…" aria-label="Search weapons">
+      <div id="class-chips" class="chip-row" role="group" data-i18n-aria="builds.filter_class" aria-label="Weapon class"></div>
+      <div id="mode-chips" class="chip-row" role="group" data-i18n-aria="builds.filter_mode" aria-label="Game mode"></div>
+      <div id="tag-chips" class="chip-row" role="group" data-i18n-aria="builds.filter_tag" aria-label="Build tag"></div>
+      <button id="clear-filters" class="btn btn-ghost" type="button" data-i18n="builds.clear_filters" hidden>Clear filters</button>
     </div>
   </div>
 

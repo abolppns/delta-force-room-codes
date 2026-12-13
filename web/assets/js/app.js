@@ -104,6 +104,7 @@
   var PAGE_TITLES = {
     "index.html": "title.index",
     "codes.html": "title.codes",
+    "rotation.html": "title.rotation",
     "search.html": "title.search",
     "operations.html": "title.operations",
     "ops-zero-dam.html": "title.ops_zero_dam",

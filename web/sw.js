@@ -41,13 +41,17 @@
    «قدیمی — کد امروز نیست» on cards, hero, hubs and miniapp),
    Tehran last-success time, 5-minute auto-refresh without reload,
    history past-code badges.
-   on-device model itself lives in WebLLM's own caches, which the
+   dft-v26 (2026-12-13): map rotation page + home widget + timezone
+   selector, builds upgrade, code-room guides + 7-day code table,
+   assistant local answers for rotation/builds/code-room guides;
+   rotation schedule precached via the layout-aware entry below.
+   The on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v25";
+var CACHE = "dft-v26";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -58,6 +62,11 @@ var AUDIO_CACHE = "dft-audio";
 var SEARCH_INDEX = self.location.pathname.indexOf("/web/") !== -1
   ? "../data/search-index.json"
   : "./data/search-index.json";
+/* Same layout-aware treatment for the rotation schedule, so the
+   rotation page and home widget work offline on a first visit. */
+var ROTATION_DATA = self.location.pathname.indexOf("/web/") !== -1
+  ? "../data/rotation.json"
+  : "./data/rotation.json";
 
 var SHELL = [
   "./",
@@ -71,6 +80,7 @@ var SHELL = [
   "./about.html",
   "./keycards.html",
   "./codes.html",
+  "./rotation.html",
   "./search.html",
   "./operations.html",
   "./warfare.html",
@@ -117,6 +127,7 @@ var SHELL = [
   "./assets/js/assistant-config.js",
   "./assets/js/warfare.js",
   "./assets/js/codes.js",
+  "./assets/js/rotation.js",
   "./assets/js/codes-shared.js",
   "./assets/js/search.js",
   "./assets/js/builds.js",
@@ -295,8 +306,10 @@ var SHELL = [
   "./assets/icons/icon-maskable-512.png",
   "./i18n/fa.json",
   "./i18n/en.json",
-  // Search index: layout-aware entry computed above (SEARCH_INDEX).
-  SEARCH_INDEX
+  // Search index + rotation schedule: layout-aware entries
+  // computed above (SEARCH_INDEX / ROTATION_DATA).
+  SEARCH_INDEX,
+  ROTATION_DATA
 ];
 
 function isDataRequest(url) {

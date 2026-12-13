@@ -36,6 +36,8 @@ const data = {
   warfare: read("data/warfare-maps.json"),
   searchIndex: read("data/search-index.json"),
   history: read("data/history/2026-12.json"),
+  rotation: read("data/rotation.json"),
+  buildsFeed: read("data/weapons-feed.json"),
 };
 const fa = read("web/i18n/fa.json"), en = read("web/i18n/en.json");
 const look = (o, k) => {
@@ -208,6 +210,30 @@ add("تاریخچه کدها", "fa", ["history", "navigation"]);
 add("کد دیروز زیرو دم چی بود", "fa", ["history", "code-map"]);
 add("yesterday's Zero Dam code", "en", ["history", "code-map"]);
 add("کدهای قبلی رو نشون بده", "fa", ["history", "navigation"]);
+
+/* --- rotation / builds / code-room guides (2026-12-13) --- */
+add("الان چه نقشه‌ای فعاله؟", "fa", "rotation", ["UTC"]);
+add("چرخش نقشه‌ها چطوره؟", "fa", "rotation");
+add("کدوم مپ الان بازه؟", "fa", "rotation");
+add("نقشه‌های آخر هفته کدومان؟", "fa", "rotation");
+add("which map is active now?", "en", "rotation", ["UTC"]);
+add("map rotation", "en", "rotation");
+add("کد ساخت AK-12 چیه؟", "fa", "builds",
+    ["AK-12 Assault Rifle-Warfare-6IDLBK803CCHHIL0UAR5G", "2026-12-10"]);
+add("بیلد M4A1", "fa", "builds",
+    ["M4A1 Assault Rifle-Operations-6HLUDLK08M3TET99CEP38"]);
+add("build code for AWM", "en", "builds",
+    ["AWM Sniper Rifle-Warfare-6HLOCT009MFFCME3G7LT2", "2026-12-10"]);
+add("بیلد Vector", "fa", "builds", ["Vector", "2026-12-10"]);
+add("بیلدها", "fa", "builds");
+seq([["مشخصات AK-12 چیه", "fa"], ["بیلدش چیه؟", "fa"]], "builds",
+    ["AK-12"]);
+add("اتاق کد اسپیس سیتی کجاست؟", "fa", "code-room",
+    ["اسکرین‌شات"]);
+add("مسیر اتاق کد زیرو دم چطوره؟", "fa", "code-room");
+add("اتاق کد کجاست؟", "fa", "code-room");
+add("where is the code room in Brakkesh?", "en", "code-room",
+    ["screenshot"]);
 
 /* --- navigation / help / greeting --- */
 add("سلام", "fa", "greeting");

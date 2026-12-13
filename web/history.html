@@ -41,6 +41,7 @@
     <div class="drawer-group">
       <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
       <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="rotation.html" data-i18n="nav.rotation">Map rotation</a>
       <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">دستیار دلتا</a>
       <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
     </div>
@@ -86,6 +87,14 @@
 
   <div id="offline-bar" class="offline-bar" role="status"></div>
   <p class="page-note" data-i18n="history.note">A code only opens doors on its own day. Yesterday's code will not work today.</p>
+
+  <section id="last-7-days" aria-labelledby="last-7-days-title">
+    <h2 id="last-7-days-title" class="section-title" data-i18n="history.table_title">Last 7 days of codes</h2>
+    <p id="history-table-note" class="page-note"></p>
+    <div id="history-table" aria-live="polite"></div>
+    <p class="page-note" data-i18n="history.table_note">Each column is one day, newest first. Past codes are for reference only.</p>
+  </section>
+
   <div id="history" class="cards" aria-live="polite"></div>
 </main>
 

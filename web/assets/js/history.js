@@ -4,7 +4,13 @@ Shows past days' door codes from data/history/: the index lists the
 months, each month file holds one entry per published day, newest
 first. Old codes are for reference only — a code only opens doors on
 its own day. Text is rendered with textContent only, like every other
-screen. */
+screen.
+
+Last-7-days table (2026-12-13): the same loaded days, newest first,
+as a map x day table above the day cards — at most the 7 most recent
+recorded days, fewer while history is still short, and the note says
+how many are actually shown. Every cell is a past code and is
+labelled as such; nothing here is today's code. */
 
 "use strict";
 
@@ -31,6 +37,15 @@ screen. */
     if (isNaN(date)) return dateStr;
     return date.toLocaleDateString(DFT.lang === "fa" ? "fa-IR" : "en-GB",
       { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  /* Table column heading: same fa-IR / en-GB pattern, short form so
+     seven day columns stay readable on a phone. */
+  function formatDateShort(dateStr) {
+    var date = new Date(dateStr + "T12:00:00Z");
+    if (isNaN(date)) return dateStr;
+    return date.toLocaleDateString(DFT.lang === "fa" ? "fa-IR" : "en-GB",
+      { month: "short", day: "numeric" });
   }
 
   function tehranTime(iso) {
@@ -89,9 +104,79 @@ screen. */
     return card;
   }
 
+  /* Map x day table of the last 7 recorded days (days is already
+     sorted newest first). Codes stay Latin digits — that is what the
+     game accepts — with dir=ltr, like every other code on the site. */
+  function renderTable() {
+    var wrap = document.getElementById("history-table");
+    var note = document.getElementById("history-table-note");
+    if (!wrap) return;
+    wrap.textContent = "";
+    var recent = days.slice(0, 7);
+    if (note) {
+      note.textContent = recent.length
+        ? DFT.t("history.table_days", { n: DFT.fmtNum(recent.length) })
+        : "";
+    }
+    if (!recent.length) return;
+
+    var badge = DFT.el("span", "freshness-badge is-stale",
+      DFT.t("history.past_badge"));
+    wrap.appendChild(badge);
+
+    var scroll = DFT.el("div", "history-table-wrap");
+    var table = DFT.el("table", "history-table");
+    var caption = DFT.el("caption", null,
+      DFT.t("history.table_title") + " — " + DFT.t("history.past_badge"));
+    table.appendChild(caption);
+
+    var thead = document.createElement("thead");
+    var headRow = document.createElement("tr");
+    var corner = DFT.el("th", null, DFT.t("history.table_map"));
+    corner.scope = "col";
+    headRow.appendChild(corner);
+    recent.forEach(function (day) {
+      var th = DFT.el("th", null, formatDateShort(day.date));
+      th.scope = "col";
+      th.title = formatDate(day.date);
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    MAP_ORDER.forEach(function (map) {
+      var row = document.createElement("tr");
+      var name = DFT.el("th", null, mapName(map));
+      name.scope = "row";
+      row.appendChild(name);
+      recent.forEach(function (day) {
+        var code = day.codes && day.codes[map];
+        var cell = DFT.el("td", code ? "history-code" : "muted",
+          code || "—");
+        if (code) {
+          cell.setAttribute("dir", "ltr");
+          cell.setAttribute("aria-label",
+            mapName(map) + " — " + formatDate(day.date) + " — " +
+            DFT.t("history.past_badge") + ": " + code);
+        } else {
+          cell.setAttribute("aria-label",
+            mapName(map) + " — " + formatDate(day.date) + " — " +
+            DFT.t("history.table_no_code"));
+        }
+        row.appendChild(cell);
+      });
+      tbody.appendChild(row);
+    });
+    table.appendChild(tbody);
+    scroll.appendChild(table);
+    wrap.appendChild(scroll);
+  }
+
   function render() {
     var container = document.getElementById("history");
     container.textContent = "";
+    renderTable();
     if (days.length === 0) {
       container.appendChild(DFT.stateBox("empty", "history.empty_title", "history.empty_body", false));
       return;
