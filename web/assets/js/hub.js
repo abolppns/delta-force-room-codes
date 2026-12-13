@@ -28,7 +28,7 @@
 
   function loc(obj) {
     if (!obj) return "";
-    return DFT.lang === "fa" ? obj.fa : obj.en;
+    return (DFT.lang === "fa" ? obj.fa : obj.en) || obj.en || obj.fa || "";
   }
 
   /* Defense in depth: the schema already enforces this pattern, but an
@@ -111,9 +111,9 @@
     meta.appendChild(DFT.el("span", "chip", rarity));
     var price = card.guide_price === null || card.guide_price === undefined
       ? DFT.t("keycards.price_not_listed")
-      : card.guide_price.toLocaleString("en-US");
+      : DFT.fmtNum(card.guide_price);
     meta.appendChild(document.createTextNode(
-      " " + DFT.t("keycards.uses_label", { n: card.uses }) +
+      " " + DFT.t("keycards.uses_label", { n: DFT.fmtNum(card.uses) }) +
       " · " + DFT.t("keycards.price_label") + ": " + price));
     article.appendChild(meta);
 
@@ -138,7 +138,8 @@
       return c.map === mapSlug;
     });
     var count = document.getElementById("hub-count");
-    count.textContent = DFT.t("keycards.count", { n: shown.length });
+    count.textContent = DFT.t("keycards.count",
+                               { n: DFT.fmtNum(shown.length) });
     if (shown.length === 0) {
       box.appendChild(DFT.stateBox("empty", "keycards.empty_title", "keycards.empty_body", false));
     } else {
@@ -188,6 +189,15 @@
         renderKeycards();
       });
     });
-    DFT.onLanguageChange = render;
+    /* Chain, don't overwrite: map-engine.js registers on the same
+       hook (and chains us when it loads second), so whichever
+       registers last must still call the earlier handler. */
+    var priorLanguageChange = DFT.onLanguageChange;
+    DFT.onLanguageChange = function () {
+      if (typeof priorLanguageChange === "function") {
+        priorLanguageChange();
+      }
+      render();
+    };
   });
 })();

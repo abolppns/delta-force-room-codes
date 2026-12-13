@@ -13,13 +13,10 @@
   var caliberFilter = "all";
   var query = "";
 
-  function fmtNum(value) {
-    var s = String(value);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
-  }
+  function fmtNum(value) { return DFT.fmtNum(value); }
 
   function fmtMult(value) {
-    return "×" + String(value);
+    return "\u00d7" + DFT.fmtNum(value);
   }
 
   function matches(round) {
@@ -84,7 +81,8 @@
     var td = DFT.el("td");
     td.setAttribute("title", DFT.t(outcomeKey(entry.outcome)));
     var pct = entry.damage_pct === null || entry.damage_pct === undefined
-      ? "—" : fmtNum(entry.damage_pct) + "%";
+      ? "\u2014" : fmtNum(entry.damage_pct) +
+        (DFT.lang === "fa" ? "\u066a" : "%");
     td.appendChild(DFT.el("div", null, pct));
     td.appendChild(DFT.el("div", "muted", fmtMult(entry.armor_damage_mult)));
     return td;

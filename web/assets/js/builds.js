@@ -7,7 +7,7 @@
 
 (function () {
   var DFT = window.DFT;
-  var CLASSES = ["all", "assault", "smg", "lmg", "marksman", "sniper", "shotgun", "pistol", "other"];
+  var CLASSES = ["all", "assault", "smg", "lmg", "marksman", "sniper", "shotgun", "pistol", "special", "other"];
   var MODES = ["all", "warfare", "operations", "detonation"];
 
   var lastResult = null;
@@ -115,7 +115,7 @@
     var m = why.match(/^Ranked number (\d+) for (.+) in (Warfare|Operations|Detonation) at its source$/);
     if (m) {
       return DFT.t("builds.why_ranked", {
-        n: DFT.lang === "fa" ? DFT.faNum(m[1]) : m[1],
+        n: DFT.fmtNum(m[1]),
         role: roleText(m[2]),
         mode: DFT.t("builds.modes." + m[3].toLowerCase())
       });
@@ -123,13 +123,13 @@
     m = why.match(/^Copied ([\d,]+) times at its source$/);
     if (m) {
       return DFT.t("builds.why_copied", {
-        n: DFT.lang === "fa" ? DFT.faNum(m[1]) : m[1]
+        n: DFT.fmtNum(m[1])
       });
     }
     m = why.match(/^(\d+) votes? at its source$/);
     if (m) {
       return DFT.t("builds.why_votes", {
-        n: DFT.lang === "fa" ? DFT.faNum(m[1]) : m[1]
+        n: DFT.fmtNum(m[1])
       });
     }
     return why;

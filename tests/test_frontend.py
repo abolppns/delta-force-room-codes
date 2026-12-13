@@ -182,6 +182,12 @@ class TestJavaScript(unittest.TestCase):
         for path in js_files:
             text = path.read_text(encoding="utf-8")
             text = text.replace("http://www.w3.org/2000/svg", "")
+            if path.name == "assistant-config.js":
+                # Approved model proxy origin (Spider's own Worker);
+                # exact URL only, CSP connect-src pins the same origin.
+                text = text.replace(
+                    "https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev",
+                    "")
             if path.name == "codes-shared.js":
                 text = text.replace(
                     "https://github.com/abolppns/delta-force-room-codes/issues/new?",
@@ -262,7 +268,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v13"', sw)
+        self.assertIn('CACHE = "dft-v18"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

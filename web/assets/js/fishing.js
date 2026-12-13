@@ -34,13 +34,13 @@
      = 20); the "show more" button adds the next batch. */
   var shownCount = DFT.LIST_PAGE_SIZE;
 
-  function fmt(n) {
-    var s = String(n);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
-  }
+  /* DFT.fmtNum: thousands separators + FA digits/decimal (\u066b). */
+  function fmt(n) { return DFT.fmtNum(n); }
 
   function nameOf(fish) {
-    return DFT.lang === "fa" ? fish.name.fa : fish.name.en;
+    var name = fish.name || {};
+    return (DFT.lang === "fa" ? name.fa : name.en) ||
+      name.en || name.fa || "";
   }
 
   function matches(fish) {
@@ -114,7 +114,7 @@
       var row = DFT.el("tr");
       row.appendChild(DFT.el("td", null, DFT.t("fishing.rarity." + tier.rarity)));
       row.appendChild(DFT.el("td", null, fmt(tier.weight_kg) + " " + DFT.t("fishing.kg")));
-      row.appendChild(DFT.el("td", null, tier.size));
+      row.appendChild(DFT.el("td", null, fmt(tier.size)));
       table.appendChild(row);
     });
     return table;
@@ -138,7 +138,9 @@
     var info = DFT.el("div", "weapon-info");
     info.appendChild(DFT.el("h2", null, nameOf(fish)));
     info.appendChild(DFT.el("p", "muted",
-      DFT.lang === "fa" ? fish.description.fa : fish.description.en));
+      (DFT.lang === "fa" ? (fish.description || {}).fa
+        : (fish.description || {}).en) ||
+      (fish.description || {}).en || ""));
     row.appendChild(info);
     card.appendChild(row);
 

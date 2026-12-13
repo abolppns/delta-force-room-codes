@@ -18,13 +18,39 @@
   var typeFilter = "all";
   var query = "";
 
-  function fmt(n) {
-    var s = String(n);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  /* DFT.fmtNum: thousands separators + FA digits/decimal (\u066b). */
+  function fmt(n) { return DFT.fmtNum(n); }
+
+  var SOURCE_KEYS = {
+    "Auction House": "gear.source_values.auction_house",
+    "Tekniq Alloy": "gear.source_values.tekniq_alloy",
+    "Tekniq Alloy (Operations Lv.12)":
+      "gear.source_values.tekniq_alloy_lv12"
+  };
+  function sourceText(values) {
+    return (values || []).map(function (v) {
+      return SOURCE_KEYS[v] ? DFT.t(SOURCE_KEYS[v]) : v;
+    }).join(" \u00b7 ");
+  }
+  /* English source description, labelled in the FA UI; no empty <p>. */
+  function descriptionBlock(item) {
+    var desc = item.description || {};
+    var text = (DFT.lang === "fa" ? desc.fa : desc.en) ||
+               desc.en || desc.fa || "";
+    if (!text.trim()) return null;
+    var p = DFT.el("p", "muted");
+    if (DFT.lang === "fa") {
+      p.appendChild(DFT.el("span", null,
+        DFT.t("common.english_source_desc") + ": "));
+    }
+    p.appendChild(document.createTextNode(text));
+    return p;
   }
 
   function nameOf(item) {
-    return DFT.lang === "fa" ? item.name.fa : item.name.en;
+    var name = item.name || {};
+    return (DFT.lang === "fa" ? name.fa : name.en) ||
+      name.en || name.fa || "";
   }
 
   function matches(item) {
@@ -96,16 +122,16 @@
       DFT.t("consumables.type." + item.type) + " · " + DFT.t("gear.rarity." + item.rarity)));
     row.appendChild(info);
     card.appendChild(row);
-    card.appendChild(DFT.el("p", "muted",
-      DFT.lang === "fa" ? item.description.fa : item.description.en));
+    var desc = descriptionBlock(item);
+    if (desc) card.appendChild(desc);
 
     var table = DFT.el("table", "health-table");
     statRow(table, "consumables.weight", fmt(item.weight_kg) + " " + DFT.t("gear.kg"));
-    statRow(table, "consumables.size", item.size);
+    statRow(table, "consumables.size", fmt(item.size));
     statRow(table, "consumables.reference_price", fmt(item.reference_price));
     statRow(table, "consumables.source",
-      item.source.length === 0
-        ? DFT.t("gear.source_not_listed") : item.source.join(" · "));
+      !item.source || item.source.length === 0
+        ? DFT.t("gear.source_not_listed") : sourceText(item.source));
     card.appendChild(table);
     return card;
   }

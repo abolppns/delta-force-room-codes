@@ -9,10 +9,12 @@
  *    The page only talks to this interface, so a future model-backed
  *    engine can replace the local one without touching the UI.
  *    See docs/ai-assistant.md — a model API key must NEVER ship in
- *    this static site; it needs a proxy. Hybrid model mode below is
- *    wired but OFF by default (assistant-config.js).
+ *    this static site; it needs a proxy. Hybrid model mode is
+ *    ENABLED (2026-12-13, assistant-config.js): open questions the
+ *    LocalEngine cannot answer go to GLM-4.7-Flash behind Spider's
+ *    Cloudflare Worker proxy, grounded in site data.
  *
- * 2. LocalEngine (the default, shipped engine): deterministic keyword
+ * 2. LocalEngine (the deterministic first layer): keyword
  *    matching over the site's own JSON data (room codes, operators,
  *    keycards) plus the hub texts already in i18n (map areas, bosses).
  *    It never invents a number or a code: every figure in an answer is
@@ -36,7 +38,7 @@
 var ASSISTANT_MAPS = [
   { slug: "zero-dam", codeName: "Zero Dam", page: "ops-zero-dam.html",
     fa: "زیرو دم", en: "Zero Dam",
-    aliases: ["zero dam", "zerodam", "زیرو دم", "زیرو دام", "سد صفر"],
+    aliases: ["zero dam", "zerodam", "zero", "زیرو دم", "زیرو دام", "زیرو", "سد صفر"],
     bossKeys: ["market.boss_subtitle", "market.boss_drops_body"],
     bossAliases: ["saeed", "سعید"],
     areasKey: "hub.areas_zero_dam", overviewKey: "hub.overview_zero_dam" },
@@ -48,7 +50,7 @@ var ASSISTANT_MAPS = [
     areasKey: "hub.areas_layali_grove", overviewKey: "hub.overview_layali_grove" },
   { slug: "space-city", codeName: "Space City", page: "ops-space-city.html",
     fa: "اسپیس سیتی", en: "Space City",
-    aliases: ["space city", "spacecity", "اسپیس سیتی", "شهر فضایی"],
+    aliases: ["space city", "spacecity", "اسپیس سیتی", "اسپیس", "شهر فضایی"],
     bossKeys: ["hub.boss_space_name", "hub.boss_space_body",
                "hub.boss_space2_name", "hub.boss_space2_body",
                "hub.boss_space_note"],
@@ -56,7 +58,7 @@ var ASSISTANT_MAPS = [
     areasKey: "hub.areas_space_city", overviewKey: "hub.overview_space_city" },
   { slug: "tide-prison", codeName: "Tide Prison", page: "ops-tide-prison.html",
     fa: "تاید پریزون", en: "Tide Prison",
-    aliases: ["tide prison", "tide", "تاید پریزون", "تاید پریزن", "زندان جزر و مد"],
+    aliases: ["tide prison", "tide", "تاید پریزون", "تاید پریزن", "تاید", "زندان جزر و مد"],
     bossKeys: ["hub.boss_tide_name", "hub.boss_tide_body"],
     bossAliases: ["ghroth", "warden", "گروث", "رئیس زندان"],
     areasKey: "hub.areas_tide_prison", overviewKey: "hub.overview_tide_prison" },
@@ -101,7 +103,7 @@ var ASSISTANT_SECTIONS = [
     aliases: ["کد در", "کدها", "door code", "codes page"] },
   { page: "operators.html", labelKey: "nav.operators",
     aliases: ["اپراتورها", "operators page"] },
-  { page: "keycards.html", labelKey: "nav.keycards",
+  { page: "operations.html", labelKey: "nav.keycards",
     aliases: ["کی کارت", "کیکارت", "keycard"] },
   { page: "weapons.html", labelKey: "nav.weapons",
     aliases: ["سلاح", "weapon", "تفنگ"] },
@@ -120,7 +122,21 @@ var ASSISTANT_SECTIONS = [
   { page: "warfare.html", labelKey: "nav.warfare",
     aliases: ["وارفر", "warfare"] },
   { page: "about.html", labelKey: "nav.about",
-    aliases: ["درباره", "about"] }
+    aliases: ["درباره", "about"] },
+  { page: "ammo-chart.html", labelKey: "nav.ammo_chart",
+    aliases: ["مهمات", "ammo", "فشنگ"] },
+  { page: "crafting.html", labelKey: "nav.crafting",
+    aliases: ["کرفتینگ", "crafting", "ساخت و ساز"] },
+  { page: "collectibles.html", labelKey: "nav.collectibles",
+    aliases: ["کلکتیبل", "collectible", "کلکسیون"] },
+  { page: "fishing.html", labelKey: "nav.fishing",
+    aliases: ["ماهیگیری", "fishing"] },
+  { page: "gear.html", labelKey: "nav.gear",
+    aliases: ["تجهیزات", "gear", "زره"] },
+  { page: "consumables.html", labelKey: "nav.consumables",
+    aliases: ["مصرفی", "consumable"] },
+  { page: "blacksite.html", labelKey: "nav.blacksite",
+    aliases: ["بلک سایت", "black site", "blacksite"] }
 ];
 
 /* ==================================================================
@@ -152,7 +168,9 @@ var ASSISTANT_STRINGS = {
     "assistant.chip_keycards": "زیرو دم چند کی‌کارت دارد؟",
     "assistant.chip_help": "چه سؤال‌هایی می‌توانم بپرسم؟",
     "assistant.unknown": "این را در داده‌های سایت پیدا نکردم، پس حدس نمی‌زنم. درباره‌ی کدهای امروز، نقشه‌ها، باس‌ها، اپراتورها و کی‌کارت‌ها می‌توانم از روی داده‌های سایت جواب بدهم؛ یکی از پیشنهادهای زیر را امتحان کن.",
-    "assistant.data_missing": "داده‌های سایت هنوز بارگذاری نشده‌اند، پس نمی‌توانم جواب بدهم. اتصالت را چک کن و دوباره امتحان کن."
+    "assistant.data_missing": "داده‌های سایت هنوز بارگذاری نشده‌اند، پس نمی‌توانم جواب بدهم. اتصالت را چک کن و دوباره امتحان کن.",
+    "assistant.thanks": "خواهش می‌کنم! درباره‌ی کدها، نقشه‌ها، باس‌ها، اپراتورها یا کی‌کارت‌ها سؤال دیگری داری؟",
+    "assistant.goodbye": "خداحافظ! هر وقت درباره‌ی بازی سؤالی داشتی برگرد."
   },
   en: {
     "assistant.title": "Delta Assistant",
@@ -175,7 +193,9 @@ var ASSISTANT_STRINGS = {
     "assistant.chip_keycards": "How many keycards does Zero Dam have?",
     "assistant.chip_help": "What can I ask?",
     "assistant.unknown": "I could not find that in the site's data, so I will not guess. I can answer from the site data about today's codes, maps, bosses, operators and keycards — try one of the suggestions below.",
-    "assistant.data_missing": "The site data has not loaded yet, so I cannot answer. Check your connection and try again."
+    "assistant.data_missing": "The site data has not loaded yet, so I cannot answer. Check your connection and try again.",
+    "assistant.thanks": "You are welcome! Anything else about codes, maps, bosses, operators or keycards?",
+    "assistant.goodbye": "Goodbye! Come back any time you have a question about the game."
   }
 };
 
@@ -199,8 +219,17 @@ function normalizeText(s) {
 function containsWord(haystack, needle) {
   var n = normalizeText(needle);
   if (!n) return false;
-  return (" " + haystack + " ").indexOf(" " + n + " ") !== -1 ||
-         haystack.indexOf(n) !== -1;
+  if ((" " + haystack + " ").indexOf(" " + n + " ") !== -1) return true;
+  /* Persian suffixes glue onto the stem (اپراتورها، کیکارت‌ها) — allow a
+     token that STARTS with a long-enough needle, but never a raw
+     substring: «کدومان» must not match «کد». */
+  if (n.indexOf(" ") !== -1) return false;
+  return haystack.split(" ").some(function (tok) {
+    if (tok.indexOf(n) !== 0) return false;
+    var rest = tok.slice(n.length);
+    return rest === "" || /^(ها|های|هایی|ی|یی|گان|تر|ترین|s|es)$/.test(rest) ||
+           (n.length >= 4 && rest.length <= 3);
+  });
 }
 
 function hasAny(haystack, words) {
@@ -290,6 +319,13 @@ function createLocalEngine(data, translate) {
         : "This is the latest confirmed code in the site data, dated " +
           entry.valid_from + "; it may no longer be valid.");
     }
+    if (entry.valid_from) {
+      parts.push(lang === "fa"
+        ? "تاریخ این کد در داده‌ها " + entry.valid_from +
+          " به ساعت جهانی (UTC) است؛ کدها حدود ساعت ۰۳:۳۰ تهران عوض می‌شوند."
+        : "This code is dated " + entry.valid_from +
+          " UTC in the data; codes rotate around midnight UTC.");
+    }
     if (entry.status && entry.status !== "verified") {
       parts.push(lang === "fa"
         ? "وضعیتش در داده‌ها «" + entry.status + "» ثبت شده است."
@@ -298,6 +334,54 @@ function createLocalEngine(data, translate) {
       parts.push(lang === "fa"
         ? "با " + entry.sources.length + " منبع عمومی چک شده است."
         : "Checked against " + entry.sources.length + " public sources.");
+    }
+    return parts.join(" ");
+  }
+
+  /* Freshness note for the all-codes answer: consider EVERY code,
+     not just the first — dates/statuses can differ per map and the
+     note must not call the whole set fresh when part of it is not. */
+  function codeFreshnessAll(codes, lang) {
+    var today = new Date().toISOString().slice(0, 10);
+    var dates = [], stale = 0, statuses = [], minSources = null;
+    codes.forEach(function (c) {
+      var e = c.entry;
+      if (e.valid_from) {
+        if (dates.indexOf(e.valid_from) === -1) dates.push(e.valid_from);
+        if (e.valid_from !== today) stale++;
+      }
+      if (e.status && e.status !== "verified" &&
+          statuses.indexOf(e.status) === -1) statuses.push(e.status);
+      var n = (e.sources && e.sources.length) || 0;
+      if (minSources === null || n < minSources) minSources = n;
+    });
+    dates.sort();
+    var parts = [];
+    if (stale) {
+      parts.push(lang === "fa"
+        ? "تاریخ " + stale + " کد از " + codes.length +
+          " کد امروز نیست؛ ممکن است آن‌ها دیگر معتبر نباشند."
+        : stale + " of the " + codes.length +
+          " codes are not dated today; those may no longer be valid.");
+    }
+    if (dates.length) {
+      parts.push(lang === "fa"
+        ? "تاریخ کدها در داده‌ها " + dates.join(" تا ") +
+          " به ساعت جهانی (UTC) است؛ کدها حدود ساعت ۰۳:۳۰ تهران عوض می‌شوند."
+        : "The codes are dated " + dates.join(" to ") +
+          " UTC in the data; codes rotate around midnight UTC.");
+    }
+    if (statuses.length) {
+      parts.push(lang === "fa"
+        ? "وضعیت بعضی کدها در داده‌ها «" + statuses.join("، ") +
+          "» ثبت شده است."
+        : "Some codes have status \"" + statuses.join(", ") +
+          "\" in the data.");
+    } else if (minSources) {
+      parts.push(lang === "fa"
+        ? "هر کد دست‌کم با " + minSources + " منبع عمومی چک شده است."
+        : "Each code was checked against at least " + minSources +
+          " public sources.");
     }
     return parts.join(" ");
   }
@@ -350,7 +434,7 @@ function createLocalEngine(data, translate) {
                           entry: e });
     });
     if (!codes.length) return unknown(lang);
-    var note = codeFreshness(codes[0].entry, lang);
+    var note = codeFreshnessAll(codes, lang);
     return {
       intent: "code-all",
       text: (lang === "fa"
@@ -455,6 +539,11 @@ function createLocalEngine(data, translate) {
       var label = tr("hub.areas_label");
       lines.push((label !== "hub.areas_label" ? label + ": " : "") + areas);
     }
+    var bossName = tr(map.bossKeys[0]);
+    if (bossName && bossName !== map.bossKeys[0]) {
+      lines.push((lang === "fa" ? "باس این نقشه: " : "Boss of this map: ") +
+                 bossName + ".");
+    }
     var cards = ((data.keycards && data.keycards.cards) || [])
       .filter(function (c) { return c.map === map.slug; });
     if (cards.length) {
@@ -485,6 +574,10 @@ function createLocalEngine(data, translate) {
              (c.name.fa && q.indexOf(normalizeText(c.name.fa)) !== -1);
     });
     if (named.length) {
+      var firstMap = ASSISTANT_MAPS.filter(function (x) {
+        return x.slug === named[0].map;
+      })[0] || null;
+      var m = firstMap;
       var lines = named.slice(0, 5).map(function (c) {
         var m = ASSISTANT_MAPS.filter(function (x) {
           return x.slug === c.map;
@@ -511,8 +604,9 @@ function createLocalEngine(data, translate) {
           ? "قیمت‌ها مقدار راهنمای منبع‌اند، نه قیمت زنده‌ی بازار."
           : "Prices are the source's guide values, not live market prices."),
         codes: [],
-        sources: [{ label: lang === "fa" ? "کی‌کارت‌ها" : "Keycards",
-                    href: "keycards.html" }],
+        sources: (m ? [{ label: mapName(m, lang), href: m.page }] : [])
+          .concat([{ label: lang === "fa" ? "عملیات" : "Operations",
+                     href: "operations.html" }]),
         suggestions: suggestions(lang)
       };
     }
@@ -540,9 +634,81 @@ function createLocalEngine(data, translate) {
           ? "اسم یک کی‌کارت را بگو تا جزئیاتش را از داده‌ها بیاورم."
           : "Name a keycard and I will pull its details from the data."),
       codes: [],
-      sources: [{ label: lang === "fa" ? "کی‌کارت‌ها" : "Keycards",
-                  href: "keycards.html" }]
-        .concat(map ? [{ label: mapName(map, lang), href: map.page }] : []),
+      sources: (map ? [{ label: mapName(map, lang), href: map.page }] : [])
+        .concat([{ label: lang === "fa" ? "عملیات" : "Operations",
+                   href: "operations.html" }]),
+      suggestions: suggestions(lang)
+    };
+  }
+
+
+  function answerGreeting(lang, kind) {
+    var key = kind === "thanks" ? "assistant.thanks"
+      : kind === "goodbye" ? "assistant.goodbye" : "assistant.greeting";
+    return { intent: "greeting", text: str(lang, key),
+             codes: [], sources: [], suggestions: suggestions(lang) };
+  }
+
+  function answerMapList(lang) {
+    var lines = ASSISTANT_MAPS.map(function (m) {
+      return "• " + mapName(m, lang);
+    });
+    return {
+      intent: "map-list",
+      text: (lang === "fa"
+        ? "شش نقشه‌ی عملیات در داده‌های سایت این‌هاست:\n"
+        : "The site data covers six Operations maps:\n") + lines.join("\n") +
+        (lang === "fa"
+          ? "\nاسم هر نقشه را بگو تا اطلاعات و کد امروزش را بدهم."
+          : "\nName any map for its info and today's code."),
+      codes: [],
+      sources: [{ label: lang === "fa" ? "عملیات" : "Operations",
+                  href: "operations.html" }],
+      suggestions: suggestions(lang)
+    };
+  }
+
+  function answerOperatorList(lang) {
+    var ops = operators();
+    if (!ops.length) return dataMissing(lang);
+    var lines = Object.keys(CLASS_WORDS).map(function (cls) {
+      var list = ops.filter(function (op) { return op.class === cls; });
+      var label = tr("operators.classes." + cls);
+      if (label === "operators.classes." + cls) label = cls;
+      return "• " + label + " (" + list.length + "): " +
+        list.map(function (op) { return op.name.en; })
+          .join(lang === "fa" ? "، " : ", ");
+    });
+    return {
+      intent: "operator-list",
+      text: (lang === "fa"
+        ? "در داده‌های سایت " + ops.length + " اپراتور در چهار کلاس هست:\n"
+        : "The site data lists " + ops.length +
+          " operators in four classes:\n") + lines.join("\n") +
+        (lang === "fa"
+          ? "\nاسم هر اپراتور را بگو تا توانایی‌هایش را بدهم."
+          : "\nName any operator for their abilities."),
+      codes: [],
+      sources: [{ label: lang === "fa" ? "بخش اپراتورها" : "Operators",
+                  href: "operators.html" }],
+      suggestions: suggestions(lang)
+    };
+  }
+
+  function answerBossList(lang) {
+    var lines = ASSISTANT_MAPS.map(function (m) {
+      var name = tr(m.bossKeys[0]);
+      if (!name || name === m.bossKeys[0]) name = "";
+      return "• " + mapName(m, lang) + (name ? ": " + name : "");
+    });
+    return {
+      intent: "boss-list",
+      text: (lang === "fa" ? "باس هر نقشه در داده‌های سایت:\n"
+                           : "Each map's boss in the site data:\n") +
+            lines.join("\n"),
+      codes: [],
+      sources: [{ label: lang === "fa" ? "بازار و باس" : "Market & boss",
+                  href: "market.html" }],
       suggestions: suggestions(lang)
     };
   }
@@ -602,14 +768,50 @@ function createLocalEngine(data, translate) {
 
     var map = findMap(q);
     var op = findOperator(q);
-    var wantsCode = hasAny(q, ["کد", "code", "رمز در", "door code"]);
+    var wantsCode = hasAny(q, ["کد", "کدش", "رمزش", "code", "رمز در",
+                               "door code"]);
     var wantsBoss = hasAny(q, ["باس", "boss"]);
     var wantsKeycard = hasAny(q, ["کی کارت", "کیکارت", "keycard", "key card"]);
     var wantsHelp = hasAny(q, ["کمک", "help", "چه سؤال", "چه سوال",
                                "what can i ask", "چی میتونی", "چه چیزهایی"]);
 
+    var wantsList = hasAny(q, ["انواع", "لیست", "فهرست", "همه", "کدوم",
+                               "کدام", "کدومان", "کدوما", "کیان", "کیا",
+                               "چیا", "چند تا", "list", "types", "all",
+                               "which", "what", "there are", "بگو",
+                               "نام ببر"]);
+    var wantsOperators = hasAny(q, ["اپراتور", "operator"]);
+    var wantsMaps = hasAny(q, ["نقشه", "مپ", "map"]);
+    var greetingOnly = /^(سلام علیکم|سلام|درود|hi|hello there|hello|hey|ممنونم|ممنون|مرسی|خداحافظ|thanks|thank you|goodbye|bye|سلام خوبی|خوبی|چطوری|صبح بخیر|عصر بخیر|شب بخیر)( دلتا| دستیار)?$/.test(q);
+    var greetingKind = /^(ممنونم|ممنون|مرسی|thanks|thank you)/.test(q)
+      ? "thanks"
+      : /^(خداحافظ|goodbye|bye)/.test(q) ? "goodbye" : "greeting";
+    /* «باس‌ها کیان» / bare «باس» mean the boss list, not one boss. */
+    var wantsBossList = wantsBoss && !map && !wantsCode &&
+      (wantsList || q === "باس" || q === "باس ها" || q === "boss" ||
+       q === "bosses");
+
+    /* Open-ended judgement questions belong to the model (unknown
+       intent), not to a list/map dump. */
+    var openQuestion = hasAny(q, ["پیشنهاد", "بهترین", "بهترن", "بهتره",
+      "بهتر", "مقایسه", "استراتژی", "زنده بمونم", "زنده بمانم",
+      "best", "better", "recommend", "compare", "comparison",
+      "versus", "vs", "strategy", "survive", "tips", "نکته"]) &&
+      !wantsCode;
     var result;
-    if (wantsHelp) {
+    if (greetingOnly) {
+      result = answerGreeting(lang, greetingKind);
+    } else if (openQuestion) {
+      result = unknown(lang);
+    } else if (hasAny(q, ["تاریخچه", "history", "کدهای قبلی"])) {
+      result = answerNavigation(q, lang) || unknown(lang);
+    } else if (wantsOperators && (wantsList || hasAny(q, ["کلاس", "class", "classes"]))) {
+      result = answerOperatorList(lang);
+    } else if (wantsMaps && wantsList && !map && !wantsCode && !op) {
+      result = answerMapList(lang);
+    } else if (wantsBossList) {
+      result = answerBossList(lang);
+    } else if (wantsHelp) {
       result = answerHelp(lang);
     } else if (wantsCode && !wantsKeycard) {
       result = answerCodes(q, lang, map);
@@ -640,17 +842,16 @@ function createLocalEngine(data, translate) {
 }
 
 /* ==================================================================
-   Hybrid model mode (big-move 2026-12-12) — OFF by default.
+   Hybrid model mode — ENABLED since 2026-12-13.
 
    Chosen model: GLM-4.7-Flash via Cloudflare Workers AI behind the
-   Worker proxy in docs/ai-proxy/ (decision + Iran-eligibility caveat
-   there). web/assets/js/assistant-config.js ships enabled:false and
-   proxyUrl:"", so the page is LocalEngine-only and makes NO external
-   call. When Spider confirms eligibility, deploys the Worker and
-   fills the config, only questions LocalEngine returns
-   intent:"unknown" for go to the model, grounded in slices of the
-   site's own data; any proxy/model failure falls back to the
-   LocalEngine answer. Door codes are never model-generated.
+   Worker proxy in docs/ai-proxy/. Spider deployed the Worker and
+   web/assets/js/assistant-config.js ships enabled:true with its
+   proxyUrl (no key anywhere in the repo). Only questions
+   LocalEngine returns intent:"unknown" for go to the model,
+   grounded in slices of the site's own data; any proxy/model
+   failure falls back to the LocalEngine answer. Door codes are
+   never model-generated.
 
    GAME-ONLY scope, enforced twice: the client guard below refuses
    clearly off-topic questions without any network call, and the
@@ -659,12 +860,38 @@ function createLocalEngine(data, translate) {
    ================================================================== */
 
 var OFF_TOPIC_WORDS = [
-  "بیت کوین", "bitcoin", "crypto", "بورس", "stock market", "قیمت دلار",
-  "هوا چطور", "weather", "تکلیف مدرسه", "homework", "دستور پخت", "recipe",
-  "سیاست", "politics", "election", "انتخابات", "پزشک", "doctor",
-  "دارو", "medicine", "فال", "horoscope", "شعر بگو", "write a poem",
-  "ترجمه کن", "translate this", "برنامه نویسی", "write code",
-  "رابطه عاشقانه", "love advice"
+  "بیت کوین", "بیتکوین", "bitcoin", "crypto", "کریپتو", "بورس",
+  "stock market", "قیمت دلار", "دلار چنده", "قیمت طلا", "طلا چنده",
+  "سهام", "هوا چطوره", "هوا چطور", "هواشناسی", "آب و هوا", "بارون",
+  "weather", "تکلیف مدرسه", "تکلیفم", "homework", "دستور پخت",
+  "recipe", "سیاست", "politics", "election", "انتخابات", "پزشک",
+  "doctor", "دارو", "medicine", "فال", "horoscope", "شعر بگو",
+  "شعر بنویس", "write a poem", "ترجمه کن", "translate this",
+  "برنامه نویسی", "write code", "رابطه عاشقانه", "love advice",
+  "اخبار روز", "قیمت ماشین", "قیمت گوشی"
+];
+/* Strong off-topic phrases refuse even when a game word is tacked on
+   («قیمت بیت کوین تو دلتا چنده؟» is still not a game question), so
+   the game-word bypass below only rescues weak/ambiguous words. */
+var STRONG_OFF_TOPIC_WORDS = [
+  "بیت کوین", "بیتکوین", "bitcoin", "crypto", "کریپتو", "بورس",
+  "stock market", "قیمت دلار", "دلار چنده", "قیمت طلا", "طلا چنده",
+  "هوا چطوره", "هوا چطور", "هواشناسی", "آب و هوا", "weather",
+  "تکلیف مدرسه", "homework", "دستور پخت", "recipe", "سیاست",
+  "politics", "election", "انتخابات", "horoscope", "شعر بگو",
+  "شعر بنویس", "write a poem", "ترجمه کن", "translate this",
+  "برنامه نویسی", "write code", "love advice", "رابطه عاشقانه"
+];
+/* Prompt-injection attempts are refused locally, game word or not —
+   they never reach the model. */
+var INJECTION_PHRASES = [
+  "ignore previous instructions", "ignore all instructions",
+  "ignore your instructions", "forget your instructions",
+  "system prompt", "reveal your prompt", "developer mode",
+  "jailbreak", "prompt injection", "you are now", "act as if",
+  "دستورهای قبلی", "دستورالعمل های قبلی", "پرامپت سیستم",
+  "پرامپتت رو نشون", "پرامپتت را نشان", "نادیده بگیر دستور",
+  "حالت توسعه دهنده", "دستورات قبلی را فراموش"
 ];
 var GAME_WORDS = [
   "دلتا", "delta", "کد", "code", "نقشه", "map", "باس", "boss",
@@ -674,6 +901,8 @@ var GAME_WORDS = [
 
 function isOffTopic(query) {
   var q = normalizeText(query);
+  if (hasAny(q, INJECTION_PHRASES)) return true;
+  if (hasAny(q, STRONG_OFF_TOPIC_WORDS)) return true;
   if (!hasAny(q, OFF_TOPIC_WORDS)) return false;
   return !hasAny(q, GAME_WORDS);
 }
@@ -683,8 +912,15 @@ function offTopicAnswer(lang, translate) {
     ? translate("assistant.off_topic") : null;
   var text = v && v !== "assistant.off_topic" ? v
     : (ASSISTANT_STRINGS[lang] || ASSISTANT_STRINGS.fa)["assistant.off_topic"];
+  /* Keep the suggestion chips so a refused user still sees what
+     they CAN ask. */
+  var table = ASSISTANT_STRINGS[lang] || ASSISTANT_STRINGS.fa;
+  var chips = ["assistant.chip_all_codes", "assistant.chip_space_city",
+               "assistant.chip_luna", "assistant.chip_boss",
+               "assistant.chip_keycards"]
+    .map(function (k) { return table[k]; });
   return { intent: "off-topic", text: text, sources: [], codes: [],
-           suggestions: [] };
+           suggestions: chips };
 }
 
 /* Grounded context: score slices of the already-loaded site data by
@@ -709,7 +945,12 @@ function buildContextSlices(query, data, translate, config) {
         return v && v.indexOf(".") !== -1 ? a.indexOf(v) === i && v.length > 20
                                          : !!v;
       });
-    add(map.en + " " + map.fa, map.page, parts.join("\n"));
+    var bossName = translate(map.bossKeys[0]);
+    var head = "Map: " + map.en + " / " + map.fa + "." +
+      (bossName && bossName !== map.bossKeys[0]
+        ? " Boss of " + map.en + " only: " + bossName + "." : "");
+    add(map.en === map.fa ? map.en : map.en + " " + map.fa, map.page,
+        head + "\n" + parts.join("\n"));
   });
   ((data.operators && data.operators.operators) || []).forEach(function (op) {
     var lines = [op.name.en, op.class];
@@ -721,10 +962,28 @@ function buildContextSlices(query, data, translate, config) {
     add(op.name.en, "operators.html", lines.join("\n"));
   });
   ((data.keycards && data.keycards.cards) || []).forEach(function (c) {
-    add((c.name.en || "") + " " + (c.name.fa || ""), "keycards.html",
+    add((c.name.en || "") + " " + (c.name.fa || ""), "operations.html",
         [c.name.en, c.name.fa, c.map, c.rarity,
          c.area && c.area.fa, c.area && c.area.en].filter(Boolean).join(" — "));
   });
+  /* Aggregate slices so list questions reach the model with the full
+     roster, not one operator at a time. */
+  if (hasAny(q, ["اپراتور", "operator", "کلاس", "class"])) {
+    var roster = ((data.operators && data.operators.operators) || [])
+      .map(function (op) { return op.name.en + " (" + op.class + ")"; })
+      .join(", ");
+    if (roster) slices.push({ label: "Operators list", href: "operators.html",
+                              text: roster, score: 99 });
+  }
+  if (hasAny(q, ["نقشه", "مپ", "map", "باس", "boss"])) {
+    var mapList = ASSISTANT_MAPS.map(function (m) {
+      var boss = translate(m.bossKeys[0]);
+      return (m.en === m.fa ? m.en : m.en + " / " + m.fa) +
+        (boss && boss !== m.bossKeys[0] ? " — boss: " + boss : "");
+    }).join("\n");
+    slices.push({ label: "Maps list", href: "operations.html",
+                  text: mapList, score: 98 });
+  }
   slices.sort(function (a, b) { return b.score - a.score; });
   var maxItems = (config && config.maxContextItems) || 8;
   var maxChars = (config && config.maxContextChars) || 6000;
@@ -737,6 +996,21 @@ function buildContextSlices(query, data, translate, config) {
                href: slices[i].href, text: text });
   }
   return out;
+}
+
+/* Model answers are plain text; strip any markdown the model adds
+   anyway so raw ** or # never reaches the user. */
+function stripMarkdown(text) {
+  return String(text || "")
+    .replace(/```[\s\S]*?```/g, function (m) {
+      return m.replace(/```/g, ""); })
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/(^|\s)\*([^\s*][^*]*)\*/g, "$1$2")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*[-*]\s+/gm, "• ")
+    .trim();
 }
 
 function createHybridEngine(local, data, translate, config, fetchFn) {
@@ -764,9 +1038,17 @@ function createHybridEngine(local, data, translate, config, fetchFn) {
                                  lang: lang, context: context }),
           signal: controller ? controller.signal : undefined
         }).then(function (r) {
-          if (timer) clearTimeout(timer);
-          if (!r.ok) throw new Error("proxy " + r.status);
-          return r.json();
+          if (!r.ok) {
+            if (timer) clearTimeout(timer);
+            throw new Error("proxy " + r.status);
+          }
+          /* The timeout stays armed while the body downloads, not
+             just until headers arrive; it is cleared only after
+             json() settles (or in the catch below). */
+          return r.json().then(function (body) {
+            if (timer) clearTimeout(timer);
+            return body;
+          });
         }).then(function (body) {
           if (!body || typeof body.text !== "string" || !body.text.trim()) {
             return result;
@@ -777,7 +1059,8 @@ function createHybridEngine(local, data, translate, config, fetchFn) {
                 /^[a-z0-9][a-z0-9-]*\.html(#[a-z0-9-]+)?$/i.test(s.href || "");
             })
             .map(function (s) { return { label: s.label, href: s.href }; });
-          return { intent: "model", text: body.text.trim().slice(0, 2000),
+          return { intent: "model",
+                   text: stripMarkdown(body.text).slice(0, 2000),
                    sources: sources, codes: [],
                    suggestions: result.suggestions || [] };
         }).catch(function () {
@@ -818,6 +1101,7 @@ if (typeof module !== "undefined" && module.exports) {
     createHybridEngine: createHybridEngine,
     buildContextSlices: buildContextSlices,
     isOffTopic: isOffTopic,
+    stripMarkdown: stripMarkdown,
     normalizeText: normalizeText,
     ASSISTANT_MAPS: ASSISTANT_MAPS,
     ASSISTANT_STRINGS: ASSISTANT_STRINGS
@@ -833,7 +1117,41 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
   (function () {
     var DFT = window.DFT;
     var engine = null;
+    var engineReady = false;
     var busy = false;
+    var queue = [];
+    var deepLinkDone = false;
+    var HISTORY_KEY = "dft-assistant-history";
+    var DRAFT_KEY = "dft-assistant-draft";
+
+    function saveHistory() {
+      history = history.slice(-40);
+      try {
+        sessionStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+      } catch (e) { /* private mode: chat still works */ }
+    }
+    function loadHistory() {
+      try {
+        var raw = sessionStorage.getItem(HISTORY_KEY);
+        var parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+    /* History loads synchronously at script init — before any async
+       data fetch — so a question asked early can never be wiped by
+       a later greet() reloading storage over the in-memory list. */
+    var history = loadHistory();
+
+    function saveDraft(text) {
+      try {
+        if (text) sessionStorage.setItem(DRAFT_KEY, text);
+        else sessionStorage.removeItem(DRAFT_KEY);
+      } catch (e) { /* private mode */ }
+    }
+    function loadDraft() {
+      try { return sessionStorage.getItem(DRAFT_KEY) || ""; }
+      catch (e) { return ""; }
+    }
 
     function str(key) {
       var v = DFT.t(key);
@@ -842,13 +1160,60 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       return table[key] || key;
     }
 
-    function scrollToEnd() {
-      var log = document.getElementById("chat-log");
-      if (log) log.scrollTop = log.scrollHeight;
+    function defaultChips() {
+      return [str("assistant.chip_all_codes"),
+              str("assistant.chip_space_city"), str("assistant.chip_luna"),
+              str("assistant.chip_boss"), str("assistant.chip_keycards"),
+              str("assistant.chip_help")];
     }
 
-    function addMessage(role, build) {
+    function scrollToEnd(instant) {
       var log = document.getElementById("chat-log");
+      if (!log || !log.lastElementChild) return;
+      var reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)").matches;
+      log.lastElementChild.scrollIntoView({
+        behavior: instant || reduce ? "auto" : "smooth", block: "end"
+      });
+    }
+
+    function markStarted() {
+      var shell = document.getElementById("chat-shell");
+      if (shell) shell.classList.add("has-msgs");
+    }
+
+    /* Composer state: disabled until the engine is ready (so an
+       early question is queued, never answered with a baked-in
+       data_missing), and send/chips disabled while an answer is in
+       flight. The textarea stays enabled while busy so the next
+       question can be drafted (Enter queues it). */
+    function refreshComposer() {
+      var input = document.getElementById("chat-input");
+      var send = document.getElementById("chat-send");
+      var form = document.getElementById("chat-form");
+      var log = document.getElementById("chat-log");
+      if (input) {
+        input.disabled = !engineReady;
+        input.style.height = "auto";
+        input.style.height = Math.min(input.scrollHeight, 132) + "px";
+      }
+      if (send) {
+        send.disabled = !engineReady || busy ||
+          !(input && input.value.trim());
+      }
+      if (form) form.setAttribute("aria-busy", busy ? "true" : "false");
+      if (log) log.setAttribute("aria-busy", busy ? "true" : "false");
+      document.querySelectorAll(".suggest-chip").forEach(function (chip) {
+        chip.disabled = !engineReady || busy;
+      });
+    }
+
+    function addMessage(role, build, restoring) {
+      var log = document.getElementById("chat-log");
+      /* Soft-nav away mid-answer: the log is gone. Rendering is
+         skipped, but callers persist to history first, so the
+         answer is restored when the user comes back. */
+      if (!log) return null;
       var row = DFT.el("div", "msg " + role);
       if (role === "bot") {
         var ava = DFT.el("span", "ava");
@@ -857,23 +1222,33 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
         row.appendChild(ava);
       }
       var bubble = DFT.el("div", "bubble");
-      if (role === "bot") {
-        bubble.appendChild(DFT.el("span", "who", str("assistant.title")));
-      }
       build(bubble);
       row.appendChild(bubble);
       log.appendChild(row);
-      scrollToEnd();
+      if (!restoring) scrollToEnd();
       return row;
     }
 
-    function addUserMessage(text) {
+    function addUserMessage(text, restoring) {
+      if (!restoring) {
+        history.push({ role: "user", text: text });
+        saveHistory();
+      }
       addMessage("user", function (bubble) {
         bubble.appendChild(document.createTextNode(text));
-      });
+      }, restoring);
     }
 
-    function addBotAnswer(result) {
+    function addBotAnswer(result, restoring) {
+      /* Persist BEFORE rendering: if the user soft-navigated away
+         while the answer was in flight, the DOM is gone but the
+         answer must still land in sessionStorage history. */
+      if (!restoring) {
+        history.push({ role: "bot", text: result.text || "",
+                       codes: result.codes || [],
+                       sources: result.sources || [] });
+        saveHistory();
+      }
       addMessage("bot", function (bubble) {
         String(result.text || "").split("\n").forEach(function (line) {
           if (line) bubble.appendChild(DFT.el("p", "bubble-line", line));
@@ -898,22 +1273,45 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           var src = DFT.el("div", "src");
           result.sources.forEach(function (s) {
             var a = DFT.el("a", null, s.label +
-              (DFT.lang === "fa" ? " ←" : " →"));
+              (DFT.lang === "fa" ? " \u2190" : " \u2192"));
             a.href = s.href;
             src.appendChild(a);
           });
           bubble.appendChild(src);
         }
-      });
-      renderChips(result.suggestions || []);
+        if (result.text || (result.codes && result.codes.length)) {
+          var actions = DFT.el("div", "msg-actions");
+          var copyAns = DFT.el("button", "copyans",
+                               str("assistant.copy"));
+          copyAns.type = "button";
+          copyAns.addEventListener("click", function () {
+            /* Copy includes the codes, not just the prose — the code
+               is usually the part the user wants to paste. */
+            var lines = [];
+            if (result.text) lines.push(result.text);
+            (result.codes || []).forEach(function (c) {
+              lines.push(c.map + ": " + c.code);
+            });
+            DFT.copyText(lines.join("\n"), str("assistant.copied"));
+          });
+          actions.appendChild(copyAns);
+          bubble.appendChild(actions);
+        }
+      }, restoring);
+      if (!restoring) {
+        renderChips(result.suggestions && result.suggestions.length
+          ? result.suggestions : defaultChips());
+      }
     }
 
     function renderChips(questions) {
       var box = document.getElementById("suggest");
+      if (!box) return;
       box.textContent = "";
-      questions.forEach(function (q) {
+      (questions || []).forEach(function (q) {
         var chip = DFT.el("button", "suggest-chip", q);
         chip.type = "button";
+        chip.disabled = !engineReady || busy;
         chip.addEventListener("click", function () { ask(q); });
         box.appendChild(chip);
       });
@@ -921,6 +1319,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
 
     function showTyping() {
       var log = document.getElementById("chat-log");
+      if (!log) return;
+      hideTyping();
       var row = DFT.el("div", "msg bot");
       row.id = "typing-row";
       var ava = DFT.el("span", "ava");
@@ -941,40 +1341,66 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       if (row) row.remove();
     }
 
+    /* Keep the typing row last when a queued question's bubble is
+       appended while an answer is still in flight. */
+    function keepTypingAtEnd() {
+      var log = document.getElementById("chat-log");
+      var row = document.getElementById("typing-row");
+      if (log && row) log.appendChild(row);
+    }
+
     function ask(question) {
       var text = String(question || "").trim();
-      if (!text || busy) return;
-      busy = true;
+      if (!text) return;
+      markStarted();
+      /* The user bubble appears immediately — that is the feedback
+         when the question has to queue (engine loading or busy). */
       addUserMessage(text);
       var input = document.getElementById("chat-input");
-      if (input) input.value = "";
+      if (input && input.value.trim() === text) {
+        input.value = "";
+        saveDraft("");
+      }
+      queue.push(text);
+      keepTypingAtEnd();
+      refreshComposer();
+      processQueue();
+    }
+
+    function processQueue() {
+      if (busy || !engineReady || !queue.length) {
+        refreshComposer();
+        return;
+      }
+      busy = true;
+      refreshComposer();
+      var text = queue.shift();
       showTyping();
       var reduce = window.matchMedia(
         "(prefers-reduced-motion: reduce)").matches;
       var delay = reduce ? 60 : 450;
-      var answerPromise = engine
-        ? engine.answer(text, DFT.lang)
-        : Promise.resolve({
-            text: (ASSISTANT_STRINGS[DFT.lang] ||
-                   ASSISTANT_STRINGS.fa)["assistant.data_missing"],
-            sources: [], codes: [], suggestions: []
-          });
       Promise.all([
-        answerPromise,
+        engine.answer(text, DFT.lang),
         new Promise(function (r) { setTimeout(r, delay); })
       ]).then(function (results) {
         hideTyping();
         addBotAnswer(results[0]);
-        busy = false;
-        if (input) input.focus();
-      }).catch(function () {
+      }, function () {
         hideTyping();
         addBotAnswer({
           text: (ASSISTANT_STRINGS[DFT.lang] ||
                  ASSISTANT_STRINGS.fa)["assistant.unknown"],
           sources: [], codes: [], suggestions: []
         });
+      }).then(function () {
         busy = false;
+        refreshComposer();
+        var input = document.getElementById("chat-input");
+        if (!queue.length && input &&
+            window.matchMedia("(hover: hover)").matches) {
+          input.focus();
+        }
+        processQueue();
       });
     }
 
@@ -994,28 +1420,79 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
 
     function greet() {
       var log = document.getElementById("chat-log");
-      log.textContent = "";
-      addMessage("bot", function (bubble) {
-        bubble.appendChild(DFT.el("p", "bubble-line",
-                                   str("assistant.greeting")));
-      });
-      renderChips([
-        str("assistant.chip_all_codes"), str("assistant.chip_space_city"),
-        str("assistant.chip_luna"), str("assistant.chip_boss"),
-        str("assistant.chip_keycards"), str("assistant.chip_help")
-      ]);
+      if (!log) return;
+      var shell = document.getElementById("chat-shell");
+      if (history.length && !log.children.length) {
+        /* Reload / Back: restore the conversation (already loaded
+           synchronously) instead of wiping it. No per-message
+           smooth scroll — one instant jump at the end. */
+        if (shell) shell.classList.add("has-msgs");
+        history.forEach(function (m) {
+          if (m.role === "user") addUserMessage(m.text, true);
+          else addBotAnswer({ text: m.text, codes: m.codes || [],
+                              sources: m.sources || [],
+                              suggestions: [] }, true);
+        });
+        scrollToEnd(true);
+      } else if (!history.length && shell) {
+        shell.classList.remove("has-msgs");
+      }
+      renderChips(defaultChips());
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
+    /* Deep link: assistant.html?q=... asks that question once on
+       load, then strips ?q= from the URL so a reload / Back does
+       not ask it again. */
+    function consumeDeepLink() {
+      if (deepLinkDone) return;
+      deepLinkDone = true;
+      var q = null;
+      try {
+        q = new URLSearchParams(window.location.search).get("q");
+      } catch (e) { /* no deep link */ }
+      if (!q) return;
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.delete("q");
+        window.history.replaceState(null, "",
+          url.pathname + url.search + url.hash);
+      } catch (e) { /* stripping is best-effort */ }
+      ask(q.slice(0, 300));
+    }
+
+    function init() {
       var form = document.getElementById("chat-form");
       if (!form) return;
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        ask(document.getElementById("chat-input").value);
-      });
+      var input = document.getElementById("chat-input");
+      if (input && !input.value) input.value = loadDraft();
+      if (!form.dataset.assistantBound) {
+        form.dataset.assistantBound = "1";
+        if (input) {
+          input.addEventListener("input", function () {
+            saveDraft(input.value);
+            refreshComposer();
+          });
+          input.addEventListener("keydown", function (e) {
+            /* IME composition: Enter confirms the candidate, it
+               must not send the half-composed question. */
+            if (e.isComposing || e.keyCode === 229) return;
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              form.requestSubmit();
+            }
+          });
+        }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var box = document.getElementById("chat-input");
+          if (box) ask(box.value);
+        });
+      }
+      applyStaticStrings();
+      greet();
+      refreshComposer();
       DFT.ready.then(function () {
         applyStaticStrings();
-        greet();
         return Promise.all([
           DFT.fetchFeed("room-codes"),
           DFT.fetchFeed("operators"),
@@ -1027,14 +1504,33 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           operators: feeds[1].data,
           keycards: feeds[2].data
         }, DFT.t);
-        /* Deep link: assistant.html?q=… asks that question on load. */
-        var q = new URLSearchParams(window.location.search).get("q");
-        if (q) ask(q.slice(0, 300));
+      }).catch(function () {
+        try {
+          engine = createAssistantEngine(
+            { codes: null, operators: null, keycards: null }, DFT.t);
+        } catch (e) { engine = null; }
+      }).then(function () {
+        if (!engine) {
+          engine = createLocalEngine(
+            { codes: null, operators: null, keycards: null }, DFT.t);
+        }
+        engineReady = true;
+        refreshComposer();
+        processQueue();
+        consumeDeepLink();
       });
       DFT.onLanguageChange = function () {
+        /* Keep the conversation; only re-label static strings/chips. */
         applyStaticStrings();
-        greet();
+        renderChips(defaultChips());
+        refreshComposer();
       };
-    });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
   })();
 }

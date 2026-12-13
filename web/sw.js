@@ -15,13 +15,34 @@
    the precache — the home hero slider needs them offline.
    Big-move (2026-12-12): seamless music + all-rights-reserved
    license + approved Telegram news + Warfare skeleton (hub + 14
-   typographic map pages) + assistant model wiring (disabled);
-   cache bumped to dft-v14 so phones drop the dft-v11/v12 shell
-   that cut the music on navigation. */
+   typographic map pages) + assistant model wiring (enabled
+   2026-12-13 via the Worker proxy); cache bumped to dft-v17 so
+   phones drop the dft-v11/v12 shell that cut the music on
+   navigation.
+   dft-v18 (2026-12-13): the search-index precache entry is now
+   layout-aware and install is resilient per entry. The old
+   "../data/search-index.json" entry resolved ABOVE the live
+   GitHub Pages subpath (/delta-force-room-codes/sw.js ->
+   /data/search-index.json), 404'd, and the atomic cache.addAll
+   rejected — the new worker never installed and phones stayed on
+   the old shell. Room codes are network-first now (a stale code
+   is worse than a slow one); other data stays
+   stale-while-revalidate. Music lives in the separate unversioned
+   dft-audio cache so shell bumps no longer throw the tracks away. */
 
 "use strict";
 
-var CACHE = "dft-v14";
+var CACHE = "dft-v18";
+/* Unversioned on purpose: preserved across shell bumps (activate
+   keeps it), so downloaded music survives every update. */
+var AUDIO_CACHE = "dft-audio";
+/* Layout-aware search-index entry: live, the worker sits at the
+   site root next to data/ (./data/...); in the repo/test layout it
+   sits under web/ with data/ one level up (../data/...). A fixed
+   "../" entry escapes the live subpath and 404s. */
+var SEARCH_INDEX = self.location.pathname.indexOf("/web/") !== -1
+  ? "../data/search-index.json"
+  : "./data/search-index.json";
 
 var SHELL = [
   "./",
@@ -30,6 +51,7 @@ var SHELL = [
   "./weapons.html",
   "./news.html",
   "./assistant.html",
+  "./miniapp.html",
   "./history.html",
   "./about.html",
   "./keycards.html",
@@ -253,24 +275,31 @@ var SHELL = [
   "./assets/icons/icons.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
+  "./assets/icons/icon-maskable-512.png",
   "./i18n/fa.json",
   "./i18n/en.json",
-  // The search index is data, not web/: it lives under data/ at the
-  // site root. The "../" prefix is what makes this entry resolve in
-  // BOTH layouts — on live the SW sits at /sw.js (scope /) and
-  // data/ is copied to the site root by deploy-pages.yml, while in
-  // the test server the SW sits at /web/sw.js (scope /web/) and
-  // data/ is the repo root's data/. A ./data/ entry would
-  // resolve to /web/data/ in the test server, 404, and fail the
-  // whole addAll — which is exactly what broke the offline smoke
-  // test (the SW never installed, so the offline reload showed no
-  // codes). Keep the "../" form.
-  "../data/search-index.json"
+  // Search index: layout-aware entry computed above (SEARCH_INDEX).
+  SEARCH_INDEX
 ];
 
 function isDataRequest(url) {
   return url.pathname.indexOf("/data/") !== -1
     || url.pathname.indexOf("/feeds/") !== -1;
+}
+
+/* Door codes rotate daily: they get network-first (fresh code or an
+   honest cached fallback), never stale-while-revalidate. */
+function isRoomCodesRequest(url) {
+  return url.pathname.slice(-"/room-codes.json".length) ===
+    "/room-codes.json";
+}
+
+/* A 206 partial response (or any answer to a Range request) must
+   never go into the cache: cache.put would store a slice as if it
+   were the whole file and break later playback/fetches. */
+function isCacheable(req, res) {
+  return !!res && res.ok && res.status !== 206 &&
+    !(req.headers && req.headers.get("range"));
 }
 
 /* Background music (Fixes 6): the two MP3 tracks are NOT in SHELL —
@@ -288,8 +317,16 @@ function isAudioRequest(url) {
 }
 
 self.addEventListener("install", function (event) {
+  /* Resilient install: cache each shell entry on its own so one
+     missing/renamed file can never reject the whole install (the
+     old atomic addAll did exactly that on live). skipWaiting runs
+     either way, so a fixed worker always takes over. */
   event.waitUntil(
-    caches.open(CACHE).then(function (cache) { return cache.addAll(SHELL); })
+    caches.open(CACHE).then(function (cache) {
+      return Promise.allSettled(SHELL.map(function (entry) {
+        return cache.add(entry);
+      }));
+    }).catch(function () { /* shell fills in at runtime instead */ })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -297,8 +334,32 @@ self.addEventListener("install", function (event) {
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; })
-        .map(function (k) { return caches.delete(k); }));
+      var old = keys.filter(function (k) {
+        return k !== CACHE && k !== AUDIO_CACHE;
+      });
+      /* Rescue music tracks cached in an old shell cache before
+         deleting it, so the move to dft-audio loses nothing. */
+      return caches.open(AUDIO_CACHE).then(function (audioCache) {
+        return Promise.allSettled(old.map(function (k) {
+          return caches.open(k).then(function (oldCache) {
+            return oldCache.keys().then(function (requests) {
+              return Promise.allSettled(requests
+                .filter(function (req) {
+                  return isAudioRequest(new URL(req.url));
+                })
+                .map(function (req) {
+                  return oldCache.match(req).then(function (res) {
+                    if (res) return audioCache.put(req, res);
+                  });
+                }));
+            });
+          });
+        }));
+      }).then(function () {
+        return Promise.allSettled(old.map(function (k) {
+          return caches.delete(k);
+        }));
+      });
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -309,13 +370,33 @@ self.addEventListener("fetch", function (event) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // never cache third parties
 
+  if (isRoomCodesRequest(url)) {
+    // Network-first: today's code if reachable, cache only as the
+    // offline fallback.
+    event.respondWith(
+      caches.open(CACHE).then(function (cache) {
+        return fetch(req).then(function (res) {
+          if (isCacheable(req, res)) cache.put(req, res.clone());
+          return res;
+        }).catch(function () {
+          return cache.match(req).then(function (cached) {
+            return cached || new Response("", {
+              status: 504, statusText: "Offline"
+            });
+          });
+        });
+      })
+    );
+    return;
+  }
+
   if (isDataRequest(url)) {
     // Stale-while-revalidate: answer from cache immediately, refresh behind.
     event.respondWith(
       caches.open(CACHE).then(function (cache) {
         return cache.match(req).then(function (cached) {
           var network = fetch(req).then(function (res) {
-            if (res && res.ok) cache.put(req, res.clone());
+            if (isCacheable(req, res)) cache.put(req, res.clone());
             return res;
           }).catch(function () { return cached; });
           return cached || network;
@@ -326,14 +407,15 @@ self.addEventListener("fetch", function (event) {
   }
 
   if (isAudioRequest(url)) {
-    // Runtime cache for the music tracks: cache-first; the network
-    // fills the cache on first playback.
+    // Runtime cache for the music tracks in the unversioned audio
+    // cache: cache-first; the network fills it on first playback.
+    // Range/206 answers are passed through uncached.
     event.respondWith(
-      caches.open(CACHE).then(function (cache) {
+      caches.open(AUDIO_CACHE).then(function (cache) {
         return cache.match(req).then(function (cached) {
           if (cached) return cached;
           return fetch(req).then(function (res) {
-            if (res && res.ok) cache.put(req, res.clone());
+            if (isCacheable(req, res)) cache.put(req, res.clone());
             return res;
           });
         });
@@ -343,18 +425,24 @@ self.addEventListener("fetch", function (event) {
   }
 
   // Cache-first for the shell and assets; network fills the cache.
+  // Navigations match ignoring the query string, so deep links like
+  // assistant.html?q=... still hit the precached page offline.
+  var matchOptions = req.mode === "navigate"
+    ? { ignoreSearch: true } : undefined;
   event.respondWith(
-    caches.match(req).then(function (cached) {
+    caches.match(req, matchOptions).then(function (cached) {
       if (cached) return cached;
       return fetch(req).then(function (res) {
-        if (res && res.ok) {
+        if (isCacheable(req, res)) {
           var copy = res.clone();
           caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
         }
         return res;
       }).catch(function () {
         // Offline navigation with nothing cached: fall back to the home page.
-        if (req.mode === "navigate") return caches.match("./index.html");
+        if (req.mode === "navigate") {
+          return caches.match("./index.html", { ignoreSearch: true });
+        }
         return new Response("", { status: 504, statusText: "Offline" });
       });
     })

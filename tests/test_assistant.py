@@ -33,21 +33,22 @@ class TestAssistantStatic(unittest.TestCase):
         self.assertNotIn("http://", js)
         self.assertNotIn("https://", js)
 
-    def test_model_mode_disabled_by_default(self):
-        # Big-move wiring: config ships enabled:false + empty proxyUrl,
-        # so no external call is made; CSP stays connect-src 'self'.
+    def test_model_mode_enabled_with_proxy(self):
+        # Enabled 2026-12-13: Spider deployed the Cloudflare Worker;
+        # config points at it and CSP allows exactly that origin.
         cfg = (ROOT / "web" / "assets" / "js" /
                "assistant-config.js").read_text(encoding="utf-8")
-        self.assertIn("enabled: false", cfg)
-        self.assertIn('proxyUrl: ""', cfg)
+        self.assertIn("enabled: true", cfg)
+        self.assertIn("delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev", cfg)
         self.assertNotIn("api_key", cfg.lower())
         html = PAGE.read_text(encoding="utf-8")
         self.assertIn("assets/js/assistant-config.js", html)
         self.assertLess(html.index("assistant-config.js"),
                         html.index("assets/js/assistant.js"))
         self.assertIn("connect-src 'self'", html)
-        self.assertNotIn("workers.dev", html.split("connect-src")[1]
-                         .split('"')[0])
+        self.assertIn(
+            "https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev",
+            html.split("connect-src")[1].split('"')[0])
 
     def test_page_shell_and_disclaimer(self):
         html = PAGE.read_text(encoding="utf-8")
@@ -58,8 +59,23 @@ class TestAssistantStatic(unittest.TestCase):
         self.assertIn('id="chat-form"', html)
         self.assertIn("assets/css/assistant.css", html)
         self.assertIn("assets/js/assistant.js", html)
-        # Same CSP as the rest of the site: self only.
-        self.assertIn("connect-src 'self'", html)
+        self.assertIn("connect-src 'self' https://delta-assistant-proxy", html)
+
+    def test_chat_form_not_soft_navigated(self):
+        # Regression (Spider, 2026-12-13): app.js soft-nav hijacked
+        # the chat form submit, reloading the page and wiping the
+        # conversation. The form opts out and app.js honors both
+        # preventDefault and the opt-out attribute.
+        html = PAGE.read_text(encoding="utf-8")
+        self.assertIn('id="chat-form"', html)
+        self.assertIn("data-no-soft-nav", html)
+        app = (ROOT / "web" / "assets" / "js" / "app.js").read_text(
+            encoding="utf-8")
+        self.assertIn("data-no-soft-nav", app)
+        self.assertIn("e.defaultPrevented", app)
+        js = JS.read_text(encoding="utf-8")
+        self.assertIn("stripMarkdown", js)
+        self.assertIn("sessionStorage", js)
 
     def test_css_uses_tokens_and_reduced_motion(self):
         css = CSS.read_text(encoding="utf-8")
@@ -155,6 +171,36 @@ class TestAssistantEngine(unittest.TestCase):
         self.assertIn("حدس نمی‌زنم", result["text"])
         self.assertEqual(result["codes"], [])
         self.assertTrue(result["suggestions"])
+
+    def test_colloquial_persian_intents(self):
+        results = self.ask([
+            ["سلام", "fa"], ["مپ زیرو رو بگو", "fa"],
+            ["انواع اپراتور ها رو بگو", "fa"], ["مپ ها رو بگو", "fa"],
+            ["نقشه‌ها کدومان؟", "fa"], ["کد زیرو", "fa"],
+            ["باس ها رو بگو", "fa"], ["list operators", "en"],
+        ])
+        self.assertEqual(
+            [r["intent"] for r in results],
+            ["greeting", "map-info", "operator-list", "map-list",
+             "map-list", "code-map", "boss-list", "operator-list"])
+
+    def test_open_questions_go_to_model_not_lists(self):
+        # Deep battery 2026-12-13: recommendation/strategy questions
+        # must be unknown (model), not an operator/map list dump;
+        # history asks navigate; new sections resolve.
+        results = self.ask([
+            ["برای شروع کدوم اپراتور رو پیشنهاد میدی؟", "fa"],
+            ["بهترین استراتژی برای اسپیس سیتی چیه؟", "fa"],
+            ["which operator is best for beginners", "en"],
+            ["تاریخچه کدها", "fa"],
+            ["مهمات کجاست", "fa"],
+            ["ماهیگیری", "fa"],
+            ["لونا تو کدوم مپ خوبه", "fa"],
+        ])
+        self.assertEqual(
+            [r["intent"] for r in results],
+            ["unknown", "unknown", "unknown", "navigation",
+             "navigation", "navigation", "operator"])
 
 
 HYBRID_SCRIPT = r"""

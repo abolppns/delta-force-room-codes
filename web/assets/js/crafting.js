@@ -31,9 +31,19 @@
      = 20); the "show more" button adds the next batch. */
   var shownCount = DFT.LIST_PAGE_SIZE;
 
-  function fmt(n) {
-    var s = String(n);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  /* DFT.fmtNum: thousands separators + FA digits/decimal (\u066b). */
+  function fmt(n) { return DFT.fmtNum(n); }
+
+  /* Station names are a closed set; map through i18n, unknown
+     names pass through. Filter values stay the English names. */
+  var STATION_KEYS = {
+    "Workbench": "crafting.stations.workbench",
+    "Armor Bench": "crafting.stations.armor_bench",
+    "Pharmacy": "crafting.stations.pharmacy",
+    "Cyber Warfare Division": "crafting.stations.cyber_warfare_division"
+  };
+  function stationLabel(name) {
+    return STATION_KEYS[name] ? DFT.t(STATION_KEYS[name]) : name;
   }
 
   function matches(recipe) {
@@ -54,7 +64,8 @@
     var values = ["all"].concat(stations);
     values.forEach(function (value) {
       var btn = DFT.el("button", "filter-chip",
-        value === "all" ? DFT.t("crafting.station_all") : value);
+        value === "all" ? DFT.t("crafting.station_all")
+        : stationLabel(value));
       btn.type = "button";
       btn.setAttribute("aria-pressed", value === stationFilter ? "true" : "false");
       btn.addEventListener("click", function () {
@@ -139,7 +150,9 @@
 
     var st = DFT.el("div");
     st.appendChild(DFT.el("h3", null, DFT.t("crafting.stations_title")));
-    var names = recipe.stations.map(function (s) { return s.name; }).join(" · ");
+    var names = recipe.stations.map(function (s) {
+      return stationLabel(s.name);
+    }).join(" \u00b7 ");
     st.appendChild(DFT.el("p", "muted", names));
     details.appendChild(st);
     card.appendChild(details);

@@ -172,7 +172,8 @@
     "subtitle": "All 816 collectibles: reference price, weight, size and where to find them.",
     "tekniq_alloy": "Tekniq Alloy",
     "title": "Loot price guide",
-    "weight": "Weight"
+    "weight": "Weight",
+    "kg": "kg"
   },
   "common": {
     "all": "All",
@@ -206,7 +207,9 @@
     "theme_dark": "Dark",
     "theme_light": "Light",
     "theme_system": "System",
-    "updated": "Updated {time}"
+    "updated": "Updated {time}",
+    "english_source_desc": "English source description",
+    "update_ready": "A new version is ready — refresh the page."
   },
   "consumables": {
     "count": "{n} consumables",
@@ -243,7 +246,13 @@
     "station_all": "All",
     "stations_title": "Stations",
     "subtitle": "All 232 recipes: what each craft makes, what it needs, and where to make it.",
-    "title": "Crafting recipes"
+    "title": "Crafting recipes",
+    "stations": {
+      "workbench": "Workbench",
+      "armor_bench": "Armor Bench",
+      "pharmacy": "Pharmacy",
+      "cyber_warfare_division": "Cyber Warfare Division"
+    }
   },
   "fishing": {
     "bait_title": "Recommended bait",
@@ -325,7 +334,23 @@
     "source_note": "Data from th.gl, checked Dec 10, 2026. Persian gear names are our translations; descriptions are in English. Prices are th.gl Reference Prices, not live market prices.",
     "subtitle": "All 115 helmets, vests, rigs and backpacks: protection, durability, weight and guide price.",
     "title": "Gear",
-    "weight": "Weight"
+    "weight": "Weight",
+    "source_values": {
+      "auction_house": "Auction House",
+      "tekniq_alloy": "Tekniq Alloy",
+      "tekniq_alloy_lv12": "Tekniq Alloy (Operations Lv.12)"
+    },
+    "protected_parts_values": {
+      "head": "Head",
+      "chest": "Chest",
+      "abdomen": "Abdomen",
+      "shoulders": "Shoulders",
+      "ears": "Ears",
+      "face": "Face",
+      "upper_face": "Upper Face",
+      "lower_face": "Lower Face",
+      "face_only": "Face Only"
+    }
   },
   "history": {
     "empty_body": "No days have been recorded yet. The first entry appears after the next published codes.",
@@ -683,7 +708,9 @@
     "channel_report": "Channel report",
     "other_sources": "Other sources",
     "image_credit": "Photo via",
-    "disagreement": "Channels disagree on the numbers; no confirmed figure. See the original posts."
+    "disagreement": "Channels disagree on the numbers; no confirmed figure. See the original posts.",
+    "extra_detail": "Full source text",
+    "disagreement_values": "Channel figures: {values}"
   },
   "operators": {
     "abilities_empty": "No abilities published for this operator yet.",
@@ -991,6 +1018,7 @@
     "poster_15": "Desert town with a warehouse and palms",
     "poster_17": "Industrial hill and a winding road",
     "poster_18": "Port and a red cargo ship from above",
-    "poster_19": "Ruined city street and urban battle"
+    "poster_19": "Ruined city street and urban battle",
+    "empty_gallery_coliseum": "Being completed — apart from the poster above, we have no in-game screenshot of this map yet; no fake image and no other map’s image is used."
   }
 }

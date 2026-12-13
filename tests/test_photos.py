@@ -143,7 +143,7 @@ class TestOperatorRenders(unittest.TestCase):
 
 
 class TestMapBanners(unittest.TestCase):
-    def test_each_hub_has_local_lazy_banner_with_alt_key(self):
+    def test_each_hub_has_local_eager_banner_with_alt_key(self):
         for page, slug in HUBS.items():
             html = (WEB / page).read_text(encoding="utf-8")
             m = re.search(
@@ -153,7 +153,8 @@ class TestMapBanners(unittest.TestCase):
             tag = m.group(0)
             self.assertEqual(
                 m.group(1), f"assets/img/maps/{slug}-banner.webp", page)
-            self.assertIn('loading="lazy"', tag, page)
+            self.assertIn('loading="eager"', tag, page)
+            self.assertIn('fetchpriority="high"', tag, page)
             self.assertIn('alt="', tag, page)
             key = f"hub.banner_alt_{slug.replace('-', '_')}"
             self.assertIn(f'data-i18n-alt="{key}"', tag, page)
@@ -239,8 +240,8 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
         fa = dict(flat(json.loads(
             (WEB / "i18n" / "fa.json").read_text(encoding="utf-8"))))
         self.assertEqual(set(en), set(fa), "i18n key parity")
-        self.assertEqual(len(en), 894, f"en key count {len(en)}")
-        self.assertEqual(len(fa), 894, f"fa key count {len(fa)}")
+        self.assertEqual(len(en), 916, f"en key count {len(en)}")
+        self.assertEqual(len(fa), 916, f"fa key count {len(fa)}")
         for key in ALT_KEYS:
             self.assertIn(key, en)
             self.assertIn(key, fa)
@@ -269,7 +270,7 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
 class TestServiceWorkerAndDocs(unittest.TestCase):
     def test_sw_precaches_new_renders_only_cache_stays_v8(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v13"', sw)
+        self.assertIn('CACHE = "dft-v18"', sw)
         for slug in NEW_RENDER_SLUGS:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', sw,
                           slug)

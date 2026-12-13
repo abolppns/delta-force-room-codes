@@ -25,13 +25,61 @@
      = 20); the "show more" button adds the next batch. */
   var shownCount = DFT.LIST_PAGE_SIZE;
 
-  function fmt(n) {
-    var s = String(n);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  /* DFT.fmtNum: thousands separators + FA digits/decimal (\u066b). */
+  function fmt(n) { return DFT.fmtNum(n); }
+
+  /* Closed vocabularies from the feed, mapped through i18n;
+     unknown values pass through unchanged (never guessed). */
+  var SOURCE_KEYS = {
+    "Auction House": "gear.source_values.auction_house",
+    "Tekniq Alloy": "gear.source_values.tekniq_alloy",
+    "Tekniq Alloy (Operations Lv.12)":
+      "gear.source_values.tekniq_alloy_lv12"
+  };
+  function sourceText(values) {
+    return (values || []).map(function (v) {
+      return SOURCE_KEYS[v] ? DFT.t(SOURCE_KEYS[v]) : v;
+    }).join(" \u00b7 ");
+  }
+  /* Full literal keys (same pattern as operators KIND_LABELS) so
+     i18n coverage tests can see every referenced key. */
+  var PART_KEYS = {
+    "Head": "gear.protected_parts_values.head",
+    "Chest": "gear.protected_parts_values.chest",
+    "Abdomen": "gear.protected_parts_values.abdomen",
+    "Shoulders": "gear.protected_parts_values.shoulders",
+    "Ears": "gear.protected_parts_values.ears",
+    "Face": "gear.protected_parts_values.face",
+    "Upper Face": "gear.protected_parts_values.upper_face",
+    "Lower Face": "gear.protected_parts_values.lower_face",
+    "Face Only": "gear.protected_parts_values.face_only"
+  };
+  function protectedPartsText(value) {
+    return String(value).split("/").map(function (part) {
+      var key = PART_KEYS[part.trim()];
+      return key ? DFT.t(key) : part.trim();
+    }).join(" / ");
+  }
+  /* Descriptions are English source text in both languages; in the
+     FA UI label them as such. Empty description -> no empty <p>. */
+  function descriptionBlock(item) {
+    var desc = item.description || {};
+    var text = (DFT.lang === "fa" ? desc.fa : desc.en) ||
+               desc.en || desc.fa || "";
+    if (!text.trim()) return null;
+    var p = DFT.el("p", "muted");
+    if (DFT.lang === "fa") {
+      p.appendChild(DFT.el("span", null,
+        DFT.t("common.english_source_desc") + ": "));
+    }
+    p.appendChild(document.createTextNode(text));
+    return p;
   }
 
   function nameOf(item) {
-    return DFT.lang === "fa" ? item.name.fa : item.name.en;
+    var name = item.name || {};
+    return (DFT.lang === "fa" ? name.fa : name.en) ||
+      name.en || name.fa || "";
   }
 
   function matches(item) {
@@ -112,23 +160,25 @@
       (item.reference_price === null
         ? DFT.t("gear.price_not_listed") : fmt(item.reference_price))));
     var details = DFT.cardDetails();
-    details.appendChild(DFT.el("p", "muted",
-      DFT.lang === "fa" ? item.description.fa : item.description.en));
+    var desc = descriptionBlock(item);
+    if (desc) details.appendChild(desc);
 
     var table = DFT.el("table", "health-table");
     statRow(table, "gear.weight", fmt(item.weight_kg) + " " + DFT.t("gear.kg"));
-    statRow(table, "gear.size", item.size);
+    statRow(table, "gear.size", fmt(item.size));
     statRow(table, "gear.reference_price",
       item.reference_price === null
         ? DFT.t("gear.price_not_listed") : fmt(item.reference_price));
-    if (item.protection_level !== undefined) {
+    if (item.protection_level !== undefined &&
+        item.protection_level !== null) {
       statRow(table, "gear.protection_level", fmt(item.protection_level));
     }
-    if (item.durability !== undefined) {
+    if (item.durability !== undefined && item.durability !== null) {
       statRow(table, "gear.durability", fmt(item.durability));
     }
     if (item.protected_parts !== undefined) {
-      statRow(table, "gear.protected_parts", item.protected_parts);
+      statRow(table, "gear.protected_parts",
+        protectedPartsText(item.protected_parts));
     }
     if (item.slots !== undefined) {
       statRow(table, "gear.slots",
@@ -137,8 +187,8 @@
           { n: fmt(item.slots) }));
     }
     statRow(table, "gear.source",
-      item.source.length === 0
-        ? DFT.t("gear.source_not_listed") : item.source.join(" · "));
+      !item.source || item.source.length === 0
+        ? DFT.t("gear.source_not_listed") : sourceText(item.source));
     details.appendChild(table);
     card.appendChild(details);
     return card;

@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Delta Force Tracker — official announcements from the game.">
 <meta property="og:title" content="News — Delta Force Tracker">
 <meta property="og:description" content="Delta Force Tracker — official announcements from the game.">
@@ -10,10 +10,11 @@
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/css/news.css">
@@ -90,12 +91,12 @@
        Fallback text is Persian; news.js swaps in i18n strings. -->
   <div class="chip-row news-source-tabs" role="tablist" aria-label="منبع خبر">
     <button id="tab-telegram" class="filter-chip" type="button" role="tab"
-            aria-selected="true" aria-pressed="true">کانال‌های تلگرام</button>
+            aria-selected="true" aria-controls="telegram-section">کانال‌های تلگرام</button>
     <button id="tab-official" class="filter-chip" type="button" role="tab"
-            aria-selected="false" aria-pressed="false">اطلاعیه‌های رسمی</button>
+            aria-selected="false" aria-controls="official-section">اطلاعیه‌های رسمی</button>
   </div>
 
-  <section id="telegram-section" class="news-section" aria-live="polite">
+  <section id="telegram-section" class="news-section" role="tabpanel" aria-labelledby="tab-telegram" aria-live="polite">
     <div class="list-tools">
       <div class="toolbar">
         <div id="tg-cat-chips" class="chip-row" role="group" aria-label="دسته خبر"></div>
@@ -107,7 +108,7 @@
     <div id="tg-pager" class="pager" aria-live="polite"></div>
   </section>
 
-  <section id="official-section" class="news-section" hidden>
+  <section id="official-section" class="news-section" role="tabpanel" aria-labelledby="tab-official" hidden>
     <div id="statusbar" class="statusbar" aria-live="polite"></div>
     <div id="banner-slot"></div>
     <div class="list-tools">

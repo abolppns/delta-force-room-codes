@@ -95,7 +95,18 @@
   }
 
   function iconFor(type) {
-    var r = ICONS[type];
+    var r = ICONS && ICONS[type];
+    if (!Array.isArray(r) || r.length < 4 || !SPRITE ||
+        !Array.isArray(SPRITE_SIZE)) {
+      /* Unknown/malformed icon entry: a plain hit box, never a crash
+         that takes the whole map down with it. */
+      var empty = document.createElement("div");
+      empty.className = "mk-hit";
+      empty.style.width = "36px";
+      empty.style.height = "36px";
+      return L.divIcon({ className: "", html: empty,
+        iconSize: [36, 36], iconAnchor: [18, 18] });
+    }
     var k = iconScale();
     var w = Math.round(r[2] * k);
     var h = Math.round(r[3] * k);
@@ -135,10 +146,6 @@
   function popupContent(type, floor) {
     var box = document.createElement("div");
     box.appendChild(DFT.el("b", null, nameFor(type)));
-    box.appendChild(document.createElement("br"));
-    var code = DFT.el("span", null, type);
-    code.style.color = "#666";
-    box.appendChild(code);
     if (floor !== "ground") {
       box.appendChild(document.createElement("br"));
       box.appendChild(document.createTextNode(
@@ -306,12 +313,14 @@
   /* ---------- floor switcher ---------- */
 
   function updateFloorButtons() {
+    var title = document.querySelector(".floorctl .ft");
+    if (title) title.textContent = DFT.t("map.floor");
     document.querySelectorAll(".floorctl button").forEach(function (b) {
       var f = b.getAttribute("data-floor");
       b.classList.toggle("on", f === currentFloor);
       b.textContent = "";
       b.appendChild(document.createTextNode(floorName(f) + " "));
-      b.appendChild(DFT.el("span", "ct", "(" + floorCount(f) + ")"));
+      b.appendChild(DFT.el("span", "ct", "(" + fmtNum(floorCount(f)) + ")"));
     });
   }
 
@@ -354,6 +363,9 @@
     var floorCtl = L.control({ position: "bottomright" });
     floorCtl.onAdd = function () {
       var d = L.DomUtil.create("div", "floorctl");
+      /* Single-floor maps (AZ3, Brakkesh, ...) get no switcher at
+         all — one button that does nothing is just clutter. */
+      if (!FLOORS || FLOORS.length < 2) d.style.display = "none";
       d.appendChild(DFT.el("div", "ft", DFT.t("map.floor")));
       FLOORS.forEach(function (f) {
         var b = document.createElement("button");
@@ -381,9 +393,20 @@
     return type.replace(/^c_/, "").replace(/_/g, " ");
   }
 
+  /* Persian/Arabic spelling variants must match each other:
+     Arabic ي/ك vs Persian ی/ک, and ZWNJ vs space (e.g. «آشیانه‌پرنده»
+     typed with a space). Applied to both query and haystack. */
+  function normalizeSearch(text) {
+    return String(text || "").toLowerCase()
+      .replace(/\u064a/g, "\u06cc")   /* ي -> ی */
+      .replace(/\u0643/g, "\u06a9")   /* ك -> ک */
+      .replace(/[\u200c\u00a0]/g, " ") /* ZWNJ / NBSP -> space */
+      .replace(/\s+/g, " ").trim();
+  }
+
   function renderSearch() {
     if (!searchBox || !resultsBox) return;
-    var q = searchBox.value.trim().toLowerCase();
+    var q = normalizeSearch(searchBox.value);
     if (!q) {
       resultsBox.style.display = "none";
       resultsBox.textContent = "";
@@ -391,10 +414,10 @@
     }
     var hits = [];
     MARKERS.forEach(function (r, i) {
-      var nm = nameFor(r[0]).toLowerCase();
-      var typed = typeSearchText(r[0]);
+      var nm = normalizeSearch(nameFor(r[0]));
+      var typed = normalizeSearch(typeSearchText(r[0]));
       if (nm.indexOf(q) !== -1 || typed.indexOf(q) !== -1 ||
-        r[0].indexOf(q) !== -1) hits.push(i);
+        normalizeSearch(r[0]).indexOf(q) !== -1) hits.push(i);
     });
     hits = hits.slice(0, 30);
     resultsBox.textContent = "";
@@ -403,7 +426,12 @@
     } else {
       hits.forEach(function (i) {
         var r = MARKERS[i];
-        var row = document.createElement("div");
+        /* Real <button>: keyboard-focusable/activatable. CSS editor:
+           .map-search-result needs display:block;width:100%;
+           min-height:44px;text-align:start (rows were divs). */
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "map-search-result";
         row.setAttribute("data-i", String(i));
         row.appendChild(document.createTextNode(nameFor(r[0]) + " "));
         row.appendChild(DFT.el("span", "fl",
@@ -416,7 +444,9 @@
 
   /* Pulsing ring on the searched marker (static under
      prefers-reduced-motion via map.css). */
+  var highlightSeq = 0;
   function highlightAt(lat, lng) {
+    var seq = ++highlightSeq;
     if (highlightMarker) map.removeLayer(highlightMarker);
     var ring = document.createElement("div");
     ring.className = "mk-highlight";
@@ -426,6 +456,9 @@
         iconSize: [54, 54], iconAnchor: [27, 27] })
     }).addTo(map);
     setTimeout(function () {
+      /* A newer search replaced the ring: its timer must not
+         remove the new one early. */
+      if (seq !== highlightSeq) return;
       if (highlightMarker) { map.removeLayer(highlightMarker); highlightMarker = null; }
     }, 4500);
   }
@@ -436,12 +469,12 @@
     searchBox.addEventListener("input", renderSearch);
     searchBox.addEventListener("keydown", function (e) {
       if (e.key === "Enter") {
-        var first = resultsBox.querySelector("div[data-i]");
+        var first = resultsBox.querySelector("[data-i]");
         if (first) first.click();
       }
     });
     resultsBox.addEventListener("click", function (e) {
-      var row = e.target.closest("div[data-i]");
+      var row = e.target.closest("[data-i]");
       if (!row) return;
       var i = parseInt(row.getAttribute("data-i"), 10);
       var r = MARKERS[i];
@@ -468,6 +501,7 @@
   // Map units are game centimeters: 100 units = 1 m (calibrated against
   // published spawn-to-vault distances: 180-220 / 280-320 / 350-400 / 420-480 m)
   function fmtNum(n) {
+    if (DFT.fmtNum) return DFT.fmtNum(n);
     if (!isFa()) return String(n);
     return String(n).replace(/\d/g, function (d) { return "\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9"[d]; });
   }
@@ -637,7 +671,15 @@
       Array.isArray(data.transformation) && data.transformation.length === 4 &&
       Array.isArray(data.markers) && data.markers.length > 0 &&
       Array.isArray(data.floors) && data.floors.length > 0 &&
-      Array.isArray(data.groups) && !!data.icons;
+      Array.isArray(data.groups) && data.groups.length > 0 &&
+      !!data.icons && typeof data.icons === "object" &&
+      data.sprite_size.every(function (n) {
+        return typeof n === "number" && n > 0;
+      }) &&
+      data.markers.every(function (r) {
+        return Array.isArray(r) && r.length >= 5 &&
+          typeof r[1] === "number" && typeof r[2] === "number";
+      });
   }
 
   /* Load this map's data file, then build the map. On failure (offline
@@ -753,7 +795,16 @@
     applyValuable(); // valuable-only starts ON: clean first view
     addFullscreenButton();
     updateRoutePanel();
-    DFT.onLanguageChange = onLanguageChange;
+    /* hub.js registers its render on the same hook before the map
+       data arrives; chain it instead of overwriting, so a language
+       switch re-renders hub code/keycards AND the map controls. */
+    var priorLanguageChange = DFT.onLanguageChange;
+    DFT.onLanguageChange = function () {
+      if (typeof priorLanguageChange === "function") {
+        priorLanguageChange();
+      }
+      onLanguageChange();
+    };
   }
 
   document.addEventListener("DOMContentLoaded", function () {

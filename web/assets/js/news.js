@@ -62,6 +62,32 @@
            item[enField] || "";
   }
 
+  /* Poster src must be a local webp under assets/img/ — never a
+     remote or javascript: URL, even if the feed is tampered with
+     (same defense-in-depth pattern as hub.js keycard images). */
+  function safePoster(path) {
+    if (typeof path !== "string") return null;
+    if (/^assets\/img\/[a-z0-9][a-z0-9/_-]*\.webp$/.test(path)) return path;
+    return null;
+  }
+  function listSep() { return DFT.lang === "fa" ? "\u060c " : ", "; }
+  function fmtVal(v) {
+    return /^-?\d+(\.\d+)?$/.test(String(v)) ? DFT.fmtNum(v) : String(v);
+  }
+  /* Telegram batches are TG_PAGE_SIZE (8), but DFT.renderShowMore
+     labels the button with LIST_PAGE_SIZE (20) — render our own so
+     the label matches what the next tap actually adds. */
+  function renderTgShowMore(pager, total, shown, onMore) {
+    pager.textContent = "";
+    if (shown >= total) return;
+    var n = Math.min(TG_PAGE_SIZE, total - shown);
+    var btn = DFT.el("button", "btn btn-ghost show-more-btn",
+      DFT.t("common.show_more", { n: DFT.fmtNum(n) }));
+    btn.type = "button";
+    btn.addEventListener("click", onMore);
+    pager.appendChild(btn);
+  }
+
   function renderTabs() {
     var tg = document.getElementById("tab-telegram");
     var off = document.getElementById("tab-official");
@@ -72,7 +98,6 @@
     [[tg, "telegram"], [off, "official"]].forEach(function (pair) {
       var on = sourceTab === pair[1];
       pair[0].setAttribute("aria-selected", on ? "true" : "false");
-      pair[0].setAttribute("aria-pressed", on ? "true" : "false");
     });
     document.getElementById("telegram-section").hidden =
       sourceTab !== "telegram";
@@ -84,7 +109,19 @@
   function renderCatFilters() {
     var container = document.getElementById("tg-cat-chips");
     container.textContent = "";
+    /* Hide categories with no approved items (e.g. "code" today):
+       a chip that only ever shows the empty state is a dead end.
+       Before the feed loads, show all — render() re-runs on load. */
+    var present = null;
+    if (tgResult && tgResult.data) {
+      present = {};
+      (tgResult.data.items || []).forEach(function (item) {
+        if (item.status === "approved") present[item.category] = true;
+      });
+      if (catFilter !== "all" && !present[catFilter]) catFilter = "all";
+    }
     CATS.forEach(function (value) {
+      if (present && value !== "all" && !present[value]) return;
       var btn = DFT.el("button", "filter-chip", catLabel(value));
       btn.type = "button";
       btn.setAttribute("aria-pressed",
@@ -121,9 +158,9 @@
 
     var poster = DFT.el("div", "tg-poster");
     var img = document.createElement("img");
-    img.src = item.image || DEFAULT_POSTER[item.category] ||
-              DEFAULT_POSTER.general;
-    img.alt = "";
+    img.src = safePoster(item.image) ||
+              DEFAULT_POSTER[item.category] || DEFAULT_POSTER.general;
+    img.alt = title;
     img.loading = "lazy";
     poster.appendChild(img);
     poster.appendChild(DFT.el("span", "tg-badge",
@@ -148,29 +185,75 @@
     body.appendChild(DFT.el("h3", null, title));
     if (summary) body.appendChild(DFT.el("p", null, summary));
 
+    /* extra_detail is a plain source-language string (no fa/en
+       variants in the feed — mostly Russian), so it renders as-is
+       under an honest "full source text" label, collapsed. */
+    if (typeof item.extra_detail === "string" &&
+        item.extra_detail.trim()) {
+      var extra = DFT.el("details", "tg-extra");
+      extra.appendChild(DFT.el("summary", null,
+        tt("news.extra_detail", "متن کامل منبع", "Full source text")));
+      var extraText = DFT.el("p", null, item.extra_detail.trim());
+      extraText.setAttribute("dir", "auto");
+      extra.appendChild(extraText);
+      body.appendChild(extra);
+    }
+
     if (item.disagreements && item.disagreements.length) {
-      body.appendChild(DFT.el("p", "tg-disagree",
-        tt("news.disagreement",
-           "کانال‌ها روی عددها اختلاف دارن؛ عدد قطعی اعلام نمی‌شه. اصل خبرها رو ببین.",
-           "Channels disagree on the numbers; no confirmed figure. See the original posts.")));
+      var disagreeText = tt("news.disagreement",
+        "کانال‌ها روی عددها اختلاف دارن؛ عدد قطعی اعلام نمی‌شه. اصل خبرها رو ببین.",
+        "Channels disagree on the numbers; no confirmed figure. See the original posts.");
+      /* Show each channel's own figures — the reader can see what
+         actually conflicts instead of a bare "they disagree". */
+      var perChannel = [];
+      item.disagreements.forEach(function (d) {
+        var values = (d && d.values) || {};
+        Object.keys(values).forEach(function (channel) {
+          var vals = (values[channel] || []).map(fmtVal);
+          if (vals.length) {
+            perChannel.push(channel + ": " + vals.join(listSep()));
+          }
+        });
+      });
+      if (perChannel.length) {
+        disagreeText += " " + tt("news.disagreement_values",
+          "عددهای کانال‌ها: {values}", "Channel figures: {values}",
+          { values: perChannel.join(" \u00b7 ") });
+      }
+      body.appendChild(DFT.el("p", "tg-disagree", disagreeText));
     }
 
     var src = DFT.el("div", "tg-src");
     var label = item.verified
       ? tt("news.official_source", "کانال رسمی", "Official channel")
       : tt("news.channel_report", "گزارش کانال", "Channel report");
-    var others = (item.sources || []).slice(1)
-      .map(function (s) { return s.channel; });
-    var srcText = label;
+    /* Other channels, deduped (merged stories can list the same
+       channel many times), each linked to its original post when
+       the feed carries a URL. */
+    var seen = {};
+    if (primary.channel) seen[primary.channel] = true;
+    var others = [];
+    (item.sources || []).forEach(function (s) {
+      if (!s.channel || seen[s.channel]) return;
+      seen[s.channel] = true;
+      others.push(s);
+    });
+    src.appendChild(document.createTextNode(label));
     if (others.length) {
-      srcText += " · " + tt("news.other_sources", "منابع دیگر",
-                            "Other sources") + ": " + others.join("، ");
+      src.appendChild(document.createTextNode(
+        " \u00b7 " + tt("news.other_sources", "منابع دیگر",
+                        "Other sources") + ": "));
+      others.forEach(function (s, i) {
+        if (i) src.appendChild(document.createTextNode(listSep()));
+        src.appendChild(s.url ? DFT.externalLink(s.url, s.channel)
+                              : document.createTextNode(s.channel));
+      });
     }
-    if (item.image && item.image_credit) {
-      srcText += " · " + tt("news.image_credit", "عکس از",
-                            "Photo via") + " " + item.image_credit;
+    if (safePoster(item.image) && item.image_credit) {
+      src.appendChild(document.createTextNode(
+        " \u00b7 " + tt("news.image_credit", "عکس از",
+                        "Photo via") + " " + item.image_credit));
     }
-    src.textContent = srcText;
     body.appendChild(src);
 
     var actions = DFT.el("div", "tg-actions");
@@ -216,7 +299,7 @@
     }
     var pager = document.getElementById("tg-pager");
     if (pager) {
-      DFT.renderShowMore(pager, shown.length, tgShownCount, function () {
+      renderTgShowMore(pager, shown.length, tgShownCount, function () {
         tgShownCount += TG_PAGE_SIZE;
         renderTelegram();
       });

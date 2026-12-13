@@ -48,13 +48,13 @@
   var query = "";
   var page = 1;
 
-  function fmt(n) {
-    var s = String(n);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
-  }
+  /* DFT.fmtNum: thousands separators + FA digits/decimal (\u066b). */
+  function fmt(n) { return DFT.fmtNum(n); }
 
   function nameOf(item) {
-    return DFT.lang === "fa" ? item.name.fa : item.name.en;
+    var name = item.name || {};
+    return (DFT.lang === "fa" ? name.fa : name.en) ||
+      name.en || name.fa || "";
   }
 
   function matches(item) {
@@ -161,14 +161,14 @@
       [DFT.t("collectibles.weight"),
         item.weight_kg === null || item.weight_kg === undefined
           ? DFT.t("collectibles.not_listed")
-          : fmt(item.weight_kg) + " kg"],
+          : fmt(item.weight_kg) + " " + DFT.t("collectibles.kg")],
       [DFT.t("collectibles.size"),
         item.size === null || item.size === undefined
-          ? DFT.t("collectibles.not_listed") : item.size],
+          ? DFT.t("collectibles.not_listed") : fmt(item.size)],
       [DFT.t("collectibles.reference_price"),
         item.reference_price === null || item.reference_price === undefined
           ? DFT.t("collectibles.no_price")
-          : fmt(item.reference_price.toLocaleString("en-US"))]
+          : fmt(item.reference_price)]
     ];
     rows.forEach(function (r) {
       var tr = DFT.el("tr");

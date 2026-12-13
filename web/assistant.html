@@ -2,24 +2,24 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Delta Force Tracker — today's door codes, top builds, and official news. Free, unofficial, no account.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Delta Force Tracker — ask the Delta Assistant about door codes, maps, operators, weapons and news, answered from the site data. Free, unofficial, no account.">
 <meta property="og:title" content="Delta Assistant — Delta Force Tracker">
-<meta property="og:description" content="Delta Force Tracker — today's door codes, top builds, and official news. Free, unofficial, no account.">
+<meta property="og:description" content="Delta Force Tracker — ask the Delta Assistant about door codes, maps, operators, weapons and news, answered from the site data. Free, unofficial, no account.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'">
-<!-- CSP note (big-move): connect-src stays 'self' while model mode is
-     disabled (assistant-config.js enabled:false, proxyUrl:""). When
-     enabling, add ONLY the deployed Worker origin, e.g.
-     connect-src 'self' https://delta-assistant-proxy.<account>.workers.dev
-     here AND on every page (soft navigation keeps the entry CSP).
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- CSP note: connect-src allows only this site and the deployed
+     assistant Worker origin (model mode is enabled; the proxy URL
+     lives in assistant-config.js). Soft navigation keeps the entry
+     page CSP, so every shell page carries the same connect-src.
      See docs/ai-assistant.md. -->
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/css/assistant.css">
@@ -85,27 +85,28 @@
 </nav>
 
 <main id="main" class="assistant-main">
-  <div class="assistant-head">
-    <span class="idx" dir="ltr">04</span>
-    <h1 data-assistant-i18n="assistant.title">دستیار دلتا</h1>
-    <p class="sub"><span data-assistant-i18n="assistant.heading">از دستیار بپرس</span> · <span data-assistant-i18n="assistant.heading_sub">فارسی و انگلیسی</span></p>
+  <div id="chat-shell" class="chat-shell">
+    <div id="chat-empty" class="chat-empty">
+      <div class="hero-mark" aria-hidden="true">D</div>
+      <h1 data-assistant-i18n="assistant.heading">از دستیار بپرس</h1>
+      <p class="hero-sub" data-assistant-i18n="assistant.greeting">سلام! درباره‌ی کدهای امروز، نقشه‌ها، باس‌ها، اپراتورها و کی‌کارت‌ها ازم بپرس. جواب‌ها را از داده‌های همین سایت می‌دهم و منبعش را هم نشانت می‌دهم.</p>
+    </div>
+
+    <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="دستیار دلتا"></div>
+
+    <div id="suggest" class="suggest"></div>
+
+    <form id="chat-form" class="chat-form" data-no-soft-nav>
+      <textarea id="chat-input" class="chat-input" rows="1" autocomplete="off"
+             enterkeyhint="send" maxlength="300"
+             placeholder="سؤالت را بنویس…" aria-label="سؤال تو از دستیار"></textarea>
+      <button id="chat-send" class="chat-send" type="submit" aria-label="فرستادن" disabled>
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#icon-arrow-left"></use></svg>
+      </button>
+    </form>
+    <p class="disclaimer" data-assistant-i18n="assistant.disclaimer">پاسخ‌ها از داده‌های همین سایت است و اگر چیزی در داده‌ها نباشد حدس نمی‌زند. دستیار فقط دربارهٔ بازی دلتا فورس جواب می‌دهد؛ سؤال‌های باز ممکن است همراه با تکه‌هایی از داده‌های سایت به یک سرویس مدل فرستاده شوند و هیچ حساب یا هویتی فرستاده نمی‌شود.</p>
+    <noscript><p class="disclaimer">برای کار کردن دستیار، جاوااسکریپت لازم است.</p></noscript>
   </div>
-
-  <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="دستیار دلتا"></div>
-
-  <div id="suggest" class="suggest"></div>
-
-  <p class="disclaimer" data-assistant-i18n="assistant.disclaimer">پاسخ‌ها از داده‌های همین سایت است و اگر چیزی در داده‌ها نباشد حدس نمی‌زند. دستیار فقط دربارهٔ بازی دلتا فورس جواب می‌دهد؛ سؤال‌های باز ممکن است همراه با تکه‌هایی از داده‌های سایت به یک سرویس مدل فرستاده شوند و هیچ حساب یا هویتی فرستاده نمی‌شود.</p>
-
-  <form id="chat-form" class="chat-form">
-    <input id="chat-input" class="chat-input" type="text" autocomplete="off"
-           enterkeyhint="send" maxlength="300"
-           placeholder="سؤالت را بنویس…" aria-label="سؤال تو از دستیار">
-    <button id="chat-send" class="chat-send" type="submit" aria-label="فرستادن">
-      <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#icon-arrow-left"></use></svg>
-    </button>
-  </form>
-  <noscript><p class="disclaimer">برای کار کردن دستیار، جاوااسکریپت لازم است.</p></noscript>
 </main>
 
 

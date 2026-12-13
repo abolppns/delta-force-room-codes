@@ -33,18 +33,19 @@
      button adds the next batch when a filter narrows nothing. */
   var shownCount = DFT.LIST_PAGE_SIZE;
 
-  function fmt(n) {
-    var s = Number(n).toLocaleString("en-US");
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  function fmt(n) { return DFT.fmtNum(n); }
+  /* Effect change strings ("0 \u2192 +1%"): FA digits + \u066a in fa. */
+  function fmtChange(text) {
+    if (DFT.lang !== "fa") return String(text || "");
+    return DFT.fmtNum(String(text || "")).replace(/%/g, "\u066a");
   }
 
-  function nameOf(facility) {
-    return DFT.lang === "fa" ? facility.name.fa : facility.name.en;
+  function langField(obj) {
+    if (!obj) return "";
+    return (DFT.lang === "fa" ? obj.fa : obj.en) || obj.en || obj.fa || "";
   }
-
-  function descOf(facility) {
-    return DFT.lang === "fa" ? facility.description.fa : facility.description.en;
-  }
+  function nameOf(facility) { return langField(facility.name); }
+  function descOf(facility) { return langField(facility.description); }
 
   function tekniqTotal(facility) {
     var total = 0;
@@ -97,7 +98,8 @@
       row.appendChild(DFT.el("td", null, m.name));
       row.appendChild(DFT.el("td", null, "×" + fmt(m.count)));
       row.appendChild(DFT.el("td", null,
-        m.guide_price === null ? "—" : fmt(m.guide_price)));
+        m.guide_price === null || m.guide_price === undefined
+          ? "\u2014" : fmt(m.guide_price)));
       table.appendChild(row);
     });
     return table;
@@ -108,7 +110,7 @@
     block.appendChild(DFT.el("h3", null,
       DFT.t("blacksite.level_label", { n: fmt(level.to_level) })));
     block.appendChild(DFT.el("p", "muted",
-      DFT.t("blacksite.requires_label") + ": " + level.requires));
+      DFT.t("blacksite.requires_label") + ": " + fmt(level.requires)));
     block.appendChild(DFT.el("p", null, DFT.t("blacksite.materials_label")));
     block.appendChild(materialsTable(level));
     block.appendChild(DFT.el("p", null, DFT.t("blacksite.effects_label")));
@@ -117,8 +119,9 @@
     } else {
       var list = DFT.el("ul");
       level.effects.forEach(function (eff) {
-        var effectName = DFT.lang === "fa" ? eff.effect.fa : eff.effect.en;
-        list.appendChild(DFT.el("li", null, effectName + ": " + eff.change));
+        var effectName = langField(eff.effect);
+        list.appendChild(DFT.el("li", null,
+          effectName + ": " + fmtChange(eff.change)));
       });
       block.appendChild(list);
     }

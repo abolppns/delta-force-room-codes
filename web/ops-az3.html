@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Delta Force Tracker — AZ3 hub: overview, today's door code, interactive map, keycards and boss.">
 <meta property="og:title" content="AZ3 — Delta Force Tracker">
 <meta property="og:description" content="Delta Force Tracker — AZ3 hub: overview, today's door code, interactive map, keycards and boss.">
@@ -10,10 +10,11 @@
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
@@ -81,20 +82,20 @@
 
 <main id="main">
   <figure class="map-banner">
-    <img src="assets/img/maps/az3-banner.webp" alt="AZ3 — a Haavk officer with a pistol" data-i18n-alt="hub.banner_alt_az3" loading="lazy" decoding="async">
+    <img src="assets/img/maps/az3-banner.webp" alt="AZ3 — a Haavk officer with a pistol" data-i18n-alt="hub.banner_alt_az3" loading="eager" fetchpriority="high" decoding="async">
     <figcaption>
-      <h1 data-i18n="hub.title_az3"></h1>
+      <h1 data-i18n="hub.title_az3">ای‌زی‌۳ — عملیات</h1>
     </figcaption>
   </figure>
   <div class="page-head">
-    <p data-i18n="hub.overview_az3"></p>
+    <p data-i18n="hub.overview_az3">یه مپ عملیات توی نیروگاه هسته‌ای. توی فصل ۱۰ ملتداون (۳۰ ژوئن ۲۰۲۶) اضافه شد، با اپراتور مهندس N-2.</p>
   </div>
 
   <p><a href="operations.html" data-i18n="hub.back_ops">Back to Operations</a></p>
 
   <h2 class="section-title" data-i18n="hub.areas_label">Key areas</h2>
-  <p data-i18n="hub.areas_az3"></p>
-  <p data-i18n="hub.loot_az3"></p>
+  <p data-i18n="hub.areas_az3">راکتور اصلی، راکتور آب تحت فشار، انبار حمل‌ونقل، کارخانه فرآوری سوخت مصرف‌شده، موسسه تحقیقاتی استلراتور، آکادمی قدیمی علوم</p>
+  <p data-i18n="hub.loot_az3">فقط ۹ کی‌کارت — کمترین تعداد بین مپ‌ها — ولی باارزش‌ترین کارت اتاق بین راهنماهایی که چک کردیم: هسته کنترل اصلی راکتور (قرمز، ۴۰ بار مصرف، قیمت راهنما ۳٬۹۶۸٬۹۸۰). کارت سیاه اچ۱۰۰۰ (قرمز، ۱ بار مصرف، ۵۰٬۰۰۰) هر اتاق کی‌کارت ای‌زی‌۳ رو باز می‌کنه.</p>
 
   <h2 class="section-title spaced" data-i18n="hub.code_title">Today's code</h2>
   <div id="hub-code" data-map="az3" data-map-name="AZ3">
@@ -104,9 +105,9 @@
   <p class="page-note"><a href="codes.html" data-i18n="hub.code_all">See all six codes</a> · <a href="operations.html#door-codes" data-i18n="hub.code_explainer">How door codes work</a></p>
 
   <h2 class="section-title spaced" data-i18n="hub.map_title">Interactive map</h2>
-  <p data-i18n="hub.markers_az3"></p>
+  <p data-i18n="hub.markers_az3">۷۰ نشانگر</p>
   <div class="map-wrap">
-    <div id="map" data-map="az3" data-i18n-aria="map.map_label" aria-label="Zero Dam interactive map"></div>
+    <div id="map" data-map="az3" data-i18n-aria="hub.map_title" aria-label="Interactive map"></div>
     <div class="map-topbar">
       <div class="map-card">
         <p class="hint" data-i18n="map.hint">Pinch or use + / − to zoom · Tap a marker to see its name · Toggle categories from the bottom-left panel · Switch floors from the bottom-right buttons</p>
@@ -140,9 +141,9 @@
 
   <h2 class="section-title spaced" data-i18n="hub.boss_title">Boss</h2>
   <article class="card">
-    <h3 data-i18n="hub.boss_az3_name"></h3>
-    <p data-i18n="hub.boss_az3_body"></p>
-    <p class="muted" data-i18n="hub.boss_az3_note"></p>
+    <h3 data-i18n="hub.boss_az3_name">اچ۱۰۰۰ — عامل دستگاه عصبی</h3>
+    <p data-i18n="hub.boss_az3_body">اچ۱۰۰۰ از هیچ اتاقی نگهبانی نمی‌کنه — بازیکن‌های پرخطر رو توی کل مپ شکار می‌کنه.</p>
+    <p class="muted" data-i18n="hub.boss_az3_note">برای اچ۱۰۰۰ زمان برگشت مشخصی منتشر نشده و توی هر مسابقه هم ظاهر نمی‌شه.</p>
   </article>
   <div id="hub-boss-banner"></div>
 </main>

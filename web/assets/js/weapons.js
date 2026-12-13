@@ -7,7 +7,7 @@
 
 (function () {
   var DFT = window.DFT;
-  var CLASSES = ["all", "assault", "smg", "lmg", "marksman", "sniper", "shotgun", "pistol", "other"];
+  var CLASSES = ["all", "assault", "smg", "lmg", "marksman", "sniper", "shotgun", "pistol", "special", "other"];
 
   var lastResult = null;
   var lastStats = null;
@@ -88,15 +88,12 @@
     if (m) {
       var n = parseInt(m[1], 10);
       return DFT.t(n === 1 ? "weapons.changes_one" : "weapons.changes_count",
-        { n: DFT.lang === "fa" ? DFT.faNum(n) : String(n) });
+        { n: DFT.fmtNum(n) });
     }
     return note;
   }
 
-  function fmtNum(value) {
-    var s = String(value);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
-  }
+  function fmtNum(value) { return DFT.fmtNum(value); }
 
   /* Base stats from data/weapon-stats.json (th.gl reference values).
      Every catalogue weapon has an entry; only Tenglong has
@@ -118,7 +115,7 @@
       ["weapons.stats_capacity", fmtNum(s.capacity)],
       ["weapons.stats_ammo", s.ammo],
       ["weapons.stats_weight", DFT.t("weapons.stats_kg", { n: fmtNum(s.weight_kg) })],
-      ["weapons.stats_reference_price", fmtNum(s.reference_price.toLocaleString("en-US"))]
+      ["weapons.stats_reference_price", fmtNum(s.reference_price)]
     ];
     rows.forEach(function (r) {
       var tr = DFT.el("tr");

@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Delta Force Tracker — Layali Grove hub: overview, today's door code, interactive map, keycards and boss.">
 <meta property="og:title" content="Layali Grove — Delta Force Tracker">
 <meta property="og:description" content="Delta Force Tracker — Layali Grove hub: overview, today's door code, interactive map, keycards and boss.">
@@ -10,10 +10,11 @@
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
@@ -81,20 +82,20 @@
 
 <main id="main">
   <figure class="map-banner">
-    <img src="assets/img/maps/layali-grove-banner.webp" alt="Layali Grove — the arched gate among palm trees" data-i18n-alt="hub.banner_alt_layali_grove" loading="lazy" decoding="async">
+    <img src="assets/img/maps/layali-grove-banner.webp" alt="Layali Grove — the arched gate among palm trees" data-i18n-alt="hub.banner_alt_layali_grove" loading="eager" fetchpriority="high" decoding="async">
     <figcaption>
-      <h1 data-i18n="hub.title_layali_grove"></h1>
+      <h1 data-i18n="hub.title_layali_grove">لیالی گروو — عملیات</h1>
     </figcaption>
   </figure>
   <div class="page-head">
-    <p data-i18n="hub.overview_layali_grove"></p>
+    <p data-i18n="hub.overview_layali_grove">یه مپ عملیات بزرگ توی درهٔ صحرا، با آزمایشگاه تحقیقاتی، هتل لوکس، محل سقوط بار و ایستگاه قطار. توی فصل ۱۱ (۸ سپتامبر ۲۰۲۶) به‌عنوان لیالی گروو ۲٫۰ بازسازی شد: خلیج سرنیتی، غارهای دامنه شمالی و اسکلهٔ زیرزمینی هاوک اضافه شدن، با قایق و جت‌اسکی، ماهیگیری و ان‌پی‌سی‌ها.</p>
   </div>
 
   <p><a href="operations.html" data-i18n="hub.back_ops">Back to Operations</a></p>
 
   <h2 class="section-title" data-i18n="hub.areas_label">Key areas</h2>
-  <p data-i18n="hub.areas_layali_grove"></p>
-  <p data-i18n="hub.loot_layali_grove"></p>
+  <p data-i18n="hub.areas_layali_grove">آزمایشگاه هاوک، هتل ملکه درخشان، محل سقوط بار هوایی، ایست بازرسی، مزرعه صحرایی، ایستگاه قطار کوچک، روستای آمینیا، منطقه غوراب</p>
+  <p data-i18n="hub.loot_layali_grove">هتل باارزش‌ترین اتاق‌های کی‌کارت مپ رو داره — سوئیت پادشاه (قرمز، قیمت راهنما ۲٬۳۶۳٬۰۷۶، بالاترین توی مپ) و سوئیت شاهزاده (۱٬۰۷۵٬۷۷۳). سکوی پهپاد ایستگاه رادار (قرمز، ۱٬۹۶۴٬۰۲۹) بیشترین در قفل‌شده رو داره (۴ تا).</p>
 
   <h2 class="section-title spaced" data-i18n="hub.code_title">Today's code</h2>
   <div id="hub-code" data-map="layali-grove" data-map-name="Layali Grove">
@@ -104,9 +105,9 @@
   <p class="page-note"><a href="codes.html" data-i18n="hub.code_all">See all six codes</a> · <a href="operations.html#door-codes" data-i18n="hub.code_explainer">How door codes work</a></p>
 
   <h2 class="section-title spaced" data-i18n="hub.map_title">Interactive map</h2>
-  <p data-i18n="hub.markers_layali_grove"></p>
+  <p data-i18n="hub.markers_layali_grove">۹۶ نشانگر</p>
   <div class="map-wrap">
-    <div id="map" data-map="layali-grove" data-i18n-aria="map.map_label" aria-label="Zero Dam interactive map"></div>
+    <div id="map" data-map="layali-grove" data-i18n-aria="hub.map_title" aria-label="Interactive map"></div>
     <div class="map-topbar">
       <div class="map-card">
         <p class="hint" data-i18n="map.hint">Pinch or use + / − to zoom · Tap a marker to see its name · Toggle categories from the bottom-left panel · Switch floors from the bottom-right buttons</p>
@@ -140,12 +141,12 @@
 
   <h2 class="section-title spaced" data-i18n="hub.boss_title">Boss</h2>
   <article class="card">
-    <h3 data-i18n="hub.boss_layali_name"></h3>
+    <h3 data-i18n="hub.boss_layali_name">کوسهٔ اعماق — ریس</h3>
     <figure class="boss-photo">
     <img src="assets/img/bosses/reis.webp" alt="Khalil Reis raising his rifle and his hand" data-i18n-alt="hub.boss_photo_alt_reis" loading="lazy" decoding="async">
     </figure>
-    <p data-i18n="hub.boss_layali_body"></p>
-    <p class="muted" data-i18n="hub.boss_layali_note"></p>
+    <p data-i18n="hub.boss_layali_body">ریس داخل هتل ملکه درخشان و داخل آزمایشگاه هاوک می‌جنگه.</p>
+    <p class="muted" data-i18n="hub.boss_layali_note">برای ریس زمان برگشت مشخصی منتشر نشده و توی هر مسابقه هم ظاهر نمی‌شه.</p>
   </article>
   <div id="hub-boss-banner"></div>
 </main>

@@ -35,9 +35,25 @@ from scripts.core.write import atomic_write  # noqa: E402
 
 SCHEMA_DIR = Path(__file__).resolve().parent.parent / "schemas"
 
+# Keycards live on their map's hub page (ops-<slug>.html); a card
+# with no map (map=null) points at the Operations index instead.
+KEYCARD_MAP_PAGES = {
+    "zero-dam": "ops-zero-dam.html",
+    "layali-grove": "ops-layali-grove.html",
+    "space-city": "ops-space-city.html",
+    "tide-prison": "ops-tide-prison.html",
+    "brakkesh": "ops-brakkesh.html",
+    "az3": "ops-az3.html",
+}
+
+
+def _keycard_url(item):
+    return KEYCARD_MAP_PAGES.get(item.get("map"), "operations.html")
+
+
 # (type, source file, items key, target page, name field)
 SOURCES = [
-    ("keycard", "keycards.json", "cards", "keycards.html"),
+    ("keycard", "keycards.json", "cards", None),
     ("operator", "operators.json", "operators", "operators.html"),
     ("weapon", "weapon-stats.json", "weapons", "weapons.html"),
     ("ammo", "ammo-chart.json", "rounds", "ammo-chart.html"),
@@ -104,7 +120,9 @@ def build_index(data_dir):
             en, fa = _names(item)
             if not en or not fa:
                 raise ValueError(f"{filename}: item without a name: {item!r}")
-            entry = {"n": {"en": en, "fa": fa}, "t": item_type, "u": url}
+            entry = {"n": {"en": en, "fa": fa}, "t": item_type,
+                     "u": _keycard_url(item) if item_type == "keycard"
+                     else url}
             aliases = _aliases(item, item_type)
             if aliases:
                 entry["a"] = aliases

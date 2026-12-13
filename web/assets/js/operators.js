@@ -7,7 +7,7 @@
    as hub.js). The class icon survives only as a fallback for an operator
    with no photos at all (none at present). Class icons are the site's own
    SVG set (assault = rifle, support = shield, engineer = wrench,
-   recon = search). Numbers go through DFT.faNum in the fa UI (BUG 36/37:
+   recon = search). Numbers go through DFT.faNum (= DFT.fmtNum) in the fa UI (BUG 36/37:
    bare Latin digits inside Persian sentences scramble under bidi). */
 
 "use strict";
@@ -33,13 +33,23 @@
   /* Bilingual {en, fa} field from the feed, in the active language. */
   function langStr(obj) {
     if (!obj) return "";
-    return DFT.lang === "fa" ? obj.fa : obj.en;
+    if (typeof obj === "string") return obj;
+    return (DFT.lang === "fa" ? obj.fa : obj.en) || obj.en || obj.fa || "";
   }
 
-  /* Digits in the active language: Persian digits in fa, Latin in en. */
-  function num(value) {
-    var s = String(value);
-    return DFT.lang === "fa" ? DFT.faNum(s) : s;
+  /* Numbers in the active language: separators + FA digits/decimal.
+     DFT.faNum is app.js's alias of DFT.fmtNum (same formatter). */
+  function num(value) { return DFT.faNum(value); }
+
+  /* DOB: fa-IR calendar date in the FA UI; ISO stays in EN. */
+  function dobText(dob) {
+    if (!dob) return DFT.t("operators.not_announced");
+    if (DFT.lang !== "fa") return String(dob);
+    var m = String(dob).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return num(dob);
+    var date = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return date.toLocaleDateString("fa-IR",
+      { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
   }
 
   function matches(op) {
@@ -94,9 +104,11 @@
 
   function detailsText(op) {
     var parts = [];
-    parts.push(DFT.t("operators.dob_label") + ": " + num(op.dob));
-    parts.push(DFT.t("operators.height_label") + ": " + num(op.height_cm) +
-      " " + DFT.t("operators.unit_cm"));
+    parts.push(DFT.t("operators.dob_label") + ": " + dobText(op.dob));
+    if (op.height_cm !== null && op.height_cm !== undefined) {
+      parts.push(DFT.t("operators.height_label") + ": " +
+        num(op.height_cm) + " " + DFT.t("operators.unit_cm"));
+    }
     if (op.weight_kg === null || op.weight_kg === undefined) {
       parts.push(DFT.t("operators.weight_label") + ": " +
         DFT.t("operators.weight_redacted"));
@@ -142,15 +154,29 @@
     abilities.forEach(function (ab) {
       var item = DFT.el("li", null);
       var kindKey = KIND_LABELS[ab.kind];
-      var head = kindKey ? ab.name.en + " · " + DFT.t(kindKey) : ab.name.en;
+      var abName = langStr(ab.name);
+      var head = kindKey ? abName + " \u00b7 " + DFT.t(kindKey) : abName;
       item.appendChild(DFT.el("div", null, head));
       if (ab.description) {
         item.appendChild(DFT.el("p", "muted", langStr(ab.description)));
       }
-      item.appendChild(DFT.el("p", "muted",
-        DFT.t("operators.cooldown_label") + ": " + secondsText(ab.cooldown_s) +
-        " · " + DFT.t("operators.duration_label") + ": " +
-        secondsText(ab.duration_s)));
+      var noCooldown = ab.cooldown_s === null ||
+        ab.cooldown_s === undefined;
+      var noDuration = ab.duration_s === null ||
+        ab.duration_s === undefined;
+      if (noCooldown && noDuration) {
+        /* One honest line instead of "not announced" twice. */
+        item.appendChild(DFT.el("p", "muted",
+          DFT.t("operators.cooldown_label") + " \u00b7 " +
+          DFT.t("operators.duration_label") + ": " +
+          DFT.t("operators.not_announced")));
+      } else {
+        item.appendChild(DFT.el("p", "muted",
+          DFT.t("operators.cooldown_label") + ": " +
+          secondsText(ab.cooldown_s) +
+          " \u00b7 " + DFT.t("operators.duration_label") + ": " +
+          secondsText(ab.duration_s)));
+      }
       list.appendChild(item);
     });
     section.appendChild(list);

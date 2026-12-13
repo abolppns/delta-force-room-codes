@@ -1,16 +1,16 @@
-/* Delta Force Tracker — assistant model configuration (big-move
- * 2026-12-12). Decision: GLM-4.7-Flash via Cloudflare Workers AI
- * behind the Worker proxy in docs/ai-proxy/ (see
- * docs/ai-proxy/decision.md). Iran eligibility for Cloudflare
- * Workers AI is UNCONFIRMED — model mode stays OFF until Spider
- * confirms eligibility, deploys the Worker, and fills proxyUrl.
+/* Delta Force Tracker — assistant model configuration.
+ * Decision: GLM-4.7-Flash via Cloudflare Workers AI behind the
+ * Worker proxy in docs/ai-proxy/ (see docs/ai-proxy/decision.md).
  *
- * Default (shipped): enabled:false + proxyUrl:"" — the assistant is
- * the deterministic LocalEngine only and makes NO external call.
- * To enable later (docs/ai-assistant.md): set proxyUrl to the
- * deployed Worker origin, add that exact origin to the CSP
- * connect-src on assistant.html (and every page, because soft
- * navigation keeps the entry page's CSP), then set enabled:true.
+ * Model mode is ENABLED (2026-12-13): Spider deployed the Worker
+ * (delta-assistant-proxy) and confirmed it answers; proxyUrl below
+ * points at it and the CSP connect-src on assistant.html (and every
+ * page, because soft navigation keeps the entry page's CSP) allows
+ * exactly that origin. Only open questions the LocalEngine cannot
+ * answer go to the model, grounded in site data; door codes are
+ * never model-generated and any proxy failure falls back to the
+ * local answer. To turn model mode off again, set enabled:false
+ * (the assistant then makes NO external call).
  * No API key ever goes in this file or anywhere in the site repo. */
 
 "use strict";

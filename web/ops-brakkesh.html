@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Delta Force Tracker — Brakkesh hub: overview, today's door code, interactive map, keycards and boss.">
 <meta property="og:title" content="Brakkesh — Delta Force Tracker">
 <meta property="og:description" content="Delta Force Tracker — Brakkesh hub: overview, today's door code, interactive map, keycards and boss.">
@@ -10,10 +10,11 @@
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
@@ -81,20 +82,20 @@
 
 <main id="main">
   <figure class="map-banner">
-    <img src="assets/img/maps/brakkesh-banner.webp" alt="Brakkesh — the tower over the old town" data-i18n-alt="hub.banner_alt_brakkesh" loading="lazy" decoding="async">
+    <img src="assets/img/maps/brakkesh-banner.webp" alt="Brakkesh — the tower over the old town" data-i18n-alt="hub.banner_alt_brakkesh" loading="eager" fetchpriority="high" decoding="async">
     <figcaption>
-      <h1 data-i18n="hub.title_brakkesh"></h1>
+      <h1 data-i18n="hub.title_brakkesh">براکش — عملیات</h1>
     </figcaption>
   </figure>
   <div class="page-head">
-    <p data-i18n="hub.overview_brakkesh"></p>
+    <p data-i18n="hub.overview_brakkesh">یه مپ عملیات شهری دور برج جدید بابل، با موزه، هتل و حمام قدیمی. توی فصل ۱۲ آرورا (۱۰ نوامبر ۲۰۲۶) به‌عنوان براکش ۲٫۰ بازسازی شد، با مسیرهای واضح‌تر و هدف گروهی «های ولیو: بانتی هانت‌داون».</p>
   </div>
 
   <p><a href="operations.html" data-i18n="hub.back_ops">Back to Operations</a></p>
 
   <h2 class="section-title" data-i18n="hub.areas_label">Key areas</h2>
-  <p data-i18n="hub.areas_brakkesh"></p>
-  <p data-i18n="hub.loot_brakkesh"></p>
+  <p data-i18n="hub.areas_brakkesh">برج جدید بابل، موزه، هتل، حمام قدیمی، گاوصندوق زیرزمینی، شهر غربی، شهر شرقی</p>
+  <p data-i18n="hub.loot_brakkesh">برج جدید بابل ۸ تا از ۱۹ کی‌کارت مپ رو داره. باارزش‌ترین اتاق‌ها انبار گاوصندوق زیرزمینی (قرمز، ۱٬۸۶۶٬۳۶۵) و اتاق کنفرانس مدیرعامل (قرمز، ۱٬۷۷۴٬۵۲۰) هستن.</p>
 
   <h2 class="section-title spaced" data-i18n="hub.code_title">Today's code</h2>
   <div id="hub-code" data-map="brakkesh" data-map-name="Brakkesh">
@@ -104,9 +105,9 @@
   <p class="page-note"><a href="codes.html" data-i18n="hub.code_all">See all six codes</a> · <a href="operations.html#door-codes" data-i18n="hub.code_explainer">How door codes work</a></p>
 
   <h2 class="section-title spaced" data-i18n="hub.map_title">Interactive map</h2>
-  <p data-i18n="hub.markers_brakkesh"></p>
+  <p data-i18n="hub.markers_brakkesh">۷۱ نشانگر</p>
   <div class="map-wrap">
-    <div id="map" data-map="brakkesh" data-i18n-aria="map.map_label" aria-label="Zero Dam interactive map"></div>
+    <div id="map" data-map="brakkesh" data-i18n-aria="hub.map_title" aria-label="Interactive map"></div>
     <div class="map-topbar">
       <div class="map-card">
         <p class="hint" data-i18n="map.hint">Pinch or use + / − to zoom · Tap a marker to see its name · Toggle categories from the bottom-left panel · Switch floors from the bottom-right buttons</p>
@@ -140,12 +141,12 @@
 
   <h2 class="section-title spaced" data-i18n="hub.boss_title">Boss</h2>
   <article class="card">
-    <h3 data-i18n="hub.boss_brakkesh_name"></h3>
+    <h3 data-i18n="hub.boss_brakkesh_name">عقاب آبی — هلیکوپتر HAAVK-64</h3>
     <figure class="boss-photo">
     <img src="assets/img/bosses/blue-eagle.webp" alt="The Blue Eagle HAAVK-64 attack helicopter" data-i18n-alt="hub.boss_photo_alt_blue_eagle" loading="lazy" decoding="async">
     </figure>
-    <p data-i18n="hub.boss_brakkesh_body"></p>
-    <p class="muted" data-i18n="hub.boss_brakkesh_note"></p>
+    <p data-i18n="hub.boss_brakkesh_body">یه سرباز پیاده نیست — عقاب آبی یه هلیکوپتر تهاجمی با دو خلبانه. بالای سرت گشت می‌زنه و وقتی سرنگون بشه، لاشه‌ش یه «فلایت کیس» می‌ندازه.</p>
+    <p class="muted" data-i18n="hub.boss_brakkesh_note">برای عقاب آبی زمان برگشت مشخصی منتشر نشده و توی هر مسابقه هم ظاهر نمی‌شه. توجه: یه دیتابیس دکتر رومتیوس، دانشمند، رو باس براکش معرفی کرده، ولی پست‌های خود تیم جید و راهنماهای دیگه می‌گن باسی که توی مسابقه باهاش می‌جنگی هلیکوپتر عقاب آبیه — رومتیوس توی یه مأموریت ویژه فقط یه شخصیت همراهه.</p>
   </article>
   <div id="hub-boss-banner"></div>
 </main>

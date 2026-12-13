@@ -112,7 +112,7 @@ class TestSharedPager(unittest.TestCase):
         self.assertIn("function renderShowMore", js)
         # The button label carries how many are left in the next batch.
         self.assertIn('"common.show_more"', js)
-        self.assertIn("Math.min(LIST_PAGE_SIZE", js)
+        self.assertIn("Math.min(pageSize || LIST_PAGE_SIZE", js)
         # The pager clears itself when everything is shown.
         self.assertIn("if (shown >= total) return;", js)
         self.assertIn("LIST_PAGE_SIZE: LIST_PAGE_SIZE", js)
@@ -335,8 +335,8 @@ class TestI18n(unittest.TestCase):
     def test_new_keys_exist_in_both_languages(self):
         en = _flat(json.loads((WEB / "i18n" / "en.json").read_text()))
         fa = _flat(json.loads((WEB / "i18n" / "fa.json").read_text()))
-        self.assertEqual(len(en), 894, f"en key count {len(en)}")
-        self.assertEqual(len(fa), 894, f"fa key count {len(fa)}")
+        self.assertEqual(len(en), 916, f"en key count {len(en)}")
+        self.assertEqual(len(fa), 916, f"fa key count {len(fa)}")
         self.assertEqual(set(en), set(fa), "en/fa key sets differ")
         for key in NEW_KEYS:
             self.assertIn(key, en, f"missing in en: {key}")

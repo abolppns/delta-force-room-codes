@@ -143,7 +143,7 @@
 
   --text: #211a12;
   --text-muted: #5c5240;
-  --text-faint: #857452;
+  --text-faint: #6f5f3c;  /* 11px chip counts: >=4.5:1 on bg/surface/surface-2 (was #857452, 4.04:1 on bg) */
 
   --accent: #ff7a1a;          /* button fill only — see dark block */
   --accent-hover: #f95d04;
@@ -194,7 +194,7 @@
 
     --text: #211a12;
     --text-muted: #5c5240;
-    --text-faint: #857452;
+    --text-faint: #6f5f3c;  /* 11px chip counts: >=4.5:1 on bg/surface/surface-2 (was #857452, 4.04:1 on bg) */
 
     --accent: #ff7a1a;          /* button fill only — see dark block */
     --accent-hover: #f95d04;

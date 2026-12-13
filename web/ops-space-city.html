@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Delta Force Tracker — Space City hub: overview, today's door code, interactive map, keycards and boss.">
 <meta property="og:title" content="Space City — Delta Force Tracker">
 <meta property="og:description" content="Delta Force Tracker — Space City hub: overview, today's door code, interactive map, keycards and boss.">
@@ -10,10 +10,11 @@
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="stylesheet" href="assets/leaflet/leaflet.css">
@@ -81,20 +82,20 @@
 
 <main id="main">
   <figure class="map-banner">
-    <img src="assets/img/maps/space-city-banner.webp" alt="Space City — rockets on the launch pads" data-i18n-alt="hub.banner_alt_space_city" loading="lazy" decoding="async">
+    <img src="assets/img/maps/space-city-banner.webp" alt="Space City — rockets on the launch pads" data-i18n-alt="hub.banner_alt_space_city" loading="eager" fetchpriority="high" decoding="async">
     <figcaption>
-      <h1 data-i18n="hub.title_space_city"></h1>
+      <h1 data-i18n="hub.title_space_city">اسپیس سیتی — عملیات</h1>
     </figcaption>
   </figure>
   <div class="page-head">
-    <p data-i18n="hub.overview_space_city"></p>
+    <p data-i18n="hub.overview_space_city">پایگاه پرتاب فضایی هاوک. توی فصل ۸ مورفوسیس (۳ فوریه ۲۰۲۶) به‌عنوان اسپیس سیتی ۲٫۰ بازسازی شد، همون وقتی که باس هادسون اومد.</p>
   </div>
 
   <p><a href="operations.html" data-i18n="hub.back_ops">Back to Operations</a></p>
 
   <h2 class="section-title" data-i18n="hub.areas_label">Key areas</h2>
-  <p data-i18n="hub.areas_space_city"></p>
-  <p data-i18n="hub.loot_space_city"></p>
+  <p data-i18n="hub.areas_space_city">میدان آزمایش، دفتر مدیرعامل، کارگاه مونتاژ، محفظه سیاه، آزمایشگاه شناوری، منطقه فرماندهی مرکزی، پل معلق شرقی، گذرگاه کارکنان، منطقه خوابگاه، دروازه غربی، اسکله</p>
+  <p data-i18n="hub.loot_space_city">بالاترین قیمت راهنما مال اتاق پذیرش دفتر مدیرعامله (قرمز، ۳٬۷۴۹٬۰۵۰)؛ اتاق سرور محفظه سیاه (قرمز، ۲٬۰۹۱٬۳۰۰) و اتاق بازرسی دفتر مدیرعامل (قرمز، ۲٬۳۱۰٬۰۰۰) اتاق‌های برتر بعدی هستن.</p>
 
   <h2 class="section-title spaced" data-i18n="hub.code_title">Today's code</h2>
   <div id="hub-code" data-map="space-city" data-map-name="Space City">
@@ -104,9 +105,9 @@
   <p class="page-note"><a href="codes.html" data-i18n="hub.code_all">See all six codes</a> · <a href="operations.html#door-codes" data-i18n="hub.code_explainer">How door codes work</a></p>
 
   <h2 class="section-title spaced" data-i18n="hub.map_title">Interactive map</h2>
-  <p data-i18n="hub.markers_space_city"></p>
+  <p data-i18n="hub.markers_space_city">۴۱۰ نشانگر روی نقشهٔ اصلی · ۶ تا توی طبقه دوم · ۴۱۶ تا در مجموع</p>
   <div class="map-wrap">
-    <div id="map" data-map="space-city" data-i18n-aria="map.map_label" aria-label="Zero Dam interactive map"></div>
+    <div id="map" data-map="space-city" data-i18n-aria="hub.map_title" aria-label="Interactive map"></div>
     <div class="map-topbar">
       <div class="map-card">
         <p class="hint" data-i18n="map.hint">Pinch or use + / − to zoom · Tap a marker to see its name · Toggle categories from the bottom-left panel · Switch floors from the bottom-right buttons</p>
@@ -140,20 +141,20 @@
 
   <h2 class="section-title spaced" data-i18n="hub.boss_title">Boss</h2>
   <article class="card">
-    <h3 data-i18n="hub.boss_space_name"></h3>
+    <h3 data-i18n="hub.boss_space_name">مدیر امنیت دسمولن</h3>
     <figure class="boss-photo">
     <img src="assets/img/bosses/desmoulins.webp" alt="Security Director Anaïs Desmoulins" data-i18n-alt="hub.boss_photo_alt_desmoulins" loading="lazy" decoding="async">
     </figure>
-    <p data-i18n="hub.boss_space_body"></p>
-    <p class="muted" data-i18n="hub.boss_space_note"></p>
+    <p data-i18n="hub.boss_space_body">مدیر امنیت هاوک، که با یه تانک خودکار از منطقهٔ اصلی گروه نگهبانی می‌کنه. لوتش تفنگ تهاجمی AUG «کاماندر»ـه.</p>
+    <p class="muted" data-i18n="hub.boss_space_note">برای هیچ‌کدوم زمان برگشت مشخصی منتشر نشده. توی هر مسابقه فقط یک فرمانده ظاهر می‌شه — از فصل اکو شانسش بین دسمولن و هادسون مساوی تقسیم شده — و هیچ‌کدوم توی هر مسابقه نیستن.</p>
   </article>
   <article class="card">
-    <h3 data-i18n="hub.boss_space2_name"></h3>
+    <h3 data-i18n="hub.boss_space2_name">مدیر کارایی هادسون</h3>
     <figure class="boss-photo">
     <img src="assets/img/bosses/hudson.webp" alt="Efficiency Director Hudson at his desk" data-i18n-alt="hub.boss_photo_alt_hudson" loading="lazy" decoding="async">
     </figure>
-    <p data-i18n="hub.boss_space2_body"></p>
-    <p class="muted" data-i18n="hub.boss_space2_note"></p>
+    <p data-i18n="hub.boss_space2_body">از یه خانوادهٔ قدرتمند، که جیکوب بهش سپرده هاوک رو اصلاح کنه. توی منطقهٔ جدید اسکله با تیم خودش ظاهر می‌شه — با نسخهٔ ۲٫۰ اسپیس سیتی در فصل مورفوسیس اومد.</p>
+    <p class="muted" data-i18n="hub.boss_space2_note">برای هادسون زمان برگشت مشخصی منتشر نشده و توی هر مسابقه هم ظاهر نمی‌شه.</p>
   </article>
   <div id="hub-boss-banner"></div>
 </main>

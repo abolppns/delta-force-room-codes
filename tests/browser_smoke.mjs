@@ -550,7 +550,7 @@ try {
     boss: document.querySelector("main").textContent.includes("Saeed"),
   }));
   check("hub zero-dam: today's code shown (runtime)", hubCode.code === codeFor("Zero Dam"), hubCode.code);
-  check("hub zero-dam: count says 19 keycards", /19/.test(hubCode.count), hubCode.count);
+  check("hub zero-dam: count says 19 keycards", /(19|۱۹)/.test(hubCode.count), hubCode.count);
   check("hub zero-dam: Saeed boss section present", hubCode.boss);
   // Photo batch: banner with title overlay + boss photo, local + lazy.
   const hubPhotos = await page.evaluate(() => {
@@ -1134,10 +1134,10 @@ try {
   // Search "safe" -> results, click one -> popup opens.
   await page.type("#search", "safe");
   await page.waitForFunction(
-    () => document.querySelectorAll("#results div[data-i]").length === 16, { timeout: 10000 });
-  const safeCount = await page.evaluate(() => document.querySelectorAll("#results div[data-i]").length);
+    () => document.querySelectorAll("#results [data-i]").length === 16, { timeout: 10000 });
+  const safeCount = await page.evaluate(() => document.querySelectorAll("#results [data-i]").length);
   check("map: search 'safe' finds 16 results", safeCount === 16, `got ${safeCount}`);
-  await page.evaluate(() => document.querySelector("#results div[data-i]").click());
+  await page.evaluate(() => document.querySelector("#results [data-i]").click());
   await page.waitForFunction(
     () => document.querySelector("#map .leaflet-popup"), { timeout: 10000 });
   check("map: clicking a result flies to it and opens a popup", true);

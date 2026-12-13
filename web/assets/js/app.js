@@ -152,7 +152,9 @@
     return key ? t(key) + " — " + t("app.name") : t("app.name");
   }
 
+  var langSeq = 0;
   function setLang(code) {
+    var seq = ++langSeq;
     lang = code;
     try { localStorage.setItem("dft-lang", code); } catch (e) { /* private mode */ }
     var p = loadStrings(code);
@@ -168,11 +170,20 @@
       p = p.then(function (s) { strings = s; return s; });
     }
     return p.then(function () {
+      if (seq !== langSeq) return; // a newer toggle won the race
       applyStrings();
       updateLangButton();
       if (window.DFT && typeof window.DFT.onLanguageChange === "function") {
         window.DFT.onLanguageChange();
       }
+    }).catch(function () {
+      if (seq !== langSeq) return;
+      // i18n fetch failed (offline first visit / CDN hiccup): try the
+      // other language once; if that fails too, keep static fallback
+      // text instead of rejecting DFT.ready and blanking every page.
+      if (!strings && code !== FALLBACK_LANG) return setLang(FALLBACK_LANG);
+      applyStrings();
+      updateLangButton();
     });
   }
 
@@ -200,6 +211,8 @@
     } else {
       root.removeAttribute("data-theme"); // follow prefers-color-scheme
     }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "light" ? "#f6f1e7" : "#0b0e0c");
     var btn = document.getElementById("theme-toggle");
     if (btn) {
       btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
@@ -352,6 +365,7 @@
     try { localStorage.setItem(MUSIC_KEY, "off"); }
     catch (e) { /* private mode — choice just won't persist */ }
     updateMusicButton();
+    saveMusicState();
     if (navigator.onLine !== false) hideMusicBar();
   }
 
@@ -377,6 +391,7 @@
     if (!musicOn || !musicAudio) return;
     musicTrack = (musicTrack + 1) % MUSIC_TRACKS.length;
     musicAudio.src = MUSIC_TRACKS[musicTrack];
+    try { musicAudio.currentTime = 0; } catch (e) { /* fresh source */ }
     saveMusicState();
     tryPlay(true);
   }
@@ -475,12 +490,12 @@
       if (st.playing || storedMusic()) {
         musicOn = true;
         updateMusicButton();
-        if (navigator.onLine !== false) {
-          showMusicBar();
-          tryPlay(true);
-        }
+        showMusicBar();
+        if (navigator.onLine !== false) tryPlay(true);
+        else armMusicResume();
       }
-    } else if (navigator.onLine !== false) {
+    } else if (navigator.onLine !== false &&
+               localStorage.getItem(MUSIC_KEY) !== "off") {
       musicTrack = 0;
       var fresh = ensureAudio();
       var p = fresh.play();
@@ -746,10 +761,10 @@
      clears the slot when everything is shown). The label carries
      how many the next batch holds, so the user sees what is left.
      onMore advances the page's shown count and re-renders. */
-  function renderShowMore(pagerEl, total, shown, onMore) {
+  function renderShowMore(pagerEl, total, shown, onMore, pageSize) {
     pagerEl.textContent = "";
     if (shown >= total) return;
-    var n = Math.min(LIST_PAGE_SIZE, total - shown);
+    var n = Math.min(pageSize || LIST_PAGE_SIZE, total - shown);
     var btn = el("button", "btn btn-ghost show-more-btn",
       t("common.show_more", { n: fmtNum(n) }));
     btn.type = "button";
@@ -904,9 +919,22 @@
     }
     // Service worker (PWA) — same-origin, best effort.
     if ("serviceWorker" in navigator) {
-      var swPath = window.location.pathname.indexOf("/web/") !== -1
-        ? "sw.js" : "sw.js";
-      navigator.serviceWorker.register(swPath).catch(function () { /* offline PWA unavailable */ });
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+        .then(function (reg) {
+          reg.update().catch(function () {});
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") {
+              reg.update().catch(function () {});
+            }
+          });
+        }).catch(function () { /* offline PWA unavailable */ });
+      var updateToastShown = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!hadController || updateToastShown) return;
+        updateToastShown = true;
+        showToast(t("common.update_ready"));
+      });
     }
   }
 
@@ -931,6 +959,7 @@
   }
   var MAP_PAGE = /(^|\/)(ops-[^\/]+|map|miniapp)\.html$/;
   var softNavBusy = false;
+  var softNavQueued = null;
 
   function isSoftTarget(url) {
     if (url.origin !== window.location.origin) return false;
@@ -1040,7 +1069,12 @@
   }
   function softNavigate(url, opts) {
     opts = opts || {};
-    if (softNavBusy) return Promise.resolve(false);
+    if (softNavBusy) {
+      // Queue the latest request (popstate especially: the URL has
+      // already changed, dropping it desyncs URL and content).
+      softNavQueued = { url: url, opts: opts };
+      return Promise.resolve(false);
+    }
     softNavBusy = true;
     document.body.classList.add("soft-nav-loading");
     return fetch(url.href, { credentials: "same-origin",
@@ -1100,6 +1134,10 @@
         if (live) live.textContent = document.title;
         softNavBusy = false;
         document.body.classList.remove("soft-nav-loading");
+        if (softNavQueued) {
+          var q = softNavQueued; softNavQueued = null;
+          softNavigate(q.url, q.opts);
+        }
         return true;
       })
       .catch(function () {
@@ -1131,12 +1169,19 @@
       var url;
       try { url = new URL(a.href, window.location.href); } catch (err) { return; }
       if (url.pathname === window.location.pathname && url.hash) return;
+      if (url.href === window.location.href) { e.preventDefault(); return; }
       if (!isSoftTarget(url)) return;
       e.preventDefault();
       softNavigate(url);
     });
     document.addEventListener("submit", function (e) {
+      /* A page form that handled its own submit (e.g. the assistant
+         chat composer) must never be soft-navigated: that reloaded
+         the page and wiped the conversation (Spider, 2026-12-13). */
+      if (e.defaultPrevented) return;
       var form = e.target;
+      if (form && form.hasAttribute &&
+          form.hasAttribute("data-no-soft-nav")) return;
       if (!form || (form.method && form.method.toLowerCase() !== "get")) return;
       var url;
       try { url = new URL(form.action || window.location.href, window.location.href); }
