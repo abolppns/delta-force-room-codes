@@ -23,7 +23,7 @@ CSS = ROOT / "web" / "assets" / "css" / "assistant.css"
 
 class TestAssistantStatic(unittest.TestCase):
     def test_files_exist(self):
-        for path in (PAGE, JS, CSS):
+        for path in (PAGE, JS, CSS, ROOT / "docs" / "ai-assistant.md"):
             self.assertTrue(path.exists(), str(path))
 
     def test_no_inner_html_no_secrets_no_external_urls(self):
@@ -1134,7 +1134,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v24";', sw)
+        self.assertIn('var CACHE = "dft-v25";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
 
 

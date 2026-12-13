@@ -246,9 +246,10 @@ main { counter-reset: dft-section; }
 }
 html[dir="ltr"] .chip { letter-spacing: 0.02em; }
 .chip .icon { width: 16px; height: 16px; }
-.chip-verified { background: var(--success-bg); color: var(--success); }
+.chip-verified, .chip-fresh { background: var(--success-bg); color: var(--success); }
 .chip-unverified, .chip-stale { background: var(--warning-bg); color: var(--warning); }
-.chip-conflict, .chip-error { background: var(--danger-bg); color: var(--danger); }
+.chip-conflict, .chip-error, .chip-failed { background: var(--danger-bg); color: var(--danger); }
+.statusbar .auto-updated { color: var(--success); font-weight: 700; }
 .chip-paused, .chip-info { background: var(--info-bg); color: var(--info); }
 
 .banner {
@@ -299,6 +300,26 @@ html[dir="ltr"] .chip { letter-spacing: 0.02em; }
 }
 .code-row { display: flex; align-items: center; gap: 12px; }
 .code-row .code-value { flex: 1; margin: 0; }
+
+/* Freshness badge on every code card (2026-12-13): yesterday's code
+   must never look like today's. Stale cards lose the accent edge,
+   the code dims and the badge says it in words, not colour alone. */
+.freshness-badge {
+  align-self: flex-start;
+  padding: 2px 10px; clip-path: var(--clip-tag);
+  font-size: var(--text-sm); font-weight: 800;
+}
+.freshness-badge.is-fresh { background: var(--success-bg); color: var(--success); }
+.freshness-badge.is-unverified, .freshness-badge.is-stale {
+  background: var(--warning-bg); color: var(--warning);
+}
+.freshness-badge.is-failed { background: var(--danger-bg); color: var(--danger); }
+.code-card.is-stale { border-inline-start-color: var(--warning); }
+.code-card.is-stale .code-value { opacity: 0.55; filter: none; }
+.code-card.is-failed { border-inline-start-color: var(--danger); }
+.code-meta { margin: 0; color: var(--text-muted); font-size: var(--text-sm); }
+.hero-codebadge.is-stale { border-color: var(--warning); }
+.hero-codebadge.is-stale .num { opacity: 0.6; }
 
 /* ---------- Fixes 8: skip link, home card spacing, wiki accordions,
    wrong-code link ---------- */

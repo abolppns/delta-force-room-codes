@@ -21,6 +21,7 @@ import json
 import os
 import re
 import tempfile
+from datetime import date as _date, timedelta
 from pathlib import Path
 
 from scripts.core import validate as _validate
@@ -71,10 +72,47 @@ def content_changed(path, new_data):
     return canonical_json(old) != canonical_json(new_data)
 
 
-def update_history(history_dir, date, status, codes, sources):
+HISTORY_KEEP_DAYS = 90
+
+
+def _prune_history(history_dir, newest_date):
+    """Drop history days older than HISTORY_KEEP_DAYS before
+    `newest_date`, deleting month files that become empty. The site
+    shows past codes for reference; 90 days is plenty and keeps the
+    repo (and the history page) from growing forever. Days are only
+    ever removed by age — never edited."""
+    try:
+        newest = _date.fromisoformat(newest_date)
+    except ValueError:
+        return
+    cutoff = (newest - timedelta(days=HISTORY_KEEP_DAYS)).isoformat()
+    for path in sorted(Path(history_dir).glob("????-??.json")):
+        if not re.fullmatch(r"\d{4}-\d{2}", path.name[:-5]):
+            continue
+        doc = read_json(path)
+        if not isinstance(doc, dict) or not isinstance(doc.get("days"), list):
+            continue
+        kept = [d for d in doc["days"]
+                if isinstance(d, dict) and str(d.get("date", "")) >= cutoff]
+        if len(kept) == len(doc["days"]):
+            continue
+        if not kept:
+            path.unlink()
+            continue
+        new_data = {"schema_version": 1, "month": path.name[:-5],
+                    "days": kept}
+        _validate.check_or_raise(new_data, _HISTORY_SCHEMA)
+        atomic_write(path, canonical_json(new_data))
+
+
+def update_history(history_dir, date, status, codes, sources,
+                   fetched_at=None):
     """Upsert one day in data/history/YYYY-MM.json.
 
-    date: "YYYY-MM-DD". codes: {map: code}. sources: [source ids].
+    date: "YYYY-MM-DD". codes: {map: code}. sources: [source ids]
+    that agreed. fetched_at: ISO-8601 UTC time the agreeing sources
+    were fetched (recorded since 2026-12-13; older days simply have
+    no fetched_at/agreement fields — nothing is back-invented).
     Returns the history file path, or None when nothing was written
     (the day was already recorded identically).
 
@@ -102,9 +140,18 @@ def update_history(history_dir, date, status, codes, sources):
         "sources": sorted(sources),
         "codes": {m: codes[m] for m in sorted(codes)},
     }
+    if fetched_at:
+        entry["fetched_at"] = fetched_at
+        entry["agreement"] = len(sorted(sources))
     for i, day in enumerate(days):
         if day.get("date") == date:
-            if day == entry:
+            # fetched_at is the FIRST fetch that published the day:
+            # re-runs of the same day must not churn the file with a
+            # newer timestamp every 30 minutes.
+            same = all(day.get(k) == entry.get(k)
+                       for k in ("date", "status", "sources", "codes"))
+            if same and ("fetched_at" in day or not fetched_at):
+                _prune_history(history_dir, date)
                 write_history_index(history_dir)
                 return None
             days[i] = entry
@@ -117,6 +164,7 @@ def update_history(history_dir, date, status, codes, sources):
     # an invalid payload raises here instead of landing on disk.
     _validate.check_or_raise(new_data, _HISTORY_SCHEMA)
     atomic_write(path, canonical_json(new_data))
+    _prune_history(history_dir, date)
     write_history_index(history_dir)
     return path
 

@@ -10,6 +10,9 @@ name: Health check
 # An unhealthy feed records a failure in data/failure-state.json, so
 # the normal Issue path (scripts/report_failure.py) opens an Issue
 # after 3 consecutive bad checks. The Issue is the primary alert.
+# Room codes also fail this check when the daily rotation was missed
+# (valid_from before today UTC, after a 90-minute grace), so a stale
+# code cannot sit on the site unnoticed.
 #
 # Optional: if the HEALTH_WEBHOOK_URL repo secret is set (a
 # Discord/Telegram webhook URL), the check also POSTs a short alert
@@ -18,9 +21,9 @@ name: Health check
 
 on:
   schedule:
-    # Every 6 hours: fast enough to catch a missed room-code rotation
-    # (max age 36 h) well before the data goes visibly stale.
-    - cron: "0 */6 * * *"
+    # Hourly: a missed room-code rotation is flagged the same
+    # morning and the Issue opens after 3 bad checks (~3 h).
+    - cron: "0 * * * *"
   workflow_dispatch: {}
 
 permissions:

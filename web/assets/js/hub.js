@@ -51,7 +51,19 @@
     if (!lastCodes || !lastCodes.data) return;
     var data = lastCodes.data;
     status.textContent = "";
-    status.appendChild(DFT.statusChip(data.status));
+    var found0 = null;
+    (data.codes || []).forEach(function (code) {
+      if (code.map === mapName) found0 = code;
+    });
+    var fresh0 = found0 && DFT.codeFreshness
+      ? DFT.codeFreshness(found0, data, lastCodes.fromCache) : null;
+    if (fresh0) {
+      var chip = DFT.el("span", "chip chip-" + fresh0,
+        DFT.t("home." + fresh0 + "_badge"));
+      status.appendChild(chip);
+    } else {
+      status.appendChild(DFT.statusChip(data.status));
+    }
     status.appendChild(DFT.el("span", "last-checked",
       DFT.t("common.last_checked", { time: DFT.relativeTime(data.last_success_at || data.generated_at) })));
     box.textContent = "";
@@ -63,10 +75,14 @@
       box.appendChild(DFT.stateBox("empty", "home.empty_title", "home.empty_body", false));
       return;
     }
-    var card = DFT.el("article", "card code-card");
+    var fresh = DFT.codeFreshness
+      ? DFT.codeFreshness(found, data, lastCodes.fromCache) : "fresh";
+    var card = DFT.el("article", "card code-card is-" + fresh);
     var top = DFT.el("div", "code-card-top");
     top.appendChild(DFT.el("h2", null, mapNameLabel(found)));
     card.appendChild(top);
+    card.appendChild(DFT.el("span", "freshness-badge is-" + fresh,
+      DFT.t("home." + fresh + "_badge")));
     var row = DFT.el("div", "code-row");
     var value = DFT.el("div", "code-value", found.code);
     value.setAttribute("dir", "ltr");

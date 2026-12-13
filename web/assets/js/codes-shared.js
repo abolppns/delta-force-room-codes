@@ -1,17 +1,28 @@
-/* Delta Force Tracker — shared door-codes renderer (Fixes 7).
+/* Delta Force Tracker — shared door-codes renderer (Fixes 7;
+   freshness + auto-refresh added 2026-12-13 after a reviewer asked
+   for unmistakable stale marking and refresh without reload).
    The codes page (codes.html) and the wiki home (index.html) show the
    same codes from the same feed, so the render logic lives here once
    — a page calls DFT.renderDoorCodes() with its own containers and
-   gets load()/render() back. No duplicated render logic, no second
-   copy of the data.
+   gets load()/render()/refresh() back. No duplicated render logic,
+   no second copy of the data.
 
-   The status line uses only real fields from data/room-codes.json:
-   the top-level `status` (verified / unverified / stale / conflict /
-   paused) and `last_success_at` (falling back to `generated_at`);
-   per-code `status` / `valid_from` / `fetched_at` are shown on the
-   codes page already and are not re-invented here. Nothing is
-   invented: when the feed has no usable timestamp, the last-checked
-   line renders empty (DFT.relativeTime("") returns ""). */
+   Freshness is derived only from real feed fields: per-code
+   `valid_from` vs today (UTC — codes rotate around midnight UTC),
+   the feed `status`, and whether the data came from the offline
+   cache. A code whose valid_from is before today is ALWAYS marked
+   «قدیمی — کد امروز نیست» (old — not today's code), whatever the
+   feed status says, so yesterday's code can never look like today's.
+   The status line shows the last successful fetch in Tehran time
+   plus a relative time. Nothing is invented: a missing timestamp
+   renders as "unknown", never as a made-up time.
+
+   Auto-refresh: the feed is re-fetched every 5 minutes while the
+   tab is visible and online (the pipeline itself runs every 30
+   minutes, so 5 minutes catches a rotation quickly without hammering
+   a static file). Failures back off (5 → 10 → 20 → 30 min cap).
+   The UI only re-renders when the codes/status actually changed,
+   with a subtle «به‌روز شد» note — no skeleton, no layout jump. */
 
 "use strict";
 
@@ -33,6 +44,65 @@
     "Tide Prison": "map-tide-prison",
     "AZ3": "map-az3"
   };
+  var POLL_MS = 5 * 60 * 1000;
+  var POLL_MAX_MS = 30 * 60 * 1000;
+
+  function todayUtc() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  /* One code's freshness: "fresh" | "unverified" | "failed" | "stale".
+     Stale wins over everything: an old code must never look current,
+     even if the fetch also failed. */
+  function codeFreshness(code, data, fromCache) {
+    var validFrom = code && code.valid_from;
+    if (validFrom && validFrom < todayUtc()) return "stale";
+    if (data && data.status === "stale") return "stale";
+    if (code && code.status === "stale") return "stale";
+    if (fromCache || (data && (data.status === "conflict" ||
+        data.status === "paused"))) return "failed";
+    if ((data && data.status === "unverified") ||
+        (code && code.status === "unverified")) return "unverified";
+    if (!validFrom) return "unverified";
+    return "fresh";
+  }
+
+  var RANK = { fresh: 0, unverified: 1, failed: 2, stale: 3 };
+
+  function overallFreshness(data, fromCache) {
+    var codes = (data && data.codes) || [];
+    if (!codes.length) {
+      return data && data.status === "stale" ? "stale" : "failed";
+    }
+    var worst = "fresh";
+    codes.forEach(function (code) {
+      var f = codeFreshness(code, data, fromCache);
+      if (RANK[f] > RANK[worst]) worst = f;
+    });
+    return worst;
+  }
+
+  function tehranTime(iso) {
+    if (!iso) return "";
+    var date = new Date(iso);
+    if (isNaN(date)) return "";
+    try {
+      return new Intl.DateTimeFormat(
+        DFT.lang === "fa" ? "fa-IR" : "en-GB",
+        { timeZone: "Asia/Tehran", dateStyle: "medium",
+          timeStyle: "short" }).format(date);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function validFromLabel(dateStr) {
+    if (!dateStr) return "";
+    var date = new Date(dateStr + "T12:00:00Z");
+    if (isNaN(date)) return dateStr;
+    return date.toLocaleDateString(DFT.lang === "fa" ? "fa-IR" : "en-GB",
+      { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  }
 
   function mapName(code) {
     var slug = MAP_SLUGS[code.map];
@@ -50,11 +120,47 @@
     return lines.join("\n");
   }
 
+  function signature(data) {
+    if (!data) return "";
+    return JSON.stringify({
+      status: data.status,
+      generated_at: data.generated_at,
+      codes: (data.codes || []).map(function (c) {
+        return [c.map, c.code, c.valid_from, c.status];
+      })
+    });
+  }
+
   /* cfg: { codesEl, statusEl, bannerEl, offlineEl, countdownEl,
      copyAllEl } — any element may be null when the page does not
      have it (the home page has no offline bar of its own). */
   function renderDoorCodes(cfg) {
     var lastResult = null;
+    var lastSignature = "";
+    var renderedDay = todayUtc();
+    var pollDelay = POLL_MS;
+    var pollTimer = null;
+    var minuteTimer = null;
+    var updatedTimer = null;
+    var showUpdated = false;
+    var alive = true;
+
+    function cleanup() {
+      alive = false;
+      if (pollTimer) clearTimeout(pollTimer);
+      if (minuteTimer) clearInterval(minuteTimer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("online", onOnline);
+    }
+
+    /* Soft navigation swaps the page body; when our container leaves
+       the document this view is dead and its timers must stop. */
+    function stillAlive() {
+      if (alive && cfg.codesEl && !document.contains(cfg.codesEl)) {
+        cleanup();
+      }
+      return alive;
+    }
 
     /* The time to the next codes uses home.countdown_time, whose
        units live in the string — no hardcoded "h"/"m", and the
@@ -75,22 +181,43 @@
 
     function renderStatus(result) {
       var data = result.data;
+      var fresh = overallFreshness(data, result.fromCache);
       var bar = cfg.statusEl;
       if (bar) {
         bar.textContent = "";
-        bar.appendChild(DFT.statusChip(data.status));
-        var last = DFT.el("span", "last-checked",
-          DFT.t("common.last_checked", { time: DFT.relativeTime(data.last_success_at || data.generated_at) }));
+        var chip = DFT.el("span", "chip chip-" + fresh);
+        chip.appendChild(DFT.icon(fresh === "fresh" ? "icon-check-circle"
+          : fresh === "failed" ? "icon-x-circle" : "icon-clock"));
+        chip.appendChild(document.createTextNode(
+          DFT.t("home." + fresh + "_badge")));
+        bar.appendChild(chip);
+        var lastIso = data.last_success_at || data.generated_at;
+        var absolute = tehranTime(lastIso);
+        var last = DFT.el("span", "last-checked", absolute
+          ? DFT.t("home.last_success", {
+              time: absolute,
+              relative: DFT.relativeTime(lastIso) })
+          : DFT.t("home.last_success_unknown"));
         bar.appendChild(last);
+        if (showUpdated) {
+          var upd = DFT.el("span", "auto-updated",
+            DFT.t("home.auto_updated"));
+          upd.setAttribute("role", "status");
+          bar.appendChild(upd);
+        }
       }
 
       var slot = cfg.bannerEl;
       if (slot) {
         slot.textContent = "";
-        if (data.status === "stale") {
-          slot.appendChild(DFT.banner("warning", "status.stale", "home.stale_banner"));
+        if (fresh === "stale") {
+          slot.appendChild(DFT.banner("warning", "status.stale",
+            "home.stale_banner_strong"));
         } else if (data.status === "conflict") {
           slot.appendChild(DFT.banner("danger", "status.conflict", "home.conflict_banner"));
+        } else if (fresh === "failed") {
+          slot.appendChild(DFT.banner("danger", "status.failed",
+            "home.failed_banner"));
         } else if (data.status === "unverified") {
           slot.appendChild(DFT.banner("warning", "status.unverified", "home.unverified_banner"));
         } else if (data.status === "paused") {
@@ -111,7 +238,7 @@
       }
     }
 
-    function renderCodes(codes) {
+    function renderCodes(codes, data, fromCache) {
       var container = cfg.codesEl;
       container.textContent = "";
       if (!codes || codes.length === 0) {
@@ -119,16 +246,26 @@
         return;
       }
       codes.forEach(function (code) {
-        var card = DFT.el("article", "card code-card");
+        var fresh = codeFreshness(code, data, fromCache);
+        var card = DFT.el("article",
+          "card code-card is-" + fresh);
 
         var top = DFT.el("div", "code-card-top");
         top.appendChild(DFT.icon(MAP_ICONS[code.map] || "icon-key", "icon icon-lg map-icon"));
         top.appendChild(DFT.el("h2", null, mapName(code)));
         card.appendChild(top);
 
+        var badge = DFT.el("span", "freshness-badge is-" + fresh,
+          DFT.t("home." + fresh + "_badge"));
+        card.appendChild(badge);
+
         var row = DFT.el("div", "code-row");
         var value = DFT.el("div", "code-value", code.code);
         value.setAttribute("dir", "ltr");
+        if (fresh === "stale") {
+          value.setAttribute("aria-label",
+            code.code + " — " + DFT.t("home.stale_badge"));
+        }
         row.appendChild(value);
         var btn = DFT.el("button", "btn btn-primary", null);
         btn.type = "button";
@@ -154,6 +291,20 @@
         });
         row.appendChild(btn);
         card.appendChild(row);
+
+        var metaParts = [];
+        if (code.valid_from) {
+          metaParts.push(DFT.t("home.valid_from",
+            { date: validFromLabel(code.valid_from) }));
+        }
+        if (code.fetched_at && DFT.relativeTime(code.fetched_at)) {
+          metaParts.push(DFT.t("home.fetched_at",
+            { time: DFT.relativeTime(code.fetched_at) }));
+        }
+        if (metaParts.length) {
+          card.appendChild(DFT.el("p", "code-meta",
+            metaParts.join(" · ")));
+        }
 
         /* "Wrong code?" (Fixes 8) — the repo's issue form already
            exists (.github/ISSUE_TEMPLATE/wrong-code.yml); this only
@@ -190,12 +341,75 @@
     }
 
     function render() {
+      renderedDay = todayUtc();
       renderCountdown();
       if (lastResult && lastResult.data) {
         renderStatus(lastResult);
-        renderCodes(lastResult.data.codes);
+        renderCodes(lastResult.data.codes, lastResult.data,
+          lastResult.fromCache);
         wireCopyAll();
       }
+    }
+
+    function schedulePoll() {
+      if (!alive) return;
+      if (pollTimer) clearTimeout(pollTimer);
+      pollTimer = setTimeout(function () { refresh(); }, pollDelay);
+    }
+
+    /* Silent re-fetch: no skeleton, no re-render unless the codes or
+       status actually changed, so an open page never jumps. */
+    function refresh() {
+      if (!stillAlive()) return Promise.resolve();
+      if (document.hidden || navigator.onLine === false) {
+        schedulePoll();
+        return Promise.resolve();
+      }
+      return DFT.fetchFeed("room-codes").then(function (result) {
+        if (!stillAlive()) return;
+        if (!result.data || result.fromCache) {
+          pollDelay = Math.min(pollDelay * 2, POLL_MAX_MS);
+          if (result.data && !lastResult) {
+            lastResult = result;
+            lastSignature = signature(result.data);
+            render();
+          } else if (result.data && lastResult &&
+                     !lastResult.fromCache) {
+            /* We had live data and now only the cache answers: the
+               fetch is failing — say so instead of looking fresh. */
+            lastResult = result;
+            render();
+            if (cfg.onData) cfg.onData(result);
+          }
+          schedulePoll();
+          return;
+        }
+        pollDelay = POLL_MS;
+        var sig = signature(result.data);
+        var changed = sig !== lastSignature;
+        lastResult = result;
+        lastSignature = sig;
+        if (changed) {
+          showUpdated = true;
+          render();
+          if (cfg.onData) cfg.onData(result);
+          clearTimeout(updatedTimer);
+          updatedTimer = setTimeout(function () {
+            showUpdated = false;
+            if (stillAlive() && lastResult) renderStatus(lastResult);
+          }, 5000);
+        } else {
+          renderStatus(result);
+        }
+        schedulePoll();
+      });
+    }
+
+    function onVisible() {
+      if (!document.hidden && stillAlive()) refresh();
+    }
+    function onOnline() {
+      if (stillAlive()) refresh();
     }
 
     function load() {
@@ -206,15 +420,36 @@
         if (!result.data) {
           container.textContent = "";
           container.appendChild(DFT.stateBox("error", "home.error_title", "home.error_body", true));
+          schedulePoll();
           return;
         }
+        lastSignature = signature(result.data);
         render();
+        if (cfg.onData) cfg.onData(result);
+        schedulePoll();
       });
     }
 
-    setInterval(renderCountdown, 60000);
-    return { load: load, render: render };
+    minuteTimer = setInterval(function () {
+      if (!stillAlive()) return;
+      renderCountdown();
+      if (!lastResult || !lastResult.data) return;
+      if (todayUtc() !== renderedDay) {
+        /* Rotation boundary crossed while the page sat open: codes
+           from yesterday must flip to «قدیمی» at once, and a fresh
+           fetch is due immediately. */
+        render();
+        refresh();
+      } else {
+        renderStatus(lastResult);
+      }
+    }, 60000);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("online", onOnline);
+    return { load: load, render: render, refresh: refresh };
   }
 
   DFT.renderDoorCodes = renderDoorCodes;
+  DFT.codeFreshness = codeFreshness;
+  DFT.codesPollMs = POLL_MS;
 })();

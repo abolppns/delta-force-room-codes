@@ -227,7 +227,7 @@ try {
   check("home codes: 6 codes, current data set (same as codes page)",
     JSON.stringify(homeCodes.codes) === JSON.stringify(EXPECTED_CODES), homeCodes.codes.join(","));
   check("home codes: status line (chip + last-checked + countdown)",
-    (homeCodes.status.includes("تأیید") || homeCodes.status.includes("Verified")) &&
+    /کد امروز|قدیمی|دریافت تازه نشد|Today's code|Old —|Fresh fetch failed/.test(homeCodes.status) &&
     homeCodes.checked.length > 0 && /midnight UTC|نیمه‌شب/.test(homeCodes.countdown),
     `${homeCodes.status} | ${homeCodes.checked.slice(0, 60)}`);
   check("home codes: copy-all button present and enabled",
@@ -357,7 +357,7 @@ try {
   check("codes: dir=rtl, lang=fa", home.dir === "rtl" && home.lang === "fa", `${home.dir}/${home.lang}`);
   check("codes: Persian heading", home.h1.includes("کد"), home.h1);
   check("codes: 6 codes, current data set", JSON.stringify(home.codes) === JSON.stringify(EXPECTED_CODES), home.codes.join(","));
-  check("codes: verified chip", home.status.includes("تأیید") || home.status.includes("Verified"), home.status);
+  check("codes: freshness chip", /کد امروز|قدیمی|دریافت تازه نشد/.test(home.status), home.status);
   check("codes: last-checked shown", home.checked.length > 0, home.checked);
   check("codes: countdown mentions midnight UTC", /midnight UTC|نیمه‌شب/.test(home.countdown), home.countdown.slice(0, 80));
   check("codes: no horizontal overflow at 390px", home.scrollW === home.innerW, `scrollW=${home.scrollW}`);
@@ -389,7 +389,8 @@ try {
     title: document.title,
   }));
   check("lang toggle: English heading", en.h1 === "Today's door codes", en.h1);
-  check("lang toggle: verified chip in English", en.chip === "Verified", en.chip);
+  check("lang toggle: freshness chip in English",
+    /Today's code|Old — not today's code|Fresh fetch failed/.test(en.chip), en.chip);
   check("lang toggle: tab title switches to English", en.title === "Door codes — Delta Force Tracker", en.title);
 
   // Theme cycle: cinematic dark is the default, so one tap goes to

@@ -690,25 +690,34 @@
   /* ---------- toast / copy ---------- */
 
   var toastTimer = null;
-  function showToast(message) {
+  function showToast(message, ok) {
     var toast = document.getElementById("toast");
     if (!toast) return;
     toast.textContent = "";
-    toast.appendChild(icon("icon-check"));
+    toast.appendChild(icon(ok === false ? "icon-alert-triangle"
+      : "icon-check"));
     toast.appendChild(document.createTextNode(message));
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2500);
   }
 
+  /* Copy with honest feedback (reviewer point, 2026-12-13): the
+     success toast only shows when a copy actually happened. If the
+     Clipboard API rejects, the textarea fallback runs; if that also
+     fails, the user is told to type the code manually instead of
+     being shown a false "copied". */
   function copyText(text, doneMessage) {
     function done() { showToast(doneMessage); }
+    function failed() { showToast(t("common.copy_failed"), false); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () {
-        fallbackCopy(text); done();
+        if (fallbackCopy(text)) done(); else failed();
       });
+    } else if (fallbackCopy(text)) {
+      done();
     } else {
-      fallbackCopy(text); done();
+      failed();
     }
   }
 
@@ -720,8 +729,11 @@
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand("copy"); } catch (e) { /* clipboard unavailable */ }
+    var ok = false;
+    try { ok = document.execCommand("copy"); }
+    catch (e) { ok = false; }
     document.body.removeChild(ta);
+    return ok;
   }
 
   /* ---------- states ---------- */

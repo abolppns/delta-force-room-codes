@@ -46,6 +46,9 @@
     var mapLink = document.getElementById("hero-map-link");
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     var codes = {};       // feed map name -> code string
+    var entries = {};     // feed map name -> full feed entry
+    var feedData = null;
+    var feedFromCache = false;
     var idx = 0;
     var timer = null;
     var resumeTimer = null;
@@ -61,6 +64,18 @@
       var code = currentCode();
       codeEl.textContent = code || "----";
       badge.disabled = !code;
+      /* The badge must never call yesterday's code "today's code":
+         the label follows the same freshness rule as the cards. */
+      var entry = entries[MAPS[idx].map];
+      var fresh = entry && DFT.codeFreshness
+        ? DFT.codeFreshness(entry, feedData, feedFromCache) : "fresh";
+      var label = document.getElementById("hero-code-label");
+      if (label) {
+        label.textContent = fresh === "fresh"
+          ? DFT.t("home.hero_today_code")
+          : DFT.t("home." + fresh + "_badge");
+      }
+      badge.classList.toggle("is-stale", fresh === "stale");
       copyBtn.disabled = !code;
       mapLink.href = MAPS[idx].href;
       posters.forEach(function (poster, i) {
@@ -155,10 +170,16 @@
 
     return {
       /* Codes arrive from the shared feed load in the caller. */
-      setCodes: function (list) {
+      setCodes: function (list, data, fromCache) {
         codes = {};
+        entries = {};
+        feedData = data || null;
+        feedFromCache = !!fromCache;
         (list || []).forEach(function (entry) {
-          if (entry && entry.map && entry.code) codes[entry.map] = entry.code;
+          if (entry && entry.map && entry.code) {
+            codes[entry.map] = entry.code;
+            entries[entry.map] = entry;
+          }
         });
         renderText();
       },
@@ -174,16 +195,15 @@
       bannerEl: document.getElementById("home-banner-slot"),
       offlineEl: document.getElementById("home-offline-bar"),
       countdownEl: document.getElementById("home-countdown"),
-      copyAllEl: document.getElementById("home-copy-all")
-    });
-    DFT.ready.then(function () {
-      view.load();
-      if (hero) {
-        DFT.fetchFeed("room-codes").then(function (result) {
-          if (result.data) hero.setCodes(result.data.codes);
-        });
+      copyAllEl: document.getElementById("home-copy-all"),
+      onData: function (result) {
+        if (hero && result.data) {
+          hero.setCodes(result.data.codes, result.data,
+            result.fromCache);
+        }
       }
     });
+    DFT.ready.then(function () { view.load(); });
     DFT.onLanguageChange = function () {
       view.render();
       if (hero) hero.render();

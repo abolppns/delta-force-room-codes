@@ -29,6 +29,15 @@ Max ages (ARCHITECTURE.md §7): room-codes 36 h, weapons-feed 168 h
 (7 days — the feed only refreshes daily and may be paused), news-feed
 48 h. A feed is also unhealthy when its status is "conflict" or when
 its file is missing or unreadable.
+
+Room codes get one sharper check (2026-12-13, reviewer suggestion):
+codes rotate around midnight UTC, so if every code's valid_from is
+before today (UTC) and the 90-minute grace after midnight has
+passed, the rotation was missed — unhealthy immediately, instead of
+waiting for the 36 h max age. With the hourly health workflow and
+the 3-failure Issue threshold, a missed rotation opens an Issue
+within about 3 hours, and the codes workflow itself already files
+after 3 failed runs (~90 minutes).
 """
 
 import argparse
@@ -80,6 +89,19 @@ def check_feeds(data_dir, now=None):
         if status in BAD_STATUSES:
             result[feed] = (False, f"status is {status}")
             continue
+        if feed == "room-codes":
+            valid_froms = [c.get("valid_from")
+                           for c in data.get("codes") or []
+                           if isinstance(c, dict)]
+            today = now.date().isoformat()
+            grace_passed = (now.hour, now.minute) >= (1, 30)
+            if (valid_froms and grace_passed
+                    and all(v and v < today for v in valid_froms)):
+                result[feed] = (
+                    False,
+                    f"codes not rotated: valid_from {max(valid_froms)} "
+                    f"is before today {today} (UTC), status {status}")
+                continue
         last_success = _parse_time(data.get("last_success_at"))
         if last_success is None:
             result[feed] = (False, "no last_success_at")

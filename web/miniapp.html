@@ -40,6 +40,12 @@
   .row button{flex:1}
   .ghost{background:var(--card);color:var(--text)}
   .meta{color:var(--hint);font-size:12px;line-height:2;margin-top:14px;text-align:center}
+  .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:6px}
+  .badge.fresh{background:#052e22;color:#34d399}
+  .badge.stale,.badge.unverified{background:var(--warn-bg);color:var(--warn-text)}
+  .badge.failed{background:#450a0a;color:#fca5a5}
+  .card.stale .code{opacity:.55}
+  .updated{color:var(--ok);font-weight:700}
   .toast{position:fixed;inset-inline:16px;bottom:18px;background:#065f46;color:#ecfdf5;border-radius:12px;padding:11px;text-align:center;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
   .toast.show{opacity:1}
 </style>
@@ -70,6 +76,9 @@ var FEED_URLS = [
 ];
 var tg = null;
 var lastCodes = [];
+var lastSignature = "";
+var pollDelay = 5 * 60 * 1000;
+var pollTimer = null;
 
 // The Telegram script is deferred, so it runs after parsing and
 // before DOMContentLoaded — init there, not inline.
@@ -126,44 +135,94 @@ function copyAll() {
 function fmtTime(iso) {
   var d = new Date(iso);
   if (isNaN(d)) return "نامشخص";
-  return d.toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
+  return d.toLocaleString("fa-IR", { dateStyle: "medium",
+    timeStyle: "short", timeZone: "Asia/Tehran" });
 }
 
-function render(data) {
+function relTime(iso) {
+  var then = new Date(iso).getTime();
+  if (isNaN(then)) return "";
+  var mins = Math.max(0, Math.round((Date.now() - then) / 60000));
+  if (mins < 1) return "همین الان";
+  if (mins < 60) return mins + " دقیقه پیش";
+  var hours = Math.round(mins / 60);
+  if (hours < 24) return hours + " ساعت پیش";
+  return Math.round(hours / 24) + " روز پیش";
+}
+
+/* همان قاعده‌ی سایت: کد دیروز هیچ‌وقت کد امروز دیده نمی‌شود. */
+function freshness(c, data) {
+  var todayUtc = new Date().toISOString().slice(0, 10);
+  if (c.valid_from && c.valid_from < todayUtc) return "stale";
+  if (data.status === "stale" || c.status === "stale") return "stale";
+  if (data.status === "conflict" || data.status === "paused") return "failed";
+  if (data.status === "unverified" || c.status === "unverified" ||
+      !c.valid_from) return "unverified";
+  return "fresh";
+}
+var BADGES = { fresh: "کد امروز", stale: "قدیمی — کد امروز نیست",
+  failed: "دریافت تازه نشد", unverified: "کد امروز، تأیید کامل نشده" };
+
+function render(data, justUpdated) {
   var grid = document.getElementById("grid");
   grid.replaceChildren();
   lastCodes = Array.isArray(data.codes) ? data.codes : [];
 
   lastCodes.forEach(function (c) {
-    var card = document.createElement("section"); card.className = "card";
+    var fresh = freshness(c, data);
+    var card = document.createElement("section");
+    card.className = "card" + (fresh === "stale" ? " stale" : "");
     var map = document.createElement("div"); map.className = "map"; map.textContent = c.map;
+    var badge = document.createElement("span");
+    badge.className = "badge " + fresh; badge.textContent = BADGES[fresh];
     var code = document.createElement("div"); code.className = "code"; code.textContent = c.code;
     var btn = document.createElement("button"); btn.type = "button"; btn.textContent = "کپی کد";
     btn.setAttribute("aria-label", "کپی کد " + c.map);
     btn.addEventListener("click", function () { copyText(String(c.code)); });
-    card.append(map, code, btn);
+    card.append(map, badge, code, btn);
     grid.appendChild(card);
   });
 
-  // هشدار تازگی: کد امروز باید valid_from امروز (UTC) داشته باشد.
-  var todayUtc = new Date().toISOString().slice(0, 10);
-  var validFrom = lastCodes.length ? lastCodes[0].valid_from : null;
+  var anyStale = lastCodes.some(function (c) {
+    return freshness(c, data) === "stale";
+  });
   var stale = document.getElementById("stale");
-  if (validFrom && validFrom !== todayUtc) {
-    stale.textContent = "هشدار: این کدها برای " + validFrom +
-      " ثبت شده‌اند و ممکن است امروز عوض شده باشند. قبل از استفاده، سایت اصلی را هم چک کن.";
+  if (anyStale) {
+    stale.textContent = "هشدار: این کدها قدیمی‌اند و کد امروز نیستند. " +
+      "منبع‌ها هنوز کد تازه نداده‌اند؛ قبل از استفاده صبر کن تا به‌روز شوند.";
     stale.classList.add("show");
   } else {
     stale.classList.remove("show");
   }
 
-  document.getElementById("meta").textContent =
-    "آخرین به‌روزرسانی داده: " + fmtTime(data.generated_at || data.last_success_at) +
-    " · وضعیت: " + (data.status || "نامشخص");
+  var lastIso = data.last_success_at || data.generated_at;
+  var meta = document.getElementById("meta");
+  meta.replaceChildren();
+  meta.appendChild(document.createTextNode(
+    "آخرین دریافت موفق: " + fmtTime(lastIso) + " به وقت تهران (" +
+    relTime(lastIso) + ") · وضعیت: " + (data.status || "نامشخص")));
+  if (justUpdated) {
+    var upd = document.createElement("span");
+    upd.className = "updated"; upd.textContent = " · به‌روز شد";
+    meta.appendChild(upd);
+  }
 }
 
-function load() {
-  document.getElementById("meta").textContent = "در حال گرفتن کدها…";
+function schedulePoll() {
+  clearTimeout(pollTimer);
+  pollTimer = setTimeout(function () { load(true); }, pollDelay);
+}
+
+/* تازه‌سازی خودکار هر پنج دقیقه، وقتی صفحه دیده می‌شود و اینترنت
+   هست؛ خطا یعنی فاصله‌ی بعدی دو برابر، تا سقف نیم ساعت. */
+function load(silent) {
+  if (!silent) {
+    document.getElementById("meta").textContent = "در حال گرفتن کدها…";
+  }
+  if (silent && (document.hidden || navigator.onLine === false)) {
+    schedulePoll();
+    return;
+  }
   var attempt = function (i) {
     return fetch(FEED_URLS[i], { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -173,16 +232,35 @@ function load() {
       });
   };
   attempt(0)
-    .then(render)
+    .then(function (data) {
+      pollDelay = 5 * 60 * 1000;
+      var sig = JSON.stringify([data.status, data.generated_at,
+        (data.codes || []).map(function (c) {
+          return [c.map, c.code, c.valid_from];
+        })]);
+      var changed = sig !== lastSignature;
+      lastSignature = sig;
+      if (changed || !silent) render(data, silent && changed);
+      schedulePoll();
+    })
     .catch(function () {
-      document.getElementById("meta").textContent =
-        "گرفتن کدها نشد؛ اینترنت را چک کن و دوباره به‌روزرسانی را بزن.";
+      pollDelay = Math.min(pollDelay * 2, 30 * 60 * 1000);
+      if (!silent || !lastCodes.length) {
+        document.getElementById("meta").textContent =
+          "گرفتن کدها نشد؛ اینترنت را چک کن و دوباره به‌روزرسانی را بزن.";
+      }
+      schedulePoll();
     });
 }
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden) load(true);
+});
+window.addEventListener("online", function () { load(true); });
 
 document.getElementById("copyAll").addEventListener("click", copyAll);
-document.getElementById("refresh").addEventListener("click", load);
-load();
+document.getElementById("refresh").addEventListener("click",
+  function () { load(false); });
+load(false);
 </script>
 </body>
 </html>

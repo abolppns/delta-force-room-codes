@@ -37,13 +37,17 @@
    every page, specific BYOK error messages. The
    dft-v24 (2026-12-13): optional GoatCounter visit counter
    (disabled until site code set; no cookies/tracking).
+   dft-v25 (2026-12-13): codes freshness badges (stale codes marked
+   «قدیمی — کد امروز نیست» on cards, hero, hubs and miniapp),
+   Tehran last-success time, 5-minute auto-refresh without reload,
+   history past-code badges.
    on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v24";
+var CACHE = "dft-v25";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

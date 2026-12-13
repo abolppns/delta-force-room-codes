@@ -370,7 +370,8 @@ class Runner:
         # atomic write (issue #3), so a ValidationError is raised before
         # anything lands on disk — no write-then-validate ordering.
         path = core_write.update_history(
-            self.data_dir / "history", self.today, status, codes, sources)
+            self.data_dir / "history", self.today, status, codes, sources,
+            fetched_at=self.now)
         if path is None:
             log("[ok] room-codes: history already recorded for today")
             return

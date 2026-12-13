@@ -141,7 +141,11 @@ try {
 
   // --- conflict ---
   {
-    writeRoomCodes((d) => { d.status = "conflict"; });
+    writeRoomCodes((d) => {
+      d.status = "conflict";
+      const today = new Date().toISOString().slice(0, 10);
+      d.codes.forEach((c) => { c.valid_from = today; c.status = "conflict"; });
+    });
     const { page, ctx } = await freshPage();
     await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
@@ -151,7 +155,7 @@ try {
       bannerClass: document.querySelector("#banner-slot .banner")?.className || "",
       banner: document.querySelector("#banner-slot .banner")?.textContent || "",
     }));
-    check("conflict: chip says Sources disagree", /disagree|فرق/.test(r.chip), r.chip);
+    check("conflict: chip says fetch failed", /دریافت تازه نشد|Fresh fetch failed/.test(r.chip), r.chip);
     check("conflict: red banner", r.bannerClass.includes("banner-danger"), r.bannerClass);
     check("conflict: banner explains no guessing", r.banner.length > 0);
     await ctx.close();
@@ -159,7 +163,11 @@ try {
 
   // --- unverified ---
   {
-    writeRoomCodes((d) => { d.status = "unverified"; });
+    writeRoomCodes((d) => {
+      d.status = "unverified";
+      const today = new Date().toISOString().slice(0, 10);
+      d.codes.forEach((c) => { c.valid_from = today; c.status = "unverified"; });
+    });
     const { page, ctx } = await freshPage();
     await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
@@ -168,7 +176,7 @@ try {
       chip: document.querySelector("#statusbar .chip").textContent,
       banner: document.querySelector("#banner-slot .banner")?.textContent || "",
     }));
-    check("unverified: chip says Unverified", /Unverified|تأیید نشده/.test(r.chip), r.chip);
+    check("unverified: chip says not fully verified", /تأیید کامل نشده|not fully verified/.test(r.chip), r.chip);
     check("unverified: banner shown", r.banner.length > 0);
     await ctx.close();
   }

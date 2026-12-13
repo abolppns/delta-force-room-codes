@@ -78,7 +78,10 @@ class TestHeroSlider(unittest.TestCase):
 
     def test_badge_copies_from_shared_feed(self):
         self.assertIn('id="hero-codebadge"', self.html)
-        self.assertIn('fetchFeed("room-codes")', self.js)
+        # Codes arrive via the shared renderer's onData hook (same
+        # feed load as the codes section, incl. auto-refresh).
+        self.assertIn("onData: function (result)", self.js)
+        self.assertIn("hero.setCodes(result.data.codes", self.js)
         self.assertIn("DFT.copyText", self.js)
         self.assertNotIn("innerHTML", self.js)
         # No invented codes in markup: badge starts as a placeholder.
@@ -111,7 +114,7 @@ class TestHomeSections(unittest.TestCase):
 class TestServiceWorkerBump(unittest.TestCase):
     def test_cache_v10_and_banners_precached(self):
         sw = read("web/sw.js")
-        self.assertIn('var CACHE = "dft-v24";', sw)
+        self.assertIn('var CACHE = "dft-v25";', sw)
         for slug in ("zero-dam", "layali-grove", "space-city",
                      "tide-prison", "brakkesh", "az3"):
             self.assertIn(f"./assets/img/maps/{slug}-banner.webp", sw)

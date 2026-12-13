@@ -33,12 +33,42 @@ screen. */
       { year: "numeric", month: "long", day: "numeric" });
   }
 
+  function tehranTime(iso) {
+    var date = new Date(iso);
+    if (isNaN(date)) return "";
+    try {
+      return new Intl.DateTimeFormat(
+        DFT.lang === "fa" ? "fa-IR" : "en-GB",
+        { timeZone: "Asia/Tehran", dateStyle: "medium",
+          timeStyle: "short" }).format(date);
+    } catch (e) { return ""; }
+  }
+
   function renderDay(day) {
-    var card = DFT.el("article", "card code-card");
+    var card = DFT.el("article", "card code-card is-stale");
     var top = DFT.el("div", "code-card-top");
     top.appendChild(DFT.el("h2", null, formatDate(day.date)));
     top.appendChild(DFT.statusChip(day.status));
     card.appendChild(top);
+    /* Every history day is a past code — say so on the card itself,
+       not only in the page note. */
+    card.appendChild(DFT.el("span", "freshness-badge is-stale",
+      DFT.t("history.past_badge")));
+    var metaParts = [];
+    var agreement = typeof day.agreement === "number"
+      ? day.agreement
+      : (Array.isArray(day.sources) ? day.sources.length : null);
+    if (agreement) {
+      metaParts.push(DFT.t("history.agreement",
+        { n: DFT.fmtNum(agreement) }));
+    }
+    if (day.fetched_at && tehranTime(day.fetched_at)) {
+      metaParts.push(DFT.t("history.fetched_at",
+        { time: tehranTime(day.fetched_at) }));
+    }
+    if (metaParts.length) {
+      card.appendChild(DFT.el("p", "code-meta", metaParts.join(" · ")));
+    }
     MAP_ORDER.forEach(function (map) {
       var code = day.codes && day.codes[map];
       if (!code) return;
