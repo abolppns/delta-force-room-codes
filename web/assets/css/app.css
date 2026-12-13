@@ -1213,3 +1213,16 @@ body.soft-nav-loading main { opacity: 0.55; transition: opacity 120ms ease; }
   .tools-grid-route { grid-template-columns: repeat(4, 1fr); }
   .tools-outputs { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Phase 4 squad page: reuses the tools card/grid/row classes;
+   only the coverage chips, notify checkboxes and file input are
+   new. */
+.squad-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.squad-chip { font-weight: 700; background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); }
+.squad-checks { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0; }
+.squad-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.squad-check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.squad-file { padding-top: 10px; }
+@media (min-width: 640px) {
+  .squad-grid { grid-template-columns: repeat(2, 1fr); }
+}

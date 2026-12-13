@@ -9,7 +9,7 @@ data/maps/*.json markers (every stop must be a marker that exists;
 no invented safes/extracts on the four sparse maps — the honest
 fallback notes must fire instead). Plus the page markup, drawer
 nav injection, i18n parity for the tools keys, search-index page
-entries and the service-worker shell (cache dft-v30).
+entries and the service-worker shell (cache dft-v31).
 """
 
 import json
@@ -201,7 +201,7 @@ class TestToolsPage(unittest.TestCase):
         self.assertEqual(fa["title"]["tools"], "ابزارها")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v30";', self.sw)
+        self.assertIn('var CACHE = "dft-v31";', self.sw)
         self.assertIn('"./tools.html"', self.sw)
         self.assertIn('"./assets/js/tools.js"', self.sw)
 

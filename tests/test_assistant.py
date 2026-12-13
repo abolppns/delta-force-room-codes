@@ -1150,7 +1150,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_csp_four_layers_on_all_pages(self):
         pages = sorted((ROOT / "web").glob("*.html"))
-        self.assertEqual(len(pages), 46)  # +missions +tools
+        self.assertEqual(len(pages), 47)  # +missions +tools +squad
         for page in pages:
             html = page.read_text(encoding="utf-8")
             for origin in ("https://openrouter.ai",
@@ -1175,7 +1175,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v30";', sw)
+        self.assertIn('var CACHE = "dft-v31";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
 
 

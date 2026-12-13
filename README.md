@@ -39,7 +39,7 @@ The assistant is game-only: off-topic questions and prompt-injection attempts ar
 | 3. On-device model | A small model the user explicitly downloads and installs in the browser, sized to the device | One-time download, then no quota | Questions stay on the device |
 | 4. Your own API key | The user's own key for a supported provider | The user's own quota | The key stays only in the user's browser and goes directly to that provider — never to this site or its proxy |
 
-Routing is automatic by default and can be overridden in the assistant settings; door codes always come from the local engine, never from a model.
+Full details, routing rules, and honest limits: [`docs/ai-assistant.md`](docs/ai-assistant.md).
 
 ## Persian + English
 
@@ -77,7 +77,7 @@ There is no server and no database for the site itself. Scheduled jobs fetch pub
 | Builds / images | [SenseOS](https://senseos.gg/), [DF Builds](https://deltaforcebuilds.com/) |
 | Map tiles | `cdn.th.gl` (the one documented hotlink exception) |
 
-Source credits are summarized in [`docs/SOURCES.md`](docs/SOURCES.md). Images are stored locally with credit; the site does not hotlink other sites' images beyond the documented map-tile exception.
+Source credits are in [`docs/SOURCES.md`](docs/SOURCES.md). Images are stored locally with credit; the site does not hotlink other sites' images beyond the documented map-tile exception.
 
 ## Public JSON
 

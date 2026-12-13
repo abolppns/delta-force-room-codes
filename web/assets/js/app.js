@@ -107,6 +107,7 @@
     "rotation.html": "title.rotation",
     "missions.html": "title.missions",
     "tools.html": "title.tools",
+    "squad.html": "title.squad",
     "search.html": "title.search",
     "operations.html": "title.operations",
     "ops-zero-dam.html": "title.ops_zero_dam",
@@ -915,6 +916,24 @@
           tl.setAttribute("aria-current", "page");
         }
         anchor.parentNode.insertBefore(tl, anchor.nextSibling);
+      }
+    }
+    /* Phase 4: squad link. Static in every drawer; injected here
+       too so a page whose markup missed it still gets the link,
+       right after the tools link. */
+    if (drawer && !drawer.querySelector('a[href="squad.html"]')) {
+      var squadAnchor = drawer.querySelector('a[href="tools.html"]') ||
+        drawer.querySelector('a[href="missions.html"]') ||
+        drawer.querySelector('a[href="rotation.html"]');
+      if (squadAnchor) {
+        var sl = el("a", "nav-link", null);
+        sl.href = "squad.html";
+        sl.setAttribute("data-i18n", "nav.squad");
+        sl.textContent = t("nav.squad");
+        if (window.location.pathname.split("/").pop() === "squad.html") {
+          sl.setAttribute("aria-current", "page");
+        }
+        squadAnchor.parentNode.insertBefore(sl, squadAnchor.nextSibling);
       }
     }
     if (navBtn && drawer) {

@@ -51,6 +51,10 @@
    marker-based route planner) joins the shell; route markers are
    the existing data/maps/*.json files, runtime-cached on fetch
    like the map pages, so no new data entries are precached.
+   dft-v31 (2026-12-13): Phase 4 squad page (squad planner,
+   favorites hub, honest no-push-server notifications, personal
+   data backup) joins the shell; operators/keycards data stays
+   runtime-cached like the wiki pages.
    dft-v30 (2026-12-13): Phase 3 assistant intelligence — map
    marker focus links (?focus=lat,lng&floor=), safe/extract/boss
    marker answers, route/gear/team suggestions, topic news
@@ -63,7 +67,7 @@
 
 "use strict";
 
-var CACHE = "dft-v30";
+var CACHE = "dft-v31";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -95,6 +99,7 @@ var SHELL = [
   "./rotation.html",
   "./missions.html",
   "./tools.html",
+  "./squad.html",
   "./search.html",
   "./operations.html",
   "./warfare.html",
@@ -144,6 +149,7 @@ var SHELL = [
   "./assets/js/rotation.js",
   "./assets/js/missions.js",
   "./assets/js/tools.js",
+  "./assets/js/squad.js",
   "./assets/js/codes-shared.js",
   "./assets/js/search.js",
   "./assets/js/builds.js",
