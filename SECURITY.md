@@ -82,8 +82,7 @@ or devices.
 
 ## Past review
 
-A full security review was done in Phase 6 (2026-12-10) and is
-recorded in `docs/BUGS.md`: no `innerHTML`/`document.write`/`eval`
+A full security review was done in Phase 6 (2026-12-10): no `innerHTML`/`document.write`/`eval`
 in the frontend, strict CSP on all pages, links hardened against
 `javascript:` URLs, minimal workflow permissions, standard-library-only
 Python pipeline, and external text rendered with `textContent` only.

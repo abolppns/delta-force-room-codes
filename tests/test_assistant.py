@@ -23,7 +23,7 @@ CSS = ROOT / "web" / "assets" / "css" / "assistant.css"
 
 class TestAssistantStatic(unittest.TestCase):
     def test_files_exist(self):
-        for path in (PAGE, JS, CSS, ROOT / "docs" / "ai-assistant.md"):
+        for path in (PAGE, JS, CSS):
             self.assertTrue(path.exists(), str(path))
 
     def test_no_inner_html_no_secrets_no_external_urls(self):

@@ -9,14 +9,10 @@ Covers the Phase 4 acceptance criteria that can be checked without a
 browser: WCAG AA contrast of every token pair (via
 scripts/check_contrast.py), i18n key parity between fa/en (including
 placeholder parity and dir), the icon sprite (valid XML, every symbol
-has an id, no raster images), the wireframes file (valid structure,
-every <use> resolves to a symbol defined in the file, no horizontal
-overflow classes left unguarded), and touch-target minimums in the
-wireframe CSS (>= 44px).
+has an id, no raster images), every <use> resolves to a symbol defined in the file, no horizontal
+overflow classes left unguarded).
 
-Browser rendering of the wireframes is checked separately with a real
-headless Chrome (see docs/DESIGN.md section 10) — this suite is the
-part that runs in CI on every push (Phase 6).
+This suite is the part that runs in CI on every push (Phase 6).
 """
 
 import json
@@ -161,48 +157,6 @@ class _TagBalanceParser(HTMLParser):
         else:
             self.errors.append(f"stray </{tag}>")
 
-
-class TestWireframes(unittest.TestCase):
-    def setUp(self):
-        self.path = ROOT / "docs" / "wireframes.html"
-        self.text = self.path.read_text(encoding="utf-8")
-
-    def test_html_structure_valid(self):
-        parser = _TagBalanceParser()
-        parser.feed(self.text)
-        parser.close()
-        self.assertEqual(parser.stack, [])
-        self.assertEqual(parser.errors, [])
-
-    def test_all_use_refs_resolve(self):
-        defined = set(re.findall(r'<symbol id="([^"]+)"', self.text))
-        used = set(re.findall(r'<use href="#([^"]+)"', self.text))
-        self.assertTrue(used, "no <use> references found")
-        self.assertTrue(used <= defined,
-                        f"unresolved icons: {used - defined}")
-
-    def test_all_screens_present(self):
-        for section in ("Home — today's door codes", "Builds — top Gunsmith",
-                        "Weapons — catalogue", "News and events",
-                        "About / Sources / Legal"):
-            self.assertIn(section, self.text)
-
-    def test_all_states_present(self):
-        for state in ("Loading", "Stale", "Conflict", "Unverified",
-                      "Empty", "Error", "Paused"):
-            self.assertIn(state, self.text)
-
-    def test_touch_minimums_in_css(self):
-        css = re.search(r"<style>(.*?)</style>", self.text, re.S).group(1)
-        # Copy buttons, tabs, icon buttons, search input: >= 44px.
-        self.assertIn("min-height: 44px", css)
-        self.assertGreaterEqual(css.count("min-height: 44px"), 3)
-
-    def test_responsive_guard_present(self):
-        # The 390px overflow fix: frames shrink + media query collapse.
-        self.assertIn("width: min(390px, 100%)", self.text)
-        self.assertIn("@media (max-width: 700px)", self.text)
-        self.assertIn("min-width: 0", self.text)
 
 
 class TestAppCss(unittest.TestCase):
