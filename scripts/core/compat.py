@@ -1,4 +1,4 @@
-"""Delta Force Tracker — v0 compatibility mirror (Phase 3).
+"""Delta Watch — v0 compatibility mirror (Phase 3).
 
 The live v0 page (Delta_Force_Data_Sources_v2.html) reads the feed files
 from the repo root in the v0 shape. The rebuild writes v1 files under

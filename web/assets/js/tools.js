@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Tools (Phase 2): loot profit calculator +
+/* Delta Watch — Tools (Phase 2): loot profit calculator +
    marker-based route planner v1.
 
    Calculator: pure arithmetic on numbers the reader types (loot

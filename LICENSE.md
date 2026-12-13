@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 abolppns (Spider). All rights reserved.
 
-Delta Force Tracker — including its source code, design and visual
+Delta Watch — including its source code, design and visual
 identity, page structure, data compilations, categorizations,
 summaries and translations, documentation, and original media — is
 the intellectual property of the copyright holder.

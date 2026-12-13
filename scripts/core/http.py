@@ -1,4 +1,4 @@
-"""Delta Force Tracker — polite HTTP (Phase 3).
+"""Delta Watch — polite HTTP (Phase 3).
 
 One rule: be a polite guest. Every fetch uses the project's clear
 User-Agent, a timeout, retries with backoff, and a minimum delay between

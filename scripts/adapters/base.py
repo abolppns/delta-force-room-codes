@@ -1,4 +1,4 @@
-"""Delta Force Tracker — adapter base class (Phase 3).
+"""Delta Watch — adapter base class (Phase 3).
 
 One adapter per source. An adapter knows exactly one source's URL and
 page layout, and nothing else. It never writes a file, never decides a

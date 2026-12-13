@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Crafting screen (th.gl additions).
+/* Delta Watch — Crafting screen (th.gl additions).
    All 232 recipes: output item, materials, raw materials and
    stations. Static reference data from data/crafting.json; search
    by output-item name (English), filter by station. Quantity

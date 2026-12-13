@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — approve/reject Telegram news drafts locally.
+"""Delta Watch — approve/reject Telegram news drafts locally.
 
 The no-backend approval flow: the pipeline writes drafts into
 data/telegram-news.json; only status="approved" renders on the site.

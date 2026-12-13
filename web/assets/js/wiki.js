@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Wiki home screen.
+/* Delta Watch — Wiki home screen.
    Static wiki content, the live door-codes section (shared renderer
    in codes-shared.js), and the mockup-13 hero slider: the six
    Operations maps crossfade full-bleed, each with today's code as

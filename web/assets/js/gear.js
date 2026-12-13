@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Gear screen (th.gl additions).
+/* Delta Watch — Gear screen (th.gl additions).
    All 115 helmets, vests, rigs and backpacks: protection, durability,
    weight, size and th.gl Reference Price. Static reference data from
    data/gear.json; search by name (English or Persian), filter by slot.

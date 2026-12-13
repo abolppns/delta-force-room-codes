@@ -1,4 +1,4 @@
-/* Delta Force Tracker — global search (Fixes 7).
+/* Delta Watch — global search (Fixes 7).
    One search across the whole database: keycards, operators,
    weapons, ammo, fishing, Black Site, collectibles, crafting,
    gear, consumables. The index (data/search-index.json) is built

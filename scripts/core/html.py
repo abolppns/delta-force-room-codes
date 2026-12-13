@@ -1,4 +1,4 @@
-"""Delta Force Tracker — structure-based HTML parsing (Phase 3).
+"""Delta Watch — structure-based HTML parsing (Phase 3).
 
 The v0 room-code parser tracked nesting with a plain counter: every
 start tag added 1, every end tag subtracted 1. That breaks on void

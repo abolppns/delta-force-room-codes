@@ -1,4 +1,4 @@
-"""Delta Force Tracker — senseos.gg adapter (Phase 3).
+"""Delta Watch — senseos.gg adapter (Phase 3).
 
 Source pages (server-rendered HTML, no login):
   * https://senseos.gg/wiki/delta-force/weapon-builds/  (top builds)

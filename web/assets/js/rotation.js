@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Operations map rotation (Season Aurora).
+/* Delta Watch — Operations map rotation (Season Aurora).
    One module, two surfaces: the full schedule on rotation.html
    (#rotation-root) and the compact "which map is active now?"
    widget on the wiki home (#home-rotation-body). The schedule

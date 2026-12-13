@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Ammo vs armor chart (th.gl additions).
+/* Delta Watch — Ammo vs armor chart (th.gl additions).
    One static table: 124 rounds, penetration level, damage and armor
    damage multipliers, and effectiveness against armor levels 1-6.
    Data comes from data/ammo-chart.json (th.gl reference values).

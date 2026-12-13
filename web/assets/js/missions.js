@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Missions & Quests (roadmap Phase 1).
+/* Delta Watch — Missions & Quests (roadmap Phase 1).
    Renders data/missions.json. The list is intentionally empty until
    a verified source exists (in-game screenshots transcribed by
    hand); the page says so instead of inventing missions. When

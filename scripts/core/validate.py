@@ -1,4 +1,4 @@
-"""Delta Force Tracker — schema validation wrapper (Phase 3).
+"""Delta Watch — schema validation wrapper (Phase 3).
 
 The canonical validator lives in scripts/core/jsonschema_check.py
 (stdlib-only JSON Schema subset, issue #16) so production code never

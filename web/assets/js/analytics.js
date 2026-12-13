@@ -1,4 +1,4 @@
-/* Delta Force Tracker — privacy-friendly visit counter.
+/* Delta Watch — privacy-friendly visit counter.
  * GoatCounter: aggregate pageviews only, no cookies, no
  * localStorage tracking, no personal data. Loads ONLY when a
  * site code is set in analytics-config.js; with the placeholder

@@ -1,4 +1,4 @@
-# Delta Force Tracker — deploy the static site to GitHub Pages.
+# Delta Watch — deploy the static site to GitHub Pages.
 #
 # Stages web/ + data/ + feeds/ into _site/ and publishes it. The site
 # is only as fresh as the last deploy, so this workflow also triggers

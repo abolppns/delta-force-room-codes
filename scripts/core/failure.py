@@ -1,4 +1,4 @@
-"""Delta Force Tracker — failure state (Phase 3).
+"""Delta Watch — failure state (Phase 3).
 
 The runner records every run's outcome per feed in data/failure-state.json
 (committed by the workflows, so the counter survives across runs):

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Delta Force Tracker — Phase 6 render-state tests.
+/* Delta Watch — Phase 6 render-state tests.
  *
  * Serves a TEMPORARY COPY of the site (so the real data files are never
  * touched) with doctored feed files, and checks every UI state from

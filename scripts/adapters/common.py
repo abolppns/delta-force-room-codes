@@ -1,4 +1,4 @@
-"""Delta Force Tracker — shared adapter helpers (Phase 3).
+"""Delta Watch — shared adapter helpers (Phase 3).
 
 Map-name canonicalization: the mirrors spell the six maps differently
 (deltaforcetools says "Dam", dfloadout uses Vietnamese names). Every

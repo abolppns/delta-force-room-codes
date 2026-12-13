@@ -1,4 +1,4 @@
-"""Delta Force Tracker — one-off v0 -> v1 migration (Phase 2).
+"""Delta Watch — one-off v0 -> v1 migration (Phase 2).
 
 Reads the live v0 feed files (room-codes.json, weapons-feed.json,
 news-feed.json) and writes their v1 equivalents into data/, plus the first

@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Fishing screen (th.gl additions).
+/* Delta Watch — Fishing screen (th.gl additions).
    All 27 fish: tiers, spots, bait, rods, certificates and ecology
    records. Static reference data from data/fishing.json; filter by
    map and by tier, search by name (English or Persian). Ecology

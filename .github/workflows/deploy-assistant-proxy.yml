@@ -1,4 +1,4 @@
-# Delta Force Tracker — deploy the assistant proxy Worker.
+# Delta Watch — deploy the assistant proxy Worker.
 #
 # Why: wrangler cannot be installed on Spider's Android/Termux
 # (workerd has no android-arm64 build), so the Worker in

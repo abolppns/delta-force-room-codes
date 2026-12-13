@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — search index generator (Fixes 7).
+"""Delta Watch — search index generator (Fixes 7).
 
 Reads the static reference data files and builds data/search-index.json:
 one entry per searchable item — name (en + fa), type, target page URL.

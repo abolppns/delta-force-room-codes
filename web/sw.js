@@ -1,4 +1,4 @@
-/* Delta Force Tracker — service worker (Phase 5).
+/* Delta Watch — service worker (Phase 5).
    Cache-first for the app shell and assets, stale-while-revalidate
    for data feeds. Background-music MP3s (Fixes 6) are NOT precached:
    they are runtime-cached on first fetch, so the playlist also works
@@ -61,13 +61,16 @@
    search and in-chat build/gear comparison. The six map marker
    files load as lazy assistant extras and stay runtime-cached,
    so the precache list is unchanged.
+   dft-v33 (2026-12-13): project renamed Delta Force Tracker ->
+   Delta Watch (FA: دیده‌بان دلتا); brand text only, URLs and
+   storage keys unchanged.
    The on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v32";
+var CACHE = "dft-v33";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

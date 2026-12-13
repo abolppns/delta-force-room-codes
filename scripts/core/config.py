@@ -1,4 +1,4 @@
-"""Delta Force Tracker — registry loader (Phase 3).
+"""Delta Watch — registry loader (Phase 3).
 
 Reads config/sources.yml with a small, strict YAML-subset parser written on
 the standard library only (PyYAML is not stdlib, and the runner must work in

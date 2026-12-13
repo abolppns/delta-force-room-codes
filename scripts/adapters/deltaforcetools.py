@@ -1,4 +1,4 @@
-"""Delta Force Tracker — deltaforcetools.gg adapter (Phase 3).
+"""Delta Watch — deltaforcetools.gg adapter (Phase 3).
 
 Source: https://deltaforcetools.gg/ (homepage, "daily codes" cards).
 Terms: MEDIUM (republication ban, §1); permission requested — see

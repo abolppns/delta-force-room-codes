@@ -1,4 +1,4 @@
-/* Delta Force Tracker — assistant model configuration.
+/* Delta Watch — assistant model configuration.
  * Decision: GLM-4.7-Flash via Cloudflare Workers AI behind the
  * Worker proxy in docs/ai-proxy/ (see docs/ai-proxy/decision.md).
  *

@@ -32,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CDN = "https://cdn.th.gl/delta-force"
-UA = {"User-Agent": "Mozilla/5.0 (Delta Force Tracker map data build)"}
+UA = {"User-Agent": "Mozilla/5.0 (Delta Watch map data build)"}
 
 # slug -> th.gl node name + floor nodes (floor id -> node name).
 # Zero Dam has 4 indoor floors (f4 is a plan with no markers);

@@ -1,4 +1,4 @@
-"""Delta Force Tracker — feed validator (core; issue #16).
+"""Delta Watch — feed validator (core; issue #16).
 
 Canonical implementation lives in scripts/core so production code never
 depends on tests/. tests/validate.py is a thin CLI wrapper around this.

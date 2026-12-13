@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Fixes 5: operator portraits for all 18 operators
+"""Delta Watch — Fixes 5: operator portraits for all 18 operators
 (2026-12-11).
 
 Spider checked the live Operators page after Fixes 4 and said the
@@ -323,7 +323,7 @@ class TestPortraitRender(unittest.TestCase):
         self.assertIn("aspect-ratio: 386 / 259", self.css)
 
     def test_sw_stays_dft_v8_and_precaches_all_36(self):
-        self.assertIn('CACHE = "dft-v32"', self.sw)
+        self.assertIn('CACHE = "dft-v33"', self.sw)
         for slug in WITH_RENDER:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', self.sw,
                           slug)

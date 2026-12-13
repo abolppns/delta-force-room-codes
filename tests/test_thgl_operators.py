@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — th.gl additions, worker 1: operators page (18)
+"""Delta Watch — th.gl additions, worker 1: operators page (18)
 and boss corrections (Space City split, Brakkesh conflict kept).
 
 Run from the repo root:

@@ -1,4 +1,4 @@
-"""Delta Force Tracker — atomic writes and history (Phase 3).
+"""Delta Watch — atomic writes and history (Phase 3).
 
 Two promises, from docs/ARCHITECTURE.md §7:
 

@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Operators screen (th.gl additions, Phase 9 Part 3).
+/* Delta Watch — Operators screen (th.gl additions, Phase 9 Part 3).
    All 18 operators carry a local portrait (Fixes 5, 2026-12-11): a square
    96x96 headshot avatar supplied by Spider, plus a landscape 386x259
    promotional render for 9 of them — 27 photos in total, stored as WebP

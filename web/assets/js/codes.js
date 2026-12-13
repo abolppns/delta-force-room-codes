@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Codes screen: today's door codes (Phase 5; moved from index.html to codes.html in Phase 9 Part 1).
+/* Delta Watch — Codes screen: today's door codes (Phase 5; moved from index.html to codes.html in Phase 9 Part 1).
    Thin wrapper around the shared renderer (web/assets/js/codes-shared.js,
    Fixes 7) — the wiki home renders the same codes from the same feed.
 

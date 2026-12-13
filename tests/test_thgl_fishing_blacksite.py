@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — th.gl fishing + Black Site tests.
+"""Delta Watch — th.gl fishing + Black Site tests.
 
 Run from the repo root:
 

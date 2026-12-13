@@ -1,4 +1,4 @@
-/* Delta Force Tracker — «دستیار دلتا» assistant environment.
+/* Delta Watch — «دستیار دلتا» assistant environment.
  *
  * Two layers, deliberately separate:
  *

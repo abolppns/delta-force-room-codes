@@ -1,4 +1,4 @@
-"""Delta Force Tracker — adapter package (Phase 3).
+"""Delta Watch — adapter package (Phase 3).
 
 One adapter per source. Every adapter implements the same interface:
 

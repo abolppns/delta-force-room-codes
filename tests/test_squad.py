@@ -9,7 +9,7 @@ operators, 4 classes), shared-link parsing, the backup allowlist
 imported), merge semantics and notification signatures. Plus the
 page markup, drawer nav on every page, i18n parity for the squad
 keys, the search-index page entry and the service-worker shell
-(cache dft-v32).
+(cache dft-v33).
 """
 
 import json
@@ -260,7 +260,7 @@ class TestSquadPage(unittest.TestCase):
         self.assertEqual(fa["title"]["squad"], "تیم من")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v32";', self.sw)
+        self.assertIn('var CACHE = "dft-v33";', self.sw)
         self.assertIn('"./squad.html"', self.sw)
         self.assertIn('"./assets/js/squad.js"', self.sw)
 

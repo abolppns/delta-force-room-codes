@@ -1,4 +1,4 @@
-"""Delta Force Tracker — Fixes 6: background music is a local playlist.
+"""Delta Watch — Fixes 6: background music is a local playlist.
 
 Two tracks supplied by Spider (his own music), hosted locally as
 web/assets/audio/theme.mp3 (2:51) and theme-2.mp3 (4:52), played in
@@ -272,7 +272,7 @@ class TestMusicAppJs(unittest.TestCase):
 class TestMusicServiceWorker(unittest.TestCase):
     def test_cache_version_stays_dft_v8(self):
         sw = _read(SW_JS)
-        self.assertIn('CACHE = "dft-v32"', sw)
+        self.assertIn('CACHE = "dft-v33"', sw)
 
     def test_tracks_runtime_cached_never_precached(self):
         sw = _read(SW_JS)

@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Collectibles / loot price guide (th.gl additions).
+/* Delta Watch — Collectibles / loot price guide (th.gl additions).
    All 816 collectibles: reference price, weight, size and source.
    Static reference data from data/collectibles.json; search by name
    (English or Persian), filter by category / rarity / map.

@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Delta Force Tracker is a small community tool, built by a player for
+Delta Watch is a small community tool, built by a player for
 players, in Persian and English. We keep it welcoming, honest, and
 focused on the work.
 

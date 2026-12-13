@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — th.gl collectibles tests.
+"""Delta Watch — th.gl collectibles tests.
 
 Run from the repo root:
 

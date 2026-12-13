@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# دلتا فورس ترکر
+# دیده‌بان دلتا
 
 **ویکی و دستیار فارسی/انگلیسی بازی دلتا فورس — کدهای روزانه‌ی درها، نقشه‌های عملیات و وارفر، کی‌کارت‌ها، اپراتورها، پایگاه‌های داده، ابزارهای کاربردی، خبرهای دسته‌بندی‌شده و دستیار هوش مصنوعی. رایگان، غیررسمی و بدون نیاز به حساب کاربری.**
 
@@ -15,7 +15,7 @@
 |---|---|---|
 | ![خانه روی موبایل](docs/screenshots/home-mobile-fa.png) | ![گفت‌وگو با دستیار](docs/screenshots/assistant-mobile-fa.png) | ![خبرها](docs/screenshots/news-mobile-fa.png) |
 
-> **پروژه‌ی طرفداری غیررسمی.** دلتا فورس ترکر را یک بازیکن برای بازیکن‌ها ساخته است و هیچ ارتباط یا تأییدی از طرف تیم جید، استودیوی تیمی یا تنسنت ندارد. نام بازی، تصویرها و نشان‌های تجاری متعلق به صاحبان خودشان هستند. بخش [مجوز](#مجوز) و [حذف محتوا و تماس](#حذف-محتوا-و-تماس) را ببینید.
+> **پروژه‌ی طرفداری غیررسمی.** دیده‌بان دلتا را یک بازیکن برای بازیکن‌ها ساخته است و هیچ ارتباط یا تأییدی از طرف تیم جید، استودیوی تیمی یا تنسنت ندارد. نام بازی، تصویرها و نشان‌های تجاری متعلق به صاحبان خودشان هستند. بخش [مجوز](#مجوز) و [حذف محتوا و تماس](#حذف-محتوا-و-تماس) را ببینید.
 
 ## فهرست
 
@@ -228,7 +228,7 @@ tests/          تست‌های خودکار
 
 ## English summary
 
-**Delta Force Tracker** is a mobile-first Persian/English wiki and assistant for Delta Force, live at https://abolppns.github.io/delta-force-room-codes/ — free, unofficial, and usable without an account.
+**Delta Watch** is a mobile-first Persian/English wiki and assistant for Delta Force, live at https://abolppns.github.io/delta-force-room-codes/ — free, unofficial, and usable without an account.
 
 It includes: the six daily door codes published only on 2-of-3 source agreement, with per-code freshness badges, stale/conflict warnings, auto-refresh, and a 7-day history; six Operations hubs with 1,327 interactive map markers and locked-room guide cards; 14 Warfare map pages; a live map-rotation page with timezone selection; all 100 keycards and 18 operators with verbatim ability descriptions; databases for weapons, ammo, gear, consumables, crafting, collectibles, fishing, and Black Site; tools — a loot profit calculator, a route planner that draws the route on the map and downloads it as an image, build and weapon comparison; a squad planner, favorites hub, missions section, and browser notifications; categorized FA/EN news from six public Telegram channels plus Steam, merged and deduplicated with draft approval before publishing; and a four-layer assistant (local engine, free model chain, on-device model, user's own API key) that answers only from site data and never generates door codes.
 

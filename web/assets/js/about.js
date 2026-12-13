@@ -1,4 +1,4 @@
-/* Delta Force Tracker — About screen: public feed-health table (Phase 5). */
+/* Delta Watch — About screen: public feed-health table (Phase 5). */
 
 "use strict";
 

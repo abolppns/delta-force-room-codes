@@ -1,6 +1,6 @@
 {
   "about": {
-    "disclaimer_body": "Delta Force Tracker is made by players, for players. It is not affiliated with, endorsed by, or connected to Team Jade, TiMi Studio, or Tencent. Delta Force and all game names, images, and trademarks belong to their owners.",
+    "disclaimer_body": "Delta Watch is made by players, for players. It is not affiliated with, endorsed by, or connected to Team Jade, TiMi Studio, or Tencent. Delta Force and all game names, images, and trademarks belong to their owners.",
     "disclaimer_title": "Unofficial fan project",
     "how_body": "Door codes are fetched from three public sources and published only when at least two agree. Builds come from public community pages. News comes from the official Steam API. Everything runs on GitHub Actions; there is no server, no account, and no tracking.",
     "how_title": "How it updates",
@@ -38,7 +38,7 @@
     "title": "Ammo chart"
   },
   "app": {
-    "name": "Delta Force Tracker",
+    "name": "Delta Watch",
     "tagline": "Today's door codes, top builds, and official news — free, unofficial, no account."
   },
   "assistant": {
@@ -1140,7 +1140,7 @@
     "goal_label": "Goal",
     "goal_safes": "Safes",
     "goal_valuable": "Valuable loot",
-    "image_credit": "Delta Force Tracker · map tiles via th.gl",
+    "image_credit": "Delta Watch · map tiles via th.gl",
     "leg_first": "The route starts here",
     "leg_label": "From the previous stop: about {n}% of the map width",
     "link_copied": "Route link copied",

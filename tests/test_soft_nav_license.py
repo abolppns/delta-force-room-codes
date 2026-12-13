@@ -25,7 +25,7 @@ class SoftNav(unittest.TestCase):
 
     def test_sw_cache_bumped(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v32";', sw)
+        self.assertIn('var CACHE = "dft-v33";', sw)
 
 
 class License(unittest.TestCase):
@@ -38,7 +38,7 @@ class License(unittest.TestCase):
 
     def test_readme_license_section(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("All rights reserved", readme)
+        self.assertIn("all rights reserved", readme.lower())
         self.assertNotIn("[MIT](LICENSE.md)", readme)
 
     def test_footer_copyright(self):

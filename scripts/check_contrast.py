@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — WCAG contrast check for the design tokens.
+"""Delta Watch — WCAG contrast check for the design tokens.
 
 Reads the hex values straight out of web/assets/css/tokens.css (dark
 and light blocks) and checks every text/background pair the design

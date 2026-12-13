@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — th.gl additions tests (items 3-5: weapon stats,
+"""Delta Watch — th.gl additions tests (items 3-5: weapon stats,
 ammo chart, Emergency Access Card).
 
 Run from the repo root:

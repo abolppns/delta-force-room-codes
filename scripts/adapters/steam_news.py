@@ -1,4 +1,4 @@
-"""Delta Force Tracker — Steam News API adapter (Phase 3).
+"""Delta Watch — Steam News API adapter (Phase 3).
 
 Source: https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/
   ?appid=2507950 (Delta Force on Steam, app 2507950).

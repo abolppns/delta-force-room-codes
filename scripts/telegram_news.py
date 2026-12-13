@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Telegram news pipeline.
+"""Delta Watch — Telegram news pipeline.
 
 Reads the six public channels (scripts/adapters/telegram.py) through
 Telegram's public preview https://t.me/s/<channel> — no login, no

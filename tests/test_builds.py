@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Builds section upgrade (2026-12-13).
+"""Delta Watch — Builds section upgrade (2026-12-13).
 
 The 39 build codes are the pre-refusal SenseOS snapshot of
 2026-12-10 (docs/SOURCES.md §3/3b: weapon data refused, images only;

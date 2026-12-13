@@ -1,4 +1,4 @@
-"""Delta Force Tracker — Telegram public-preview adapter.
+"""Delta Watch — Telegram public-preview adapter.
 
 Source: https://t.me/s/<channel> — Telegram's own public web preview.
 No login, no joining, no API key, no secrets. One polite GET per page

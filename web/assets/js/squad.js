@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Phase 4: squad planner, favorites hub,
+/* Delta Watch — Phase 4: squad planner, favorites hub,
    code/news notifications and personal-data backup.
 
    Everything here is personal and local: squads, favorites and

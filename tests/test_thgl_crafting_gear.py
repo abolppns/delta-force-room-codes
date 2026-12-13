@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — th.gl crafting + gear + consumables tests.
+"""Delta Watch — th.gl crafting + gear + consumables tests.
 
 Run from the repo root:
 

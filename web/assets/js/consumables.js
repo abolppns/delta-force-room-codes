@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Consumables screen (th.gl additions).
+/* Delta Watch — Consumables screen (th.gl additions).
    All 38 meds and repair kits: effects, weight, size and th.gl
    Reference Price. Static reference data from data/consumables.json;
    search by name (English or Persian), filter by type. */

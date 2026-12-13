@@ -1,4 +1,4 @@
-"""Delta Force Tracker — voting and freshness (Phase 3).
+"""Delta Watch — voting and freshness (Phase 3).
 
 Door codes are published only on agreement, never on a single voice:
 

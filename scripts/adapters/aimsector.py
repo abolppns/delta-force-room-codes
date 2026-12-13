@@ -1,4 +1,4 @@
-"""Delta Force Tracker — aimsector.com adapter (Phase 3).
+"""Delta Watch — aimsector.com adapter (Phase 3).
 
 Source: https://www.aimsector.com/games/deltaforce/daily-door-codes
 Terms: LOW (no scraping ban); permission recommended via the contact

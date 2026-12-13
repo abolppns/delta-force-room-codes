@@ -100,7 +100,7 @@ class TestWarfarePages(unittest.TestCase):
 
     def test_sw_precache_and_cache_bump(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v32";', sw)
+        self.assertIn('var CACHE = "dft-v33";', sw)
         self.assertIn('"./warfare.html"', sw)
         for slug in MAPS:
             self.assertIn(f'"./warfare-{slug}.html"', sw, slug)

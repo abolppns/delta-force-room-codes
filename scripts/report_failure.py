@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — pipeline failure reporter (Phase 3).
+"""Delta Watch — pipeline failure reporter (Phase 3).
 
 Called by the update workflows (always, after the runner). It reads
 data/failure-state.json and talks to GitHub with the `gh` CLI (which is

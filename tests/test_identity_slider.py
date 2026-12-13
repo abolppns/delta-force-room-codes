@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — mockup-13 identity + home hero slider tests.
+"""Delta Watch — mockup-13 identity + home hero slider tests.
 
 Run from the repo root:
 
@@ -114,7 +114,7 @@ class TestHomeSections(unittest.TestCase):
 class TestServiceWorkerBump(unittest.TestCase):
     def test_cache_v10_and_banners_precached(self):
         sw = read("web/sw.js")
-        self.assertIn('var CACHE = "dft-v32";', sw)
+        self.assertIn('var CACHE = "dft-v33";', sw)
         for slug in ("zero-dam", "layali-grove", "space-city",
                      "tide-prison", "brakkesh", "az3"):
             self.assertIn(f"./assets/img/maps/{slug}-banner.webp", sw)

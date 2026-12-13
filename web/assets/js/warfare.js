@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Warfare hub screen (big-move 2026-12-12).
+/* Delta Watch — Warfare hub screen (big-move 2026-12-12).
    Static typographic cards + a name filter. No map data is fetched
    or invented here: every card says «در حال تکمیل» until Spider's
    screenshots land (docs/warfare-screenshots-fa.md). Strings come

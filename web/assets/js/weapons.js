@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Weapons screen (Phase 5).
+/* Delta Watch — Weapons screen (Phase 5).
    New weapons first, then the full catalogue. Weapon images are
    class placeholders (own SVG) — the feed's SenseOS CDN image URLs
    are NEVER rendered (no hotlinking).

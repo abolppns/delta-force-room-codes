@@ -1,4 +1,4 @@
-"""Delta Force Tracker — deltaforce.codes adapter (Phase 8 demo).
+"""Delta Watch — deltaforce.codes adapter (Phase 8 demo).
 
 Source: https://deltaforce.codes/ (daily door codes, Next.js page).
 

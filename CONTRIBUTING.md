@@ -1,6 +1,6 @@
-# Contributing to Delta Force Tracker
+# Contributing to Delta Watch
 
-Thanks for helping. Delta Force Tracker is a small, principled,
+Thanks for helping. Delta Watch is a small, principled,
 **all-rights-reserved** project (see [LICENSE.md](LICENSE.md)) — it
 is not open source. The most valuable help is accurate reports:
 wrong codes, wrong data, and bugs. Please read this page before

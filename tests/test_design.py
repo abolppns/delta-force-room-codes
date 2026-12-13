@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Phase 4 design tests (stdlib unittest).
+"""Delta Watch — Phase 4 design tests (stdlib unittest).
 
 Run from the repo root:
 

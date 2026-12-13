@@ -1,4 +1,4 @@
-"""Delta Force Tracker — Fixes 2: own SVG icons for the Database pages.
+"""Delta Watch — Fixes 2: own SVG icons for the Database pages.
 
 Asserts that every icon id referenced by the 7 Database renderers
 (fishing, collectibles, gear, consumables, ammo-chart, blacksite,

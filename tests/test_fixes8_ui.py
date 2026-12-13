@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Fixes 8: low-risk quick wins (2026-12-11).
+"""Delta Watch — Fixes 8: low-risk quick wins (2026-12-11).
 
 Claude's UI/UX review of the staging source (Fixes 7 included) found
 the base solid — no horizontal overflow, no JS errors, no raw i18n
@@ -7,7 +7,7 @@ keys — and ranked the fixes. Spider approved building Fixes 8 after
 Fixes 7, then Fixes 9. This batch is exactly Claude's "Fixes 8":
 
   1. Per-page titles + og tags. Every one of the 26 pages had the
-     same <title> ("Delta Force Tracker") and app.js only ever set
+     same <title> ("Delta Watch") and app.js only ever set
      document.title = t("app.name"), so browser history, the PWA app
      switcher and tabs all showed one name; index.html had no og:
      tags, so link previews in Telegram/WhatsApp were weak. Now
@@ -251,7 +251,7 @@ class TestPageTitles(unittest.TestCase):
             html = (WEB / page).read_text(encoding="utf-8")
             title = re.search(r"<title>(.*?)</title>", html)
             self.assertIsNotNone(title, f"{page} misses <title>")
-            expected = TITLE_PAGES[page][1] + " — Delta Force Tracker"
+            expected = TITLE_PAGES[page][1] + " — Delta Watch"
             self.assertEqual(title.group(1), expected, page)
             # Static head metadata stays English (as the existing
             # per-page meta descriptions are); the live tab title

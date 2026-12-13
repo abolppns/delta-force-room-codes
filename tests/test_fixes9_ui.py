@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Fixes 9: pagination + compact cards (2026-12-11).
+"""Delta Watch — Fixes 9: pagination + compact cards (2026-12-11).
 
 Claude's UI/UX review (P1, long pages) measured the list pages at
 390px: crafting ~108,000px (232 recipes), gear ~59,600px, weapons

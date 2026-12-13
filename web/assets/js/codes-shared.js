@@ -1,4 +1,4 @@
-/* Delta Force Tracker — shared door-codes renderer (Fixes 7;
+/* Delta Watch — shared door-codes renderer (Fixes 7;
    freshness + auto-refresh added 2026-12-13 after a reviewer asked
    for unmistakable stale marking and refresh without reload).
    The codes page (codes.html) and the wiki home (index.html) show the

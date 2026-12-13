@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Fixes 7: UI/UX batch 1 (2026-12-11).
+"""Delta Watch — Fixes 7: UI/UX batch 1 (2026-12-11).
 
 Spider asked what UI/UX work to do; the parent proposed ideas, ranked
 them, and Spider approved building the top batch — four items:
@@ -308,7 +308,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v32"', sw)
+        self.assertIn('CACHE = "dft-v33"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

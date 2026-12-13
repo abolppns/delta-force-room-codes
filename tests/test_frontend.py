@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Phase 5 frontend tests (stdlib unittest).
+"""Delta Watch — Phase 5 frontend tests (stdlib unittest).
 
 Run from the repo root:
 
@@ -266,7 +266,7 @@ class TestPages(unittest.TestCase):
 class TestPwa(unittest.TestCase):
     def test_manifest(self):
         manifest = json.loads((WEB / "manifest.webmanifest").read_text())
-        self.assertEqual(manifest["name"], "Delta Force Tracker")
+        self.assertEqual(manifest["name"], "Delta Watch")
         self.assertEqual(manifest["display"], "standalone")
         self.assertEqual(manifest["start_url"], ".")
         for icon in manifest["icons"]:
@@ -297,7 +297,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v32"', sw)
+        self.assertIn('CACHE = "dft-v33"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

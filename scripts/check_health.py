@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — health check (Phase 8).
+"""Delta Watch — health check (Phase 8).
 
 The data workflows already record a failure when a run fails. This
 script covers the case they cannot see: the workflow did not run at
@@ -168,7 +168,7 @@ def main(argv=None):
     failure.save_state(state_path, state)
 
     if unhealthy and args.webhook_url:
-        lines = ["Delta Force Tracker health alert:"]
+        lines = ["Delta Watch health alert:"]
         for feed, reason, count in unhealthy:
             lines.append(f"- {feed}: {reason} (failure #{count})")
         try:

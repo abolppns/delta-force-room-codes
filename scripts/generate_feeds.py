@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — RSS feed generator (Phase 5).
+"""Delta Watch — RSS feed generator (Phase 5).
 
 Reads the v1 JSON feeds and writes RSS 2.0 files:
 
@@ -134,7 +134,7 @@ def main():
     news = load_feed(args.data_dir, "news-feed")
     changed |= write_if_changed(
         os.path.join(args.out_dir, "news.xml"),
-        rss_document("Delta Force Tracker — News",
+        rss_document("Delta Watch — News",
                      SITE_URL + "/news.html",
                      "Official Delta Force announcements, refreshed automatically.",
                      news_items(news)))
@@ -142,7 +142,7 @@ def main():
     weapons = load_feed(args.data_dir, "weapons-feed")
     changed |= write_if_changed(
         os.path.join(args.out_dir, "weapons.xml"),
-        rss_document("Delta Force Tracker — New weapons",
+        rss_document("Delta Watch — New weapons",
                      SITE_URL + "/weapons.html",
                      "New Delta Force weapons as they appear in the catalogue.",
                      weapons_items(weapons)))

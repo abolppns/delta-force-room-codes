@@ -1,4 +1,4 @@
-# Delta Force Tracker — CI.
+# Delta Watch — CI.
 #
 # Runs the whole test suite on every push and pull request:
 #   - pipeline tests (adapters, voting, freshness, conflict, atomic

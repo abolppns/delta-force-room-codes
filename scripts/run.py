@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — pipeline runner (Phase 3).
+"""Delta Watch — pipeline runner (Phase 3).
 
 Runs one feed (or all feeds): for each enabled source, fetch -> parse ->
 normalize, then the core votes / validates / writes atomically — only

@@ -1,4 +1,4 @@
-"""Delta Force Tracker — deltaforcebuilds.com adapter (Phase 3).
+"""Delta Watch — deltaforcebuilds.com adapter (Phase 3).
 
 Source: https://deltaforcebuilds.com/ (home page = weapon catalogue;
 per-weapon pages /gun/<id> = that weapon's builds).

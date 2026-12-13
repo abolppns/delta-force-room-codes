@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Delta Force Tracker — Phase 5 browser smoke test.
+/* Delta Watch — Phase 5 browser smoke test.
  *
  * Serves the repo root over HTTP (python3 http.server) and drives the
  * real site in Chrome for Testing via puppeteer-core:
@@ -206,8 +206,8 @@ try {
   check("wiki: no horizontal overflow at 390px", wiki.scrollW === wiki.innerW, `scrollW=${wiki.scrollW}`);
   // Fixes 8: per-page tab title + og tags, skip link, accordions,
   // home card spacing.
-  check("wiki: tab title is the page title (fa)", wiki.title === "ویکی بازی — دیلتا فورس ترکر", wiki.title);
-  check("wiki: og tags present", wiki.ogTitle === "Game wiki — Delta Force Tracker" && wiki.ogDesc.includes("wiki") && wiki.ogType === "website" && wiki.twitterCard === "summary_large_image" && wiki.ogImage === "https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png", wiki.ogImage);
+  check("wiki: tab title is the page title (fa)", wiki.title === "ویکی بازی — دیده‌بان دلتا", wiki.title);
+  check("wiki: og tags present", wiki.ogTitle === "Game wiki — Delta Watch" && wiki.ogDesc.includes("wiki") && wiki.ogType === "website" && wiki.twitterCard === "summary_large_image" && wiki.ogImage === "https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png", wiki.ogImage);
   check("wiki: skip link first in body, main has id", wiki.skipLink === "A|skip-link|#main" && wiki.mainId === "main", `${wiki.skipLink} main#${wiki.mainId}`);
   check("wiki: 5 accordions, all closed", wiki.detailsOpen.length === 5 && wiki.detailsOpen.every((o) => o === false), JSON.stringify(wiki.detailsOpen));
   check("wiki: gap between home search card and codes section", parseInt(wiki.searchCardMargin, 10) >= 16, wiki.searchCardMargin);
@@ -370,7 +370,7 @@ try {
   check("codes: no horizontal overflow at 390px", home.scrollW === home.innerW, `scrollW=${home.scrollW}`);
   // Fixes 8: per-page tab title, Persian digits in the countdown and
   // last-checked lines, prefilled "Wrong code?" links.
-  check("codes: tab title is the page title (fa)", home.title === "کد درها — دیلتا فورس ترکر", home.title);
+  check("codes: tab title is the page title (fa)", home.title === "کد درها — دیده‌بان دلتا", home.title);
   check("codes: countdown uses Persian digits, no Latin h/m",
     /[۰-۹]/.test(home.countdown) && !/\d+h \d+m/.test(home.countdown), home.countdown.slice(0, 80));
   check("codes: last-checked uses Persian digits", /[۰-۹]/.test(home.checked), home.checked.slice(0, 60));
@@ -398,7 +398,7 @@ try {
   check("lang toggle: English heading", en.h1 === "Today's door codes", en.h1);
   check("lang toggle: freshness chip in English",
     /Today's code|Old — not today's code|Fresh fetch failed/.test(en.chip), en.chip);
-  check("lang toggle: tab title switches to English", en.title === "Door codes — Delta Force Tracker", en.title);
+  check("lang toggle: tab title switches to English", en.title === "Door codes — Delta Watch", en.title);
 
   // Theme cycle: cinematic dark is the default, so one tap goes to
   // light and the next back to dark. #42: the crossfade via View

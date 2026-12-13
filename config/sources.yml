@@ -1,4 +1,4 @@
-# Delta Force Tracker — source registry (v1)
+# Delta Watch — source registry (v1)
 # The runner reads this file, not hardcoded URLs. Adding a source = adding
 # an entry here + one adapter in scripts/adapters/ (see docs/ARCHITECTURE.md).
 # No source is fetched unless enabled: true.

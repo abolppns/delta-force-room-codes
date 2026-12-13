@@ -1,4 +1,4 @@
-/* Delta Force Tracker — News screen.
+/* Delta Watch — News screen.
    Two sources, one page:
    - Telegram channels (data/telegram-news.json): merged stories from
      six public channels; only status="approved" items render.

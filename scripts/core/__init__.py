@@ -1,4 +1,4 @@
-"""Delta Force Tracker — core package (Phase 3, implemented).
+"""Delta Watch — core package (Phase 3, implemented).
 
 The core owns everything that is NOT source-specific:
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — fixes2 item 1: operator abilities (schema v2),
+"""Delta Watch — fixes2 item 1: operator abilities (schema v2),
 updated by Fixes 4 (2026-12-10): every ability description is now the
 verbatim in-game DEMO text from Spider's screenshots (90 screenshots,
 all 18 operators), replacing the Fandom paraphrase.

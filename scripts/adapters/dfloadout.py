@@ -1,4 +1,4 @@
-"""Delta Force Tracker — dfloadout.gg adapter (Phase 3).
+"""Delta Watch — dfloadout.gg adapter (Phase 3).
 
 Source: https://dfloadout.gg/en/mat-khau-hang-ngay ("Daily Passwords").
 Terms: MEDIUM, confirmed 2026-12-10 (Terms of Use, updated Oct 31, 2026,

@@ -1,4 +1,4 @@
-/* Delta Force Tracker — shared app core (Phase 5).
+/* Delta Watch — shared app core (Phase 5).
    i18n (fa/en), theme, data loading with offline fallback, status chips,
    toast, copy-to-clipboard, relative time. No third-party code.
    External text is rendered with textContent / createElement only —
@@ -96,8 +96,8 @@
   }
 
   /* Per-page document titles (Fixes 8): every page gets its own
-     title ("<page> — Delta Force Tracker" in en,
-     "<page> — دیلتا فورس ترکر" in fa) instead of the bare app name
+     title ("<page> — Delta Watch" in en,
+     "<page> — دیده‌بان دلتا" in fa) instead of the bare app name
      on all 26 pages, so browser history, the PWA app switcher and
      tabs each show the page. Keyed by file name; an unknown page
      falls back to the app name. */

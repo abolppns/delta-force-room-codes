@@ -1,4 +1,4 @@
-/* Delta Force Tracker — Builds screen (Phase 5).
+/* Delta Watch — Builds screen (Phase 5).
    Top Gunsmith build per weapon, with class/mode/tag filters and
    search. The displayed mode badge always comes from the code's mode
    segment (feed field "mode"), never from a label; the mode FILTER

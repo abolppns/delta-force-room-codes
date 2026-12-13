@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — photo batch (2026-12-11).
+"""Delta Watch — photo batch (2026-12-11).
 
 Spider approved all three uses of his photos once the set was
 complete; it now is. This batch is photos only (not Claude's
@@ -270,7 +270,7 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
 class TestServiceWorkerAndDocs(unittest.TestCase):
     def test_sw_precaches_new_renders_only_cache_stays_v8(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v32"', sw)
+        self.assertIn('CACHE = "dft-v33"', sw)
         for slug in NEW_RENDER_SLUGS:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', sw,
                           slug)

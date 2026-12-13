@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Delta Force Tracker — Phase 2 part B compare/favorites/import.
+"""Delta Watch — Phase 2 part B compare/favorites/import.
 
 Builds: two-build compare (differences highlighted only where both
 sides have data), favorites (star + localStorage + filter), share
