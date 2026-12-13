@@ -47,7 +47,7 @@ Full RTL/LTR support with Persian as the default: Persian numbers and times, rig
 
 ## Privacy and offline
 
-- **No account, no login, no tracking.** Preferences (language, theme, music, assistant mode) and, if the user enters one, their API key are stored only in their own browser (`localStorage`).
+- **No account, no login, no personal tracking.** Aggregate, cookie-free pageview counting via GoatCounter (no cookies, no fingerprinting, respects Do Not Track) may be enabled by the maintainer; it records only page path, referrer, browser/OS family and country-level aggregates. Preferences (language, theme, music, assistant mode) and, if the user enters one, their API key are stored only in their own browser (`localStorage`).
 - **Offline-ready PWA.** The app shell and last fetched data stay available offline with a clear notice; updates install automatically and announce themselves.
 - **No secrets in the page.** The free-model proxy holds no key in the client; the user's own key never reaches our infrastructure. See [`SECURITY.md`](SECURITY.md).
 

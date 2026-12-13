@@ -39,7 +39,9 @@ Very little personal data, by design:
   the site. Scheduled data jobs run with least-privilege tokens, and
   sensitive pipeline internals live in a private repository.
 - **Third-party requests are documented and minimal:** map tiles
-  (`cdn.th.gl`), the assistant proxy, and — only if you enable them —
+  (`cdn.th.gl`), the assistant proxy, aggregate cookie-free
+  pageview counting (`gc.zgo.at` / `*.goatcounter.com`, only when
+  the maintainer sets a site code; respects Do Not Track), and — only if you enable them —
   your chosen API provider and the on-device model download. A strict
   Content-Security-Policy on every page enforces this allowlist.
 

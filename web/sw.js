@@ -35,13 +35,15 @@
    dft-v23 (2026-12-13): on-device cancel takes effect at once,
    warm tone, FreeModel BYOK preset + freemodel.in in the CSP of
    every page, specific BYOK error messages. The
+   dft-v24 (2026-12-13): optional GoatCounter visit counter
+   (disabled until site code set; no cookies/tracking).
    on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v23";
+var CACHE = "dft-v24";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -104,6 +106,8 @@ var SHELL = [
   "./assets/css/news.css",
   "./assets/css/warfare.css",
   "./assets/img/maps/warfare-coliseum-banner.webp",
+  "./assets/js/analytics-config.js",
+  "./assets/js/analytics.js",
   "./assets/js/app.js",
   "./assets/js/assistant.js",
   "./assets/js/assistant-config.js",

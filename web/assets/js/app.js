@@ -1132,6 +1132,7 @@
         }
         var live = document.getElementById("soft-nav-live");
         if (live) live.textContent = document.title;
+        try { window.dispatchEvent(new CustomEvent("dft:pageview", { detail: { path: location.pathname } })); } catch (e) {}
         softNavBusy = false;
         document.body.classList.remove("soft-nav-loading");
         if (softNavQueued) {

@@ -1134,7 +1134,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v23";', sw)
+        self.assertIn('var CACHE = "dft-v24";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
 
 
