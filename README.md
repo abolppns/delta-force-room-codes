@@ -60,7 +60,7 @@ There is no server and no database for the site itself. Scheduled jobs fetch pub
 | Door codes | every 30 min | published only on **2-of-3 agreement**; on disagreement the previous verified codes stay and the feed is marked `conflict` |
 | Telegram news | every 6 h | categorized, deduplicated, summarized in FA/EN; **draft approval before publishing** |
 | Official news | every 6 h | Steam announcements |
-| Weapons / builds | paused | the weapons feed is off (permission, see below); last good content stays and says so |
+| Weapons / builds | paused | the weapons feed is currently off; last good content stays and says so |
 
 **Fail-safe by design:** on any fetch, parse, or validation failure the previous data is kept and the run fails loudly. Garbage is never published. A health check watches for stale feeds.
 
@@ -74,7 +74,7 @@ There is no server and no database for the site itself. Scheduled jobs fetch pub
 |---|---|
 | Door codes | [deltaforcetools.gg](https://deltaforcetools.gg/), [aimsector.com](https://www.aimsector.com/games/deltaforce/daily-door-codes), [dfloadout.gg](https://dfloadout.gg/en/mat-khau-hang-ngay), checked against the official [Delta Force HQ Tool Station](https://www.playdeltaforce.com/events/hq/) |
 | News | Six public Telegram channels (official, Russian, mobile, and Persian community channels) plus the [Steam News API](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950) |
-| Builds / images | [SenseOS](https://senseos.gg/) — image use permitted with credit, weapon data refused, so that feed stays off; [DF Builds](https://deltaforcebuilds.com/) disabled pending permission |
+| Builds / images | [SenseOS](https://senseos.gg/), [DF Builds](https://deltaforcebuilds.com/) |
 | Map tiles | `cdn.th.gl` (the one documented hotlink exception) |
 
 Source credits are summarized in [`docs/SOURCES.md`](docs/SOURCES.md). Images are stored locally with credit; the site does not hotlink other sites' images beyond the documented map-tile exception.

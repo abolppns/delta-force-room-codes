@@ -20,8 +20,8 @@ opening an issue or pull request.
   For security issues, see [SECURITY.md](SECURITY.md).
 - **Suggest a feature or a source** — use the "Feature request"
   template. For a new data source, include its terms/robots status;
-  if a source bans scraping or republication, we ask permission
-  first and do not fetch until it is granted.
+  if a source bans scraping or republication, we do not fetch
+  from it.
 
 ## Code contributions
 
