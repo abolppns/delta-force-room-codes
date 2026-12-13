@@ -1175,7 +1175,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v29";', sw)
+        self.assertIn('var CACHE = "dft-v30";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
 
 
@@ -1568,3 +1568,168 @@ class TestAssistantDeviceCancel(unittest.TestCase):
         self.assertIn("deviceInstaller.state.busy", js)
         self.assertNotIn("deviceCancel", js)
         self.assertNotIn("cancelBtn.disabled = true", js)
+
+
+PHASE3_SCRIPT = r"""
+const A = require(process.argv[1] + "/web/assets/js/assistant.js");
+const fs = require("fs");
+const root = process.argv[1];
+const read = (p) => JSON.parse(fs.readFileSync(root + "/" + p, "utf8"));
+const data = {
+  codes: read("data/room-codes.json"),
+  operators: read("data/operators.json"),
+  keycards: read("data/keycards.json"),
+  fishing: read("data/fishing.json"),
+  weapons: read("data/weapon-stats.json"),
+  ammo: read("data/ammo-chart.json"),
+  gear: read("data/gear.json"),
+  consumables: read("data/consumables.json"),
+  crafting: read("data/crafting.json"),
+  collectibles: read("data/collectibles.json"),
+  blacksite: read("data/blacksite.json"),
+  news: read("data/telegram-news.json"),
+  newsFeed: read("data/news-feed.json"),
+  warfare: read("data/warfare-maps.json"),
+  searchIndex: read("data/search-index.json"),
+  rotation: read("data/rotation.json"),
+  buildsFeed: read("data/weapons-feed.json"),
+  mapMarkers: {},
+};
+for (const slug of ["zero-dam", "layali-grove", "space-city",
+                    "tide-prison", "brakkesh", "az3"]) {
+  data.mapMarkers[slug] = read("data/maps/" + slug + ".json");
+}
+const fa = read("web/i18n/fa.json"), en = read("web/i18n/en.json");
+const look = (o, k) => {
+  const v = k.split(".").reduce((c, p) => c && c[p], o);
+  return v === undefined ? k : v;
+};
+const queries = JSON.parse(process.argv[2]);
+(async () => {
+  const out = [];
+  for (const [q, lang] of queries) {
+    const engine = A.createLocalEngine(
+      data, (k) => look(lang === "fa" ? fa : en, k));
+    out.push(await engine.answer(q, lang));
+  }
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+class TestAssistantPhase3(unittest.TestCase):
+    """Phase 3 (2026-12-13): marker focus links, suggestions from
+    site data only, topic news, in-chat build/gear comparison."""
+
+    QUERIES = [
+        ("گاوصندوق‌های زیرو دم کجان؟", "fa"),
+        ("گاوصندوق براکش کجاست", "fa"),
+        ("اکسترکت زیرو دم کجاست", "fa"),
+        ("باس زیرو دم کجاست", "fa"),
+        ("دفتر مدیر بال شرقی کجاست", "fa"),
+        ("یه مسیر برای گاوصندوق‌های اسپیس سیتی تو ۲۵ دقیقه میخوام", "fa"),
+        ("با ۵۰۰ هزار بودجه ست تجهیزات پیشنهاد بده", "fa"),
+        ("ترکیب تیم سه نفره پیشنهاد بده", "fa"),
+        ("خبر گارنا چیه", "fa"),
+        ("پچ آخر چی شده", "fa"),
+        ("دو بیلد M4A1 رو مقایسه کن", "fa"),
+        ("کلاه فولادی و کلاه فرماندهی GT5 رو مقایسه کن", "fa"),
+        ("لونا و استینگر رو مقایسه کن", "fa"),
+    ]
+
+    @classmethod
+    def setUpClass(cls):
+        proc = subprocess.run(
+            ["node", "-e", PHASE3_SCRIPT, str(ROOT),
+             json.dumps(cls.QUERIES, ensure_ascii=False)],
+            capture_output=True, text=True, timeout=60)
+        assert proc.returncode == 0, proc.stderr
+        cls.out = json.loads(proc.stdout)
+        cls.by_q = {q: r for (q, _), r in zip(cls.QUERIES, cls.out)}
+
+    def hrefs(self, q):
+        return [s["href"] for s in self.by_q[q].get("sources", [])]
+
+    def test_safe_and_extract_counts_come_from_marker_rows(self):
+        zd = json.loads((ROOT / "data/maps/zero-dam.json")
+                        .read_text(encoding="utf-8"))
+        safes = [r for r in zd["markers"]
+                 if r[0] in ("c_safe", "c_small_safe")]
+        r = self.by_q["گاوصندوق‌های زیرو دم کجان؟"]
+        self.assertEqual(r["intent"], "safes")
+        self.assertIn(str(len(safes)), r["text"])
+        self.assertTrue(any("ops-zero-dam.html?focus=" in h
+                            for h in self.hrefs(
+                                "گاوصندوق‌های زیرو دم کجان؟")))
+        extracts = [r for r in zd["markers"]
+                    if r[0].startswith("extract")]
+        r = self.by_q["اکسترکت زیرو دم کجاست"]
+        self.assertEqual(r["intent"], "extracts")
+        self.assertIn(str(len(extracts)), r["text"])
+
+    def test_map_without_safes_is_honest(self):
+        r = self.by_q["گاوصندوق براکش کجاست"]
+        self.assertEqual(r["intent"], "safes")
+        self.assertIn("ثبت نشده", r["text"])
+        self.assertFalse(any("focus=" in h for h in
+                             self.hrefs("گاوصندوق براکش کجاست")))
+
+    def test_boss_and_keycard_focus_links_with_floor(self):
+        self.assertTrue(any("floor=f3" in h for h in
+                            self.hrefs("باس زیرو دم کجاست")))
+        self.assertIn("ops-zero-dam.html?focus=-785997,367598",
+                      self.hrefs("دفتر مدیر بال شرقی کجاست"))
+
+    def test_route_gear_team_suggestions_state_their_basis(self):
+        r = self.by_q["یه مسیر برای گاوصندوق‌های اسپیس سیتی تو ۲۵ دقیقه میخوام"]
+        self.assertEqual(r["intent"], "tools-route")
+        self.assertIn("tools.html?map=space-city&goal=safes&time=25",
+                      r["text"])
+        r = self.by_q["با ۵۰۰ هزار بودجه ست تجهیزات پیشنهاد بده"]
+        self.assertEqual(r["intent"], "gear-suggestion")
+        self.assertIn("جمع قیمت راهنما", r["text"])
+        self.assertIn("رتبه‌بندی متا تو داده‌ها نیست", r["text"])
+        r = self.by_q["ترکیب تیم سه نفره پیشنهاد بده"]
+        self.assertEqual(r["intent"], "team-suggestion")
+        self.assertIn("پوشش کلاس‌ها", r["text"])
+
+    def test_topic_news_and_patch_summary_carry_source_links(self):
+        r = self.by_q["خبر گارنا چیه"]
+        self.assertEqual(r["intent"], "news")
+        self.assertIn("Garena", r["text"])
+        self.assertTrue(any(h.startswith("https://t.me/")
+                            for h in self.hrefs("خبر گارنا چیه")))
+        r = self.by_q["پچ آخر چی شده"]
+        self.assertIn("خلاصه‌ی آخرین آپدیت‌ها", r["text"])
+
+    def test_build_gear_operator_compare_in_chat(self):
+        r = self.by_q["دو بیلد M4A1 رو مقایسه کن"]
+        self.assertEqual(r["intent"], "builds-compare")
+        self.assertIn("کد ساخت", r["text"])
+        self.assertIn("2026-12-10", r["text"])  # stale warning
+        r = self.by_q["کلاه فولادی و کلاه فرماندهی GT5 رو مقایسه کن"]
+        self.assertEqual(r["intent"], "gear-compare")
+        self.assertIn("محافظت", r["text"])
+        r = self.by_q["لونا و استینگر رو مقایسه کن"]
+        self.assertEqual(r["intent"], "operator-compare")
+        # Ability kind + description, not just names.
+        self.assertIn("Detection Arrow", r["text"])
+        self.assertGreater(len(r["text"]), 400)
+
+    def test_map_engine_focus_floor_validation_static(self):
+        js = (ROOT / "web/assets/js/map-engine.js").read_text(
+            encoding="utf-8")
+        self.assertIn("function goToMarker(i)", js)
+        self.assertIn("FLOORS.indexOf(floorParam)", js)
+        self.assertIn("BOUNDS.contains", js)
+        self.assertIn("goToMarker(match)", js)
+        self.assertIn("goToMarker(i);", js)  # search click shares it
+
+    def test_datasets_and_ci_battery_static(self):
+        js = JS.read_text(encoding="utf-8")
+        for slug in ("zero-dam", "layali-grove", "space-city",
+                     "tide-prison", "brakkesh", "az3"):
+            self.assertIn(f'"maps/{slug}"', js)
+        ci = (ROOT / ".github/workflows/ci.yml").read_text(
+            encoding="utf-8")
+        self.assertIn("node tests/assistant-battery.mjs", ci)

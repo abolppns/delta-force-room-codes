@@ -38,6 +38,9 @@ const data = {
   history: read("data/history/2026-12.json"),
   rotation: read("data/rotation.json"),
   buildsFeed: read("data/weapons-feed.json"),
+  mapMarkers: Object.fromEntries(
+    ["zero-dam", "layali-grove", "space-city", "tide-prison",
+     "brakkesh", "az3"].map((slug) => [slug, read(`data/maps/${slug}.json`)])),
 };
 const fa = read("web/i18n/fa.json"), en = read("web/i18n/en.json");
 const look = (o, k) => {
@@ -367,6 +370,71 @@ seq([["اسپیس سیتی", "fa"], ["باسش کیه", "fa"]], "boss");
 seq([["M4A1 stats", "en"], ["compare it with AK-12", "en"]],
     "weapon-compare", ["M4A1", "AK-12"]);
 
+/* --- Phase 3: map markers, suggestions, topic news, compares --- */
+add("گاوصندوق‌های زیرو دم کجان؟", "fa", "safes",
+    ["16", "ops-zero-dam.html?focus="]);
+add("گاوصندوق اسپیس سیتی چند تاست", "fa", "safes", ["20"]);
+add("گاوصندوق براکش کجاست", "fa", "safes", ["ثبت نشده"]);
+add("safes in Space City", "en", "safes",
+    ["20", "ops-space-city.html?focus="]);
+add("گاوصندوق‌ها رو بگو", "fa", "safes", ["زیرو دم", "اسپیس سیتی"]);
+add("نزدیک‌ترین گاوصندوق زیرو دم کجاست", "fa", "safes",
+    ["جای الان تو رو ندارم"]);
+add("اکسترکت زیرو دم کجاست", "fa", "extracts",
+    ["9", "ops-zero-dam.html?focus="]);
+add("نقطه خروج اسپیس سیتی چند تاست", "fa", "extracts", ["4"]);
+add("خروج براکش کجاست", "fa", "extracts", ["ثبت نشده"]);
+add("extract points in Zero Dam", "en", "extracts", ["9"]);
+add("باس زیرو دم کجاست", "fa", "boss",
+    ["نشانگر باس", "floor=f3"]);
+add("دفتر مدیر بال شرقی کجاست", "fa", "keycard-lookup",
+    ["ops-zero-dam.html?focus=-785997,367598"]);
+add("اتاق‌های کی‌کارت زیرو دم کجان", "fa", "keycard-rooms",
+    ["20", "focus="]);
+add("یه مسیر برای گاوصندوق‌های اسپیس سیتی تو ۲۵ دقیقه میخوام", "fa",
+    "tools-route", ["tools.html?map=space-city&goal=safes&time=25"]);
+add("مسیر لوت زیرو دم ۱۰ دقیقه کم ریسک", "fa", "tools-route",
+    ["goal=valuable&time=10&risk=low"]);
+add("suggest a route for Brakkesh keycard rooms 40 minutes", "en",
+    "tools-route", ["map=brakkesh&goal=keycard&time=40"]);
+add("با ۵۰۰ هزار بودجه ست تجهیزات پیشنهاد بده", "fa",
+    "gear-suggestion", ["جمع قیمت راهنما"]);
+add("کلاه با بودجه ۱۰۰ هزار چی بگیرم", "fa", "gear-suggestion",
+    ["بیشترین محافظت در بودجه"]);
+add("یه جلیقه ارزون پیشنهاد بده", "fa", "gear-suggestion",
+    ["ارزان‌ترین"]);
+add("suggest a helmet under 50000 budget", "en", "gear-suggestion",
+    ["most protection in budget"]);
+add("با ۵ هزار ست کامل میخوام", "fa", "gear-suggestion",
+    ["جور نمی‌شه"]);
+add("ترکیب تیم سه نفره پیشنهاد بده", "fa", "team-suggestion",
+    ["پوشش کلاس‌ها", "D-Wolf"]);
+add("یه اسکواد چهار نفره بچین", "fa", "team-suggestion", ["4 نفره"]);
+add("تیم دو نفره با لونا پیشنهاد بده", "fa", "team-suggestion",
+    ["Luna"]);
+add("suggest a 3 player team", "en", "team-suggestion",
+    ["class coverage"]);
+add("خبر گارنا چیه", "fa", "news", ["Garena", "t.me/"]);
+add("درباره زمستان دنج خبر داری؟", "fa", "news", ["زمستان دنج"]);
+add("پچ آخر چی شده", "fa", "news", ["خلاصه‌ی آخرین آپدیت‌ها"]);
+add("news about Garena", "en", "news", ["Garena", "t.me/"]);
+add("خبر فلان چیز ناموجود", "fa", "news", ["پیدا نکردم"]);
+add("دو بیلد M4A1 رو مقایسه کن", "fa", "builds-compare",
+    ["کد ساخت", "2026-12-10"]);
+add("بیلد M4A1 و AK-12 رو مقایسه کن", "fa", "builds-compare",
+    ["M4A1", "AK-12"]);
+add("compare CI-19 builds long range and budget", "en",
+    "builds-compare", ["Long Range", "Budget"]);
+add("کلاه فولادی و کلاه فرماندهی GT5 رو مقایسه کن", "fa",
+    "gear-compare", ["محافظت"]);
+add("Steel Helmet and GT5 Commander Helmet compare", "en",
+    "gear-compare", ["Protection"]);
+add("میخوام اسلحه M4A1 رو ببینم مشخصاتش چیه", "fa", "weapon",
+    ["M4A1"]);
+add("هلمت فولادی مشخصاتش چیه", "fa", "gear");
+add("چیدمان AK-12 چیه", "fa", "builds", ["AK-12"]);
+
+
 const json = process.argv.includes("--json");
 const verbose = process.argv.includes("--verbose");
 let pass = 0;
@@ -378,7 +446,9 @@ for (const c of C) {
   let result = null;
   for (const [q, l] of steps) result = await engine.answer(q, l);
   const text = (result.text || "") + " " +
-    (result.codes || []).map((x) => x.map + " " + x.code).join(" ");
+    (result.codes || []).map((x) => x.map + " " + x.code).join(" ") +
+    " " + (result.sources || [])
+      .map((x) => x.label + " " + x.href).join(" ");
   const okIntent = c.intents.includes(result.intent);
   const okIncludes = c.includes.every((s) =>
     text.toLowerCase().includes(s.toLowerCase()));

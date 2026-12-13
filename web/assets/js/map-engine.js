@@ -463,6 +463,28 @@
     }, 4500);
   }
 
+  /* One go-to sequence for a marker row, shared by the search
+     results and the ?focus= deep link: switch to the marker's
+     floor, turn its group on, drop the valuable-only filter when
+     it would hide the marker, fly to it, ring it, open its popup. */
+  function goToMarker(i) {
+    var r = MARKERS[i];
+    if (!r) return;
+    if (r[4] !== currentFloor) setFloor(r[4]);
+    if (!groupOn[r[3]]) groupOn[r[3]] = true;
+    if (valuableOnly && !VALUABLE.has(r[0])) {
+      valuableOnly = false;
+      applyValuable();
+    }
+    buildCategoryChips();
+    syncMarkerLayers();
+    map.flyTo([r[1], r[2]], 3, { duration: 0.8 });
+    highlightAt(r[1], r[2]);
+    setTimeout(function () {
+      if (markerObjs[i]) markerObjs[i].openPopup();
+    }, 900);
+  }
+
   function wireSearch() {
     searchBox = document.getElementById("search");
     resultsBox = document.getElementById("results");
@@ -477,19 +499,9 @@
       var row = e.target.closest("[data-i]");
       if (!row) return;
       var i = parseInt(row.getAttribute("data-i"), 10);
-      var r = MARKERS[i];
       resultsBox.style.display = "none";
       searchBox.blur();
-      if (r[4] !== currentFloor) setFloor(r[4]);
-      if (!groupOn[r[3]]) groupOn[r[3]] = true;
-      if (valuableOnly && !VALUABLE.has(r[0])) {
-        valuableOnly = false;
-        applyValuable();
-      }
-      buildCategoryChips();
-      map.flyTo([r[1], r[2]], 3, { duration: 0.8 });
-      highlightAt(r[1], r[2]);
-      setTimeout(function () { markerObjs[i].openPopup(); }, 900);
+      goToMarker(i);
     });
     document.addEventListener("click", function (e) {
       if (!e.target.closest(".map-card")) resultsBox.style.display = "none";
@@ -793,21 +805,44 @@
 
     setFloor("ground");
     applyValuable(); // valuable-only starts ON: clean first view
-    /* Locked-room guide deep link: ?focus=<lat>,<lng> pans to the
-       room marker and rings it. Coordinates come from our own
-       keycard data; anything unparseable is ignored. */
+    /* Focus deep link (locked-room guides + assistant, Phase 3):
+       ?focus=<lat>,<lng> with optional &floor=<floor id>. The
+       coordinates must be finite and inside the map bounds and
+       the floor must be one of this map's floors — anything else
+       is ignored, never trusted. When a marker row matches the
+       coordinates (and the floor, when given), the full
+       search-click sequence runs on it (setFloor, group on,
+       flyTo, highlight, popup); otherwise the view pans to the
+       point on the requested floor and rings it. */
     try {
-      var focus = new URLSearchParams(window.location.search).get("focus");
+      var params = new URLSearchParams(window.location.search);
+      var focus = params.get("focus");
       var parts = focus ? focus.split(",").map(Number) : [];
-      if (parts.length === 2 && parts.every(isFinite)) {
-        valuableOnly = false;
-        applyValuable();
-        map.setView([parts[0], parts[1]], Math.max(map.getZoom(), 2));
-        L.circleMarker([parts[0], parts[1]], {
-          radius: 22, color: "#f59e0b", weight: 3, fillOpacity: 0.15
-        }).addTo(map);
+      var floorParam = params.get("floor");
+      var floor = floorParam && FLOORS.indexOf(floorParam) !== -1
+        ? floorParam : null;
+      var inBounds = parts.length === 2 && parts.every(isFinite) &&
+        BOUNDS.contains([parts[0], parts[1]]);
+      if (inBounds) {
+        var match = -1;
+        MARKERS.forEach(function (r, i) {
+          if (match !== -1) return;
+          if (r[1] === parts[0] && r[2] === parts[1] &&
+              (!floor || r[4] === floor)) match = i;
+        });
+        if (match !== -1) {
+          goToMarker(match);
+        } else {
+          if (floor && floor !== currentFloor) setFloor(floor);
+          valuableOnly = false;
+          applyValuable();
+          map.setView([parts[0], parts[1]],
+                      Math.max(map.getZoom(), 2));
+          highlightAt(parts[0], parts[1]);
+        }
         var wrap = document.querySelector(".map-wrap");
-        if (wrap) wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (wrap) wrap.scrollIntoView({ behavior: "smooth",
+                                        block: "center" });
       }
     } catch (e) { /* deep link is best-effort */ }
     addFullscreenButton();

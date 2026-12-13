@@ -51,13 +51,19 @@
    marker-based route planner) joins the shell; route markers are
    the existing data/maps/*.json files, runtime-cached on fetch
    like the map pages, so no new data entries are precached.
+   dft-v30 (2026-12-13): Phase 3 assistant intelligence — map
+   marker focus links (?focus=lat,lng&floor=), safe/extract/boss
+   marker answers, route/gear/team suggestions, topic news
+   search and in-chat build/gear comparison. The six map marker
+   files load as lazy assistant extras and stay runtime-cached,
+   so the precache list is unchanged.
    The on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v29";
+var CACHE = "dft-v30";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
