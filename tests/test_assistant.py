@@ -77,7 +77,8 @@ class TestAssistantStatic(unittest.TestCase):
         self.assertIn('id="chat-form"', html)
         self.assertIn("assets/css/assistant.css", html)
         self.assertIn("assets/js/assistant.js", html)
-        self.assertIn("connect-src 'self' https://delta-assistant-proxy", html)
+        self.assertIn("connect-src 'self' https://*.goatcounter.com "
+                      "https://delta-assistant-proxy", html)
 
     def test_chat_form_not_soft_navigated(self):
         # Regression (Spider, 2026-12-13): app.js soft-nav hijacked
@@ -1167,13 +1168,14 @@ class TestAssistantLayersStatic(unittest.TestCase):
             if page.name != "miniapp.html":
                 # Soft-nav keeps the entry CSP: every shell page
                 # carries the on-device script/worker allowances.
-                for token in ("script-src 'self' https://esm.run",
+                for token in ("script-src 'self' https://gc.zgo.at https://esm.run",
+                              "connect-src 'self' https://*.goatcounter.com",
                               "'wasm-unsafe-eval'", "worker-src 'self' blob:"):
                     self.assertIn(token, html, f"{page.name} {token}")
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v26";', sw)
+        self.assertIn('var CACHE = "dft-v27";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
 
 

@@ -68,7 +68,7 @@ jobs:
         # 5 test_thgl_* modules plus test_fixes2_abilities,
         # test_fixes2_music and test_photos stay local-only: they read
         # fixtures/mirrors outside the repo.
-        run: python3 -W error::ResourceWarning -m unittest tests.test_pipeline tests.test_design tests.test_frontend tests.test_assistant tests.test_cat3_cleanup tests.test_cat4_motion tests.test_fixes2_icons tests.test_fixes5_portraits tests.test_fixes7_ui tests.test_fixes8_ui tests.test_fixes9_ui tests.test_identity_slider tests.test_map_ui_fixes tests.test_soft_nav_license tests.test_telegram_news tests.test_warfare -v
+        run: python3 -W error::ResourceWarning -m unittest tests.test_pipeline tests.test_design tests.test_frontend tests.test_assistant tests.test_cat3_cleanup tests.test_cat4_motion tests.test_fixes2_icons tests.test_fixes5_portraits tests.test_fixes7_ui tests.test_fixes8_ui tests.test_fixes9_ui tests.test_identity_slider tests.test_map_ui_fixes tests.test_soft_nav_license tests.test_telegram_news tests.test_warfare tests.test_analytics tests.test_codes_freshness tests.test_rotation tests.test_builds tests.test_guides_history tests.test_final_fixes -v
 
       - name: Validate all feeds
         run: python3 tests/validate.py --all

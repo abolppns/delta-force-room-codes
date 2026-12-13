@@ -143,6 +143,13 @@ try {
   page.on("request", (r) => {
     if (r.url().includes("/map-tiles/")) tileReferers.push(r.headers()["referer"] || null);
   });
+  // Hermetic: never hit the real analytics endpoint in tests.
+  await page.setRequestInterception(true);
+  page.on("request", (r) => {
+    const u = r.url();
+    if (u.includes("gc.zgo.at") || u.includes(".goatcounter.com")) r.respond({status:200,contentType:"application/javascript",body:""});
+    else r.continue();
+  });
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("requestfailed", (r) => errors.push("request failed: " + r.url()));

@@ -210,6 +210,13 @@ class TestJavaScript(unittest.TestCase):
                         "web-llm@0.2.89/+esm"):
                     text = text.replace(url, "")
                 text = text.replace('? "http://" : "https://"', "")
+            if path.name == "analytics.js":
+                # Approved privacy counter (GoatCounter): exact script
+                # URL + count endpoint template only; CSP script-src/
+                # connect-src pin the same origins.
+                text = text.replace("https://gc.zgo.at/count.js", "")
+                text = text.replace(
+                    '"https://" + code + ".goatcounter.com/count"', "")
             if path.name == "codes-shared.js":
                 text = text.replace(
                     "https://github.com/abolppns/delta-force-room-codes/issues/new?",
@@ -290,7 +297,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v26"', sw)
+        self.assertIn('CACHE = "dft-v27"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

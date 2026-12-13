@@ -203,8 +203,8 @@ class TestPageTitles(unittest.TestCase):
         # common.back_to_top, weapons/builds/news/operators.count).
         # Mockup-13 identity added 14 (home.hero_*/codes_sub/
         # operators_count/sections_title/tile_*/view_all, nav.primary).
-        self.assertEqual(len(en_keys), 1016, f"en key count {len(en_keys)}")
-        self.assertEqual(len(fa_keys), 1016, f"fa key count {len(fa_keys)}")
+        self.assertEqual(len(en_keys), 1018, f"en key count {len(en_keys)}")
+        self.assertEqual(len(fa_keys), 1018, f"fa key count {len(fa_keys)}")
         for page, key in TITLE_KEYS.items():
             self.assertIn(key, en_keys, f"missing in en: {key}")
             self.assertIn(key, fa_keys, f"missing in fa: {key}")

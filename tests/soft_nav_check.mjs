@@ -31,6 +31,13 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
   const errors = [];
+  // Hermetic: never hit the real analytics endpoint in tests.
+  await page.setRequestInterception(true);
+  page.on("request", (r) => {
+    const u = r.url();
+    if (u.includes("gc.zgo.at") || u.includes(".goatcounter.com")) r.respond({status:200,contentType:"application/javascript",body:""});
+    else r.continue();
+  });
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(base + "index.html", { waitUntil: "networkidle2" });

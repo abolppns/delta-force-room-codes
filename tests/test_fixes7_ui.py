@@ -64,6 +64,7 @@ EXPECTED_COUNTS = {
     "gear": 115,
     "consumable": 38,
     "warfare": 14,
+    "page": 8,
 }
 
 
@@ -83,7 +84,7 @@ class TestSearchIndex(unittest.TestCase):
         self.assertTrue(path.exists(), "search index missing — run scripts/generate_search_index.py")
         index = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(index["schema_version"], 1)
-        self.assertEqual(len(index["entries"]), 1565)
+        self.assertEqual(len(index["entries"]), 1573)
         counts = {}
         for entry in index["entries"]:
             counts[entry["t"]] = counts.get(entry["t"], 0) + 1
@@ -99,12 +100,14 @@ class TestSearchIndex(unittest.TestCase):
             self.assertRegex(entry["u"], r"^[a-z0-9-]+\.html$")
             self.assertTrue((WEB / entry["u"]).exists(),
                             f"search target missing: {entry['u']}")
-            # Aliases exist only on operators (real names).
+            # Aliases exist only on operators (real names) and pages.
             if "a" in entry:
-                self.assertEqual(entry["t"], "operator", entry)
+                self.assertIn(entry["t"], ("operator", "page"), entry)
                 for alias in entry["a"]:
                     self.assertTrue(alias)
-                    self.assertNotIn(alias, (entry["n"]["en"], entry["n"]["fa"]))
+                    if entry["t"] == "operator":
+                        self.assertNotIn(
+                            alias, (entry["n"]["en"], entry["n"]["fa"]))
             key = (entry["n"]["en"], entry["n"]["fa"], entry["t"], entry["u"])
             self.assertNotIn(key, seen, f"duplicate entry: {key}")
             seen.add(key)
@@ -303,7 +306,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v26"', sw)
+        self.assertIn('CACHE = "dft-v27"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

@@ -80,6 +80,10 @@ function writeRoomCodes(mutator) {
   const data = JSON.parse(roomCodesOrig);
   mutator(data);
   fs.writeFileSync(roomCodesPath, JSON.stringify(data));
+  // http.server Last-Modified has 1s granularity: bump mtime so a
+  // same-second rewrite is never answered 304 with the old body.
+  const future = new Date(Date.now() + 5000);
+  fs.utimesSync(roomCodesPath, future, future);
 }
 function restoreAll() {
   fs.writeFileSync(roomCodesPath, roomCodesOrig);
@@ -111,6 +115,13 @@ try {
     const page = await ctx.newPage();
     await page.setViewport({ width, height: 844 });
     const errors = [];
+  // Hermetic: never hit the real analytics endpoint in tests.
+    await page.setRequestInterception(true);
+    page.on("request", (r) => {
+      const u = r.url();
+      if (u.includes("gc.zgo.at") || u.includes(".goatcounter.com") || u.endsWith("/sw.js")) r.respond({status:200,contentType:"application/javascript",body:""});
+      else r.continue();
+    });
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
     return { page, ctx, errors };
@@ -144,12 +155,18 @@ try {
     writeRoomCodes((d) => {
       d.status = "conflict";
       const today = new Date().toISOString().slice(0, 10);
+      d.generated_at = new Date().toISOString();
+      d.last_success_at = d.generated_at;
       d.codes.forEach((c) => { c.valid_from = today; c.status = "conflict"; });
     });
     const { page, ctx } = await freshPage();
     await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    await page.waitForFunction(
+      () => /دریافت تازه نشد|Fresh fetch failed/.test(
+        document.querySelector("#statusbar .chip")?.textContent || ""),
+      { timeout: 10000 }).catch(() => {});
     const r = await page.evaluate(() => ({
       chip: document.querySelector("#statusbar .chip").textContent,
       bannerClass: document.querySelector("#banner-slot .banner")?.className || "",
@@ -166,12 +183,18 @@ try {
     writeRoomCodes((d) => {
       d.status = "unverified";
       const today = new Date().toISOString().slice(0, 10);
+      d.generated_at = new Date().toISOString();
+      d.last_success_at = d.generated_at;
       d.codes.forEach((c) => { c.valid_from = today; c.status = "unverified"; });
     });
     const { page, ctx } = await freshPage();
     await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
     await page.waitForFunction(
       () => document.querySelectorAll("#codes .code-card").length === 6, { timeout: 10000 });
+    await page.waitForFunction(
+      () => /تأیید کامل نشده|not fully verified/.test(
+        document.querySelector("#statusbar .chip")?.textContent || ""),
+      { timeout: 10000 }).catch(() => {});
     const r = await page.evaluate(() => ({
       chip: document.querySelector("#statusbar .chip").textContent,
       banner: document.querySelector("#banner-slot .banner")?.textContent || "",
@@ -327,6 +350,7 @@ try {
     await page.setRequestInterception(true);
     let released = false;
     page.on("request", (req) => {
+      if (req.isInterceptResolutionHandled()) return;
       if (req.url().includes("room-codes.json") && !released) {
         setTimeout(() => { released = true; req.continue(); }, 2500);
       } else {
