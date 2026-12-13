@@ -91,9 +91,34 @@ class TestMusicCSP(unittest.TestCase):
             self.assertIn("script-src 'self'", csp, page.name)
             self.assertIn("object-src 'none'", csp, page.name)
             self.assertIn("base-uri 'self'", csp, page.name)
-            self.assertNotIn("*", csp, page.name)
-            self.assertNotIn("unsafe-inline", csp, page.name)
-            self.assertNotIn("unsafe-eval", csp, page.name)
+            # 4-layer assistant (2026-12-13): exact approved tokens
+            # only — pinned WebLLM CDN + wasm compile + blob worker,
+            # BYOK/HF connect origins, loopback custom server.
+            # Strip them, then the old no-wildcard/no-eval rules
+            # must still hold for everything else.
+            stripped = csp
+            for token in ("https://esm.run",
+                          "https://cdn.jsdelivr.net",
+                          "'wasm-unsafe-eval'", "blob:",
+                          "worker-src 'self' blob:;",
+                          "https://openrouter.ai",
+                          "https://api.groq.com",
+                          "https://generativelanguage.googleapis.com",
+                          "https://huggingface.co",
+                          "https://cdn-lfs.huggingface.co",
+                          "https://*.hf.co",
+                          "https://raw.githubusercontent.com",
+                          "http://localhost:*",
+                          "http://127.0.0.1:*",
+                          "https://delta-assistant-proxy."
+                          "abwalfdlmhmwdy40.workers.dev",
+                          # Pre-existing approved map-tile origin.
+                          "https://cdn.th.gl"):
+                stripped = stripped.replace(token, "")
+            self.assertNotIn("*", stripped, page.name)
+            self.assertNotIn("unsafe-inline", stripped, page.name)
+            self.assertNotIn("unsafe-eval", stripped, page.name)
+            self.assertNotIn("https://", stripped, page.name)
             # Fixes 6: the old frame-src allowance is gone —
             # nothing on the site embeds a frame any more.
             self.assertNotIn("frame-src", csp, page.name)
@@ -242,7 +267,7 @@ class TestMusicAppJs(unittest.TestCase):
 class TestMusicServiceWorker(unittest.TestCase):
     def test_cache_version_stays_dft_v8(self):
         sw = _read(SW_JS)
-        self.assertIn('CACHE = "dft-v19"', sw)
+        self.assertIn('CACHE = "dft-v21"', sw)
 
     def test_tracks_runtime_cached_never_precached(self):
         sw = _read(SW_JS)

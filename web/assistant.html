@@ -10,12 +10,16 @@
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<!-- CSP note: connect-src allows only this site and the deployed
-     assistant Worker origin (model mode is enabled; the proxy URL
-     lives in assistant-config.js). Soft navigation keeps the entry
-     page CSP, so every shell page carries the same connect-src.
-     See docs/ai-assistant.md. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://esm.run https://cdn.jsdelivr.net 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev https://openrouter.ai https://api.groq.com https://generativelanguage.googleapis.com https://esm.run https://cdn.jsdelivr.net https://huggingface.co https://cdn-lfs.huggingface.co https://*.hf.co https://raw.githubusercontent.com http://localhost:* http://127.0.0.1:*; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<!-- CSP note (4-layer assistant): connect-src allows this site,
+     the assistant Worker proxy, the three BYOK provider origins,
+     the WebLLM CDN + Hugging Face model hosts (on-device layer,
+     user-installed only) and loopback for a local custom server.
+     script-src adds the pinned WebLLM CDN + 'wasm-unsafe-eval' +
+     blob: and worker-src 'self' blob: for the on-device runtime. Soft
+     navigation keeps the entry page CSP, so every shell page
+     carries the same policy. Custom BYOK endpoints outside these
+     origins are CSP-blocked by design. See docs/ai-assistant.md. -->
 <meta name="theme-color" content="#0b0e0c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
@@ -93,6 +97,18 @@
     </div>
 
     <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="دستیار دلتا"></div>
+
+    <div class="quota-bar">
+      <button id="quota-btn" class="quota-btn" type="button"
+              aria-haspopup="true" aria-expanded="false"
+              aria-controls="quota-pop">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#icon-spark"></use></svg>
+        <span data-assistant-i18n="assistant.quota">سهمیه</span>
+        <span id="quota-model" class="quota-model"></span>
+      </button>
+      <div id="quota-pop" class="quota-pop" role="dialog"
+           aria-label="سهمیه و مدل" hidden></div>
+    </div>
 
     <div id="suggest" class="suggest"></div>
 

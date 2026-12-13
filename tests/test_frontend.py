@@ -188,6 +188,22 @@ class TestJavaScript(unittest.TestCase):
                 text = text.replace(
                     "https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev",
                     "")
+            if path.name == "assistant.js":
+                # 4-layer assistant: exact approved external origins
+                # only (BYOK presets + pinned WebLLM CDN). CSP
+                # connect-src/script-src pin the same origins; the
+                # key itself is never in the repo.
+                for url in (
+                        "https://openrouter.ai/api/v1/chat/completions",
+                        "https://generativelanguage.googleapis.com/"
+                        "v1beta/models/",
+                        "https://api.groq.com/openai/v1/"
+                        "chat/completions",
+                        "https://esm.run/@mlc-ai/web-llm@0.2.89",
+                        "https://cdn.jsdelivr.net/npm/@mlc-ai/"
+                        "web-llm@0.2.89/+esm"):
+                    text = text.replace(url, "")
+                text = text.replace('? "http://" : "https://"', "")
             if path.name == "codes-shared.js":
                 text = text.replace(
                     "https://github.com/abolppns/delta-force-room-codes/issues/new?",
@@ -268,7 +284,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v19"', sw)
+        self.assertIn('CACHE = "dft-v21"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

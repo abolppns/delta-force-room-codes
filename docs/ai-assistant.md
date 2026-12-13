@@ -1,118 +1,144 @@
-# دستیار دلتا — AI assistant environment
+# دستیار دلتا — معماری چهار لایه
 
-Status: **model chosen and wired, but OFF by default (big-move 2026-12-12).**
-Chosen model: **GLM-4.7-Flash via Cloudflare Workers AI** behind the Worker
-proxy in `docs/ai-proxy/` (decision, alternatives, privacy and the honest
-Iran-eligibility caveat: `docs/ai-proxy/decision.md`; deploy steps in
-Persian: `docs/ai-proxy/README-fa.md`). Cloudflare eligibility from Iran is
-**unconfirmed**, so `web/assets/js/assistant-config.js` ships
-`enabled: false` + `proxyUrl: ""`: the shipped engine is deterministic and
-local, makes **no external call**, and needs no key. Nothing changes for
-visitors until Spider confirms eligibility, deploys the Worker, fills
-`proxyUrl`, adds the Worker origin to the CSP `connect-src`, and flips
-`enabled: true`.
+وضعیت: **هر چهار لایه فعال‌اند (۲۰۲۶-۱۲-۱۳)**. دستیار فقط درباره‌ی بازی
+دلتا فورس و داده‌های همین سایت جواب می‌دهد؛ سؤال بیرون از بازی و تلاش
+برای دور زدن دستورها (prompt injection) در همه‌ی حالت‌ها همان‌جا و بدون
+هیچ تماس شبکه‌ای رد می‌شود. **کدهای در همیشه فقط از داده‌ی سایت
+می‌آیند و هیچ مدلی آن‌ها را نمی‌سازد.**
 
-## Files
+## چهار لایه
 
-| File | Role |
+| لایه | چی هست | هزینه/سهمیه | حریم خصوصی |
+|---|---|---|---|
+| ۱. محلی | موتور قطعی روی داده‌های سایت (کدها، اپراتورها، باس‌ها، کی‌کارت‌ها، سلاح و مهمات، تجهیزات، کرفتینگ، کلکتیبل‌ها، ماهی‌گیری، بلک سایت، خبرها، وارفر، تاریخچه، جستجو) | رایگان، بدون اینترنت بعد از بارگذاری داده‌ها | هیچ چیزی از گوشی بیرون نمی‌رود |
+| ۲. مدل رایگان | زنجیره‌ی مدل‌های رایگان Cloudflare Workers AI پشت پروکسی Worker خودمان (`docs/ai-proxy/`) | سهمیه‌ی روزانه‌ی مشترک (۱۰٬۰۰۰ Neuron)؛ عددهای منوی سهمیه **تخمینی**‌اند و ساعت ۰۰:۰۰ جهانی از نو شروع می‌شود | سؤال + تکه‌هایی از داده‌ی عمومی سایت به پروکسی می‌رود؛ حساب یا هویتی فرستاده نمی‌شود |
+| ۳. مدل روی گوشی | مدل کوچک WebLLM که کاربر خودش با یک ضربه دانلود و نصب می‌کند؛ روی GPU گوشی (WebGPU) اجرا می‌شود | دانلود یک‌باره (پایین)، بعد بدون اینترنت و بدون سهمیه | سؤال از گوشی بیرون نمی‌رود؛ فقط دانلود خود مدل از CDN/Hugging Face است |
+| ۴. کلید خودم (BYOK) | کلید API خود کاربر برای OpenRouter / Gemini / Groq یا سرویس سفارشی سازگار با OpenAI | سهمیه و هزینه با حساب خود کاربر است | کلید **فقط در localStorage همین مرورگر** می‌ماند و مستقیم از گوشی کاربر به همان سرویس می‌رود؛ هرگز به سرور یا پروکسی ما نمی‌رسد |
+
+## مسیریابی و حالت‌ها
+
+کاربر از پنل تنظیمات داخل صفحه‌ی چت (دکمه‌ی «سهمیه») حالت را انتخاب
+می‌کند و انتخابش در `localStorage` با کلید `dft-assistant-mode` ذخیره
+می‌شود:
+
+- **خودکار** (پیش‌فرض): اول جواب محلی؛ اگر سؤال باز بود و محلی جواب
+  نداشت، مدل رایگان؛ اگر سهمیه تمام شده بود یا مدل رایگان خطا داد یا
+  صادقانه گفت «پیدا نکردم»، لایه‌ی بعدی طبق «اولویت بعد از سهمیه»
+  (مدل گوشی یا کلید خودم، ذخیره‌شده در `dft-assistant-after-quota`)؛
+  اگر همه شکست خوردند، همان جواب صادقانه‌ی محلی («در داده‌های سایت
+  پیدا نکردم») نشان داده می‌شود، نه حدس.
+- **فقط محلی / مدل رایگان / مدل روی گوشی / کلید خودم** (دستی): همان
+  لایه اجباری است. اگر در دسترس نباشد یا خطا بدهد، پیام صادقانه‌ی
+  فارسی/انگلیسی با پیشنهاد برگشتن به حالت خودکار نشان داده می‌شود و
+  دستیار **بی‌صدا لایه عوض نمی‌کند**. استثنا فقط کدهای در و سلام و
+  راهنماست که همیشه محلی‌اند.
+- زیر هر جواب نوشته می‌شود کدام لایه (و کدام مدل) جواب داده:
+  «محلی»، «مدل رایگان · …»، «مدل گوشی · …» یا «کلید خودم · …».
+  دکمه‌ی سهمیه هم حالت فعال و لایه/مدل آخرین جواب را نشان می‌دهد.
+
+همه‌ی لایه‌های مدلی دقیقاً یک دستور سیستمی «فقط بازی» و همان تکه‌های
+داده‌ی سایت (`buildContextSlices`، حداکثر ۸ تکه / ۶۰۰۰ نویسه؛ برای
+مدل گوشی ۴ تکه / ۲۵۰۰ نویسه) را می‌گیرند. اگر هیچ تکه‌ی مرتبطی پیدا
+نشود، **هیچ مدلی صدا زده نمی‌شود** تا حدس نزند. خروجی مدل‌ها متن ساده
+است (مارک‌داون حذف می‌شود) و دمای نمونه‌برداری ۰٫۳ است.
+
+## لایه‌ی ۴ — کلید خودم
+
+پیش‌تنظیم‌ها:
+
+| سرویس | نشانی | مدل پیش‌فرض | احراز هویت |
+|---|---|---|---|
+| OpenRouter | `https://openrouter.ai/api/v1/chat/completions` | `openrouter/free` (قابل ویرایش) | `Authorization: Bearer` |
+| Google Gemini | `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent` | `gemini-3.5-flash-lite` | هدر `x-goog-api-key` |
+| Groq | `https://api.groq.com/openai/v1/chat/completions` | `openai/gpt-oss-120b` | `Authorization: Bearer` |
+| سفارشی | Base URL دلخواه + `/chat/completions` | دلخواه | Bearer اختیاری |
+
+- فیلد کلید از نوع password است، دکمه‌ی «تست اتصال» یک درخواست خیلی
+  کوچک می‌فرستد و «پاک کردن کلید» آن را از مرورگر حذف می‌کند.
+- هشدار امنیتی در خود پنل هست: هر کسی به گوشی/مرورگر دسترسی داشته
+  باشد می‌تواند کلید را ببیند؛ کلید گران‌قیمت نگذارید.
+- **Gemini سطح رایگان:** گوگل ممکن است از متن سؤال‌ها برای بهبود
+  محصولاتش استفاده کند؛ این در پنل هم نوشته شده.
+- خطاها به زبان ساده ترجمه می‌شوند: ۴۰۱/۴۰۳ یعنی کلید قبول نشده،
+  ۴۲۹ یعنی سهمیه/سقف تمام شده، و خطای شبکه یعنی یا اینترنت قطع است
+  یا سرویس از مرورگر جواب نمی‌دهد (CORS) یا نشانی در CSP سایت مجاز
+  نیست — مرورگر این‌ها را دقیق از هم تشخیص نمی‌دهد و پیام هم همین
+  را صادقانه می‌گوید.
+
+### محدودیت CSP برای سرویس سفارشی (مصالحه‌ی آگاهانه)
+
+سیاست امنیتی سایت (CSP) روی هر ۴۳ صفحه‌ی `web/*.html` فقط این
+مبدأها را در `connect-src` اجازه می‌دهد: خود سایت، پروکسی مدل رایگان،
+سه سرویس آماده‌ی بالا، CDN مدل گوشی و میزبان‌های Hugging Face، و
+`http://localhost:*` / `http://127.0.0.1:*` برای سرور محلی روی همان
+دستگاه. پس **سرویس سفارشی با نشانی دیگر از مرورگر مسدود است** —
+مثلاً `api.openai.com` مستقیم هم معمولاً CORS ندارد و هم اینجا
+مسدود است و پروکسی خود کاربر را می‌خواهد. این محدودیت در پنل
+تنظیمات هم نوشته شده. دلیلش این است که ناوبری نرم (soft-nav) CSP
+صفحه‌ی ورود را نگه می‌دارد، پس هر صفحه باید همین سیاست را داشته
+باشد و باز گذاشتن `connect-src` برای هر نشانی‌ای یعنی از دست رفتن
+همین لایه‌ی حفاظتی برای همه‌ی بازدیدکننده‌ها.
+
+## لایه‌ی ۳ — مدل روی گوشی
+
+- کتابخانه‌ی WebLLM نسخه‌ی پین‌شده `@mlc-ai/web-llm@0.2.89` فقط با
+  ضربه‌ی صریح کاربر روی «دانلود و نصب مدل» از CDN بارگذاری می‌شود
+  (`https://esm.run/@mlc-ai/web-llm@0.2.89` و در صورت خطا
+  `https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/+esm`).
+  **هیچ دانلود خودکاری وجود ندارد** و تا وقتی کاربر نصب نکرده، هیچ
+  درخواستی به CDN یا Hugging Face نمی‌رود.
+- قبل از دانلود، توان دستگاه بررسی می‌شود: WebGPU و آداپتور GPU،
+  پشتیبانی `shader-f16`، حافظه‌ی دستگاه (`deviceMemory`)، تعداد
+  هسته‌ها و فضای خالی (`storage.estimate`).
+  - بدون WebGPU یا حافظه‌ی کم (کمتر از ۴ گیگ): لایه در دسترس نیست و
+    دلیلش به کاربر گفته می‌شود؛ بقیه‌ی لایه‌ها کار می‌کنند.
+  - دستگاه متوسط: `Qwen2.5-0.5B-Instruct-q4f16_1-MLC`، حدود
+    **۰٫۵ گیگابایت**. فارسی‌اش ضعیف است و پنل همین را هشدار می‌دهد.
+  - دستگاه قوی (حافظه‌ی ۸ گیگ به بالا یا دسکتاپ قوی):
+    `Qwen2.5-1.5B-Instruct-q4f16_1-MLC`، حدود **۱٫۰ گیگابایت**.
+  - حجم دقیق قبل از دانلود روی دکمه نوشته می‌شود؛ نوار پیشرفت از
+    `initProgressCallback` می‌آید. لغو «بهترین تلاش» است: WebLLM
+    قطع‌کردن دانلود ندارد، پس لغو یعنی بعد از تمام‌شدن مقداردهی،
+    مدل unload و کش‌هایش پاک می‌شود و چیزی نصب‌شده نمی‌ماند.
+  - «حذف مدل از گوشی» کش‌های مدل را پاک می‌کند. سرویس‌ورکر سایت هم
+    فقط کش‌های خودش (`dft-*`) را پاک می‌کند تا به‌روزرسانی سایت،
+    مدل دانلودشده را دور نیندازد.
+- صداقت کیفیت: مدل روی گوشی از مدل رایگان ضعیف‌تر است، مخصوصاً مدل
+  ۰٫۵B در فارسی. خروجی از یک دروازه‌ی سلامت رد می‌شود (خالی، خراب
+  یا تکراری باشد نشان داده نمی‌شود و در حالت خودکار لایه‌ی بعدی
+  امتحان می‌شود).
+- CSP برای این لایه: `script-src` دو مبدأ CDN پین‌شده +
+  `'wasm-unsafe-eval'` + `blob:` و `worker-src 'self' blob:` می‌گیرد و
+  `connect-src` میزبان‌های Hugging Face
+  (`huggingface.co`، `cdn-lfs.huggingface.co`، `*.hf.co`) و
+  `raw.githubusercontent.com` (کتابخانه‌ی wasm مدل) را. این تنها
+  استثنای «بدون شخص ثالث» سایت است و در `docs/SOURCES.md` بخش ۱۲
+  ثبت شده؛ صفحه‌ی مینی‌اپ تلگرام فقط `connect-src` گرفته و
+  `script-src` آن دست‌نخورده مانده.
+
+## فایل‌ها
+
+| فایل | نقش |
 |---|---|
-| `web/assistant.html` | Chat page (mockup-16 layout, site shell: header, static drawer, footer) |
-| `web/assets/js/assistant.js` | Adapter interface + `LocalEngine` + hybrid model mode (off by default) + page UI |
-| `web/assets/js/assistant-config.js` | Model config: `enabled:false`, `proxyUrl:""` by default; no key ever |
-| `docs/ai-proxy/` | Worker proxy template + tests, decision record, Persian deploy guide |
-| `web/assets/css/assistant.css` | Chat styling; colors only from `tokens.css` variables |
-| `tests/test_assistant.py` | Static checks + Node-driven engine tests against the real data files |
+| `web/assistant.html` | صفحه‌ی چت + دکمه‌ی سهمیه/تنظیمات |
+| `web/assets/js/assistant.js` | موتور محلی + مسیریابی چهار لایه + BYOK + نصب/اجرای مدل گوشی + رابط کاربری |
+| `web/assets/js/assistant-config.js` | نشانی پروکسی مدل رایگان؛ هیچ کلیدی هرگز اینجا نیست |
+| `web/assets/css/assistant.css` | استایل چت و پنل تنظیمات (فقط توکن‌های `tokens.css`) |
+| `docs/ai-proxy/` | پروکسی Worker لایه‌ی رایگان + تست‌ها |
+| `tests/test_assistant.py` | تست‌های ایستا + موتور + ماتریس مسیریابی/BYOK/تنظیمات/توان دستگاه با mock |
+| `tests/assistant-battery.mjs` | باتری سؤال‌های موتور محلی (۲۲۷ مورد) |
 
-## Architecture
+رابط موتور همان قبلی است و فقط `layer`/`model` به نتیجه اضافه شده:
+`engine.answer(query, lang)` → `{intent, text, codes, sources,
+suggestions, layer, model?}`.
 
-The page talks to one interface only:
+## محدودیت‌های صادقانه
 
-```js
-engine.answer(query, lang)  // lang: "fa" | "en"
-  -> Promise<{
-       intent,                       // e.g. "code-map", "unknown"
-       text,                         // plain text, "\n" = new line
-       codes:   [{ map, code }],     // rendered as badges + copy buttons
-       sources: [{ label, href }],   // rendered as source chips
-       suggestions: [string]         // rendered as question chips
-     }>
-```
-
-`createAssistantEngine(data, translate, config, fetchFn)` picks the engine:
-LocalEngine unless the config explicitly enables model mode with a proxy
-URL, in which case the hybrid engine wraps it. The UI does not change.
-
-### LocalEngine (default, shipped)
-
-Deterministic FA/EN keyword matching over the site's own data, loaded with
-`DFT.fetchFeed` (so the PWA cache / localStorage offline fallback applies):
-
-- `data/room-codes.json` — code for one map, or all six. A code is only
-  presented with its `valid_from` date and a stale warning when that date is
-  not today (UTC); the source count comes from the data, never invented.
-- `data/operators.json` — operator info + abilities (FA name spellings are
-  matching aliases only), and per-class lists.
-- `data/keycards.json` — counts per map / rarity, and named-card lookup
-  (guide price is labelled as a guide value, not a live market price).
-- i18n hub texts (`hub.overview_*`, `hub.areas_*`, `hub.boss_*`,
-  `market.boss_*`) — map info and bosses, in the active language.
-- Navigation — "where is X" answers link to the section.
-
-Anything else gets the honest fallback («در داده‌های سایت نیست» wording:
-«این را در داده‌های سایت پیدا نکردم، پس حدس نمی‌زنم…») plus suggestion chips.
-The engine never invents a number, code, price or respawn time. All rendering
-is `textContent` / `createElement` (no `innerHTML` anywhere in the file).
-
-### Hybrid model mode (wired, disabled by default)
-
-Routing: LocalEngine answers everything it knows (codes, operators, bosses,
-keycards, navigation) deterministically. The model is called **only** when
-LocalEngine returns `intent: "unknown"`, and only with grounded context
-slices built client-side from the already-loaded site data (hub texts,
-operators, keycards; max 8 slices / 6,000 chars; no relevant slice = no
-model call). Any proxy/model failure (quota, 429, offline, timeout) falls
-back to the LocalEngine answer. `codes` is always `[]` from the model —
-door codes are copied from data, never generated.
-
-**Game-only scope, enforced twice:** a client guard refuses clearly
-off-topic questions (crypto, weather, homework, politics, …) with a FA/EN
-refusal and no network call, and the Worker system prompt instructs the
-model to answer only about the Delta Force game / this site and to refuse
-everything else with the same wording. The disclaimer on the page (FA+EN)
-already says open-ended questions may be sent to a model service with
-site-data slices and that no account/identity is sent.
-
-**Why a proxy:** this is a static GitHub Pages site; any model API key in
-client JS would be public. The Worker holds access server-side (Workers AI
-binding = no key at all in the default mode; the optional upstream key is a
-Worker secret only), locks CORS to the site origin, and caps body/query/
-context/output sizes plus per-IP and global daily rates.
-
-**Enabling checklist (Spider, in order):**
-
-1. Confirm Cloudflare eligibility from Iran by creating the free account
-   normally — if signup/activation is refused, stop; do not circumvent it.
-   The assistant simply stays LocalEngine-only (see decision.md).
-2. Deploy the Worker (`docs/ai-proxy/README-fa.md`), test `/` and `/ask`.
-3. Put the Worker origin in `assistant-config.js` `proxyUrl`.
-4. Add **only that origin** to the CSP `connect-src` on `assistant.html`
-   **and every other page** (soft navigation keeps the entry page's CSP,
-   so a visitor entering on the home page would otherwise be blocked).
-   While `enabled:false` / `proxyUrl:""`, CSP stays `connect-src 'self'`
-   and no external call is made — the placeholder is documented in an
-   HTML comment in `assistant.html`.
-5. Eyeball ~20 real Persian questions for grounding/refusals (Persian
-   quality is untested), then set `enabled: true`.
-6. Kill switch: `enabled: false` (or deleting the Worker) returns the
-   site to LocalEngine-only with no other change.
-
-## Limitations (honest)
-
-- Keyword matching, not understanding: word order and synonyms outside the
-  alias tables can miss, and then the answer is the honest fallback.
-- No conversation memory: each question is answered on its own
-  («کدش چیه؟» after naming a map will not resolve).
-- Weapons/builds/news questions only get a navigation link — those data
-  files are not loaded by the assistant yet (easy to add as new intents).
-- Boss/map prose comes from i18n hub texts, so it is exactly as current as
-  the hub pages are.
+- موتور محلی کلیدواژه‌ای است، نه فهم واقعی؛ سینونیم‌های بیرون از
+  جدول‌ها ممکن است به لایه‌ی مدلی برسند یا جواب صادقانه‌ی «پیدا
+  نکردم» بگیرند.
+- حافظه‌ی گفتگو محدود است (آخرین موجودیت برای سؤال‌های پیگیرانه).
+- عددهای سهمیه تخمینی‌اند؛ مصرف دقیق فقط در پنل Cloudflare است.
+- مدل گوشی روی مرورگرهای بدون WebGPU (مثل بعضی نسخه‌های سافاری/
+  فایرفاکس) اجرا نمی‌شود و کیفیت فارسی مدل کوچک ضعیف است.
+- سرویس سفارشی BYOK فقط روی مبدأهای مجاز CSP کار می‌کند (بالا).

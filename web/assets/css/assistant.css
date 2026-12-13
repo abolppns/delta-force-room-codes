@@ -294,3 +294,127 @@ body.has-music .back-to-top { bottom: 150px; }
   }
   body.has-bottom-nav .chat-log { padding-bottom: 34px; }
 }
+
+/* ---------- Quota / model menu ----------
+   Small pill above the suggestions; popover opens upward so it
+   never covers the composer. Numbers are estimates (Worker
+   /usage), labelled as such in the popover. */
+.quota-bar { position: relative; padding: 2px 2px 0; }
+.quota-btn {
+  font: inherit; font-size: var(--font-size-xs); font-weight: 700;
+  color: var(--text-muted); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 6px 14px; min-height: 44px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.quota-btn .icon { width: 15px; height: 15px; color: var(--accent-text); }
+.quota-btn:hover { color: var(--accent-text); border-color: var(--accent); }
+.quota-btn:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px;
+}
+.quota-model { color: var(--accent-text); font-weight: 600; }
+.quota-pop {
+  position: absolute; bottom: calc(100% + 8px); inset-inline-start: 2px;
+  z-index: 30; width: min(340px, calc(100vw - 32px));
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border-strong); border-radius: 18px;
+  box-shadow: var(--shadow-pop); padding: 14px 16px;
+}
+.quota-title { margin: 0 0 10px; font-weight: 800;
+  font-size: var(--font-size-sm); }
+.quota-track {
+  height: 10px; border-radius: var(--radius-pill);
+  background: var(--surface-2); border: 1px solid var(--border);
+  overflow: hidden; margin-bottom: 8px;
+}
+.quota-fill {
+  height: 100%; min-width: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
+  border-radius: var(--radius-pill);
+}
+.quota-line { margin: 0 0 6px; font-size: var(--font-size-sm);
+  line-height: 1.8; }
+.quota-models { list-style: none; margin: 8px 0 0; padding: 0;
+  display: flex; flex-direction: column; gap: 7px; }
+.quota-model-row { display: flex; align-items: center; gap: 8px;
+  font-size: var(--font-size-sm); }
+.quota-dot { flex: 0 0 9px; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--text-muted); }
+.quota-dot.st-ok { background: #3fae5a; }
+.quota-dot.st-error, .quota-dot.st-empty { background: #d64545; }
+.quota-dot.st-capped { background: var(--accent); }
+.quota-model-name { font-weight: 700; direction: ltr; }
+.quota-model-meta { color: var(--text-muted);
+  font-size: var(--font-size-xs); }
+.quota-note { margin: 10px 0 0; font-size: var(--font-size-xs);
+  color: var(--text-muted); line-height: 1.8; }
+/* Empty state: quota bar sits high, upward popover would clip under
+   the header — JS adds .drop-down when there is no room above. */
+.quota-pop.drop-down { bottom: auto; top: calc(100% + 8px); }
+
+/* ---------- Settings panel (4 layers, 2026-12-13) ----------
+   The quota popover grew into the assistant settings panel:
+   mode selector, after-quota priority, BYOK form, on-device
+   installer. Scrollable, touch targets >= 44px, tokens only. */
+.quota-pop {
+  width: min(400px, calc(100vw - 24px));
+  max-height: min(72dvh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.settings-section { margin-top: 16px; }
+.settings-choices {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px;
+}
+.settings-choice {
+  font: inherit; font-size: var(--font-size-sm); font-weight: 700;
+  color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 8px 14px; min-height: 44px; cursor: pointer;
+}
+.settings-choice.active {
+  color: var(--on-accent); background: var(--accent);
+  border-color: var(--accent);
+}
+.settings-choice:focus-visible, .settings-btn:focus-visible,
+.settings-input:focus-visible {
+  outline: 2px solid var(--focus-ring); outline-offset: 2px;
+}
+.settings-block { margin-top: 4px; }
+.settings-field { display: block; margin: 10px 0 0; }
+.settings-field-label {
+  display: block; font-size: var(--font-size-xs); font-weight: 700;
+  color: var(--text-muted); margin-bottom: 5px;
+}
+.settings-input {
+  width: 100%; box-sizing: border-box; font: inherit;
+  font-size: var(--font-size-sm); color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px; min-height: 44px;
+}
+.settings-actions {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+}
+.settings-btn {
+  font: inherit; font-size: var(--font-size-sm); font-weight: 700;
+  color: var(--accent-text); background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  padding: 8px 16px; min-height: 44px; cursor: pointer;
+}
+.settings-btn:hover { border-color: var(--accent); }
+.settings-btn:disabled { opacity: 0.55; cursor: default; }
+.settings-btn-main {
+  color: var(--on-accent); background: var(--accent);
+  border-color: var(--accent);
+}
+.settings-status { min-height: 1.2em; }
+.settings-warn { color: var(--text-muted); }
+.settings-device-probe { margin-top: 8px; }
+.settings-device-probe .settings-btn { margin-top: 10px; }
+
+/* Answer footer: which layer produced this answer. */
+.answer-layer {
+  margin-top: 8px; font-size: var(--font-size-xs);
+  color: var(--text-muted); font-weight: 600;
+}
+.open-settings-btn { margin-top: 10px; }

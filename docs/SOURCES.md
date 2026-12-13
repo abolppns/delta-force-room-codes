@@ -565,6 +565,45 @@ stencil code badges, auto-rotating map hero) is an original design
 language for this project; no third-party site's assets, text, or
 layout were copied.
 
+
+## 12. Four-layer assistant third-party exception (2026-12-13)
+
+The site rule is "no third-party loads" (see section 9). The assistant's
+optional layers are the single documented exception, and every part of
+it is **user-initiated only** — a visitor who never opens the assistant
+settings causes zero third-party requests:
+
+- **Free model layer:** questions the local engine cannot answer go to
+  Spider's own Cloudflare Worker proxy (`docs/ai-proxy/`), which calls
+  Cloudflare Workers AI. No key ships in the site; the question plus
+  slices of the site's own public data are sent, no account/identity.
+- **On-device layer:** only after the user taps "download & install"
+  does the page load the pinned WebLLM build
+  `@mlc-ai/web-llm@0.2.89` from `esm.run` (fallback
+  `cdn.jsdelivr.net`) and the chosen Qwen2.5 model weights
+  (~0.5 GB mid tier / ~1.0 GB strong tier) from Hugging Face
+  (`huggingface.co`, `cdn-lfs.huggingface.co`, `*.hf.co`, plus the
+  model wasm library from `raw.githubusercontent.com`). Nothing
+  auto-downloads; the model then runs locally on WebGPU and questions
+  never leave the device. CSP `script-src` therefore allows exactly
+  those two CDN origins + `'wasm-unsafe-eval'` + `blob:`, and
+  `worker-src 'self' blob:`, on every shell page (soft navigation keeps the
+  entry page CSP). The standalone Telegram miniapp page only received
+  the `connect-src` origins; its `script-src` is unchanged.
+- **Bring-your-own-key layer:** the user's own API key stays in their
+  browser's localStorage and is sent directly from their device to
+  the provider they picked (OpenRouter, Google Gemini, Groq, or a
+  custom OpenAI-compatible endpoint). It never reaches this site or
+  the proxy. Because CSP `connect-src` is an allowlist, custom
+  endpoints only work on the listed origins or loopback
+  (`http://localhost:*`, `http://127.0.0.1:*`); this tradeoff is
+  documented in the settings UI and `docs/ai-assistant.md`. Gemini's
+  free tier may use prompt text to improve Google products — also
+  disclosed in the UI.
+
+No data source, image, font or script outside this list was added;
+door codes are never model-generated in any layer.
+
 ## Appendix — draft permission requests (send from Spider's email)
 
 ### A. deltaforcetools.gg — `biz@deltaforcetools.gg`

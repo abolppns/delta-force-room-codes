@@ -205,3 +205,47 @@ test("model chain: WORKERS_AI_MODELS env overrides order", async () => {
   assert.equal(res.status, 502);
   assert.deepEqual(seen, ["@cf/custom/first", "@cf/custom/second"]);
 });
+
+test("usage: counters, estimate, last model, chain listed", async () => {
+  _test.resetUsage();
+  const res = await ask(GOOD, { env: { AI: { run: async (model, input) => {
+    if (model === _test.DEFAULT_MODEL_CHAIN[0]) throw new Error("429");
+    return { response: "جواب", usage: { prompt_tokens: 1000, completion_tokens: 100 } };
+  } } } });
+  assert.equal(res.status, 200);
+  const uRes = await worker.fetch(new Request("https://proxy.example/usage", {
+    headers: { Origin: ORIGIN, "cf-connecting-ip": "10.9.9.9" },
+  }), {});
+  assert.equal(uRes.status, 200);
+  assert.equal(uRes.headers.get("Access-Control-Allow-Origin"), ORIGIN);
+  const u = await uRes.json();
+  assert.equal(u.estimated, true);
+  assert.equal(u.dailyFreeNeurons, 10000);
+  assert.equal(u.requests, 1);
+  assert.equal(u.lastModel, _test.DEFAULT_MODEL_CHAIN[1]);
+  assert.equal(u.models.length, _test.DEFAULT_MODEL_CHAIN.length);
+  assert.equal(u.models[0].lastStatus, "error");
+  assert.equal(u.models[0].attempts, 1);
+  assert.equal(u.models[1].lastStatus, "ok");
+  assert.equal(u.models[1].successes, 1);
+  // qwen: 1000*4625/1e6 + 100*30475/1e6 = 7.6725 -> plus prompt-only
+  // estimate for failed first model; total rounded, remaining sane.
+  assert.ok(u.estimatedNeuronsUsed >= 8, u.estimatedNeuronsUsed);
+  assert.equal(u.remainingEstimate, 10000 - u.estimatedNeuronsUsed);
+  assert.match(u.date, /^\d{4}-\d{2}-\d{2}$/);
+});
+
+test("usage: origin locked like /ask", async () => {
+  const res = await worker.fetch(new Request("https://proxy.example/usage", {
+    headers: { Origin: "https://evil.example" },
+  }), {});
+  assert.equal(res.status, 403);
+});
+
+test("estimateNeurons: pricing + char fallback", () => {
+  const n = _test.estimateNeurons("@cf/qwen/qwen3-30b-a3b-fp8", [], "",
+    { prompt_tokens: 1000000, completion_tokens: 1000000 });
+  assert.equal(Math.round(n), 4625 + 30475);
+  assert.ok(_test.estimateNeurons("@cf/unknown/x",
+    [{ content: "x".repeat(300) }], "y".repeat(300), null) > 0);
+});

@@ -28,11 +28,17 @@
    the old shell. Room codes are network-first now (a stale code
    is worse than a slow one); other data stays
    stale-while-revalidate. Music lives in the separate unversioned
-   dft-audio cache so shell bumps no longer throw the tracks away. */
+   dft-audio cache so shell bumps no longer throw the tracks away.
+   dft-v20 (2026-12-13): chat order + model chain + quota menu.
+   dft-v21 (2026-12-13): 4-layer assistant (settings panel, BYOK,
+   on-device WebLLM) + CSP origins on every shell page. The
+   on-device model itself lives in WebLLM's own caches, which the
+   activate cleanup below must not treat as shell caches — it
+   only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v19";
+var CACHE = "dft-v21";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -334,8 +340,13 @@ self.addEventListener("install", function (event) {
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
+      /* Only OUR shell caches are deleted. The on-device model
+         (WebLLM) keeps its weights in its own caches on this
+         origin; deleting those on a shell bump would force a
+         ~0.5-1 GB re-download the user never asked for. */
       var old = keys.filter(function (k) {
-        return k !== CACHE && k !== AUDIO_CACHE;
+        return k.indexOf("dft-") === 0 &&
+          k !== CACHE && k !== AUDIO_CACHE;
       });
       /* Rescue music tracks cached in an old shell cache before
          deleting it, so the move to dft-audio loses nothing. */

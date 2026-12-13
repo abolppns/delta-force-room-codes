@@ -90,7 +90,7 @@ function rateLimited(request, env, now = Date.now()) {
 function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -205,6 +205,107 @@ const DEFAULT_MODEL_CHAIN = [
   "@cf/zai-org/glm-4.7-flash",
 ];
 
+/* Official Neuron prices per 1M input/output tokens (checked
+ * 2026-12-13, see chain comment above). Unknown/custom models get a
+ * mid-range estimate so the quota bar never silently reads zero. */
+const MODEL_PRICING = {
+  "@cf/zai-org/glm-5.3-flash": [13_636, 45_455],
+  "@cf/qwen/qwen3-30b-a3b-fp8": [4_625, 30_475],
+  "@cf/google/gemma-4-26b-a4b-it": [9_091, 27_273],
+  "@cf/zai-org/glm-4.7-flash": [5_500, 36_400],
+};
+const DAILY_FREE_NEURONS = 10_000;
+
+/* Best-effort per-isolate usage counters for GET /usage. Cloudflare
+ * may run several isolates and restarts wipe these, so every number
+ * is an ESTIMATE for the chat quota menu — exact usage lives only
+ * in the account analytics. Resets at UTC midnight like the quota. */
+let usageDay = null;
+function usageState(now = Date.now()) {
+  const dayStart = Math.floor(now / 86_400_000) * 86_400_000;
+  if (!usageDay || usageDay.dayStart !== dayStart) {
+    usageDay = { dayStart, requests: 0, models: new Map(),
+                 lastModel: null, lastAnswerAt: null };
+  }
+  return usageDay;
+}
+function modelUsage(id) {
+  const u = usageState();
+  if (!u.models.has(id)) {
+    u.models.set(id, { id, attempts: 0, successes: 0,
+                       estNeurons: 0, lastStatus: "idle" });
+  }
+  return u.models.get(id);
+}
+/* Token estimate: real usage fields when the provider returns them,
+ * else ~3 chars/token over prompt + raw answer (thinking tokens are
+ * invisible here, so this can under-count — hence «تخمینی»). */
+function estimateNeurons(model, messages, rawText, usage) {
+  const [inPrice, outPrice] = MODEL_PRICING[model] || [8_000, 35_000];
+  let inTok = usage?.prompt_tokens ?? usage?.input_tokens;
+  let outTok = usage?.completion_tokens ?? usage?.output_tokens;
+  if (!Number.isFinite(inTok)) {
+    const chars = (messages || []).reduce(
+      (n, m) => n + String(m.content || "").length, 0);
+    inTok = Math.ceil(chars / 3);
+  }
+  if (!Number.isFinite(outTok)) {
+    outTok = Math.ceil(String(rawText || "").length / 3);
+  }
+  return (inTok * inPrice + outTok * outPrice) / 1_000_000;
+}
+function recordAttempt(model, status, neurons = 0) {
+  const m = modelUsage(model);
+  if (status !== "capped") m.attempts += 1;
+  if (status === "ok") {
+    m.successes += 1;
+    const u = usageState();
+    u.lastModel = model;
+    u.lastAnswerAt = new Date().toISOString();
+  }
+  m.estNeurons += neurons;
+  m.lastStatus = status;
+}
+function usageSnapshot(env) {
+  const u = usageState();
+  // Always list the full chain (even untouched) so the menu shows
+  // every model that may answer, in chain order.
+  const ids = [...new Set([...modelChain(env), ...u.models.keys()])];
+  const models = ids.map((id) => {
+    const m = u.models.get(id) ||
+      { id, attempts: 0, successes: 0, estNeurons: 0, lastStatus: "idle" };
+    return { ...m, estNeurons: Math.round(m.estNeurons) };
+  });
+  const used = Math.round(models.reduce((n, m) => n + m.estNeurons, 0));
+  return {
+    date: new Date(u.dayStart).toISOString().slice(0, 10),
+    estimated: true,
+    requests: u.requests,
+    estimatedNeuronsUsed: used,
+    dailyFreeNeurons: DAILY_FREE_NEURONS,
+    remainingEstimate: Math.max(0, DAILY_FREE_NEURONS - used),
+    lastModel: u.lastModel,
+    lastAnswerAt: u.lastAnswerAt,
+    models,
+  };
+}
+/* /usage is read-only and cheap; still brake abuse per IP without
+ * eating the /ask quota buckets. */
+const usageBuckets = new Map();
+function usageRateLimited(request, now = Date.now()) {
+  const ip = request.headers.get("cf-connecting-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown";
+  let b = usageBuckets.get(ip);
+  if (!b || now - b.start >= 60_000) {
+    b = { start: now, count: 0 };
+    usageBuckets.set(ip, b);
+  }
+  b.count += 1;
+  if (usageBuckets.size > 10_000) usageBuckets.clear();
+  return b.count > 30;
+}
+
 function modelChain(env) {
   const list = String(env.WORKERS_AI_MODELS || "")
     .split(",").map((m) => m.trim()).filter(Boolean);
@@ -239,6 +340,7 @@ async function callWorkersAi(env, messages) {
   let lastError = null;
   for (let i = 0; i < chain.length; i += 1) {
     if (i === 0 && chain.length > 1 && firstModelDay.count >= firstCap) {
+      recordAttempt(chain[i], "capped");
       continue; // preserve quota: start from the cheaper models
     }
     const remaining = deadline - Date.now();
@@ -254,11 +356,22 @@ async function callWorkersAi(env, messages) {
       }), Math.min(perModelMs, remaining));
       // Workers AI returns { response } for chat models; some models
       // return an OpenAI-style { choices: [...] }. Accept both.
-      const text = cleanAnswer(
-        result?.response ?? result?.choices?.[0]?.message?.content ?? "");
-      if (text) return { text, model: chain[i] };
+      const raw = result?.response ??
+        result?.choices?.[0]?.message?.content ?? "";
+      const text = cleanAnswer(raw);
+      const neurons = estimateNeurons(chain[i], messages, raw,
+                                      result?.usage);
+      if (text) {
+        recordAttempt(chain[i], "ok", neurons);
+        return { text, model: chain[i] };
+      }
+      recordAttempt(chain[i], "empty", neurons);
       lastError = new Error("empty model answer");
     } catch (err) {
+      // Failed attempts may still burn Neurons; count a prompt-only
+      // estimate so the bar stays honest-ish.
+      recordAttempt(chain[i], "error",
+                    estimateNeurons(chain[i], messages, "", null));
       lastError = err; // quota / rate / 5xx / timeout -> next model
     }
   }
@@ -290,7 +403,11 @@ async function callUpstream(env, messages) {
     });
     if (!res.ok) throw new Error(`upstream HTTP ${res.status}`);
     const data = await res.json();
-    return { text: cleanAnswer(data?.choices?.[0]?.message?.content ?? ""), model };
+    const raw = data?.choices?.[0]?.message?.content ?? "";
+    const text = cleanAnswer(raw);
+    recordAttempt(model, text ? "ok" : "empty",
+                  estimateNeurons(model, messages, raw, data?.usage));
+    return { text, model };
   } finally {
     clearTimeout(timer);
   }
@@ -312,6 +429,12 @@ export default {
     if (origin !== allowedOrigin) return fail(403, "origin not allowed", null);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
+    if (request.method === "GET" && url.pathname === "/usage") {
+      if (usageRateLimited(request)) {
+        return fail(429, "rate limited", origin);
+      }
+      return json(usageSnapshot(env), 200, origin);
     }
     if (request.method !== "POST" || url.pathname !== "/ask") {
       return fail(404, "not found", origin);
@@ -341,6 +464,7 @@ export default {
     }
     if (!payload) return fail(400, "invalid payload", origin);
 
+    usageState().requests += 1;
     let text;
     let model;
     try {
@@ -369,4 +493,4 @@ export default {
 };
 
 // Exported for unit tests only.
-export const _test = { validatePayload, buildMessages, cleanAnswer, modelChain, DEFAULT_MODEL_CHAIN };
+export const _test = { validatePayload, buildMessages, cleanAnswer, modelChain, DEFAULT_MODEL_CHAIN, usageSnapshot, estimateNeurons, recordAttempt, resetUsage: () => { usageDay = null; } };
