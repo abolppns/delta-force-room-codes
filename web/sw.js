@@ -31,14 +31,17 @@
    dft-audio cache so shell bumps no longer throw the tracks away.
    dft-v20 (2026-12-13): chat order + model chain + quota menu.
    dft-v22 (2026-12-13): 4-layer assistant (settings panel, BYOK,
-   on-device WebLLM) + CSP origins on every shell page. The
+   on-device WebLLM) + CSP origins on every shell page.
+   dft-v23 (2026-12-13): on-device cancel takes effect at once,
+   warm tone, FreeModel BYOK preset + freemodel.in in the CSP of
+   every page, specific BYOK error messages. The
    on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v22";
+var CACHE = "dft-v23";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

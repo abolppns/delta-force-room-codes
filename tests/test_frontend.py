@@ -195,6 +195,12 @@ class TestJavaScript(unittest.TestCase):
                 # key itself is never in the repo.
                 for url in (
                         "https://openrouter.ai/api/v1/chat/completions",
+                        "https://freemodel.in/v1/chat/completions",
+                        "https://example.com/v1",
+                        "https://openrouter.ai",
+                        "https://freemodel.in",
+                        "https://generativelanguage.googleapis.com",
+                        "https://api.groq.com",
                         "https://generativelanguage.googleapis.com/"
                         "v1beta/models/",
                         "https://api.groq.com/openai/v1/"
@@ -284,7 +290,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v22"', sw)
+        self.assertIn('CACHE = "dft-v23"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

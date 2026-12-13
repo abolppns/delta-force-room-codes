@@ -34,12 +34,18 @@ class TestAssistantStatic(unittest.TestCase):
         # (BYOK presets + pinned WebLLM CDN + scheme literals in
         # normalizeBaseUrl). Anything else external fails here.
         for url in ("https://openrouter.ai/api/v1/chat/completions",
+                    "https://freemodel.in/v1/chat/completions",
+                    "https://example.com/v1",
                     "https://generativelanguage.googleapis.com/"
                     "v1beta/models/",
                     "https://api.groq.com/openai/v1/chat/completions",
                     "https://esm.run/@mlc-ai/web-llm@0.2.89",
                     "https://cdn.jsdelivr.net/npm/@mlc-ai/"
                     "web-llm@0.2.89/+esm",
+                    "https://openrouter.ai",
+                    "https://freemodel.in",
+                    "https://generativelanguage.googleapis.com",
+                    "https://api.groq.com",
                     '? "http://" : "https://"'):
             js = js.replace(url, "")
         self.assertNotIn("http://", js)
@@ -65,8 +71,8 @@ class TestAssistantStatic(unittest.TestCase):
     def test_page_shell_and_disclaimer(self):
         html = PAGE.read_text(encoding="utf-8")
         self.assertIn("دستیار دلتا", html)
-        self.assertIn("فقط دربارهٔ بازی دلتا فورس جواب می‌دهد", html)
-        self.assertIn("هیچ حساب یا هویتی فرستاده نمی‌شود", html)
+        self.assertIn("فقط دربارهٔ بازی دلتا فورس جواب می‌ده", html)
+        self.assertIn("هیچ حساب یا هویتی فرستاده نمی‌شه", html)
         self.assertIn('id="chat-log"', html)
         self.assertIn('id="chat-form"', html)
         self.assertIn("assets/css/assistant.css", html)
@@ -157,6 +163,105 @@ class TestAssistantEngine(unittest.TestCase):
             capture_output=True, text=True, timeout=60)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
+
+    def test_warm_tone_variation_and_notfound_detector(self):
+        # Spider 2026-12-13: assistant sounded «خیلی خشک» (too dry).
+        # Repeated intents on ONE engine instance must rotate phrasing
+        # (not the identical robotic sentence), codes stay exact, and
+        # the not-found detector phrase must stay consistent across
+        # the local unknown text, the client model prompt exact reply
+        # and the Worker prompt exact reply.
+        script = r"""
+const A = require(process.argv[1] + "/web/assets/js/assistant.js");
+const fs = require("fs");
+const root = process.argv[1];
+const read = (p) => JSON.parse(fs.readFileSync(root + "/" + p, "utf8"));
+const data = {
+  codes: read("data/room-codes.json"),
+  operators: read("data/operators.json"),
+  keycards: read("data/keycards.json"),
+  fishing: read("data/fishing.json"),
+};
+const fa = read("web/i18n/fa.json"), en = read("web/i18n/en.json");
+const look = (o, k) => {
+  const v = k.split(".").reduce((c, p) => c && c[p], o);
+  return v === undefined ? k : v;
+};
+(async () => {
+  const out = {};
+  const e = A.createLocalEngine(data, (k) => look(fa, k));
+  out.greetings = [];
+  for (let i = 0; i < 3; i++)
+    out.greetings.push((await e.answer("سلام", "fa")).text);
+  out.codes = [];
+  for (let i = 0; i < 3; i++) {
+    const r = await e.answer("کد امروز اسپیس سیتی چیه؟", "fa");
+    out.codes.push({ text: r.text, code: r.codes[0].code });
+  }
+  out.unknowns = [];
+  for (let i = 0; i < 3; i++)
+    out.unknowns.push((await e.answer("چیز نامربوط ناموجود فلان", "fa")).text);
+  const ee = A.createLocalEngine(data, (k) => look(en, k));
+  out.unknownEn = (await ee.answer("xyzzy plugh nonsense", "en")).text;
+  out.offFa = A.offTopicAnswer("fa", (k) => look(fa, k)).text;
+  out.offEn = A.offTopicAnswer("en", (k) => look(en, k)).text;
+  out.promptFa = A.buildModelMessages("سؤال", "fa",
+    [{ label: "L", href: "codes.html", text: "x" }])[0].content;
+  out.promptEn = A.buildModelMessages("q", "en",
+    [{ label: "L", href: "codes.html", text: "x" }])[0].content;
+  out.detect = [
+    A.isNotFoundText("این یکی رو تو داده‌های سایت پیدا نکردم، پس حدس نمی‌زنم؛ یه سؤال دیگه درباره‌ی بازی بپرس تا کمکت کنم."),
+    A.isNotFoundText("Hmm, I could not find that one in the site's data, so I won't guess — ask me something else about the game and I'll help."),
+    A.isNotFoundText(out.unknowns[0]),
+    A.isNotFoundText(out.unknownEn),
+    A.isNotFoundText("کد درِ اسپیس سیتی اینه."),
+  ];
+  console.log(JSON.stringify(out));
+})();
+"""
+        proc = subprocess.run(
+            ["node", "-e", script, str(ROOT)],
+            capture_output=True, text=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = json.loads(proc.stdout)
+        # rotation: three asks, three different phrasings
+        self.assertEqual(len(set(out["greetings"])), 3)
+        self.assertEqual(len(set(c["text"] for c in out["codes"])), 3)
+        self.assertEqual(len(set(out["unknowns"])), 3)
+        # facts exact: same code from data every time
+        expected = next(c["code"] for c in self.codes["codes"]
+                        if c["map"] == "Space City")
+        self.assertEqual([c["code"] for c in out["codes"]],
+                         [str(expected)] * 3)
+        # honest + helpful not-found, polite-but-firm off-topic
+        for text in out["unknowns"]:
+            self.assertIn("پیدا نکردم", text)
+            self.assertIn("حدس نمی‌زنم", text)
+        self.assertIn("could not find", out["unknownEn"])
+        self.assertIn("فقط دربارهٔ بازی دلتا فورس", out["offFa"])
+        self.assertIn("only answer about the Delta Force game",
+                      out["offEn"])
+        # detector consistency client prompt <-> detector
+        self.assertEqual(out["detect"], [True, True, True, True, False])
+        self.assertIn("این یکی رو تو داده‌های سایت پیدا نکردم",
+                      out["promptFa"])
+        self.assertIn("I could not find that one in the site's data",
+                      out["promptEn"])
+        # warm-tone instruction in the model prompt, grounding kept
+        for prompt in (out["promptFa"], out["promptEn"]):
+            self.assertIn("TONE: warm and casual", prompt)
+            self.assertIn("never sound like a robot", prompt)
+            self.assertIn("Never invent or guess numbers", prompt)
+            self.assertIn("NO markdown", prompt)
+        # Worker prompt carries the same exact replies + tone
+        worker = (ROOT / "docs" / "ai-proxy" / "cloudflare-worker" /
+                  "src" / "index.js").read_text(encoding="utf-8")
+        self.assertIn("این یکی رو تو داده‌های سایت پیدا نکردم، پس "
+                      "حدس نمی‌زنم؛ یه سؤال دیگه درباره‌ی بازی بپرس "
+                      "تا کمکت کنم.", worker)
+        self.assertIn("I could not find that one in the site's data",
+                      worker)
+        self.assertIn("TONE: warm and casual", worker)
 
     def test_code_for_map_matches_data(self):
         (result,) = self.ask([["کد امروز اسپیس سیتی چیه؟", "fa"]])
@@ -656,7 +761,8 @@ function settings(mode, extra) {
     [{ label: "Operators", href: "operators.html", text: "Luna" }]);
   out.systemHasGameOnly = msgs[0].content.includes("GAME-ONLY");
   const reqs = {};
-  for (const provider of ["openrouter", "gemini", "groq", "custom"]) {
+  for (const provider of ["openrouter", "freemodel", "gemini",
+                           "groq", "custom"]) {
     const cfgB = A.resolveByokConfig({
       provider, models: { custom: "local-model" },
       baseUrl: "localhost:11434/v1/",
@@ -676,21 +782,71 @@ function settings(mode, extra) {
     { candidates: [{ content: { parts: [{ text: "سلام " },
                                         { text: "دنیا" }] } }] });
 
-  // BYOK error mapping: 401 / 429 / CORS TypeError / empty.
+  // BYOK error mapping: status + error.code body, read on !ok.
   const groqCfg = A.resolveByokConfig(
     { provider: "groq", keys: { groq: "k" } });
-  const errOf = async (fetchFn) => {
-    try { await A.callByok(groqCfg, msgs, fetchFn); return "ok"; }
-    catch (err) { return err.code; }
+  const errOf = async (fetchFn, cfg) => {
+    try { await A.callByok(cfg || groqCfg, msgs, fetchFn); return "ok"; }
+    catch (err) { return err.code + ":" + err.status; }
   };
-  out.err401 = await errOf(async () =>
-    ({ ok: false, status: 401, json: async () => ({}) }));
-  out.err429 = await errOf(async () =>
-    ({ ok: false, status: 429, json: async () => ({}) }));
+  const httpErr = (status, body) => async () =>
+    ({ ok: false, status, json: async () => body || {} });
+  const codeErr = (status, code) =>
+    httpErr(status, { error: { code, message: "x" } });
+  out.err401 = await errOf(httpErr(401));
+  out.err403 = await errOf(httpErr(403));
+  out.err403Scope = await errOf(codeErr(403, "insufficient_scope"));
+  out.err403Upgrade = await errOf(codeErr(403, "upgrade_required"));
+  out.err403Telegram = await errOf(
+    codeErr(403, "telegram_verification_required"));
+  out.err404Model = await errOf(codeErr(404, "model_not_found"));
+  out.err404ModelMsg = await errOf(httpErr(404,
+    { error: { message: "The model xyz does not exist" } }));
+  out.err404Endpoint = await errOf(httpErr(404));
+  out.err402 = await errOf(httpErr(402));
+  out.err429 = await errOf(httpErr(429));
+  out.err500 = await errOf(httpErr(500));
+  out.err503 = await errOf(httpErr(503,
+    { error: { code: "overloaded" } }));
+  out.err400 = await errOf(httpErr(400));
+  out.errBadBody = await errOf(async () => ({
+    ok: false, status: 401,
+    json: async () => { throw new Error("not json"); } }));
   out.errCors = await errOf(async () => {
     throw new TypeError("Failed to fetch");
   });
   out.errEmpty = await errOf(async () => okJson({ choices: [] }));
+  // CSP pre-flight: a custom origin outside the allowlist is
+  // refused with err_csp BEFORE any fetch (Spider's FreeModel
+  // failure); allowlisted + loopback origins pass.
+  let cspFetches = 0;
+  const customCfg = (baseUrl) => A.resolveByokConfig({
+    provider: "custom", models: { custom: "m" },
+    baseUrl, keys: { custom: "k" } });
+  out.errCsp = await errOf(async () => {
+    cspFetches++;
+    return okJson({ choices: [{ message: { content: "x" } }] });
+  }, customCfg("https://api.openai.com/v1"));
+  out.errCspFetches = cspFetches;
+  out.originAllowed = [
+    A.byokOriginAllowed("https://freemodel.in/v1/chat/completions"),
+    A.byokOriginAllowed("https://openrouter.ai/api/v1/x"),
+    A.byokOriginAllowed("https://api.openai.com/v1/x"),
+    A.byokOriginAllowed("http://localhost:11434/v1/x"),
+    A.byokOriginAllowed("http://127.0.0.1:8080/v1/x"),
+    A.byokOriginAllowed("https://evil-freemodel.in/v1/x"),
+    A.byokOriginAllowed("https://freemodel.in.evil.example/v1/x"),
+    A.byokOriginAllowed("not a url"),
+  ];
+  out.cspOrigins = A.BYOK_CSP_ORIGINS;
+  // Specific FA/EN messages carry the HTTP status.
+  out.errTextFa = A.assistantErrorText("fa", null,
+    { code: "telegram", status: 403 });
+  out.errTextEn = A.assistantErrorText("en", null,
+    { code: "endpoint", status: 404 });
+  out.errTextCspFa = A.assistantErrorText("fa", null,
+    { code: "csp", status: null });
+  out.freemodelPreset = A.BYOK_PROVIDERS.freemodel;
   out.testConn = await A.testByokConnection(groqCfg, async () =>
     okJson({ choices: [{ message: { content: "ok" } }] }))
     .then((r) => r.text);
@@ -839,11 +995,58 @@ class TestAssistantLayers(unittest.TestCase):
 
     def test_byok_error_mapping_and_test_connection(self):
         o = self.out
-        self.assertEqual(o["err401"], "key")
-        self.assertEqual(o["err429"], "quota")
-        self.assertEqual(o["errCors"], "network")
-        self.assertEqual(o["errEmpty"], "empty")
+        self.assertEqual(o["err401"], "key:401")
+        self.assertEqual(o["err403"], "forbidden:403")
+        self.assertEqual(o["err403Scope"], "scope:403")
+        self.assertEqual(o["err403Upgrade"], "upgrade:403")
+        self.assertEqual(o["err403Telegram"], "telegram:403")
+        self.assertEqual(o["err404Model"], "model:404")
+        self.assertEqual(o["err404ModelMsg"], "model:404")
+        self.assertEqual(o["err404Endpoint"], "endpoint:404")
+        self.assertEqual(o["err402"], "tokens:402")
+        self.assertEqual(o["err429"], "quota:429")
+        self.assertEqual(o["err500"], "provider:500")
+        self.assertEqual(o["err503"], "provider:503")
+        self.assertEqual(o["err400"], "http:400")
+        self.assertEqual(o["errBadBody"], "key:401")
+        self.assertEqual(o["errCors"], "network:null")
+        self.assertEqual(o["errEmpty"], "empty:null")
         self.assertEqual(o["testConn"], "ok")
+        # CSP pre-flight: specific code, zero fetches sent.
+        self.assertEqual(o["errCsp"], "csp:null")
+        self.assertEqual(o["errCspFetches"], 0)
+        self.assertEqual(o["originAllowed"],
+                         [True, True, False, True, True,
+                          False, False, False])
+        self.assertEqual(o["cspOrigins"], [
+            "https://openrouter.ai", "https://freemodel.in",
+            "https://generativelanguage.googleapis.com",
+            "https://api.groq.com"])
+        # Messages are specific and show the status.
+        self.assertIn("telegram_verification_required",
+                      o["errTextFa"])
+        self.assertIn("403", o["errTextFa"])
+        self.assertIn("https://example.com/v1", o["errTextEn"])
+        self.assertIn("404", o["errTextEn"])
+        self.assertIn("CSP", o["errTextCspFa"])
+        self.assertIn("FreeModel", o["errTextCspFa"])
+
+    def test_freemodel_preset(self):
+        preset = self.out["freemodelPreset"]
+        self.assertEqual(preset["label"], "FreeModel")
+        self.assertEqual(preset["kind"], "openai")
+        self.assertTrue(preset["keyRequired"])
+        self.assertEqual(preset["url"],
+                         "https://freemodel.in/v1/chat/completions")
+        self.assertEqual(preset["defaultModel"],
+                         "deepseek-v4.1-flash-1017")
+        req = self.out["reqs"]["freemodel"]
+        self.assertEqual(req["url"],
+                         "https://freemodel.in/v1/chat/completions")
+        self.assertEqual(req["body"]["model"],
+                         "deepseek-v4.1-flash-1017")
+        self.assertEqual(req["headers"]["Authorization"],
+                         "Bearer k-freemodel")
 
     def test_settings_persistence(self):
         o = self.out
@@ -887,6 +1090,11 @@ class TestAssistantLayersStatic(unittest.TestCase):
                        "testByokConnection", "assistant.byok_warn",
                        "assistant.byok_gemini_note",
                        "assistant.byok_custom_note",
+                       "assistant.byok_freemodel_note",
+                       "assistant.byok_base_hint",
+                       "assistant.err_csp", "assistant.err_telegram",
+                       "assistant.err_endpoint", "assistant.err_tokens",
+                       "byokOriginAllowed", "BYOK_CSP_ORIGINS",
                        "installDeviceModel", "deviceAnswer",
                        "initProgressCallback", "CreateMLCEngine",
                        "@mlc-ai/web-llm@0.2.89"):
@@ -906,12 +1114,17 @@ class TestAssistantLayersStatic(unittest.TestCase):
         for page in pages:
             html = page.read_text(encoding="utf-8")
             for origin in ("https://openrouter.ai",
+                           "https://freemodel.in",
                            "https://api.groq.com",
                            "https://generativelanguage.googleapis.com",
                            "https://huggingface.co",
                            "http://localhost:*",
                            "http://127.0.0.1:*"):
                 self.assertIn(origin, html, f"{page.name} {origin}")
+            # Exact origin only — never a freemodel wildcard.
+            self.assertNotIn("*.freemodel.in", html, page.name)
+            self.assertEqual(html.count("https://freemodel.in"), 1,
+                             page.name)
             if page.name != "miniapp.html":
                 # Soft-nav keeps the entry CSP: every shell page
                 # carries the on-device script/worker allowances.
@@ -921,7 +1134,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v22";', sw)
+        self.assertIn('var CACHE = "dft-v23";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
 
 
@@ -949,3 +1162,368 @@ class AssistantPolishTests(unittest.TestCase):
         self.assertNotIn("send.disabled = !engineReady || busy", js)
         self.assertNotIn("chip.disabled = !engineReady || busy", js)
         self.assertIn("input.disabled = false", js)
+
+
+DEVICE_CANCEL_SCRIPT = r"""
+const A = require(process.argv[1] + "/web/assets/js/assistant.js");
+const MODEL = A.DEVICE_MODELS.mid.id;
+const flush = async () => {
+  for (let i = 0; i < 20; i++) await Promise.resolve();
+  await new Promise((r) => setTimeout(r, 0));
+};
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((res, rej) => { resolve = res; reject = rej; });
+  return { promise, resolve, reject };
+}
+const withTimeout = (p, label) => Promise.race([p,
+  new Promise((_, rej) =>
+    setTimeout(() => rej(new Error("timeout: " + label)), 2000))]);
+
+/* Rig with a mocked WebLLM whose CreateMLCEngine never settles
+   until the test settles it — the slow ~1 GB download. */
+function makeRig(opts) {
+  opts = opts || {};
+  const rig = { creates: [], installed: [], clears: 0, unloads: [] };
+  rig.webllm = { CreateMLCEngine: (id, o) => {
+    const call = { id, progress: o && o.initProgressCallback,
+                   deferred: deferred() };
+    call.engine = { name: "engine-" + (rig.creates.length + 1),
+      unload: async () => { rig.unloads.push(call.engine.name); } };
+    rig.creates.push(call);
+    return call.deferred.promise;
+  } };
+  rig.installer = A.createDeviceInstaller({
+    probe: opts.probe || (async () => ({ model: { id: MODEL } })),
+    importWebLLM: opts.importWebLLM ||
+      (async () => rig.webllm),
+    /* Mirrors the UI clearDeviceCaches guard contract. */
+    clearCaches: async (guard) => {
+      if (!guard || guard()) rig.clears++;
+    },
+    setInstalled: (id) => { rig.installed.push(id); },
+    onChange: () => {},
+  });
+  rig.snap = () => ({
+    busy: rig.installer.state.busy,
+    status: rig.installer.state.status,
+    progress: rig.installer.state.progress,
+    engine: rig.installer.state.engine
+      ? rig.installer.state.engine.name : null,
+    creates: rig.creates.length,
+    clears: rig.clears,
+    installed: rig.installed.slice(),
+    unloads: rig.unloads.slice(),
+  });
+  return rig;
+}
+
+(async () => {
+  const out = {};
+
+  // 1. Cancel mid-download: UI state flips immediately while the
+  //    download is still pending; late progress is ignored; the
+  //    eventual settle unloads + wipes partial caches and never
+  //    marks anything installed.
+  let rig = makeRig();
+  let outcome = rig.installer.install();
+  await flush();
+  rig.creates[0].progress({ text: "half", progress: 0.4 });
+  out.midDownload = rig.snap();
+  out.cancelReturned = rig.installer.cancel();
+  out.afterCancelSync = rig.snap();
+  rig.creates[0].progress({ text: "late", progress: 0.8 });
+  out.afterLateProgress = rig.snap();
+  out.cancelOutcome = await withTimeout(outcome, "cancel outcome");
+  rig.creates[0].deferred.resolve(rig.creates[0].engine);
+  await flush();
+  out.afterSettle = rig.snap();
+
+  // 2. Re-download immediately after cancel; the old download
+  //    settling during the new one must not clear the new
+  //    install's caches or state. Delete after install works.
+  rig = makeRig();
+  rig.installer.install();
+  await flush();
+  rig.installer.cancel();
+  outcome = rig.installer.install();
+  await flush();
+  out.reDownload = rig.snap();
+  rig.creates[1].progress({ text: "new", progress: 0.25 });
+  rig.creates[0].deferred.resolve(rig.creates[0].engine);
+  await flush();
+  out.oldSettledDuringNew = rig.snap();
+  rig.creates[1].deferred.resolve(rig.creates[1].engine);
+  out.reDownloadOutcome = await withTimeout(outcome, "re-download");
+  await flush();
+  out.reInstalled = rig.snap();
+  out.deleteOutcome = await rig.installer.deleteModel();
+  await flush();
+  out.afterDelete = rig.snap();
+
+  // 3. Old download settling after the new install completed:
+  //    no cache clear, installed state/engine untouched.
+  rig = makeRig();
+  rig.installer.install();
+  await flush();
+  rig.installer.cancel();
+  rig.installer.install();
+  await flush();
+  rig.creates[1].deferred.resolve(rig.creates[1].engine);
+  await flush();
+  rig.creates[0].deferred.resolve(rig.creates[0].engine);
+  await flush();
+  out.oldSettledAfterInstalled = rig.snap();
+  await rig.installer.deleteModel();
+  await flush();
+  out.deleteAfterOldSettle = rig.snap();
+
+  // 4. Cancelled download never settles: re-download still works.
+  rig = makeRig();
+  rig.installer.install();
+  await flush();
+  rig.installer.cancel();
+  rig.installer.install();
+  await flush();
+  rig.creates[1].deferred.resolve(rig.creates[1].engine);
+  await flush();
+  out.neverSettles = rig.snap();
+
+  // 5. Cancel during probe: import/CreateMLCEngine never run for
+  //    the cancelled attempt; a fresh install works afterwards.
+  const probeD = deferred();
+  let probeCalls = 0, importCalls = 0;
+  rig = makeRig({
+    probe: () => {
+      probeCalls++;
+      return probeCalls === 1 ? probeD.promise
+        : Promise.resolve({ model: { id: MODEL } });
+    },
+    importWebLLM: async () => { importCalls++; return rig.webllm; },
+  });
+  rig.installer.install();
+  await flush();
+  out.probePhase = rig.snap();
+  rig.installer.cancel();
+  out.probeCancelledSync = rig.snap();
+  probeD.resolve({ model: { id: MODEL } });
+  await flush();
+  out.probeSettledAfterCancel = rig.snap();
+  out.probeImportCalls = importCalls;
+  rig.installer.install();
+  await flush();
+  rig.creates[0].deferred.resolve(rig.creates[0].engine);
+  await flush();
+  out.probeRetryInstalled = rig.snap();
+
+  // 6. Cancel during import: CreateMLCEngine never called for
+  //    the cancelled attempt; retry works.
+  const importD = deferred();
+  let importPhaseCalls = 0;
+  rig = makeRig({
+    importWebLLM: () => {
+      importPhaseCalls++;
+      return importPhaseCalls === 1 ? importD.promise
+        : Promise.resolve(rig.webllm);
+    },
+  });
+  rig.installer.install();
+  await flush();
+  out.importPhase = rig.snap();
+  rig.installer.cancel();
+  out.importCancelledSync = rig.snap();
+  importD.resolve(rig.webllm);
+  await flush();
+  out.importSettledAfterCancel = rig.snap();
+  rig.installer.install();
+  await flush();
+  rig.creates[0].deferred.resolve(rig.creates[0].engine);
+  await flush();
+  out.importRetryInstalled = rig.snap();
+
+  // 7. Download rejects after cancel: stays "cancelled" (not
+  //    error), partial caches wiped, retry works.
+  rig = makeRig();
+  rig.installer.install();
+  await flush();
+  rig.installer.cancel();
+  rig.creates[0].deferred.reject(new Error("network down"));
+  await flush();
+  out.rejectAfterCancel = rig.snap();
+  rig.installer.install();
+  await flush();
+  rig.creates[1].deferred.resolve(rig.creates[1].engine);
+  await flush();
+  out.rejectRetryInstalled = rig.snap();
+
+  // 8. Guards: cancel when idle is a no-op; double install while
+  //    busy starts no second download; install error is honest
+  //    and retryable.
+  rig = makeRig();
+  out.cancelIdle = rig.installer.cancel();
+  out.idleSnap = rig.snap();
+  rig.installer.install();
+  out.doubleInstall = await rig.installer.install();
+  await flush();
+  out.doubleInstallSnap = rig.snap();
+  rig.creates[0].deferred.reject(new Error("boom"));
+  await flush();
+  out.installError = rig.snap();
+  rig.installer.install();
+  await flush();
+  rig.creates[1].deferred.resolve(rig.creates[1].engine);
+  await flush();
+  out.errorRetryInstalled = rig.snap();
+
+  console.log(JSON.stringify(out));
+})().catch((err) => { console.error(err); process.exit(1); });
+"""
+
+
+class TestAssistantDeviceCancel(unittest.TestCase):
+    """On-device cancel (Spider 2026-12-13: download works,
+    cancel doesn't). Mocked slow/never-settling CreateMLCEngine
+    drives createDeviceInstaller; the panel renders from the
+    same state, so state flips here are the UI flips."""
+
+    @classmethod
+    def setUpClass(cls):
+        proc = subprocess.run(
+            ["node", "-e", DEVICE_CANCEL_SCRIPT, str(ROOT)],
+            capture_output=True, text=True, timeout=60)
+        assert proc.returncode == 0, proc.stderr
+        cls.out = json.loads(proc.stdout)
+        cls.model = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC"
+
+    def test_cancel_mid_download_is_immediate(self):
+        o = self.out
+        self.assertTrue(o["midDownload"]["busy"])
+        self.assertEqual(o["midDownload"]["progress"]["pct"], 40)
+        self.assertTrue(o["cancelReturned"])
+        # Synchronously after cancel, download still pending:
+        # not busy, cancelled, no progress -> panel re-renders
+        # to not-installed with the install button.
+        snap = o["afterCancelSync"]
+        self.assertFalse(snap["busy"])
+        self.assertEqual(snap["status"], "cancelled")
+        self.assertIsNone(snap["progress"])
+        self.assertEqual(snap["installed"], [])
+        # Progress from the cancelled generation is ignored and
+        # the install outcome resolves without waiting ~1 GB.
+        self.assertIsNone(o["afterLateProgress"]["progress"])
+        self.assertEqual(o["cancelOutcome"], {"code": "cancelled"})
+
+    def test_settle_after_cancel_cleans_up_never_installs(self):
+        snap = self.out["afterSettle"]
+        self.assertEqual(snap["unloads"], ["engine-1"])
+        self.assertEqual(snap["clears"], 1)
+        self.assertEqual(snap["installed"], [])
+        self.assertFalse(snap["busy"])
+        self.assertEqual(snap["status"], "cancelled")
+        self.assertIsNone(snap["engine"])
+
+    def test_redownload_after_cancel_old_settle_during_new(self):
+        o = self.out
+        self.assertTrue(o["reDownload"]["busy"])
+        self.assertEqual(o["reDownload"]["creates"], 2)
+        snap = o["oldSettledDuringNew"]
+        # Old engine unloaded, but the new install's caches and
+        # state are untouched.
+        self.assertEqual(snap["unloads"], ["engine-1"])
+        self.assertEqual(snap["clears"], 0)
+        self.assertTrue(snap["busy"])
+        self.assertEqual(snap["status"], "downloading")
+        self.assertEqual(snap["progress"]["pct"], 25)
+        self.assertEqual(snap["installed"], [])
+        self.assertEqual(o["reDownloadOutcome"], {"code": "installed"})
+        snap = o["reInstalled"]
+        self.assertEqual(snap["status"], "installed")
+        self.assertEqual(snap["engine"], "engine-2")
+        self.assertEqual(snap["installed"], [self.model])
+
+    def test_delete_after_install_still_works(self):
+        o = self.out
+        self.assertEqual(o["deleteOutcome"], {"code": "deleted"})
+        snap = o["afterDelete"]
+        self.assertEqual(snap["status"], "deleted")
+        self.assertIsNone(snap["engine"])
+        self.assertEqual(snap["unloads"], ["engine-1", "engine-2"])
+        self.assertEqual(snap["clears"], 1)
+        self.assertEqual(snap["installed"], [self.model, ""])
+
+    def test_old_settle_after_new_installed_keeps_new(self):
+        snap = self.out["oldSettledAfterInstalled"]
+        self.assertEqual(snap["status"], "installed")
+        self.assertEqual(snap["engine"], "engine-2")
+        self.assertEqual(snap["clears"], 0)
+        self.assertEqual(snap["installed"], [self.model])
+        self.assertEqual(snap["unloads"], ["engine-1"])
+        snap = self.out["deleteAfterOldSettle"]
+        self.assertEqual(snap["status"], "deleted")
+        self.assertEqual(snap["clears"], 1)
+        self.assertEqual(snap["installed"], [self.model, ""])
+
+    def test_never_settling_download_does_not_block_retry(self):
+        snap = self.out["neverSettles"]
+        self.assertEqual(snap["status"], "installed")
+        self.assertEqual(snap["engine"], "engine-2")
+        self.assertEqual(snap["creates"], 2)
+        self.assertEqual(snap["installed"], [self.model])
+
+    def test_cancel_during_probe(self):
+        o = self.out
+        self.assertTrue(o["probePhase"]["busy"])
+        self.assertEqual(o["probePhase"]["creates"], 0)
+        self.assertFalse(o["probeCancelledSync"]["busy"])
+        self.assertEqual(o["probeCancelledSync"]["status"], "cancelled")
+        snap = o["probeSettledAfterCancel"]
+        self.assertEqual(snap["creates"], 0)
+        self.assertEqual(o["probeImportCalls"], 0)
+        self.assertEqual(snap["status"], "cancelled")
+        self.assertEqual(snap["installed"], [])
+        self.assertEqual(o["probeRetryInstalled"]["status"], "installed")
+        self.assertEqual(o["probeRetryInstalled"]["installed"],
+                         [self.model])
+
+    def test_cancel_during_import(self):
+        o = self.out
+        self.assertTrue(o["importPhase"]["busy"])
+        self.assertEqual(o["importPhase"]["creates"], 0)
+        self.assertFalse(o["importCancelledSync"]["busy"])
+        self.assertEqual(o["importCancelledSync"]["status"], "cancelled")
+        snap = o["importSettledAfterCancel"]
+        self.assertEqual(snap["creates"], 0)
+        self.assertEqual(snap["status"], "cancelled")
+        self.assertEqual(snap["clears"], 0)
+        self.assertEqual(o["importRetryInstalled"]["status"], "installed")
+
+    def test_reject_after_cancel_stays_cancelled_and_retries(self):
+        snap = self.out["rejectAfterCancel"]
+        self.assertEqual(snap["status"], "cancelled")
+        self.assertFalse(snap["busy"])
+        self.assertEqual(snap["clears"], 1)
+        self.assertEqual(snap["installed"], [])
+        self.assertEqual(self.out["rejectRetryInstalled"]["status"],
+                         "installed")
+
+    def test_guards_and_error_retry(self):
+        o = self.out
+        self.assertFalse(o["cancelIdle"])
+        self.assertEqual(o["idleSnap"]["status"], "")
+        self.assertEqual(o["doubleInstall"], {"code": "busy"})
+        self.assertEqual(o["doubleInstallSnap"]["creates"], 1)
+        self.assertEqual(o["installError"]["status"], "error")
+        self.assertFalse(o["installError"]["busy"])
+        self.assertEqual(o["installError"]["installed"], [])
+        self.assertEqual(o["errorRetryInstalled"]["status"], "installed")
+
+    def test_cancel_wiring_static(self):
+        # The old flag-only cancel must not come back: the button
+        # calls the installer's immediate cancel, and rendering
+        # reads installer state.
+        js = JS.read_text(encoding="utf-8")
+        self.assertIn("createDeviceInstaller", js)
+        self.assertIn("deviceInstaller.cancel()", js)
+        self.assertIn("deviceInstaller.state.busy", js)
+        self.assertNotIn("deviceCancel", js)
+        self.assertNotIn("cancelBtn.disabled = true", js)

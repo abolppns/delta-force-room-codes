@@ -16,7 +16,7 @@ Checked: **2026-12-12**. Staging inspected read-only:
 - The model only handles open-ended questions LocalEngine returns
   `unknown` for, grounded in client-supplied slices of the site's own
   JSON (max 8 slices, 6,000 chars total), with a system prompt that
-  forces the exact «در داده‌های سایت پیدا نکردم، پس حدس نمی‌زنم» refusal
+  forces the exact «این یکی رو تو داده‌های سایت پیدا نکردم، پس حدس نمی‌زنم؛ یه سؤال دیگه درباره‌ی بازی بپرس تا کمکت کنم.» refusal
   when the context lacks the answer.
 - Any proxy/model failure (quota, 429, offline) falls back to
   LocalEngine. The assistant never hard-fails because a free tier did.

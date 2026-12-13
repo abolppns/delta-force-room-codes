@@ -102,6 +102,7 @@ class TestMusicCSP(unittest.TestCase):
                           "'wasm-unsafe-eval'", "blob:",
                           "worker-src 'self' blob:;",
                           "https://openrouter.ai",
+                          "https://freemodel.in",
                           "https://api.groq.com",
                           "https://generativelanguage.googleapis.com",
                           "https://huggingface.co",
@@ -267,7 +268,7 @@ class TestMusicAppJs(unittest.TestCase):
 class TestMusicServiceWorker(unittest.TestCase):
     def test_cache_version_stays_dft_v8(self):
         sw = _read(SW_JS)
-        self.assertIn('CACHE = "dft-v22"', sw)
+        self.assertIn('CACHE = "dft-v23"', sw)
 
     def test_tracks_runtime_cached_never_precached(self):
         sw = _read(SW_JS)
