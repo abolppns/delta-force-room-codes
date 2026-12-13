@@ -30,7 +30,7 @@
    stale-while-revalidate. Music lives in the separate unversioned
    dft-audio cache so shell bumps no longer throw the tracks away.
    dft-v20 (2026-12-13): chat order + model chain + quota menu.
-   dft-v21 (2026-12-13): 4-layer assistant (settings panel, BYOK,
+   dft-v22 (2026-12-13): 4-layer assistant (settings panel, BYOK,
    on-device WebLLM) + CSP origins on every shell page. The
    on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
@@ -38,7 +38,7 @@
 
 "use strict";
 
-var CACHE = "dft-v21";
+var CACHE = "dft-v22";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

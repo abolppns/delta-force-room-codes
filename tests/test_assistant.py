@@ -921,5 +921,31 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v21";', sw)
+        self.assertIn('var CACHE = "dft-v22";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
+
+
+class AssistantPolishTests(unittest.TestCase):
+    """2026-12-13 polish: settings bottom sheet + queue sends."""
+
+    def test_settings_is_fixed_sheet_with_backdrop(self):
+        css = (ROOT / "web/assets/css/assistant.css").read_text(
+            encoding="utf-8")
+        js = (ROOT / "web/assets/js/assistant.js").read_text(
+            encoding="utf-8")
+        self.assertIn(".settings-backdrop", css)
+        self.assertIn("position: fixed", css)
+        self.assertIn("86dvh", css)
+        self.assertNotIn("72dvh", css)
+        self.assertNotIn("drop-down", css)
+        self.assertIn("settings-backdrop", js)
+        self.assertIn('aria-modal', js)
+        self.assertIn("settings-close", js)
+        self.assertIn("collapsibleSection", js)
+
+    def test_send_and_chips_queue_while_busy(self):
+        js = (ROOT / "web/assets/js/assistant.js").read_text(
+            encoding="utf-8")
+        self.assertNotIn("send.disabled = !engineReady || busy", js)
+        self.assertNotIn("chip.disabled = !engineReady || busy", js)
+        self.assertIn("input.disabled = false", js)

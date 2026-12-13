@@ -192,6 +192,7 @@ var ASSISTANT_STRINGS = {
     "assistant.quota_status_capped": "سقف روزانه‌ی این مدل پر شده",
     "assistant.quota_status_idle": "هنوز استفاده نشده",
     "assistant.settings_title": "تنظیمات دستیار و سهمیه",
+    "assistant.close": "بستن",
     "assistant.mode": "روش جواب دادن",
     "assistant.mode_auto": "خودکار",
     "assistant.mode_local": "فقط محلی",
@@ -294,6 +295,7 @@ var ASSISTANT_STRINGS = {
     "assistant.quota_status_capped": "daily cap for this model reached",
     "assistant.quota_status_idle": "not used yet",
     "assistant.settings_title": "Assistant settings & quota",
+    "assistant.close": "Close",
     "assistant.mode": "How answers are produced",
     "assistant.mode_auto": "Automatic",
     "assistant.mode_local": "Local only",
@@ -3638,18 +3640,20 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       var form = document.getElementById("chat-form");
       var log = document.getElementById("chat-log");
       if (input) {
-        input.disabled = !engineReady;
+        /* Never disable the textarea: typing/sending while busy or
+           while data loads queues the question (ask/processQueue),
+           instead of swallowing taps and merging questions. */
+        input.disabled = false;
         input.style.height = "auto";
         input.style.height = Math.min(input.scrollHeight, 132) + "px";
       }
       if (send) {
-        send.disabled = !engineReady || busy ||
-          !(input && input.value.trim());
+        send.disabled = !(input && input.value.trim());
       }
       if (form) form.setAttribute("aria-busy", busy ? "true" : "false");
       if (log) log.setAttribute("aria-busy", busy ? "true" : "false");
       document.querySelectorAll(".suggest-chip").forEach(function (chip) {
-        chip.disabled = !engineReady || busy;
+        chip.disabled = false;
       });
     }
 
@@ -3731,8 +3735,6 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           openBtn.type = "button";
           openBtn.addEventListener("click", function () {
             setQuotaOpen(true);
-            var pop = document.getElementById("quota-pop");
-            if (pop) pop.scrollIntoView({ block: "nearest" });
           });
           bubble.appendChild(openBtn);
         }
@@ -3841,7 +3843,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       (questions || []).forEach(function (q) {
         var chip = DFT.el("button", "suggest-chip", q);
         chip.type = "button";
-        chip.disabled = !engineReady || busy;
+        chip.disabled = false;
         chip.addEventListener("click", function () { ask(q); });
         box.appendChild(chip);
       });
@@ -4204,11 +4206,12 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       wrap.appendChild(input);
       return wrap;
     }
-    function renderByokSection(box) {
-      box.appendChild(sectionTitle(str("assistant.byok_title")));
+    function renderByokSection(box, skipTitle) {
+      if (!skipTitle) box.appendChild(sectionTitle(str("assistant.byok_title")));
       var cfg = resolveByokConfig(settings.byok);
       var providerSel = document.createElement("select");
       providerSel.className = "settings-input";
+      providerSel.id = "byok-provider";
       Object.keys(BYOK_PROVIDERS).forEach(function (id) {
         var opt = document.createElement("option");
         opt.value = id;
@@ -4237,6 +4240,7 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       }
       var modelInput = document.createElement("input");
       modelInput.className = "settings-input";
+      modelInput.id = "byok-model";
       modelInput.type = "text";
       modelInput.dir = "ltr";
       modelInput.value = cfg.model;
@@ -4248,12 +4252,14 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       box.appendChild(field(str("assistant.byok_model"), modelInput));
       var keyInput = document.createElement("input");
       keyInput.className = "settings-input";
+      keyInput.id = "byok-key";
       keyInput.type = "password";
       keyInput.dir = "ltr";
       keyInput.autocomplete = "off";
       keyInput.placeholder = str("assistant.byok_key_ph");
       keyInput.value = cfg.key;
       var status = el("p", "quota-note settings-status", "");
+      status.setAttribute("aria-live", "polite");
       keyInput.addEventListener("input", function () {
         settings.byok.keys[cfg.provider] = keyInput.value;
         persistSettings();
@@ -4315,8 +4321,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           (deviceProgress.text ? " — " + deviceProgress.text : "");
       }
     }
-    function renderDeviceSection(box) {
-      box.appendChild(sectionTitle(str("assistant.device_title")));
+    function renderDeviceSection(box, skipTitle) {
+      if (!skipTitle) box.appendChild(sectionTitle(str("assistant.device_title")));
       var status = el("p", "quota-line settings-status",
         deviceStatusMsg || (settings.device.installed
           ? str("assistant.device_installed") + " (" +
@@ -4391,26 +4397,60 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
         probeBox.appendChild(installBtn);
       });
     }
+    var panelOpenSections = { byok: false, device: false };
+    function collapsibleSection(id, titleText, buildFn) {
+      var det = el("details", "settings-details");
+      det.dataset.section = id;
+      if (panelOpenSections[id]) det.open = true;
+      var sum = el("summary", "settings-summary", titleText);
+      det.appendChild(sum);
+      var body = el("div", "settings-details-body");
+      buildFn(body);
+      det.appendChild(body);
+      det.addEventListener("toggle", function () {
+        panelOpenSections[id] = det.open;
+      });
+      return det;
+    }
     function renderQuotaPop() {
       var pop = document.getElementById("quota-pop");
       if (!pop) return;
+      /* Preserve scroll + focus across re-renders (mode pick, device
+         progress, language switch) so the panel never jumps. */
+      var prevScroll = pop.scrollTop;
+      var activeId = document.activeElement &&
+        pop.contains(document.activeElement)
+        ? document.activeElement.id : "";
       pop.textContent = "";
       pop.setAttribute("aria-label", str("assistant.settings_title"));
-      pop.appendChild(el("p", "quota-title",
-                         str("assistant.settings_title")));
-      pop.appendChild(el("p", "quota-line",
+      var head = el("div", "settings-head");
+      head.appendChild(el("p", "quota-title",
+                          str("assistant.settings_title")));
+      var closeBtn = el("button", "settings-close", "\u00d7");
+      closeBtn.type = "button";
+      closeBtn.id = "settings-close";
+      closeBtn.setAttribute("aria-label", str("assistant.close"));
+      closeBtn.addEventListener("click", function () {
+        setQuotaOpen(false);
+        var btn = document.getElementById("quota-btn");
+        if (btn) btn.focus();
+      });
+      head.appendChild(closeBtn);
+      pop.appendChild(head);
+      var body = el("div", "settings-body");
+      body.appendChild(el("p", "quota-line",
         str("assistant.active_mode") + ": " + modeLabel(settings.mode) +
         (lastLayer && lastLayer.layer
-          ? " · " + str("assistant.last_layer") + ": " +
+          ? " \u00b7 " + str("assistant.last_layer") + ": " +
             layerLabel(lastLayer.layer, lastLayer.model)
           : "")));
-      pop.appendChild(sectionTitle(str("assistant.quota_title")));
+      body.appendChild(sectionTitle(str("assistant.quota_title")));
       var usageBox = el("div", "settings-usage");
       usageBox.id = "quota-usage-box";
       renderUsageBox(usageBox);
-      pop.appendChild(usageBox);
-      pop.appendChild(sectionTitle(str("assistant.mode")));
-      pop.appendChild(choiceRow(
+      body.appendChild(usageBox);
+      body.appendChild(sectionTitle(str("assistant.mode")));
+      body.appendChild(choiceRow(
         ASSISTANT_MODES.map(function (m) {
           return { value: m, label: modeLabel(m) };
         }),
@@ -4421,10 +4461,10 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           renderQuotaPop();
           renderQuotaButton();
         }));
-      pop.appendChild(el("p", "quota-note",
-                         str("assistant.mode_auto_note")));
-      pop.appendChild(sectionTitle(str("assistant.after_quota")));
-      pop.appendChild(choiceRow(
+      body.appendChild(el("p", "quota-note",
+                          str("assistant.mode_auto_note")));
+      body.appendChild(sectionTitle(str("assistant.after_quota")));
+      body.appendChild(choiceRow(
         [{ value: "device", label: str("assistant.after_quota_device") },
          { value: "byok", label: str("assistant.after_quota_byok") }],
         settings.afterQuota,
@@ -4433,25 +4473,28 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           persistSettings();
           renderQuotaPop();
         }));
-      var byokBox = el("div", "settings-block");
-      renderByokSection(byokBox);
-      pop.appendChild(byokBox);
-      var deviceBox = el("div", "settings-block");
-      renderDeviceSection(deviceBox);
-      pop.appendChild(deviceBox);
-      positionQuotaPop();
+      body.appendChild(collapsibleSection(
+        "byok", str("assistant.byok_title"), function (box) {
+          renderByokSection(box, true);
+        }));
+      body.appendChild(collapsibleSection(
+        "device", str("assistant.device_title"), function (box) {
+          renderDeviceSection(box, true);
+        }));
+      pop.appendChild(body);
+      if (!pop.hidden) {
+        body.scrollTop = prevScroll;
+        if (activeId) {
+          var again = document.getElementById(activeId);
+          if (again) again.focus({ preventScroll: true });
+        }
+      }
     }
-    /* Direction is (re)decided after every render: at click time
-       the popover is still the short stub, and only the fetched
-       content reveals its real height. */
-    function positionQuotaPop() {
-      var pop = document.getElementById("quota-pop");
-      var btn = document.getElementById("quota-btn");
-      if (!pop || !btn || pop.hidden) return;
-      var room = btn.getBoundingClientRect().top;
-      pop.classList.toggle("drop-down",
-                           room < Math.min(pop.offsetHeight, 420) + 90);
-    }
+    /* The settings panel is a fixed bottom sheet (mobile) /
+       centered dialog (desktop) with its own backdrop — no
+       popover positioning, so it can never clip under the header
+       or slide under the bottom nav. Kept as a no-op for callers. */
+    function positionQuotaPop() {}
     function fetchUsage() {
       var base = proxyBase();
       if (!base || typeof fetch === "undefined") {
@@ -4482,16 +4525,37 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
         if (box) renderUsageBox(box);
       });
     }
+    function panelBackdrop() {
+      var bd = document.getElementById("settings-backdrop");
+      if (!bd) {
+        bd = el("div", "settings-backdrop");
+        bd.id = "settings-backdrop";
+        bd.hidden = true;
+        bd.addEventListener("click", function () {
+          setQuotaOpen(false);
+          var btn = document.getElementById("quota-btn");
+          if (btn) btn.focus();
+        });
+        document.body.appendChild(bd);
+      }
+      return bd;
+    }
     function setQuotaOpen(open) {
       var pop = document.getElementById("quota-pop");
       var btn = document.getElementById("quota-btn");
       if (!pop || !btn) return;
+      var wasOpen = !pop.hidden;
       pop.hidden = !open;
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) {
+      panelBackdrop().hidden = !open;
+      document.body.classList.toggle("settings-open", open);
+      if (open && !wasOpen) {
         renderQuotaPop();
         fetchUsage();
-        pop.scrollTop = 0;
+        var body = pop.querySelector(".settings-body");
+        if (body) body.scrollTop = 0;
+        var closeBtn = document.getElementById("settings-close");
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
       }
     }
     function bindQuota() {
@@ -4499,19 +4563,30 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
       var pop = document.getElementById("quota-pop");
       if (!btn || !pop || btn.dataset.quotaBound) return;
       btn.dataset.quotaBound = "1";
+      pop.setAttribute("aria-modal", "true");
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
         setQuotaOpen(pop.hidden);
       });
-      pop.addEventListener("click", function (e) {
-        e.stopPropagation();
-      });
-      document.addEventListener("click", function () {
-        if (!pop.hidden) setQuotaOpen(false);
-      });
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !pop.hidden) {
+        if (pop.hidden) return;
+        if (e.key === "Escape") {
           setQuotaOpen(false); btn.focus();
+        } else if (e.key === "Tab") {
+          /* Focus trap inside the sheet/dialog. */
+          var focusables = pop.querySelectorAll(
+            "button:not([disabled]), input:not([disabled]), " +
+            "select:not([disabled]), summary, [tabindex]");
+          var visible = Array.prototype.filter.call(
+            focusables, function (n) { return n.offsetParent; });
+          if (!visible.length) return;
+          var first = visible[0], last = visible[visible.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault(); last.focus();
+          } else if (!e.shiftKey &&
+                     document.activeElement === last) {
+            e.preventDefault(); first.focus();
+          }
         }
       });
       renderQuotaButton();
