@@ -45,13 +45,15 @@
    selector, builds upgrade, code-room guides + 7-day code table,
    assistant local answers for rotation/builds/code-room guides;
    rotation schedule precached via the layout-aware entry below.
+   dft-v27 (2026-12-13): opaque sticky header (title no longer
+   ghosts through), search result cards + page entries in index.
    The on-device model itself lives in WebLLM's own caches, which the
    activate cleanup below must not treat as shell caches — it
    only deletes dft-* names, so model caches survive bumps. */
 
 "use strict";
 
-var CACHE = "dft-v26";
+var CACHE = "dft-v27";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

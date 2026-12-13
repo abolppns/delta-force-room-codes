@@ -102,6 +102,92 @@ def _aliases(item, item_type):
     return [a for a in out if a not in (en, fa)]
 
 
+FA_WORDS = {
+    "red": "قرمز", "gold": "طلایی", "purple": "بنفش", "blue": "آبی",
+    "green": "سبز", "white": "سفید", "assault": "تهاجمی",
+    "support": "پشتیبانی", "recon": "شناسایی", "engineer": "مهندس",
+    "helmet": "کلاه", "vest": "جلیقه", "rig": "تجهیزات سینه",
+    "backpack": "کوله", "meds": "دارو", "repair": "تعمیر",
+    "zero-dam": "زیرو دم", "layali-grove": "لایالی گروو",
+    "space-city": "اسپیس سیتی", "tide-prison": "تاید پریزون",
+    "brakkesh": "براکش", "az3": "AZ3",
+}
+MAP_EN = {"zero-dam": "Zero Dam", "layali-grove": "Layali Grove",
+          "space-city": "Space City", "tide-prison": "Tide Prison",
+          "brakkesh": "Brakkesh", "az3": "AZ3"}
+
+
+def _detail(item, item_type):
+    """Short bilingual detail line for the result card."""
+    en, fa = [], []
+    def add(e, f=None):
+        if e:
+            en.append(str(e)); fa.append(str(f if f is not None else FA_WORDS.get(str(e), e)))
+    if item_type == "keycard":
+        area = item.get("area") or {}
+        add(MAP_EN.get(item.get("map")), FA_WORDS.get(item.get("map")))
+        add(area.get("en"), area.get("fa"))
+        add(item.get("rarity"))
+    elif item_type == "operator":
+        add(item.get("class"))
+        real = item.get("real_name") or {}
+        add(real.get("en"), real.get("fa"))
+    elif item_type == "weapon":
+        add(item.get("class")); add(item.get("ammo"))
+    elif item_type == "ammo":
+        add(item.get("caliber"))
+        if item.get("penetration_level"):
+            add(f"Pen {item['penetration_level']}", f"نفوذ {item['penetration_level']}")
+    elif item_type == "fish":
+        spots = item.get("distribution") or []
+        if spots:
+            add(MAP_EN.get(spots[0].get("map")), FA_WORDS.get(spots[0].get("map")))
+    elif item_type == "blacksite":
+        if item.get("max_level"):
+            add(f"Max level {item['max_level']}", f"سطح نهایی {item['max_level']}")
+    elif item_type == "collectible":
+        add(item.get("category")); add(item.get("rarity"))
+    elif item_type == "crafting":
+        add(item.get("output_category"))
+        if item.get("makes_per_craft"):
+            add(f"Makes {item['makes_per_craft']}", f"ساخت {item['makes_per_craft']} عدد")
+    elif item_type == "gear":
+        add(item.get("slot")); add(item.get("rarity"))
+        if item.get("protection_level"):
+            add(f"Level {item['protection_level']}", f"سطح {item['protection_level']}")
+    elif item_type == "consumable":
+        add(item.get("type")); add(item.get("rarity"))
+    if not en:
+        return None
+    return {"en": " · ".join(en), "fa": " · ".join(fa)}
+
+
+# Site pages as searchable entries, so «چرخش» finds the rotation page
+# (Spider screenshot 2026-12-13: it found nothing).
+PAGES = [
+    ("Map rotation", "چرخش نقشه‌ها", "rotation.html",
+     ["چرخش", "rotation", "نقشه فعال", "active map"],
+     "Active maps now and next", "نقشه‌های فعال الان و بعدی"),
+    ("Door codes", "کد درها", "codes.html",
+     ["کد در", "کد روزانه", "door code", "daily code", "اتاق کد", "code room", "راهنمای اتاق کد"],
+     "Today's codes + code-room guides", "کدهای امروز و راهنمای اتاق کد"),
+    ("Weapon builds", "بیلدها", "builds.html",
+     ["بیلد", "کد ساخت", "build code", "gun code", "ساخت اسلحه"],
+     "Build codes, copy in one tap", "کد ساخت اسلحه با کپی یک‌لمسی"),
+    ("Code history", "تاریخچه کدها", "history.html",
+     ["تاریخچه", "کد قبلی", "history", "7 days", "هفت روز"],
+     "Past codes, last 7 days", "کدهای گذشته و هفت روز اخیر"),
+    ("Assistant", "دستیار", "assistant.html",
+     ["دستیار", "assistant", "چت", "هوش مصنوعی"],
+     "Ask about the game data", "درباره داده‌های بازی بپرس"),
+    ("News", "خبرها", "news.html", ["خبر", "news"], "Latest updates", "آخرین خبرها"),
+    ("Operations maps", "نقشه‌های عملیات", "operations.html",
+     ["نقشه", "maps", "عملیات"], "All six Operations maps", "هر شش نقشه عملیات"),
+    ("Warfare", "وارفر", "warfare.html", ["وارفر", "warfare"],
+     "14 Warfare maps", "چهارده نقشه وارفر"),
+]
+
+
 def build_index(data_dir):
     """Build the index dict from the source files in data_dir."""
     data_dir = Path(data_dir)
@@ -126,6 +212,9 @@ def build_index(data_dir):
             aliases = _aliases(item, item_type)
             if aliases:
                 entry["a"] = aliases
+            detail = _detail(item, item_type)
+            if detail:
+                entry["d"] = detail
             entries.append(entry)
     # Warfare maps (big-move): name-only entries to each map page.
     # name_fa is null until Spider chooses a Persian spelling, so fa
@@ -139,6 +228,9 @@ def build_index(data_dir):
             fa = m.get("name_fa") or en
             entries.append({"n": {"en": en, "fa": fa}, "t": "warfare",
                             "u": f"warfare-{m['id']}.html"})
+    for en, fa, url, aliases, d_en, d_fa in PAGES:
+        entries.append({"n": {"en": en, "fa": fa}, "t": "page", "u": url,
+                        "a": aliases, "d": {"en": d_en, "fa": d_fa}})
     entries.sort(key=lambda e: (e["t"], e["n"]["en"].lower(), e["n"]["fa"]))
     return {
         "schema_version": 1,

@@ -15,7 +15,7 @@
               "minLength": 1,
               "type": "string"
             },
-            "maxItems": 4,
+            "maxItems": 12,
             "type": "array"
           },
           "n": {
@@ -50,7 +50,8 @@
               "crafting",
               "gear",
               "consumable",
-              "warfare"
+              "warfare",
+              "page"
             ],
             "type": "string"
           },
@@ -58,6 +59,25 @@
             "description": "Target page, relative to the site root. Plain page links only — no anchors (target pages do not support them).",
             "pattern": "^[a-z0-9-]+\\.html$",
             "type": "string"
+          },
+          "d": {
+            "description": "Short bilingual detail line for the result card.",
+            "additionalProperties": false,
+            "properties": {
+              "en": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "fa": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "en",
+              "fa"
+            ],
+            "type": "object"
           }
         },
         "required": [

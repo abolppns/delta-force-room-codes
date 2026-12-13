@@ -18,10 +18,11 @@
 
 (function () {
   var DFT = window.DFT;
-  var GROUP_ORDER = ["keycard", "operator", "weapon", "ammo", "fish",
+  var GROUP_ORDER = ["page", "keycard", "operator", "weapon", "ammo", "fish",
     "blacksite", "collectible", "crafting", "gear", "consumable",
     "warfare"];
   var GROUP_NAV_KEY = {
+    page: "pages",
     keycard: "keycards",
     operator: "operators",
     weapon: "weapons",
@@ -35,6 +36,14 @@
     warfare: "warfare"
   };
   var PER_GROUP = 20;
+  var GROUP_ICON = {
+    page: "icon-globe", keycard: "icon-key", operator: "icon-shield",
+    weapon: "icon-rifle", ammo: "icon-ammo-bullet", fish: "icon-cat-fish",
+    blacksite: "icon-fac-hq", collectible: "icon-cat-craftwork",
+    crafting: "icon-wrench", gear: "icon-gear-vest",
+    consumable: "icon-cons-meds", warfare: "icon-globe"
+  };
+  var SUGGESTIONS = ["چرخش", "کد در", "بیلد", "جلیقه", "ماهی", "کی‌کارت"];
 
   /* Lower-case + fold Arabic Yeh/Kaf to Persian Yeh/Kaf, drop the
      tatweel — the same query typed on either keyboard must match. */
@@ -72,7 +81,7 @@
     var total = 0;
     GROUP_ORDER.forEach(function (type) { groups[type] = []; });
     index.entries.forEach(function (entry) {
-      if (matches(entry, q)) {
+      if (matches(entry, q) && groups[entry.t]) {
         groups[entry.t].push(entry);
         total += 1;
       }
@@ -82,6 +91,14 @@
       // by hand with the query in the text.
       var box = DFT.el("div", "state-box");
       box.appendChild(DFT.el("h2", null, DFT.t("search.no_results", { q: query })));
+      box.appendChild(DFT.el("p", "muted", DFT.t("search.try_suggestions")));
+      var sug = DFT.el("div", "search-suggestions");
+      SUGGESTIONS.forEach(function (word) {
+        var a = DFT.el("a", "search-suggestion", word);
+        a.href = "search.html?q=" + encodeURIComponent(word);
+        sug.appendChild(a);
+      });
+      box.appendChild(sug);
       container.appendChild(box);
       return;
     }
@@ -90,16 +107,33 @@
       var rows = groups[type];
       if (rows.length === 0) return;
       var section = DFT.el("section", "search-group");
-      var heading = DFT.el("h2", null,
-        DFT.t("nav." + GROUP_NAV_KEY[type]) + " (" + DFT.faNum(rows.length) + ")");
-      section.appendChild(heading);
+      var head = DFT.el("div", "search-group-head");
+      head.appendChild(DFT.el("h2", null, DFT.t("nav." + GROUP_NAV_KEY[type])));
+      head.appendChild(DFT.el("span", "search-count-badge", DFT.faNum(rows.length)));
+      section.appendChild(head);
       var list = DFT.el("div", "search-results");
       rows.slice(0, PER_GROUP).forEach(function (entry) {
         var link = DFT.el("a", "search-result");
-        // Result names may start with "." (".300 BLK FMJ") — <bdi>
-        // keeps the leading dot from jumping in the RTL page (Fixes 8).
-        link.appendChild(DFT.el("bdi", null, displayName(entry)));
         link.href = entry.u;
+        var iconBox = DFT.el("span", "search-result-icon");
+        iconBox.appendChild(DFT.icon(GROUP_ICON[type] || "icon-search"));
+        link.appendChild(iconBox);
+        var body = DFT.el("span", "search-result-body");
+        // <bdi> keeps names starting with "." from jumping in RTL.
+        var name = DFT.el("bdi", "search-result-name", displayName(entry));
+        body.appendChild(name);
+        var alt = DFT.lang === "fa" ? entry.n.en : entry.n.fa;
+        if (alt && alt !== displayName(entry)) {
+          body.appendChild(DFT.el("bdi", "search-result-alt", alt));
+        }
+        var meta = DFT.el("span", "search-result-meta");
+        meta.appendChild(DFT.el("span", "search-cat-badge",
+          DFT.t("nav." + GROUP_NAV_KEY[type])));
+        var detail = entry.d && (DFT.lang === "fa" ? entry.d.fa : entry.d.en);
+        if (detail) meta.appendChild(DFT.el("span", "search-result-detail", detail));
+        body.appendChild(meta);
+        link.appendChild(body);
+        link.appendChild(DFT.el("span", "search-result-arrow", "›"));
         list.appendChild(link);
       });
       section.appendChild(list);

@@ -741,6 +741,7 @@
     "news": "News",
     "operations": "Operations",
     "operators": "Operators",
+    "pages": "Pages",
     "primary": "Primary",
     "rotation": "Map rotation",
     "search": "Search",
@@ -909,7 +910,8 @@
     "placeholder": "Search keycards, operators, weapons…",
     "results_count": "{n} results",
     "subtitle": "Search keycards, operators, weapons and everything else in the database.",
-    "title": "Search"
+    "title": "Search",
+    "try_suggestions": "Try one of these:"
   },
   "status": {
     "conflict": "Sources disagree",
