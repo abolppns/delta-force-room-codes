@@ -240,8 +240,8 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
         fa = dict(flat(json.loads(
             (WEB / "i18n" / "fa.json").read_text(encoding="utf-8"))))
         self.assertEqual(set(en), set(fa), "i18n key parity")
-        self.assertEqual(len(en), 1246, f"en key count {len(en)}")
-        self.assertEqual(len(fa), 1246, f"fa key count {len(fa)}")
+        self.assertEqual(len(en), 1269, f"en key count {len(en)}")
+        self.assertEqual(len(fa), 1269, f"fa key count {len(fa)}")
         for key in ALT_KEYS:
             self.assertIn(key, en)
             self.assertIn(key, fa)
@@ -270,7 +270,7 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
 class TestServiceWorkerAndDocs(unittest.TestCase):
     def test_sw_precaches_new_renders_only_cache_stays_v8(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v33"', sw)
+        self.assertIn('CACHE = "dft-v34"', sw)
         for slug in NEW_RENDER_SLUGS:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', sw,
                           slug)

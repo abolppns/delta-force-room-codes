@@ -29,12 +29,12 @@ def read(rel):
 class TestIdentityTokens(unittest.TestCase):
     def test_tactical_tokens_both_themes(self):
         css = read("web/assets/css/tokens.css")
-        for token in ("--accent: #ff7a1a", "--clip-card", "--clip-btn",
+        for token in ("--accent: #d99b42", "--clip-card", "--clip-btn",
                       "--clip-tag", "--clip-nav", "--grid-line",
                       "--stencil-num"):
             self.assertIn(token, css, token)
         # Dark ink base and a light paper adaptation both exist.
-        self.assertIn("--bg: #0b0e0c", css)
+        self.assertIn("--bg: #101820", css)
         self.assertIn("--bg: #f6f1e7", css)
         self.assertIn(':root[data-theme="light"]', css)
         self.assertIn("@media (prefers-color-scheme: light)", css)
@@ -114,7 +114,7 @@ class TestHomeSections(unittest.TestCase):
 class TestServiceWorkerBump(unittest.TestCase):
     def test_cache_v10_and_banners_precached(self):
         sw = read("web/sw.js")
-        self.assertIn('var CACHE = "dft-v33";', sw)
+        self.assertIn('var CACHE = "dft-v34";', sw)
         for slug in ("zero-dam", "layali-grove", "space-city",
                      "tide-prison", "brakkesh", "az3"):
             self.assertIn(f"./assets/img/maps/{slug}-banner.webp", sw)

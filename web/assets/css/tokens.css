@@ -54,9 +54,9 @@
 
   /* Shape: angular. Small radii only; the clipped corner (one
      corner cut at 45deg) is the signature — see --clip-*. */
-  --radius-sm: 3px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 18px;
   --radius-pill: 999px;
   --clip-card: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
   --clip-btn: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
@@ -70,10 +70,13 @@
 
   /* Amber numerals on the ink stencil plate — same in both themes
      because the plate itself is always dark. */
-  --stencil-num: #ffb347;
+  --stencil-num: #f5b45e;
 
   --shadow-card: 0 10px 26px rgb(0 0 0 / 0.35);
   --shadow-pop: 0 18px 44px rgb(0 0 0 / 0.5);
+  --glass-bg: rgb(25 38 49 / 0.62);
+  --glass-line: rgb(255 255 255 / 0.16);
+  --glass-shadow: 0 8px 20px rgb(0 0 0 / 0.30), inset 0 1px 0 rgb(255 255 255 / 0.14);
 }
 
 /* ---- Dark theme (default: the tracker is used at night, mid-match) ---- */
@@ -81,35 +84,35 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0b0e0c;              /* warm near-black, green-tinted ink */
-  --surface: #141916;         /* cards, panels */
-  --surface-2: #1c231d;       /* inputs, chips, hover */
-  --surface-3: #263028;       /* pressed / selected */
-  --border: #2c352d;          /* hairlines, card outlines */
-  --border-strong: #7d8a7a;
+  --bg: #101820;              /* warm near-black, green-tinted ink */
+  --surface: #192631;         /* cards, panels */
+  --surface-2: #263744;       /* inputs, chips, hover */
+  --surface-3: #31485c;       /* pressed / selected */
+  --border: #2b3f4f;          /* hairlines, card outlines */
+  --border-strong: #7f95a5;
 
-  --text: #f2f0eb;            /* warm off-white */
-  --text-muted: #b9beb2;
-  --text-faint: #8b9484;
+  --text: #f2f6f8;            /* warm off-white */
+  --text-muted: #b7c8d3;
+  --text-faint: #9db2c0;
 
   /* Tactical orange accent (mockup 13 identity). --accent is a
      BUTTON FILL and always pairs with near-black text
      (--on-accent). For accent TEXT or links use --accent-text
      (amber), never --accent: no single orange passes 4.5:1 both
      as a fill under dark text and as text on a light page. */
-  --accent: #ff7a1a;
-  --accent-hover: #ff9440;
-  --accent-text: #ffb347;
-  --accent-2: #ffb347;        /* amber highlight / stencil numerals */
-  --on-accent: #1c0e00;
+  --accent: #d99b42;
+  --accent-hover: #f0b35c;
+  --accent-text: #f5b45e;
+  --accent-2: #f5b45e;        /* amber highlight / stencil numerals */
+  --on-accent: #1c1206;
 
   /* Stencil tag: ink plate, amber numerals, orange offset edge. */
-  --ink: #0b0e0c;
+  --ink: #0d151d;
   --on-ink: #f2f0eb;
   --grid-line: rgb(255 255 255 / 0.035);
-  --glow: rgb(255 122 26 / 0.45);
+  --glow: rgb(217 155 66 / 0.45);
 
-  --success: #4cc38a;
+  --success: #5cc793;
   --success-bg: #0e2a1c;
   --warning: #f5c542;
   --warning-bg: #33270a;
@@ -124,8 +127,8 @@
   --on-info: #0a1f30;
 
   --focus-ring: #ffb347;
-  --skeleton: #1c231d;
-  --skeleton-shine: #263028;
+  --skeleton: #263744;
+  --skeleton-shine: #31485c;
 }
 
 /* ---- Light theme ---- */

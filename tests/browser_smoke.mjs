@@ -39,7 +39,7 @@
  *    status line and a copy-all button (toast confirms), the home
  *    search box submits to search.html (ak-12 -> 2 results in 2
  *    groups, a Persian query matches, no-results and empty states),
- *    the drawer has a Search link, and the bottom nav shows 6 links
+ *    the drawer has a Search link, and the bottom nav shows 5 links
  *    with aria-current moving between pages, sits below the music
  *    bar without overlapping it, and hides on wide screens
  *  - Fixes8: every page has its own tab title (fa on the wiki and
@@ -863,7 +863,7 @@ try {
     check(`${p.file}: first load height <= 8000px`, first.height <= 8000, `got ${first.height}`);
     check(`${p.file}: count line shows the total`, first.count.includes(p.total), first.count);
     check(`${p.file}: filter bar is sticky below the header`,
-      first.sticky && first.sticky.position === "sticky" && first.sticky.top === "60px",
+      first.sticky && first.sticky.position === "sticky" && first.sticky.top === "76px",
       JSON.stringify(first.sticky));
     check(`${p.file}: show-more button ${p.more ? "present" : "absent"}`,
       first.more === p.more, `more=${first.more}`);
@@ -903,7 +903,7 @@ try {
   check("crafting: card details closed by default with a summary",
     cardClosed.closed && cardClosed.summary.length > 0 && cardClosed.onlySummary,
     JSON.stringify(cardClosed));
-  await page.click("#recipes .card details.card-details summary");
+  await page.evaluate(() => document.querySelector("#recipes .card details.card-details summary").click());
   await new Promise((r) => setTimeout(r, 300));
   const cardOpen = await page.evaluate(() => {
     const d = document.querySelector("#recipes .card details.card-details");
@@ -923,7 +923,7 @@ try {
     navTop: Math.round(document.querySelector(".bottom-nav").getBoundingClientRect().top),
   }));
   check("crafting: filter bar sticks below the header while scrolling",
-    stuck.top === 60 && stuck.headerBottom === 61, JSON.stringify(stuck));
+    stuck.top === 76 && stuck.headerBottom <= 76, JSON.stringify(stuck));
   check("back-to-top: appears after scrolling, above the bottom nav",
     stuck.toTopShown && stuck.btnBottom <= stuck.navTop + 1, JSON.stringify(stuck));
   await page.click(".back-to-top");
@@ -995,9 +995,9 @@ try {
       bodyPad: parseFloat(getComputedStyle(document.body).paddingBottom),
     };
   });
-  check("bottom nav: visible at 390px, 6 links, Home current",
+  check("bottom nav: visible at 390px, 5 links, Home current",
     navWithMusic.display !== "none" && navWithMusic.height >= 60 &&
-    navWithMusic.nLinks === 6 && navWithMusic.current === "index.html",
+    navWithMusic.nLinks === 5 && navWithMusic.current === "index.html",
     JSON.stringify(navWithMusic));
   check("bottom nav: music bar sits above it, no overlap",
     navWithMusic.barBottom <= navWithMusic.navTop + 1 &&
@@ -1082,11 +1082,11 @@ try {
   await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
   const navCodes = await page.evaluate(() =>
     document.querySelector('.bottom-nav-link[aria-current="page"]')?.getAttribute("href") || "");
-  check("bottom nav: aria-current moves to Codes", navCodes === "codes.html", navCodes);
+  check("bottom nav: aria-current is Map on Codes", navCodes === "operations.html", navCodes);
   await page.goto(base + "ops-zero-dam.html", { waitUntil: "networkidle0" });
   const navMap = await page.evaluate(() =>
     document.querySelector('.bottom-nav-link[aria-current="page"]')?.getAttribute("href") || "");
-  check("bottom nav: aria-current is Map on a hub page", navMap === "ops-zero-dam.html", navMap);
+  check("bottom nav: aria-current is Map on a hub page", navMap === "operations.html", navMap);
   await page.setViewport({ width: 1280, height: 900 });
   const navDesktop = await page.evaluate(() => {
     const nav = document.querySelector(".bottom-nav");

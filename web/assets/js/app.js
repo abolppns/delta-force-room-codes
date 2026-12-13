@@ -216,7 +216,7 @@
       root.removeAttribute("data-theme"); // follow prefers-color-scheme
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", mode === "light" ? "#f6f1e7" : "#0b0e0c");
+    if (meta) meta.setAttribute("content", mode === "light" ? "#f6f1e7" : "#101820");
     var btn = document.getElementById("theme-toggle");
     if (btn) {
       btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
@@ -816,7 +816,7 @@
     }
     initMusic();
     // Bottom navigation for phones (Fixes 7): a fixed bar with the
-    // five most-used destinations, built here so every page gets it
+    // five approved destinations, built here so every page gets it
     // from the one shared core (the drawer markup is static HTML per
     // page; this bar is not). Hidden on wide screens by CSS. The
     // labels use data-i18n so the language toggle re-translates them;
@@ -826,17 +826,15 @@
     var BOTTOM_NAV = [
       { href: "index.html", icon: "icon-home", key: "nav.home",
         match: ["index.html"] },
-      { href: "codes.html", icon: "icon-key", key: "nav.codes",
-        match: ["codes.html"] },
-      { href: "ops-zero-dam.html", icon: "icon-globe", key: "nav.map",
+      { href: "operations.html", icon: "icon-globe", key: "nav.map",
         match: ["ops-zero-dam.html", "ops-layali-grove.html",
                 "ops-space-city.html", "ops-tide-prison.html",
                 "ops-brakkesh.html", "ops-az3.html", "operations.html",
-                "map.html"] },
-      { href: "operators.html", icon: "icon-shield", key: "nav.operators",
-        match: ["operators.html"] },
-      { href: "search.html", icon: "icon-search", key: "nav.search",
-        match: ["search.html"] },
+                "map.html", "rotation.html", "codes.html", "keycards.html"] },
+      { href: "tools.html", icon: "icon-wrench", key: "nav.raid",
+        match: ["tools.html", "squad.html", "missions.html"] },
+      { href: "builds.html", icon: "icon-gear-backpack", key: "nav.loadout",
+        match: ["builds.html", "weapons.html", "gear.html"] },
       { href: "assistant.html", icon: "icon-spark", key: "nav.assistant",
         match: ["assistant.html"] }
     ];
@@ -1060,12 +1058,17 @@
       if (href === file) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
-    var MAPS = ["ops-zero-dam.html", "ops-layali-grove.html",
-      "ops-space-city.html", "ops-tide-prison.html", "ops-brakkesh.html",
-      "ops-az3.html", "operations.html", "map.html"];
+    var GROUPS = {
+      "operations.html": ["ops-zero-dam.html", "ops-layali-grove.html",
+        "ops-space-city.html", "ops-tide-prison.html", "ops-brakkesh.html",
+        "ops-az3.html", "operations.html", "map.html", "rotation.html",
+        "codes.html", "keycards.html"],
+      "tools.html": ["tools.html", "squad.html", "missions.html"],
+      "builds.html": ["builds.html", "weapons.html", "gear.html"]
+    };
     document.querySelectorAll(".bottom-nav-link").forEach(function (a) {
       var href = (a.getAttribute("href") || "").split("/").pop();
-      var on = href === file || (href === "ops-zero-dam.html" && MAPS.indexOf(file) !== -1);
+      var on = href === file || (GROUPS[href] && GROUPS[href].indexOf(file) !== -1);
       if (on) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });

@@ -156,9 +156,9 @@ class TestHomeCodes(unittest.TestCase):
         self.assertIn('data-i18n="home.copy_all"', html)
         # Drawer + codes card + the mockup-13 section head's
         # "view all" link.
-        self.assertEqual(html.count('href="codes.html"'), 3,
-                         "home must link codes.html exactly 3 times "
-                         "(drawer + section head + card)")
+        self.assertEqual(html.count('href="codes.html"'), 5,
+                         "home must link codes.html exactly 5 times "
+                         "(drawer + dashboard card + dashboard row + section head + card)")
         self.assertIn('data-i18n="wiki.codes_link"', html)
         # Home search box: plain GET form to the results page.
         self.assertIn('action="search.html" method="get"', html)
@@ -239,10 +239,11 @@ class TestBottomNav(unittest.TestCase):
         self.assertIn("BOTTOM_NAV", js)
         self.assertIn('"bottom-nav"', js)
         self.assertIn("has-bottom-nav", js)
-        for href, key in (("index.html", "nav.home"), ("codes.html", "nav.codes"),
-                          ("ops-zero-dam.html", "nav.map"),
-                          ("operators.html", "nav.operators"),
-                          ("search.html", "nav.search")):
+        for href, key in (("index.html", "nav.home"),
+                          ("operations.html", "nav.map"),
+                          ("tools.html", "nav.raid"),
+                          ("builds.html", "nav.loadout"),
+                          ("assistant.html", "nav.assistant")):
             self.assertIn(f'href: "{href}"', js, href)
             self.assertIn(f'"{key}"', js, key)
         self.assertIn('setAttribute("aria-current", "page")', js)
@@ -308,7 +309,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v33"', sw)
+        self.assertIn('CACHE = "dft-v34"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):
