@@ -1,10 +1,10 @@
 {
   "feeds": {
     "news-feed": {
-      "consecutive_failures": 0,
+      "consecutive_failures": 1,
       "issue_number": null,
-      "last_error": null,
-      "last_failure_at": null
+      "last_error": "last_success_at is 57.7h old (max 48h), status verified",
+      "last_failure_at": "2026-12-13T07:20:48.713659Z"
     },
     "room-codes": {
       "consecutive_failures": 0,
