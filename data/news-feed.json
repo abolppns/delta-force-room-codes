@@ -4,8 +4,17 @@
     "items": 20,
     "updates": 5
   },
-  "generated_at": "2026-12-10T21:36:41.650203Z",
+  "generated_at": "2026-12-14T11:28:46.579420Z",
   "items": [
+    {
+      "date": "2026-12-14T09:59:48Z",
+      "feed": "Community Announcements",
+      "id": "1851729137128633",
+      "kind": "news",
+      "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "title": "G.T.I. Security | Notice of penalties for violations",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137128633"
+    },
     {
       "date": "2026-12-10T13:00:47Z",
       "feed": "Community Announcements",
@@ -176,22 +185,13 @@
       "summary": "Dear Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. Recently, our security team discovered that a large number of players have been maliciously manipulating the matchmaking mechanism to move supplies between game matches. These illegal RMT transactions primarily involved moving supplies through queue sniping, severely undermining the fairness of the in-game environment. In response to this behavior, the security team will fully recover…",
       "title": "G.T.I. Security | Penalties for RMT",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067940847"
-    },
-    {
-      "date": "2026-10-12T09:51:19Z",
-      "feed": "Community Announcements",
-      "id": "1846018067940464",
-      "kind": "news",
-      "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
-      "title": "G.T.I. Security | Notice of penalties for violations",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067940464"
     }
   ],
-  "last_success_at": "2026-12-10T21:36:41.650203Z",
+  "last_success_at": "2026-12-14T11:28:46.579420Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-10T21:36:42.077851Z",
+      "fetched_at": "2026-12-14T11:28:46.853213Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
