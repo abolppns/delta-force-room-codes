@@ -1,6 +1,6 @@
 # Delta Watch
 
-**A Persian/English companion for Delta Force players — daily door codes, interactive maps, live map rotation, keycards and operators, raid-planning tools, categorized news, and an AI assistant. Free, unofficial, and usable without an account.**
+**A Persian/English companion for Delta Force players — daily door codes, interactive maps, live map rotation, keycards and operators, an organized tools hub with live timers, categorized news, and an AI assistant. Free, unofficial, and usable without an account.**
 
 [![Live site](https://img.shields.io/badge/site-live-2ea44f)](https://abolppns.github.io/delta-force-room-codes/)
 [![Languages: FA | EN](https://img.shields.io/badge/languages-FA%20%7C%20EN-blue)](#فارسی)
@@ -9,9 +9,9 @@
 
 ### 👉 Use it now: **[abolppns.github.io/delta-force-room-codes](https://abolppns.github.io/delta-force-room-codes/)**
 
-| Home dashboard | AI assistant | News |
-|---|---|---|
-| ![Delta Watch home dashboard in English](docs/screenshots/home-mobile-en.webp) | ![Delta Assistant in English](docs/screenshots/assistant-mobile-en.webp) | ![Delta Watch news in English](docs/screenshots/news-mobile-en.webp) |
+| Home dashboard | Tools hub | AI assistant | News |
+|---|---|---|---|
+| ![Delta Watch home dashboard in English](docs/screenshots/home-mobile-en.webp) | ![Delta Watch tools hub in English](docs/screenshots/tools-mobile-en.webp) | ![Delta Assistant in English](docs/screenshots/assistant-mobile-en.webp) | ![Delta Watch news in English](docs/screenshots/news-mobile-en.webp) |
 
 > **Unofficial fan project.** Delta Watch is built by a player, for players. It is not affiliated with or endorsed by Team Jade, TiMi Studio, or Tencent. The game name, artwork, and trademarks belong to their respective owners. See [License](#license) and [Takedown and contact](#takedown-and-contact).
 
@@ -44,8 +44,8 @@
 No install, no account — under a minute to what you need:
 
 1. **Get today's code** — the home hero auto-rotates through all six maps with today's door code on it; tap to copy. The codes page lists all six with freshness badges.
-2. **See what's active now** — the rotation page shows active, always-open, and weekend maps with a countdown to the next change; timezone defaults to Tehran and is selectable.
-3. **Plan before you raid** — draw a suggested route on the map and download it as an image, calculate loot profit, and build your squad.
+2. **See what's active now** — the tools hub (the **Raid** tab) opens with live rotation timers, what's next, and today's codes; the rotation page adds a 24-hour table, and timezone defaults to Tehran and is selectable.
+3. **Plan before you raid** — from the tools hub, draw a suggested route on the map and download it as an image, calculate loot profit, compare builds, and build your squad.
 4. **Ask the assistant** — for example "What is today's Space City code?" or "What gear should I take to Zero Dam?" Answers come from site data with map links.
 5. **Install it on your phone** — it is a web app; use "Add to Home Screen" in your browser and it keeps working offline with the latest data.
 
@@ -62,7 +62,7 @@ The mobile bottom bar holds the five most-used sections: **Home, Map, Raid, Load
 | **Map rotation** | Maps active right now, a 24-hour table with a "now" marker, next-change countdown, and timezone selection |
 | **Keycards & operators** | All 100 keycards with their rooms and locked-room guide cards; all 18 operators with portraits, four abilities each, and verbatim in-game descriptions in English and Persian |
 | **Databases** | 70 weapons with stats, ammo, gear, consumables, crafting, collectibles, fishing, Black Site, and a reference-price market |
-| **Tools** | Loot profit calculator, route planner that draws the route on the map and downloads it as an image, build and weapon comparison, Gunsmith builds with search and filters |
+| **Tools hub** | One organized page (Overview / Rotation / Maps / Loadout / Progress tabs): live "active now" rotation timers with next-up countdowns, today's codes for all six maps, tidy tool cards, and a "your next step" card — plus the loot profit calculator, route planner that draws the route on the map and downloads it as an image, build and weapon comparison, and Gunsmith builds with search and filters |
 | **Squad & personal** | Squad planner with class coverage and share links, favorites hub, missions with done-checks, code/news notifications, personal data export/import without keys |
 | **News** | Categorized FA/EN summaries from six public Telegram channels plus official Steam announcements; duplicates merged, disagreements shown, unofficial reports labeled |
 | **Assistant** | Four layers (local engine, free model chain, on-device model, your own API key); answers only from site data and never generates door codes |
@@ -113,6 +113,8 @@ There is no server or database. Scheduled jobs read public pages and APIs, valid
 
 **Fail-safe:** on any fetch or validation error, previous data is kept and the run stops with a clear error — broken data is never published. A health check detects stale feeds and a missed code rotation the same morning.
 
+**Auto-deploy:** when a data workflow publishes fresh codes or news, the site redeploys automatically right after it — no manual step, so new codes reach players on their own. Schedules are offset from busy on-the-hour minutes and denser around the daily code rotation to reduce platform throttling delays.
+
 **Honest limit:** the exact daily code-rotation time is not officially announced (observed around midnight UTC), and the site says so.
 
 **Repository split:** this public repository holds the published site and its data. The collection pipeline, news drafts, proxy details, and internal documents live in a private repository. What you see here is the product, not the workshop.
@@ -132,7 +134,7 @@ Full credits are in [`docs/SOURCES.md`](docs/SOURCES.md). Images are kept locall
 
 - **Frontend:** static pages with no build step, plain modular JavaScript, mobile-first design, WCAG AA accessibility; data text is always rendered as safe text, never as executable code.
 - **Data:** versioned files with validation schemas; publishing only on real change, with safe atomic writes.
-- **Automation:** scheduled workflows for codes, news, health checks, site deployment, and proxy deployment; automated tests on every push.
+- **Automation:** scheduled workflows for codes, news, and health checks; the site redeploys automatically after data workflows publish, and the assistant proxy deploys on push; automated tests on every push.
 - **Protection:** a Content Security Policy on every page, no secrets in the public repository, and sensitive parts kept private.
 
 ## Local run and tests
@@ -162,7 +164,7 @@ tests/          Automated tests
 
 ## Roadmap and honest limits
 
-Done: glass dashboard, fresh codes with badges and history, map rotation, locked-room guides, tools, squad planner, favorites, notifications, and map-linked assistant answers.
+Done: glass dashboard on every page, tools hub with live rotation timers and today's codes, fresh codes with badges and history, automatic site deployment after data updates, map rotation, locked-room guides, squad planner, favorites, notifications, and map-linked assistant answers.
 
 Awaiting in-game data or a reliable source — honestly empty or labeled until then:
 
