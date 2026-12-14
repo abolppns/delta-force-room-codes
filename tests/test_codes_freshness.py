@@ -185,7 +185,7 @@ class TestHealthRotation(unittest.TestCase):
 
     def test_health_workflow_hourly(self):
         wf = read(".github/workflows/health-check.yml")
-        self.assertIn('cron: "0 * * * *"', wf)
+        self.assertIn('cron: "23 * * * *"', wf)
 
 
 if __name__ == "__main__":

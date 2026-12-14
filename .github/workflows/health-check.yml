@@ -23,7 +23,7 @@ on:
   schedule:
     # Hourly: a missed room-code rotation is flagged the same
     # morning and the Issue opens after 3 bad checks (~3 h).
-    - cron: "0 * * * *"
+    - cron: "23 * * * *"
   workflow_dispatch: {}
 
 permissions:

@@ -18,6 +18,13 @@ on:
       - "feeds/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
+  # Data workflows commit with [skip ci], which also skips the push
+  # trigger above — so deploy after they finish instead. Without this,
+  # fresh codes/news sat in the repo while the live site stayed stale
+  # (2026-12-14 incident).
+  workflow_run:
+    workflows: ["Update room codes", "Update news feed", "Update Telegram news", "Update weapons feed", "Health check"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -30,6 +37,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

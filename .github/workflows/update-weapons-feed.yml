@@ -21,7 +21,7 @@ on:
   schedule:
     # Once a day. Weapons and builds change with seasons and patches,
     # not hourly, so daily is enough and keeps Actions minutes low.
-    - cron: "0 3 * * *"
+    - cron: "53 3 * * *"
   workflow_dispatch: {}
 
 permissions:

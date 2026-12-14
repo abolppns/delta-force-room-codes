@@ -14,7 +14,7 @@ on:
   schedule:
     # Every 6 hours. Official news appears a few times a week, so this
     # is more than frequent enough and keeps Actions minutes low.
-    - cron: "0 */6 * * *"
+    - cron: "41 */6 * * *"
   workflow_dispatch: {}
 
 permissions:

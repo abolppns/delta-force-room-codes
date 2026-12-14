@@ -24,7 +24,8 @@ on:
     # officially published; observed around midnight UTC), so a fresh
     # code is picked up within 30 minutes of the rotation — including
     # the 23:30-01:30 UTC window. See docs/ARCHITECTURE.md section 7.
-    - cron: "*/30 * * * *"
+    - cron: "7,17,27,37,47,57 0-2 * * *"
+    - cron: "7,37 3-23 * * *"
   workflow_dispatch: {}
 
 permissions:
