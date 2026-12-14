@@ -46,6 +46,11 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@v4
+        with:
+          # Latest main at run start, not the trigger sha: a run queued
+          # behind another data workflow would otherwise check out stale
+          # code and its push would be rejected (2026-12-14 health check).
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -66,12 +71,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/room-codes.json data/history/ data/failure-state.json room-codes.json
-          git diff --cached --quiet || git commit -m "Update room codes (v1) [skip ci]"
-          git push
+          if git diff --cached --quiet; then
+            echo "No data change; nothing to push."
+          else
+            git commit -m "Update room codes (v1) [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
 
       # Runs on success AND failure: it closes the Issue when the feed
       # recovered, and opens/updates one after 3 consecutive failures.
       # It never fails the workflow by itself.
       - name: Report failures
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/report_failure.py --feed room-codes
