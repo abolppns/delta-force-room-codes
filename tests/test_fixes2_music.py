@@ -272,7 +272,7 @@ class TestMusicAppJs(unittest.TestCase):
 class TestMusicServiceWorker(unittest.TestCase):
     def test_cache_version_stays_dft_v8(self):
         sw = _read(SW_JS)
-        self.assertIn('CACHE = "dft-v36"', sw)
+        self.assertIn('CACHE = "dft-v37"', sw)
 
     def test_tracks_runtime_cached_never_precached(self):
         sw = _read(SW_JS)

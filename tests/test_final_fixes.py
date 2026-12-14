@@ -24,7 +24,7 @@ def read(rel):
 
 class TestServiceWorkerUpdatePath(unittest.TestCase):
     def test_cache_bumped_v18(self):
-        self.assertIn('var CACHE = "dft-v36";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v37";', read("web/sw.js"))
 
     def test_no_precache_entry_escapes_live_subpath(self):
         sw = read("web/sw.js")

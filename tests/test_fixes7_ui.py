@@ -230,7 +230,9 @@ class TestSearchPage(unittest.TestCase):
         for path in sorted(p for p in WEB.glob("*.html") if p.name != "miniapp.html"):  # standalone Telegram page
             html = path.read_text(encoding="utf-8")
             self.assertIn('href="search.html"', html, f"{path.name} misses drawer Search link")
-            self.assertEqual(html.count('href="search.html"'), 1, path.name)
+            # tools.html hub also carries a Search tool card.
+            expected = 2 if path.name == "tools.html" else 1
+            self.assertEqual(html.count('href="search.html"'), expected, path.name)
 
 
 class TestBottomNav(unittest.TestCase):
@@ -309,7 +311,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v36"', sw)
+        self.assertIn('CACHE = "dft-v37"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

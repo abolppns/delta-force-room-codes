@@ -9,7 +9,7 @@ data/maps/*.json markers (every stop must be a marker that exists;
 no invented safes/extracts on the four sparse maps — the honest
 fallback notes must fire instead). Plus the page markup, drawer
 nav injection, i18n parity for the tools keys, search-index page
-entries and the service-worker shell (cache dft-v36).
+entries and the service-worker shell (cache dft-v37).
 """
 
 import json
@@ -154,11 +154,12 @@ class TestToolsPage(unittest.TestCase):
         cls.sw = read("web/sw.js")
 
     def test_page_shell_and_modules(self):
-        self.assertIn('data-i18n="tools.title"', self.html)
+        self.assertIn('data-i18n="tools.hub_title"', self.html)
         self.assertIn('src="assets/js/tools.js"', self.html)
         self.assertIn('src="assets/js/app.js"', self.html)
         self.assertIn('href="tools.html" aria-current="page"', self.html)
-        self.assertEqual(self.html.count('aria-current="page"'), 1)
+        # Drawer link + active hub Overview tab.
+        self.assertEqual(self.html.count('aria-current="page"'), 2)
         for el_id in ("calc-loot", "calc-gear", "calc-other", "calc-net",
                       "calc-breakeven", "calc-margin", "scenario-save",
                       "scenario-list", "route-map", "route-goal",
@@ -201,7 +202,7 @@ class TestToolsPage(unittest.TestCase):
         self.assertEqual(fa["title"]["tools"], "ابزارها")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v36";', self.sw)
+        self.assertIn('var CACHE = "dft-v37";', self.sw)
         self.assertIn('"./tools.html"', self.sw)
         self.assertIn('"./assets/js/tools.js"', self.sw)
 

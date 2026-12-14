@@ -74,7 +74,9 @@
    on soft nav, opaque-enough glass header/nav, light glass tokens,
    cache-first hero codes. */
 /* dft-v36 (2026-12-13): English news note i18n. */
-var CACHE = "dft-v36";
+/* dft-v37 (2026-12-14): tools hub overview (live rotation timers,
+   today's codes, organized tool cards) on tools.html. */
+var CACHE = "dft-v37";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -156,6 +158,7 @@ var SHELL = [
   "./assets/js/rotation.js",
   "./assets/js/missions.js",
   "./assets/js/tools.js",
+  "./assets/js/tools-hub.js",
   "./assets/js/squad.js",
   "./assets/js/codes-shared.js",
   "./assets/js/search.js",

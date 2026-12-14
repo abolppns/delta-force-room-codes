@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Delta Watch — loot profit calculator and marker-based route planner for Operations maps.">
+<meta name="description" content="Delta Watch tools hub — live map rotation, today's door codes, loot profit calculator and route planner.">
 <meta property="og:title" content="Tools — Delta Watch">
-<meta property="og:description" content="Delta Watch — loot profit calculator and marker-based route planner for Operations maps.">
+<meta property="og:description" content="Delta Watch tools hub — live map rotation, today's door codes, loot profit calculator and route planner.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,10 +83,56 @@
 </nav>
 
 <main id="main">
-  <div class="page-head">
-    <h1 data-i18n="tools.title">Tools</h1>
-    <p data-i18n="tools.subtitle">Two simple tools for before you queue: a loot profit calculator and a suggested route on each map.</p>
+  <div class="page-head hub-head">
+    <div>
+      <h1 data-i18n="tools.hub_title">Tools hub</h1>
+      <p data-i18n="tools.hub_subtitle">Everything in its place — first see what is live now.</p>
+    </div>
+    <span class="dash-tag hub-live-badge" data-i18n="tools.hub_live">Live</span>
   </div>
+
+  <nav class="hub-tabs" data-i18n-aria="tools.hub_tabs_label" aria-label="Tools sections">
+    <a class="hub-tab is-on" href="tools.html" aria-current="page" data-i18n="tools.hub_tab_overview">Overview</a>
+    <a class="hub-tab" href="rotation.html" data-i18n="tools.hub_tab_rotation">Rotation</a>
+    <a class="hub-tab" href="operations.html" data-i18n="tools.hub_tab_maps">Maps</a>
+    <a class="hub-tab" href="builds.html" data-i18n="tools.hub_tab_loadout">Loadout</a>
+    <a class="hub-tab" href="missions.html" data-i18n="tools.hub_tab_progress">Progress</a>
+  </nav>
+
+  <section class="card hub-card" aria-labelledby="hub-live-heading">
+    <div class="hub-card-head">
+      <h2 id="hub-live-heading" data-i18n="tools.hub_now">Active now</h2>
+      <span class="dash-tag" id="hub-live-count"></span>
+    </div>
+    <div id="hub-live-body" aria-live="polite"></div>
+    <p class="hub-card-actions"><a class="btn btn-ghost" href="rotation.html" data-i18n="rotation.home_link">See the full schedule</a></p>
+  </section>
+
+  <section class="card hub-card" aria-labelledby="hub-codes-heading">
+    <div class="hub-card-head">
+      <h2 id="hub-codes-heading" data-i18n="tools.hub_codes_title">Today's codes</h2>
+      <a class="hub-go" href="codes.html" data-i18n="tools.hub_all_codes">All codes</a>
+    </div>
+    <div id="hub-codes-body" aria-live="polite"></div>
+  </section>
+
+  <section class="card hub-card" aria-labelledby="hub-tools-heading">
+    <h2 id="hub-tools-heading" data-i18n="tools.hub_tools_title">Tools, organized</h2>
+    <div class="hub-tools-grid">
+      <a class="hub-tool" href="operations.html"><span class="hub-tool-ic" aria-hidden="true">🗺️</span><b data-i18n="tools.hub_tool_maps">Maps and layers</b><span data-i18n="tools.hub_tool_maps_sub">Safes, extracts, locked rooms</span></a>
+      <a class="hub-tool" href="builds.html"><span class="hub-tool-ic" aria-hidden="true">🎒</span><b data-i18n="tools.hub_tool_loadout">Loadout and builds</b><span data-i18n="tools.hub_tool_loadout_sub">Copy a build code in one tap</span></a>
+      <a class="hub-tool" href="#route-heading"><span class="hub-tool-ic" aria-hidden="true">🧭</span><b data-i18n="tools.route_title">Route planner</b><span data-i18n="tools.hub_tool_route_sub">Route on the map plus a route image</span></a>
+      <a class="hub-tool" href="squad.html"><span class="hub-tool-ic" aria-hidden="true">👥</span><b data-i18n="tools.hub_tool_squad">Squad and operators</b><span data-i18n="tools.hub_tool_squad_sub">Team composition and abilities</span></a>
+      <a class="hub-tool" href="#calc-heading"><span class="hub-tool-ic" aria-hidden="true">🧮</span><b data-i18n="tools.calc_title">Loot profit calculator</b><span data-i18n="tools.hub_tool_calc_sub">Net profit before you queue</span></a>
+      <a class="hub-tool" href="search.html"><span class="hub-tool-ic" aria-hidden="true">🔎</span><b data-i18n="nav.search">Search</b><span data-i18n="tools.hub_tool_search_sub">Everything on the site, one search</span></a>
+    </div>
+  </section>
+
+  <section class="card hub-card" aria-labelledby="hub-next-heading">
+    <h2 id="hub-next-heading" data-i18n="tools.hub_next_step">Your next step</h2>
+    <a class="hub-task" href="missions.html"><span class="hub-task-ic" aria-hidden="true">🎯</span><span class="hub-task-text"><b data-i18n="tools.hub_goal_title">Today's goal: one clean extract</b><span data-i18n="tools.hub_goal_sub">Goal progress lives in the Progress tab</span></span><span class="hub-go" data-i18n="tools.hub_tab_progress">Progress</span></a>
+    <a class="hub-task" href="news.html"><span class="hub-task-ic" aria-hidden="true">📰</span><span class="hub-task-text"><b data-i18n="tools.hub_news_title">Fresh game news</b><span data-i18n="tools.hub_news_sub">Persian and English summaries with sources</span></span><span class="hub-go" data-i18n="nav.news">News</span></a>
+  </section>
 
   <section class="card tools-card" aria-labelledby="calc-heading">
     <h2 id="calc-heading" data-i18n="tools.calc_title">Loot profit calculator</h2>
@@ -196,6 +242,8 @@
 <script src="assets/js/analytics-config.js"></script>
 <script src="assets/js/analytics.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/rotation.js"></script>
+<script src="assets/js/tools-hub.js"></script>
 <script src="assets/js/tools.js"></script>
 </body>
 </html>
