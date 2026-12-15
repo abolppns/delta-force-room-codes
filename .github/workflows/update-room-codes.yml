@@ -26,6 +26,16 @@ on:
     # the 23:30-01:30 UTC window. See docs/ARCHITECTURE.md section 7.
     - cron: "7,17,27,37,47,57 0-2 * * *"
     - cron: "7,37 3-23 * * *"
+  # Push trigger as a second, reliable path (2026-12-15): GitHub's
+  # schedule trigger drops almost every event for this repo (6
+  # scheduled runs in 5 days against a 30-minute cron), so any push
+  # to main also checks the codes. The freshness guard below exits
+  # immediately when the feed already carries today's codes, and the
+  # data commit uses [skip ci] + the default token, so this cannot
+  # loop. The site's live Worker fallback (GET /codes) is the third
+  # path and does not depend on Actions at all.
+  push:
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:
@@ -58,7 +68,33 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Freshness guard: on push-triggered runs (and redundant
+      # scheduled ones) do not re-fetch the sources when the feed
+      # already holds a complete set dated today (UTC). Manual runs
+      # always execute, so Spider can force a refresh.
+      - name: Check whether codes are already today's
+        id: guard
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          today = datetime.now(timezone.utc).date().isoformat()
+          try:
+              feed = json.load(open("data/room-codes.json"))
+              fresh = (
+                  len(feed.get("codes") or []) == 6
+                  and all(c.get("valid_from") == today
+                          for c in feed["codes"])
+                  and feed.get("status") in ("verified", "unverified"))
+          except Exception:
+              fresh = False
+          print(f"today={today} already_fresh={fresh}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"fresh={'true' if fresh else 'false'}\n")
+          PY
+
       - name: Run the pipeline
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.fresh != 'true'
         run: python3 scripts/run.py --feed room-codes
 
       - name: Validate all feeds

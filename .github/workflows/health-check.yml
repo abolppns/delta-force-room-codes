@@ -24,6 +24,18 @@ on:
     # Hourly: a missed room-code rotation is flagged the same
     # morning and the Issue opens after 3 bad checks (~3 h).
     - cron: "23 * * * *"
+  # Push trigger as a second, reliable path (2026-12-15): GitHub's
+  # schedule trigger drops almost every event for this repo (see
+  # update-room-codes.yml), so any push to main also runs this check.
+  # The freshness guard below exits immediately when the data is
+  # already recent, and the data commit uses [skip ci] + the default
+  # token, so this cannot loop.
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Update room codes", "Update news feed",
+                "Update Telegram news", "Update weapons feed"]
+    types: [completed]
   workflow_dispatch: {}
 
 permissions:
@@ -58,7 +70,49 @@ jobs:
 
       # Exits 1 when any feed is unhealthy; the next steps still run
       # (if: always()) so the failure state is committed and reported.
+
+      # Freshness guard: push/workflow_run triggers only do the full
+      # check when something is actually stale (missed code rotation
+      # past the 90-minute grace, or a feed past its max age), so a
+      # healthy push never records failures. Manual/scheduled runs
+      # always execute.
+      - name: Check whether all feeds are fresh
+        id: guard
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone, timedelta
+          now = datetime.now(timezone.utc)
+          def age_h(path, field):
+              try:
+                  feed = json.load(open(path))
+                  stamp = datetime.fromisoformat(
+                      str(feed.get(field) or "").replace("Z", "+00:00"))
+                  return (now - stamp).total_seconds() / 3600
+              except Exception:
+                  return 1e9
+          today = now.date().isoformat()
+          try:
+              codes = json.load(open("data/room-codes.json"))
+              codes_fresh = (
+                  len(codes.get("codes") or []) == 6
+                  and all(c.get("valid_from") == today
+                          for c in codes["codes"]))
+          except Exception:
+              codes_fresh = False
+          # Before 01:30 UTC the rotation grace still applies.
+          if now.hour == 0 or (now.hour == 1 and now.minute < 30):
+              codes_fresh = True
+          fresh = (codes_fresh
+                   and age_h("data/news-feed.json", "last_success_at") < 336
+                   and age_h("data/weapons-feed.json", "last_success_at") < 168)
+          print(f"all_fresh={fresh}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"fresh={'true' if fresh else 'false'}\n")
+          PY
+
       - name: Check feed health
+        if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || steps.guard.outputs.fresh != 'true'
         id: health
         continue-on-error: true
         run: python3 scripts/check_health.py --data-dir data --webhook-url "${{ secrets.HEALTH_WEBHOOK_URL }}"

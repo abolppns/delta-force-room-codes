@@ -111,14 +111,18 @@ There is no server or database. Scheduled jobs read public pages and APIs, valid
 
 | Feed | Schedule | Rule |
 |---|---|---|
-| Door codes | Every 30 minutes | Only on **2-of-3 source agreement**; on disagreement the previous codes stay and the feed is marked "in conflict" |
-| Telegram news | Every 6 hours | Categorized, deduplicated, FA/EN summaries, **draft approval before publishing** |
-| Official news | Every 6 hours | Steam announcements |
-| Weapons & builds | Paused | The weapons feed is off; the last healthy content stays and says so |
+| Door codes | Every 30 minutes, on every push, and live on demand | Only on **2-of-3 source agreement**; on disagreement the previous codes stay and the feed is marked "in conflict" |
+| Telegram news | Every 6 hours and on every push | Categorized, deduplicated, FA/EN summaries, **draft approval before publishing** |
+| Official news | Every 6 hours, on every push, and live on demand | Steam announcements only |
+| Weapons & builds | Paused (checked daily and on every push) | The weapons feed is off; the last healthy content stays and says so |
+| Health check | Hourly, on every push, and after data updates | Flags stale feeds and a missed code rotation the same morning |
+| Map rotation | Computed in your browser | Static seasonal schedule + live timers; no server or schedule needed |
 
 **Fail-safe:** on any fetch or validation error, previous data is kept and the run stops with a clear error — broken data is never published. A health check detects stale feeds and a missed code rotation the same morning.
 
 **Auto-deploy:** when a data workflow publishes fresh codes or news, the site redeploys automatically right after it — no manual step, so new codes reach players on their own. Schedules are offset from busy on-the-hour minutes and denser around the daily code rotation to reduce platform throttling delays.
+
+**Nothing waits on a schedule:** platform schedule triggers can be delayed or dropped, so every scheduled feed has independent paths. Door codes and official news have three — the scheduled job, a freshness check on every push to the repository, and a live on-demand check: if the published codes are not today's, or the official news feed is over 12 hours old, the site asks a small edge function that re-reads the same public sources with the same rules (2-of-3 vote for codes, official announcements only for news) before showing anything. Telegram news, weapons, and the health check run on every push with a freshness guard (Telegram stories still publish only after draft approval, and the weapons feed stays honestly paused while its sources are off). Disagreement or failure still shows the previous data with an honest stale/conflict badge.
 
 **Honest limit:** the exact daily code-rotation time is not officially announced (observed around midnight UTC), and the site says so.
 

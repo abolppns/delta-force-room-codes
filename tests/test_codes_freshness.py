@@ -88,7 +88,7 @@ class TestFreshnessUI(unittest.TestCase):
         self.assertIn("copy_failed", en["common"])
 
     def test_sw_cache_bumped(self):
-        self.assertIn('var CACHE = "dft-v38"', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v40"', read("web/sw.js"))
 
 
 class TestI18n(unittest.TestCase):
@@ -186,6 +186,23 @@ class TestHealthRotation(unittest.TestCase):
     def test_health_workflow_hourly(self):
         wf = read(".github/workflows/health-check.yml")
         self.assertIn('cron: "23 * * * *"', wf)
+
+    def test_codes_workflow_has_push_path_and_guard(self):
+        # 2026-12-15: GitHub schedule dropped almost every event
+        # (6 runs / 5 days), so pushes also trigger the check and a
+        # freshness guard prevents re-fetching when already fresh.
+        wf = read(".github/workflows/update-room-codes.yml")
+        self.assertIn("push:", wf)
+        self.assertIn("already_fresh", wf)
+        self.assertIn("steps.guard.outputs.fresh", wf)
+
+    def test_site_live_codes_fallback(self):
+        app = read("web/assets/js/app.js")
+        self.assertIn("/codes", app)
+        self.assertIn("codesAreToday", app)
+        self.assertIn("fetchLiveCodes", app)
+        worker = read("docs/ai-proxy/cloudflare-worker/src/index.js")
+        self.assertIn('url.pathname === "/codes"', worker)
 
 
 if __name__ == "__main__":

@@ -17,6 +17,14 @@ on:
     # Every 6 hours, offset from the Steam news feed (:00) so the two
     # data workflows do not queue on each other.
     - cron: "17 */6 * * *"
+  # Push trigger as a second, reliable path (2026-12-15): GitHub's
+  # schedule trigger drops almost every event for this repo (see
+  # update-room-codes.yml), so any push to main also runs this check.
+  # The freshness guard below exits immediately when the data is
+  # already recent, and the data commit uses [skip ci] + the default
+  # token, so this cannot loop.
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       backfill_days:
@@ -53,7 +61,31 @@ jobs:
       - name: Install Pillow (poster WebP conversion only)
         run: pip install --quiet "Pillow>=10,<12"
 
+
+      # Freshness guard: on push-triggered runs (and redundant
+      # scheduled ones) skip the fetch when the data is already
+      # recent. Manual runs always execute.
+      - name: Check whether Telegram news is already recent
+        id: guard
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          try:
+              feed = json.load(open("data/telegram-news.json"))
+              stamp = datetime.fromisoformat(
+                  str(feed.get("generated_at") or "").replace("Z", "+00:00"))
+              age_h = (datetime.now(timezone.utc) - stamp).total_seconds() / 3600
+              fresh = age_h < 6
+          except Exception:
+              fresh = False
+          print(f"already_fresh={fresh}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"fresh={'true' if fresh else 'false'}\n")
+          PY
+
       - name: Run the Telegram news pipeline
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.fresh != 'true'
         run: |
           DAYS="${{ inputs.backfill_days }}"
           if [ -n "$DAYS" ] && [ "$DAYS" != "0" ]; then

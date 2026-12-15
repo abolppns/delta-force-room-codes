@@ -35,6 +35,9 @@
  * can only distort the tamperer's own answer.
  */
 
+import { liveCodes, CODES_CACHE_SECONDS } from "./codes.js";
+import { liveNews, NEWS_CACHE_SECONDS } from "./news.js";
+
 const DEFAULT_ALLOWED_ORIGIN = "https://abolppns.github.io";
 const MAX_BODY_BYTES = 16_384;
 const MAX_QUERY_CHARS = 300; // matches the assistant input cap
@@ -419,7 +422,7 @@ async function callUpstream(env, messages) {
 }
 
 export default {
-  async fetch(request, env = {}) {
+  async fetch(request, env = {}, ctx = {}) {
     const allowedOrigin = env.ALLOWED_ORIGIN || DEFAULT_ALLOWED_ORIGIN;
     const origin = request.headers.get("Origin");
     const url = new URL(request.url);
@@ -434,6 +437,83 @@ export default {
     if (origin !== allowedOrigin) return fail(403, "origin not allowed", null);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
+    if (request.method === "GET" && url.pathname === "/codes") {
+      // Live door codes (see codes.js): the site asks only when its
+      // static feed is not today's. Edge-cached for 10 minutes, so
+      // the three public sources see at most ~6 fetches/hour from us
+      // however many visitors ask; per-IP brake on top.
+      if (usageRateLimited(request)) {
+        return fail(429, "rate limited", origin);
+      }
+      const cacheKey = new Request(
+        `${url.origin}/codes?d=${new Date().toISOString().slice(0, 10)}`);
+      const cache = typeof caches !== "undefined" ? caches.default : null;
+      if (cache) {
+        const hit = await cache.match(cacheKey);
+        if (hit) {
+          const body = await hit.text();
+          return new Response(body, {
+            status: 200,
+            headers: { "Content-Type": "application/json; charset=utf-8",
+                       "Cache-Control": "no-store", ...corsHeaders(origin) },
+          });
+        }
+      }
+      const feed = await liveCodes();
+      const body = JSON.stringify(feed);
+      if (cache && feed.codes.length) {
+        const stored = new Response(body, {
+          headers: { "Content-Type": "application/json; charset=utf-8",
+                     "Cache-Control":
+                       `public, max-age=${CODES_CACHE_SECONDS}` },
+        });
+        if (ctx.waitUntil) ctx.waitUntil(cache.put(cacheKey, stored));
+        else await cache.put(cacheKey, stored);
+      }
+      return new Response(body, {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8",
+                   "Cache-Control": "no-store", ...corsHeaders(origin) },
+      });
+    }
+    if (request.method === "GET" && url.pathname === "/news") {
+      // Live official Steam news (see news.js): the site asks only
+      // when its static feed is over 12 hours old. Edge-cached for
+      // 30 minutes; empty items = keep the static feed, honestly stale.
+      if (usageRateLimited(request)) {
+        return fail(429, "rate limited", origin);
+      }
+      const bucket = Math.floor(Date.now() / (NEWS_CACHE_SECONDS * 1000));
+      const cacheKey = new Request(`${url.origin}/news?b=${bucket}`);
+      const cache = typeof caches !== "undefined" ? caches.default : null;
+      if (cache) {
+        const hit = await cache.match(cacheKey);
+        if (hit) {
+          const body = await hit.text();
+          return new Response(body, {
+            status: 200,
+            headers: { "Content-Type": "application/json; charset=utf-8",
+                       "Cache-Control": "no-store", ...corsHeaders(origin) },
+          });
+        }
+      }
+      const feed = await liveNews();
+      const body = JSON.stringify(feed);
+      if (cache && feed.items.length) {
+        const stored = new Response(body, {
+          headers: { "Content-Type": "application/json; charset=utf-8",
+                     "Cache-Control":
+                       `public, max-age=${NEWS_CACHE_SECONDS}` },
+        });
+        if (ctx.waitUntil) ctx.waitUntil(cache.put(cacheKey, stored));
+        else await cache.put(cacheKey, stored);
+      }
+      return new Response(body, {
+        status: 200,
+        headers: { "Content-Type": "application/json; charset=utf-8",
+                   "Cache-Control": "no-store", ...corsHeaders(origin) },
+      });
     }
     if (request.method === "GET" && url.pathname === "/usage") {
       if (usageRateLimited(request)) {

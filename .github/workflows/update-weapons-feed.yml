@@ -22,6 +22,14 @@ on:
     # Once a day. Weapons and builds change with seasons and patches,
     # not hourly, so daily is enough and keeps Actions minutes low.
     - cron: "53 3 * * *"
+  # Push trigger as a second, reliable path (2026-12-15): GitHub's
+  # schedule trigger drops almost every event for this repo (see
+  # update-room-codes.yml), so any push to main also runs this check.
+  # The freshness guard below exits immediately when the data is
+  # already recent, and the data commit uses [skip ci] + the default
+  # token, so this cannot loop.
+  push:
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:
@@ -54,7 +62,31 @@ jobs:
         with:
           python-version: "3.12"
 
+
+      # Freshness guard: on push-triggered runs (and redundant
+      # scheduled ones) skip the fetch when the data is already
+      # recent. Manual runs always execute.
+      - name: Check whether weapons feed was already checked today
+        id: guard
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          try:
+              feed = json.load(open("data/weapons-feed.json"))
+              stamp = datetime.fromisoformat(
+                  str(feed.get("generated_at") or "").replace("Z", "+00:00"))
+              age_h = (datetime.now(timezone.utc) - stamp).total_seconds() / 3600
+              fresh = age_h < 24
+          except Exception:
+              fresh = False
+          print(f"already_fresh={fresh}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"fresh={'true' if fresh else 'false'}\n")
+          PY
+
       - name: Run the pipeline
+        if: github.event_name == 'workflow_dispatch' || steps.guard.outputs.fresh != 'true'
         run: python3 scripts/run.py --feed weapons-feed
 
       - name: Regenerate RSS feeds

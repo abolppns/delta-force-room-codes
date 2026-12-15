@@ -270,7 +270,7 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
 class TestServiceWorkerAndDocs(unittest.TestCase):
     def test_sw_precaches_new_renders_only_cache_stays_v8(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v38"', sw)
+        self.assertIn('CACHE = "dft-v40"', sw)
         for slug in NEW_RENDER_SLUGS:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', sw,
                           slug)

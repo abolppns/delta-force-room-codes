@@ -545,6 +545,70 @@
     catch (e) { /* storage full / private mode — offline fallback just won't work */ }
   }
 
+  /* Live door-codes fallback (2026-12-15): GitHub's schedule trigger
+     drops almost every event for this repo, so the static feed can
+     sit stale past rotation through no fault of the pipeline. When
+     the static room-codes feed is not today's (or fails to load),
+     ask the Worker, which fetches the same three public sources and
+     applies the same 2-of-3 vote server-side. The Worker answer is
+     used only when it carries a complete set dated today; anything
+     else keeps the static feed and its honest stale badge. */
+  var LIVE_CODES_URL =
+    "https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev/codes";
+
+  function codesAreToday(data) {
+    var today = new Date().toISOString().slice(0, 10);
+    return !!(data && data.codes && data.codes.length === 6 &&
+      data.codes.every(function (c) {
+        return c && c.valid_from === today &&
+          /^[0-9]{4}$/.test(c.code || "");
+      }));
+  }
+
+  function fetchLiveCodes() {
+    return fetch(LIVE_CODES_URL, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("live codes HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        return codesAreToday(data) ? data : null;
+      })
+      .catch(function () { return null; });
+  }
+
+  /* Live official-news fallback (2026-12-15, same dropped-schedule
+     incident as codes): when the static Steam feed is over 12 hours
+     old, ask the Worker, which fetches the same public Steam API
+     with the same official-only filter. Used only when it carries
+     items at least as new as the static feed's newest; otherwise
+     the static feed and its honest stale badge stay. Telegram news
+     has no live path on purpose — it is draft-approved first. */
+  var LIVE_NEWS_URL =
+    "https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev/news";
+
+  function newsIsStale(data) {
+    if (!data || !data.items || !data.items.length) return true;
+    var gen = Date.parse(data.generated_at || "");
+    return isNaN(gen) || (Date.now() - gen) > 12 * 3600 * 1000;
+  }
+
+  function fetchLiveNews(staticData) {
+    return fetch(LIVE_NEWS_URL, { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("live news HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        if (!data || !data.items || !data.items.length) return null;
+        var liveNewest = data.items[0].date || "";
+        var staticNewest = (staticData && staticData.items &&
+          staticData.items[0] && staticData.items[0].date) || "";
+        return liveNewest >= staticNewest ? data : null;
+      })
+      .catch(function () { return null; });
+  }
+
   /* Returns {data, fromCache, error}. Never throws. */
   function fetchFeed(name) {
     return fetch(DATA_BASE + name + ".json", { cache: "no-cache" })
@@ -553,10 +617,50 @@
         return r.json();
       })
       .then(function (data) {
+        if (name === "room-codes" && !codesAreToday(data)) {
+          return fetchLiveCodes().then(function (live) {
+            var chosen = live || data;
+            writeCache(name, chosen);
+            return { data: chosen, fromCache: false, error: null };
+          });
+        }
+        if (name === "news-feed" && newsIsStale(data)) {
+          return fetchLiveNews(data).then(function (live) {
+            var chosen = live || data;
+            writeCache(name, chosen);
+            return { data: chosen, fromCache: false, error: null };
+          });
+        }
         writeCache(name, data);
         return { data: data, fromCache: false, error: null };
       })
       .catch(function (err) {
+        if (name === "news-feed") {
+          return fetchLiveNews(null).then(function (live) {
+            if (live) {
+              writeCache(name, live);
+              return { data: live, fromCache: false, error: null };
+            }
+            var cachedNews = readCache(name);
+            if (cachedNews) {
+              return { data: cachedNews, fromCache: true, error: null };
+            }
+            return { data: null, fromCache: false, error: err };
+          });
+        }
+        if (name === "room-codes") {
+          return fetchLiveCodes().then(function (live) {
+            if (live) {
+              writeCache(name, live);
+              return { data: live, fromCache: false, error: null };
+            }
+            var cachedLive = readCache(name);
+            if (cachedLive) {
+              return { data: cachedLive, fromCache: true, error: null };
+            }
+            return { data: null, fromCache: false, error: err };
+          });
+        }
         var cached = readCache(name);
         if (cached) return { data: cached, fromCache: true, error: null };
         return { data: null, fromCache: false, error: err };
