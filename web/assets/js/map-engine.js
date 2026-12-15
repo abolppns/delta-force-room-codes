@@ -59,6 +59,15 @@
 
   function isFa() { return DFT.lang === "fa"; }
 
+  /* New strings whose i18n keys do not exist yet: try the key first
+     (so adding it to fa/en.json later just works), else fall back to
+     the inline fa/en text. Keys needed: tools.route_line_note (shared
+     with the tools route planner). */
+  function tOr(key, fa, en) {
+    var s = DFT.t(key);
+    return s === key ? (isFa() ? fa : en) : s;
+  }
+
   /* ---------- state ---------- */
 
   var valuableOnly = true; // clean start (Spider, 2026-12-12)
@@ -70,6 +79,7 @@
   var groupOn = {};
   var switchingFloor = false; // guards groupOn while setFloor moves layers
   var markerObjs = [];
+  var pinnedMarker = null; /* search go-to marker added outside its group */
   var map = null;
   var dimRect = null;
   var planLayer = null;
@@ -143,13 +153,21 @@
     });
   }
 
-  function popupContent(type, floor) {
+  function popupContent(type, floor, group) {
     var box = document.createElement("div");
     box.appendChild(DFT.el("b", null, nameFor(type)));
-    if (floor !== "ground") {
+    /* Always say which category and floor this marker is, ground
+       included: a bare type name repeated across the map (e.g. many
+       high-value markers) tells the player nothing about this one. */
+    var meta = [];
+    if (group) meta.push(groupName(group));
+    if (floor) {
+      meta.push(floor === "ground" ? floorName(floor)
+        : DFT.t("map.indoor") + " \u2014 " + floorName(floor));
+    }
+    if (meta.length) {
       box.appendChild(document.createElement("br"));
-      box.appendChild(document.createTextNode(
-        DFT.t("map.indoor") + " \u2014 " + floorName(floor)));
+      box.appendChild(document.createTextNode(meta.join(" \u00b7 ")));
     }
     return box;
   }
@@ -163,7 +181,7 @@
       var m = L.marker([lat, lng], { icon: iconFor(type) });
       m._vtype = type;
       m._vgroup = floorGroups[floor][group];
-      m.bindPopup(function () { return popupContent(type, floor); });
+      m.bindPopup(function () { return popupContent(type, floor, group); });
       m.on("click", function (e) {
         if (routeMode) {
           addWaypoint(m.getLatLng());
@@ -254,7 +272,14 @@
   function buildClusters() {
     if (!clusterLayer) clusterLayer = L.layerGroup();
     clusterLayer.clearLayers();
-    var cell = 64;
+    /* 44px cells (was 64): at the fit-whole-map zoom on a phone the
+       valuable markers of the sparse maps (Layali Grove: 67 of 96,
+       spread over the central ~45% of the map) collapsed into a
+       handful of badges and read as "only one marker on the map".
+       Smaller cells keep the counts honest and visibly spread out,
+       and a cell holding a single marker shows that real marker
+       (icon + popup) instead of a badge that just says "1". */
+    var cell = 44;
     var cells = {};
     visibleMarkerRows().forEach(function (r) {
       var pt = map.latLngToContainerPoint([r[1], r[2]]);
@@ -264,6 +289,21 @@
     });
     Object.keys(cells).forEach(function (key) {
       var rows = cells[key];
+      if (rows.length === 1) {
+        var r = rows[0];
+        var single = L.marker([r[1], r[2]], { icon: iconFor(r[0]) });
+        single.bindPopup(function () {
+          return popupContent(r[0], r[4], r[3]);
+        });
+        single.on("click", function (e) {
+          if (routeMode) {
+            addWaypoint(single.getLatLng());
+            if (e.originalEvent) e.originalEvent.stopPropagation();
+          }
+        });
+        clusterLayer.addLayer(single);
+        return;
+      }
       var lat = 0, lng = 0;
       rows.forEach(function (r) { lat += r[1]; lng += r[2]; });
       lat /= rows.length; lng /= rows.length;
@@ -292,6 +332,9 @@
      at low zoom, group layers otherwise. */
   function syncMarkerLayers() {
     if (!map) return;
+    /* The pinned search marker duplicates its cluster/group marker
+       after any re-sync; drop it so counts and icons stay honest. */
+    if (pinnedMarker) { map.removeLayer(pinnedMarker); pinnedMarker = null; }
     if (clustered()) {
       GROUPS.forEach(function (g) {
         var lg = floorGroups[currentFloor][g];
@@ -435,7 +478,7 @@
         row.setAttribute("data-i", String(i));
         row.appendChild(document.createTextNode(nameFor(r[0]) + " "));
         row.appendChild(DFT.el("span", "fl",
-          floorName(r[4]) + " \u00b7 " + r[0]));
+          floorName(r[4])));
         resultsBox.appendChild(row);
       });
     }
@@ -480,9 +523,20 @@
     syncMarkerLayers();
     map.flyTo([r[1], r[2]], 3, { duration: 0.8 });
     highlightAt(r[1], r[2]);
-    setTimeout(function () {
-      if (markerObjs[i]) markerObjs[i].openPopup();
-    }, 900);
+    /* Open after the fly actually ends: a fixed timer raced the
+       moveend layer sync, which removed/re-added the group layer
+       and closed (or pre-empted) the popup on slower phones. */
+    var opened = false;
+    var openIt = function () {
+      if (opened) return;
+      opened = true;
+      var m = markerObjs[i];
+      if (!m) return;
+      if (!map.hasLayer(m)) { m.addTo(map); pinnedMarker = m; }
+      m.openPopup();
+    };
+    map.once("moveend", openIt);
+    setTimeout(openIt, 1800);
   }
 
   function wireSearch() {
@@ -539,7 +593,10 @@
     var info = document.getElementById("routeInfo");
     if (!info) return;
     info.textContent = fmtNum(routePts.length) + " " + DFT.t("map.points") +
-      " \u00b7 " + DFT.t("map.distance") + " " + fmtDist(routeDistance());
+      " \u00b7 " + DFT.t("map.distance") + " " + fmtDist(routeDistance()) +
+      " \u00b7 " + tOr("tools.route_line_note",
+        "خط‌چین فقط ترتیب پیشنهادی نقطه‌هاست، نه مسیر قابل عبور",
+        "Dashed line = suggested order of points, not a walkable path");
     document.getElementById("routeBar").style.display = routeMode ? "block" : "none";
     document.getElementById("routeBtn").classList.toggle("on", routeMode);
   }
@@ -565,8 +622,12 @@
     routeWpMarkers.forEach(function (w) { map.removeLayer(w); });
     routeWpMarkers = [];
     if (routePts.length) {
+      /* Dotted, never solid: this is the suggested order between
+         points, not a walkable path — a solid straight line reads
+         as "walk through this building/water" (friend audit). */
       routeLine = L.polyline(routePts,
-        { color: "#ffd76a", weight: 4, opacity: 0.95 }).addTo(map);
+        { color: "#ffd76a", weight: 5, opacity: 0.95,
+          dashArray: "1 12", lineCap: "round" }).addTo(map);
       routePts.forEach(function (p, idx) {
         var w = L.marker(p, { icon: wpIcon(idx + 1) });
         w.on("click", function (e) {
@@ -730,10 +791,33 @@
         maxNativeZoom: data.max_native_zoom || 4
       };
       MIN_ZOOM = data.min_zoom;
-      MAX_ZOOM = data.max_zoom;
+      /* Cap zoom one level past the tiles' native zoom (Layali
+         Grove / Brakkesh / Tide Prison native 2 -> max 3, Zero Dam /
+         Space City native 4 -> max 5). The data's max_zoom 12 let
+         players zoom until one upscaled, blurry tile filled the
+         screen with a single marker in view and no new detail —
+         the "over-zoomed, blurry, one marker" report. One level
+         past native still helps precise taps; more is only blur. */
+      MAX_ZOOM = Math.max(3, Math.min(data.max_zoom || 12,
+        (data.max_native_zoom || 0) + 1));
       ICONS = data.icons;
       initMap();
     });
+  }
+
+  /* Fit the WHOLE map into the current container. Every map's
+     bounds project to the same 512x512px square at zoom 0, so this
+     is the same initial view on all six maps. zoomSnap 0.1 (set
+     in initMap) is what makes it actually fill a phone screen:
+     Leaflet's default integer snap floors the fit zoom, so on a
+     ~360px-wide phone the whole map rendered 256px wide in the
+     middle of a 440px+ tall box — small, soft-looking, and with
+     the markers clustered into a few badges. */
+  var userTouchedMap = false;
+  function fitWholeMap() {
+    if (!map || !BOUNDS) return;
+    map.invalidateSize({ pan: false });
+    map.fitBounds(BOUNDS, { padding: [8, 8], animate: false });
   }
 
   function initMap() {
@@ -756,7 +840,17 @@
       maxBounds: BOUNDS,
       maxBoundsViscosity: 0.8,
       zoomControl: true,
-      attributionControl: false
+      attributionControl: false,
+      /* Fractional zoom so fitBounds fills the container instead
+         of flooring to the next whole level (see fitWholeMap). */
+      zoomSnap: 0.1,
+      zoomDelta: 0.5
+    });
+    /* Any real interaction cancels the settle-refit below. */
+    ["pointerdown", "wheel", "touchstart"].forEach(function (ev) {
+      map.getContainer().addEventListener(ev, function () {
+        userTouchedMap = true;
+      }, { passive: true });
     });
     // Bug 34: cdn.th.gl hotlink-protects /map-tiles/ — a tile request
     // whose Referer is our site (or any non-th.gl host) is answered 403,
@@ -776,7 +870,7 @@
       noWrap: true,
       referrerPolicy: "no-referrer"
     }).addTo(map);
-    map.fitBounds(BOUNDS);
+    fitWholeMap();
 
     // Dim pane for indoor floors (tiles dimmed, plan + markers stay bright)
     dimRect = L.rectangle(BOUNDS, {
@@ -799,12 +893,31 @@
     wireRoute();
 
     document.getElementById("fitBtn").addEventListener("click",
-      function () { map.fitBounds(BOUNDS); });
+      function () { fitWholeMap(); });
     document.getElementById("valBtn").addEventListener("click",
       function () { valuableOnly = !valuableOnly; applyValuable(); });
 
+    /* Valuable-only starts ON (clean first view) — but never when
+       it would hide nearly everything on the ground floor: if the
+       valuable ground markers are under 5% of ground markers (or
+       fewer than 8), start with the filter OFF so the first view
+       is not an empty map. Checked against the real data this
+       keeps the default ON on all six current maps (Layali Grove
+       67/96 valuable; Space City 39/410 is the lowest share at
+       ~9.5%), so it only guards future/sparser data. */
+    var groundRows = MARKERS.filter(function (r) {
+      return r[4] === "ground";
+    });
+    var groundValuable = groundRows.filter(function (r) {
+      return VALUABLE.has(r[0]);
+    }).length;
+    if (groundValuable < 8 ||
+        (groundRows.length &&
+         groundValuable / groundRows.length < 0.05)) {
+      valuableOnly = false;
+    }
     setFloor("ground");
-    applyValuable(); // valuable-only starts ON: clean first view
+    applyValuable(); // valuable-only starts ON unless guarded above
     /* Focus deep link (locked-room guides + assistant, Phase 3):
        ?focus=<lat>,<lng> with optional &floor=<floor id>. The
        coordinates must be finite and inside the map bounds and
@@ -824,6 +937,7 @@
       var inBounds = parts.length === 2 && parts.every(isFinite) &&
         BOUNDS.contains([parts[0], parts[1]]);
       if (inBounds) {
+        userTouchedMap = true; /* deep link owns the first view */
         var match = -1;
         MARKERS.forEach(function (r, i) {
           if (match !== -1) return;
@@ -845,6 +959,14 @@
                                         block: "center" });
       }
     } catch (e) { /* deep link is best-effort */ }
+    /* The container can still change size right after init (banner
+       image, fonts, scrollbar, rotation): refit the whole map once
+       it settles, unless the player (or a ?focus= link) already
+       took over the view. Without this the first fit can be
+       computed against a stale size and open over-zoomed. */
+    setTimeout(function () {
+      if (!userTouchedMap) { fitWholeMap(); syncMarkerLayers(); }
+    }, 350);
     addFullscreenButton();
     updateRoutePanel();
     /* hub.js registers its render on the same hook before the map

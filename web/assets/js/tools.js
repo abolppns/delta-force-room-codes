@@ -12,7 +12,13 @@
    [type, x, y, group, floor]) and ordered nearest-neighbour by
    marker coordinates. It is a suggested order of markers, NOT an
    in-building path: doors, walls, floors between stops and other
-   players are not modelled, and the page says so. Four maps
+   players are not modelled, and the page says so. The line is
+   dotted and labelled as a suggested order, never a walkable
+   path. Each stop shows its type, category, floor, leg and the
+   reason it was picked; a stop that exactly matches a keycard
+   room in data/keycards.json also shows that room's real name,
+   guide price and local photo (currently Zero Dam only — other
+   maps' cards carry no coordinates, so nothing is guessed). Four maps
    (Layali Grove, Tide Prison, Brakkesh, AZ3) carry only sparse
    "locations" markers — no safes, no extracts — so those goals
    fall back to the valuable markers that do exist and the result
@@ -244,6 +250,10 @@
     stops.forEach(function (s, i) {
       s.legPct = i === 0 || !width ? null
         : Math.round((dist(stops[i - 1], s) / width) * 1000) / 10;
+      /* Why this stop is on the route, as a code the UI turns into
+         a sentence (tools.stop_reason_<code>). Derived only from
+         the marker's own type / extract role — never invented. */
+      s.reason = s.isExtract ? "extract" : s.type;
     });
     return { stops: stops, notes: notes, poolSize: pool.length };
   }
@@ -266,7 +276,43 @@
     return { u: (px - px0) / (px1 - px0), v: (py - py0) / (py1 - py0) };
   }
 
+  /* Attach real room data to stops that ARE keycard rooms.
+     Marker rows carry no name/value/photo of their own, but
+     data/keycards.json names the room each keycard opens, with a
+     guide price and a local image. A stop is enriched ONLY on an
+     exact coordinate match with a card of the same map — never a
+     nearest-room guess. In the current data only Zero Dam cards
+     carry lat/lng (14 rooms), so other maps' keycard stops stay
+     unenriched rather than borrowing a wrong room's name/price.
+     Images are kept only when they are local site paths. */
+  function enrichStops(stops, cards, mapSlug) {
+    var byCoord = {};
+    (cards || []).forEach(function (c) {
+      if (!c || c.map !== mapSlug ||
+          typeof c.lat !== "number" || typeof c.lng !== "number") return;
+      byCoord[c.lat + "," + c.lng] = c;
+    });
+    (stops || []).forEach(function (s) {
+      if (!s || s.type !== "keycard_room") return;
+      var c = byCoord[s.x + "," + s.y];
+      if (!c) return;
+      s.card = {
+        name: c.name || null,
+        area: c.area || null,
+        rarity: c.rarity || null,
+        uses: typeof c.uses === "number" ? c.uses : null,
+        guidePrice: typeof c.guide_price === "number"
+          ? c.guide_price : null,
+        image: typeof c.image === "string" &&
+          c.image.indexOf("assets/") === 0 &&
+          c.image.indexOf("://") === -1 ? c.image : null
+      };
+    });
+    return stops;
+  }
+
   var api = {
+    enrichStops: enrichStops,
     projectStop: projectStop,
     parseAmount: parseAmount,
     calcLoot: calcLoot,
@@ -444,6 +490,122 @@
             DFT.t("tools.risk_" + p.risk)].join(" · ");
   }
 
+  /* New strings whose i18n keys do not exist yet: try the key first
+     (adding it to fa/en.json later just works), else inline fa/en.
+     Keys needed: tools.route_line_note, tools.stop_reason_* (see
+     stopReasonText). Existing keys are reused everywhere else. */
+  function tOr(key, fa, en) {
+    var s = DFT.t(key);
+    return s === key ? (DFT.lang === "fa" ? fa : en) : s;
+  }
+
+  function typeLabel(type) {
+    var key = "map.names." + type;
+    var s = DFT.t(key);
+    return s === key ? type : s;
+  }
+  function groupLabel(group) {
+    if (!group) return null;
+    var key = "map.groups." + group;
+    var s = DFT.t(key);
+    return s === key ? null : s;
+  }
+  function floorLabel(floor) {
+    if (!floor) return null;
+    var key = "map.floors." + floor;
+    var s = DFT.t(key);
+    return s === key ? floor : s;
+  }
+  function localName(obj) {
+    if (!obj) return null;
+    return obj[DFT.lang] || obj.en || obj.fa || null;
+  }
+
+  /* Locally drawn type glyph (no hotlinked sprite): shown when a
+     stop has no local photo, in the list and the PNG legend. */
+  var TYPE_GLYPH = {
+    high_value: "\u2605", mandel_brick: "\u25c6", code_room: "\u2318",
+    keycard_room: "\u26bf", c_safe: "\u25a3", c_small_safe: "\u25a3",
+    extract: "\u2691", extract_conditional: "\u2691",
+    extract_random: "\u2691", extract_paid: "\u2691"
+  };
+  function stopGlyph(s) {
+    return TYPE_GLYPH[s.type] ||
+      (s.isExtract ? "\u2691" : "\u25cf");
+  }
+
+  /* Real room name when keycard data matched this exact marker;
+     otherwise the type label, numbered among same-type stops so
+     a route of five high-value markers is not five identical
+     «آیتم باارزش» lines (friend audit). */
+  function stopTitle(plan, s, i) {
+    var room = s.card && localName(s.card.name);
+    if (room) return room;
+    var label = typeLabel(s.type);
+    var same = plan.stops.filter(function (o) {
+      return o.type === s.type && !(o.card && localName(o.card.name));
+    });
+    if (same.length < 2) return label;
+    var n = 0;
+    for (var j = 0; j <= i; j++) {
+      if (plan.stops[j].type === s.type &&
+          !(plan.stops[j].card && localName(plan.stops[j].card.name))) n++;
+    }
+    return label + " " + DFT.fmtNum(n);
+  }
+
+  /* One meta line: type (when the title is a room name), area,
+     category, floor (ground included), guide price only when the
+     data carries one, and the leg from the previous stop. */
+  function stopMeta(plan, s, i) {
+    var parts = [];
+    if (s.card && localName(s.card.name)) parts.push(typeLabel(s.type));
+    var area = s.card && localName(s.card.area);
+    if (area && area !== "\u2014") parts.push(area);
+    var g = groupLabel(s.group);
+    if (g) parts.push(g);
+    var f = floorLabel(s.floor);
+    if (f) parts.push(f);
+    if (s.card && s.card.guidePrice !== null) {
+      parts.push(DFT.t("keycards.price_label") + " " +
+        DFT.fmtNum(s.card.guidePrice));
+    }
+    parts.push(i === 0 ? DFT.t("tools.leg_first")
+      : DFT.t("tools.leg_label", { n: DFT.fmtNum(s.legPct) }));
+    return parts.join(" \u00b7 ");
+  }
+
+  function stopReasonText(s) {
+    var code = s.reason || s.type;
+    var fa = {
+      high_value: "دلیل توقف: نشانگر لوت باارزش روی نقشه است",
+      mandel_brick: "دلیل توقف: آجر ماندل برای برداشتن و خروج",
+      code_room: "دلیل توقف: اتاق کد، از هدف‌های اصلی لوت",
+      keycard_room: "دلیل توقف: اتاق کی‌کارت با لوت قفل‌شده",
+      c_safe: "دلیل توقف: گاوصندوق برای لوت امن",
+      c_small_safe: "دلیل توقف: گاوصندوق کوچک برای لوت امن",
+      extract: "دلیل توقف: نقطهٔ خروج پایانی مسیر"
+    };
+    var en = {
+      high_value: "Why: a high-value loot marker on this map",
+      mandel_brick: "Why: Mandel Brick to carry out",
+      code_room: "Why: code room, a prime loot target",
+      keycard_room: "Why: keycard room with locked loot",
+      c_safe: "Why: safe for secure loot",
+      c_small_safe: "Why: small safe for secure loot",
+      extract: "Why: final extraction point of the route"
+    };
+    return tOr("tools.stop_reason_" + code,
+      fa[code] || ("دلیل توقف: " + typeLabel(s.type)),
+      en[code] || ("Why: " + typeLabel(s.type)));
+  }
+
+  function routeLineNote() {
+    return tOr("tools.route_line_note",
+      "خط‌چین فقط ترتیب پیشنهادی توقف‌هاست، نه مسیر قابل عبور؛ از ساختمان و آب رد نمی‌شه",
+      "Dashed line = suggested stop order only, not a walkable path through buildings or water");
+  }
+
   function renderRouteResult(p, plan, data) {
     currentRoute = { params: p, plan: plan, data: data };
     var root = document.getElementById("route-result");
@@ -454,6 +616,9 @@
       root.appendChild(DFT.el("p", "tools-note", DFT.t(
         "tools.note_" + code, { n: DFT.fmtNum(plan.stops.length) })));
     });
+    if (plan.stops.length > 1) {
+      root.appendChild(DFT.el("p", "tools-note", routeLineNote()));
+    }
     var canvas = document.createElement("canvas");
     canvas.className = "route-map-canvas";
     canvas.setAttribute("role", "img");
@@ -465,15 +630,41 @@
     plan.stops.forEach(function (s, i) {
       var li = DFT.el("li", "route-stop" + (s.isExtract ? " is-extract" : ""));
       li.appendChild(DFT.el("span", "route-stop-num", DFT.fmtNum(i + 1)));
-      var main = DFT.el("div", "tools-row-main");
-      var name = DFT.t("map.names." + s.type);
-      if (s.floor && s.floor !== "ground") {
-        name += " · " + DFT.t("map.floors." + s.floor);
+      /* Thumbnail only from a local image path in the data
+         (keycard room photo); otherwise a locally drawn type
+         glyph. Never a hotlinked sprite/photo. Inline sizing
+         because CSS is out of scope for this fix. */
+      if (s.card && s.card.image) {
+        var img = document.createElement("img");
+        img.src = s.card.image;
+        img.alt = "";
+        img.loading = "lazy";
+        img.style.width = "44px";
+        img.style.height = "44px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "8px";
+        img.style.flex = "0 0 auto";
+        li.appendChild(img);
+      } else {
+        var glyph = DFT.el("span", null, stopGlyph(s));
+        glyph.setAttribute("aria-hidden", "true");
+        glyph.style.width = "44px";
+        glyph.style.height = "44px";
+        glyph.style.flex = "0 0 auto";
+        glyph.style.display = "inline-flex";
+        glyph.style.alignItems = "center";
+        glyph.style.justifyContent = "center";
+        glyph.style.fontSize = "22px";
+        glyph.style.borderRadius = "8px";
+        glyph.style.background = "var(--surface)";
+        glyph.style.color = s.isExtract
+          ? "var(--success)" : "var(--accent)";
+        li.appendChild(glyph);
       }
-      main.appendChild(DFT.el("strong", null, name));
-      main.appendChild(DFT.el("span", "muted", i === 0
-        ? DFT.t("tools.leg_first")
-        : DFT.t("tools.leg_label", { n: DFT.fmtNum(s.legPct) })));
+      var main = DFT.el("div", "tools-row-main");
+      main.appendChild(DFT.el("strong", null, stopTitle(plan, s, i)));
+      main.appendChild(DFT.el("span", "muted", stopMeta(plan, s, i)));
+      main.appendChild(DFT.el("span", "muted", stopReasonText(s)));
       li.appendChild(main);
       list.appendChild(li);
     });
@@ -496,6 +687,18 @@
       img.onerror = function () { resolve(null); };
       img.src = url;
     });
+  }
+
+  /* Truncate canvas text with an ellipsis so long room names
+     never run off the exported PNG. */
+  function fitText(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    var s = text;
+    while (s.length > 1 &&
+           ctx.measureText(s + "\u2026").width > maxW) {
+      s = s.slice(0, -1);
+    }
+    return s + "\u2026";
   }
 
   /* Draw map tiles (zoom 2) cropped to bounds, then the route
@@ -533,8 +736,11 @@
       if (wpx > 0) ratio = hpx / wpx;
     }
     var mapH = Math.round(width * Math.min(1.15, Math.max(0.55, ratio)));
-    var headH = exportMode ? 150 : 0;
-    var legendH = exportMode ? plan.stops.length * 56 + 96 : 0;
+    /* Export header carries the dashed-line note; each legend row
+       is title + meta + reason (96px), then note + credit. */
+    var headH = exportMode ? 196 : 0;
+    var legendH = exportMode ? plan.stops.length * 96 + 170 : 0;
+    var thumbImgs = {}; /* stop index -> loaded local image */
     canvas.width = width;
     canvas.height = headH + mapH + legendH;
     var ctx = canvas.getContext("2d");
@@ -547,17 +753,22 @@
           y: headH + (pt.v - view.v0) / (view.v1 - view.v0) * mapH } : null;
       }).filter(Boolean);
       if (xy.length > 1) {
+        /* Dotted, never solid: suggested order between stops, not
+           a walkable path through buildings/water (friend audit).
+           The header/legend note says the same in words. */
         ctx.beginPath();
         xy.forEach(function (pt, i) {
           if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
         });
-        ctx.strokeStyle = "rgba(0,0,0,0.65)";
-        ctx.lineWidth = Math.max(7, width / 110);
         ctx.lineJoin = "round"; ctx.lineCap = "round";
+        ctx.setLineDash([0.1, Math.max(16, width / 55)]);
+        ctx.strokeStyle = "rgba(0,0,0,0.65)";
+        ctx.lineWidth = Math.max(9, width / 95);
         ctx.stroke();
         ctx.strokeStyle = "#ff8a2a";
-        ctx.lineWidth = Math.max(4, width / 170);
+        ctx.lineWidth = Math.max(6, width / 150);
         ctx.stroke();
+        ctx.setLineDash([]);
       }
       var r = Math.max(17, width / 42);
       xy.forEach(function (pt, i) {
@@ -586,36 +797,89 @@
       var date = new Date().toLocaleDateString(
         rtl ? "fa-IR" : "en-GB",
         { year: "numeric", month: "long", day: "numeric" });
-      ctx.fillText(routeLabel(p) + " · " + date, tx, 108);
-      var ly = headH + mapH + 44;
+      ctx.fillText(fitText(ctx, routeLabel(p) + " · " + date,
+        width - 72), tx, 108);
+      /* The downloaded image must stand alone: say in words that
+         the dotted line is an order, not a walkable path. */
+      ctx.font = "600 27px system-ui, sans-serif";
+      ctx.fillStyle = "#ffd76a";
+      ctx.fillText(fitText(ctx, routeLineNote(), width - 72), tx, 158);
+      var ly = headH + mapH + 52;
       plan.stops.forEach(function (s, i) {
-        var name = DFT.t("map.names." + s.type);
-        if (s.floor && s.floor !== "ground") {
-          name += " · " + DFT.t("map.floors." + s.floor);
-        }
+        /* Same title/meta/reason as the on-screen list: real room
+           name when matched, numbered type label otherwise —
+           never the same generic line repeated. */
+        var numX = rtl ? width - 52 : 52;
+        var thumbX = rtl ? width - 168 : 92;
+        var textX = rtl ? width - 196 : 196;
+        var textW = width - 196 - 36;
         ctx.beginPath();
-        ctx.arc(rtl ? width - 52 : 52, ly, 19, 0, Math.PI * 2);
+        ctx.arc(numX, ly, 19, 0, Math.PI * 2);
         ctx.fillStyle = s.isExtract ? "#2fbf71" : "#ff8a2a";
         ctx.fill();
         ctx.fillStyle = "#14100a";
         ctx.font = "800 24px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(String(i + 1), rtl ? width - 52 : 52, ly + 1);
-        ctx.fillStyle = "#f5f0e8";
-        ctx.font = "600 31px system-ui, sans-serif";
+        ctx.fillText(String(i + 1), numX, ly + 1);
+        var thumb = thumbImgs[i];
+        if (thumb) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(thumbX, ly - 32, 64, 64);
+          ctx.clip();
+          ctx.drawImage(thumb, thumbX, ly - 32, 64, 64);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = "#1d242c";
+          ctx.fillRect(thumbX, ly - 32, 64, 64);
+          ctx.fillStyle = s.isExtract ? "#2fbf71" : "#ff8a2a";
+          ctx.font = "400 36px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(stopGlyph(s), thumbX + 32, ly + 2);
+        }
         ctx.textAlign = rtl ? "right" : "left";
-        ctx.fillText(name, rtl ? width - 92 : 92, ly);
-        ly += 56;
+        ctx.fillStyle = "#f5f0e8";
+        ctx.font = "700 32px system-ui, sans-serif";
+        ctx.fillText(fitText(ctx, stopTitle(plan, s, i), textW),
+          textX, ly - 26);
+        ctx.fillStyle = "#c9c2b4";
+        ctx.font = "500 26px system-ui, sans-serif";
+        ctx.fillText(fitText(ctx, stopMeta(plan, s, i), textW),
+          textX, ly + 8);
+        ctx.fillStyle = "#9a937f";
+        ctx.font = "500 25px system-ui, sans-serif";
+        ctx.fillText(fitText(ctx, stopReasonText(s), textW),
+          textX, ly + 40);
+        ly += 96;
       });
+      ctx.fillStyle = "#c9c2b4";
+      ctx.font = "500 25px system-ui, sans-serif";
+      ctx.textAlign = rtl ? "right" : "left";
+      ctx.fillText(fitText(ctx, DFT.t("tools.route_note"), width - 72),
+        tx, ly + 18);
       ctx.fillStyle = "#9a937f";
       ctx.font = "500 24px system-ui, sans-serif";
-      ctx.textAlign = rtl ? "right" : "left";
-      ctx.fillText(DFT.t("tools.image_credit"), tx, ly + 6);
+      ctx.fillText(DFT.t("tools.image_credit"), tx, ly + 58);
     }
 
+    /* Local keycard thumbnails for the legend (export only);
+       a failed load just falls back to the type glyph. */
+    var thumbJobs = [];
+    if (exportMode) {
+      plan.stops.forEach(function (s, i) {
+        if (s.card && s.card.image) {
+          thumbJobs.push(loadTile(s.card.image).then(function (img) {
+            if (img) thumbImgs[i] = img;
+            return !!img;
+          }));
+        }
+      });
+    }
     if (!data || !data.tile_template || !bounds || !trans) {
-      paintRoute();
-      return Promise.resolve(false);
+      return Promise.all(thumbJobs).then(function () {
+        paintRoute();
+        return false;
+      });
     }
     var z = 2, scale = Math.pow(2, z), tile = data.tile_size || 512;
     var left = (trans[0] * bounds[0][1] + trans[1]) * scale;
@@ -644,7 +908,7 @@
         })(tx2, ty);
       }
     }
-    return Promise.all(jobs).then(function (ok) {
+    return Promise.all(jobs.concat(thumbJobs)).then(function (ok) {
       /* Slight dark veil so the orange route reads on bright tiles. */
       ctx.fillStyle = "rgba(10,12,14,0.18)";
       ctx.fillRect(0, headH, width, mapH);
@@ -678,6 +942,17 @@
     });
   }
 
+  var cardsCache = null; /* keycards feed, fetched once */
+  function loadCards() {
+    if (!cardsCache) {
+      cardsCache = DFT.fetchFeed("keycards").then(function (result) {
+        return result.data && Array.isArray(result.data.cards)
+          ? result.data.cards : [];
+      });
+    }
+    return cardsCache;
+  }
+
   function renderRoute() {
     var p = routeParams();
     syncRouteUrl(p);
@@ -685,8 +960,16 @@
     var seq = ++routeSeq;
     function show(data) {
       if (seq !== routeSeq) return; /* a newer selection won */
-      renderRouteResult(p,
-        planRoute(data.markers, data.bounds, p.goal, p.time, p.risk), data);
+      var plan = planRoute(data.markers, data.bounds,
+        p.goal, p.time, p.risk);
+      /* Enrich keycard stops with real room name/price/photo
+         where the data matches exactly; route still renders if
+         the keycards feed is unavailable. */
+      loadCards().then(function (cards) {
+        if (seq !== routeSeq) return;
+        enrichStops(plan.stops, cards, p.map);
+        renderRouteResult(p, plan, data);
+      });
     }
     if (mapCache[p.map]) { show(mapCache[p.map]); return; }
     root.textContent = "";

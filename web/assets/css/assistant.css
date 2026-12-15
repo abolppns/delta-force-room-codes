@@ -503,3 +503,34 @@ body.settings-open { overflow: hidden; }
 }
 /* Hero mark never slides under the sticky header. */
 .chat-empty { padding-top: 40px; }
+
+/* ---------- Suggestion chips affordance (friend audit, 2026-12-15) --
+   After the first message the suggestions become one sideways row;
+   fade both edges and show a thin scrollbar so it reads as
+   scrollable, and never let a chip widen the page at 320px. */
+.chat-shell.has-msgs .suggest {
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 14px 10px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+.chat-shell.has-msgs .suggest::-webkit-scrollbar { display: block; height: 4px; }
+.chat-shell.has-msgs .suggest::-webkit-scrollbar-thumb {
+  background: var(--accent); border-radius: 999px;
+}
+.chat-shell.has-msgs .suggest::-webkit-scrollbar-track { background: transparent; }
+.suggest-chip {
+  max-width: min(85vw, 340px);
+  overflow-wrap: anywhere;
+}
+.chat-shell:not(.has-msgs) .suggest {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.chat-shell, .chat-log, .msg .bubble { min-width: 0; max-width: 100%; }
+.msg .bubble { overflow-wrap: anywhere; }

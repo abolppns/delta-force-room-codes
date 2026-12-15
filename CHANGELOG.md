@@ -44,6 +44,7 @@ All notable changes to Delta Force Tracker. Format follows
 
 ### Changed
 
+- **Player-facing text and mobile polish (2026-12-15).** Site copy in Persian and English speaks to the player in plain, practical words: missing information is stated honestly ("we don't know this yet") without developer-process language, and the About page license text matches `LICENSE.md` (all rights reserved, not open source). The assistant answers "What can I ask?" with a clear list of topics, and the route planner shows each stop's item name, image, and value. On phones, filter and suggestion chip rows scroll with a visible edge fade and scrollbar, anchored section titles clear the sticky header, and map controls (zoom, floors, categories, fullscreen) stay fully visible, including below the browser's fullscreen exit hint.
 - **Market page no longer carries the boss section.** Saeed moved to the Zero Dam hub; the market page keeps prices + tracker links and links to the Operations hub for bosses.
 - **Stale `data/map-tiles.json` removed** (with its schema and test). It was the old Zero Dam-only tile config, unread by anything since the generic map engine; per-map tile data lives in `data/maps/<slug>.json`.
 

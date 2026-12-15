@@ -27,6 +27,7 @@
 
 - [Quick start for players](#quick-start-for-players)
 - [Features at a glance](#features-at-a-glance)
+- [Player experience](#player-experience)
 - [Data trust](#data-trust)
 - [Delta Assistant — four layers](#delta-assistant--four-layers)
 - [Privacy and offline](#privacy-and-offline)
@@ -57,16 +58,20 @@ The mobile bottom bar holds the five most-used sections: **Home, Map, Raid, Load
 |---|---|
 | **Home dashboard** | Auto-rotating six-map hero with today's code and one-tap copy, image quick-access cards, a "today's intelligence" section with data-trust badges, popular maps, and an assistant card; floating glass theme on every page, light and dark |
 | **Door codes** | Six daily codes published only on 2-of-3 source agreement; per-code freshness badges, stale/conflict warnings, last-fetch time, auto-refresh, 7-day history, and code-room guides for all six maps |
-| **Operations maps** | Six maps (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with 1,327 interactive markers, clustering, filters, search, fullscreen, and deep links to markers |
+| **Operations maps** | Six maps (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with 1,327 interactive markers, clustering, category filters, search, clear zoom/floor/fullscreen controls that stay fully visible on phones, and deep links to markers |
 | **Warfare** | 14 map pages with verified data and honest labels where data is incomplete |
 | **Map rotation** | Maps active right now, a 24-hour table with a "now" marker, next-change countdown, and timezone selection |
 | **Keycards & operators** | All 100 keycards with their rooms and locked-room guide cards; all 18 operators with portraits, four abilities each, and verbatim in-game descriptions in English and Persian |
 | **Databases** | 70 weapons with stats, ammo, gear, consumables, crafting, collectibles, fishing, Black Site, and a reference-price market |
-| **Tools hub** | One organized page (Overview / Rotation / Maps / Loadout / Progress tabs): live "active now" rotation timers with next-up countdowns, today's codes for all six maps, tidy tool cards, and a "your next step" card — plus the loot profit calculator, route planner that draws the route on the map and downloads it as an image, build and weapon comparison, and Gunsmith builds with search and filters |
+| **Tools hub** | One organized page (Overview / Rotation / Maps / Loadout / Progress tabs): live "active now" rotation timers with next-up countdowns, today's codes for all six maps, tidy tool cards, and a "your next step" card — plus the loot profit calculator, route planner that draws the route on the map, shows each stop's item name, image, and value, and downloads the route as an image, build and weapon comparison, and Gunsmith builds with search and filters |
 | **Squad & personal** | Squad planner with class coverage and share links, favorites hub, missions with done-checks, code/news notifications, personal data export/import without keys |
 | **News** | Categorized FA/EN summaries from six public Telegram channels plus official Steam announcements; duplicates merged, disagreements shown, unofficial reports labeled |
-| **Assistant** | Four layers (local engine, free model chain, on-device model, your own API key); answers only from site data and never generates door codes |
-| **Experience** | Mobile-first RTL/LTR, Persian numerals and times, continuous background music across pages, a light in-Telegram page, automatic updates, offline support |
+| **Assistant** | Four layers (local engine, free model chain, on-device model, your own API key); answers only from site data and never generates door codes; ask "What can I ask?" for a clear list of topics it can help with |
+| **Experience** | Mobile-first RTL/LTR in plain, player-friendly Persian and English, Persian numerals and times, continuous background music across pages, a light in-Telegram page, automatic updates, offline support |
+
+## Player experience
+
+Delta Watch is written for players, not developers. Every page uses short, practical language in Persian and English: what you can do, what is known, and — just as plainly — what is not known yet, with no guessing and no internal jargon. The assistant explains its own scope when you ask "What can I ask?", and the route planner labels every stop with the item's name, image, and value so a planned raid is easy to read at a glance. On phones, filter rows scroll with a visible fade and scrollbar so nothing looks cut off, section titles land clear of the sticky header, and the interactive maps keep their zoom, floor, category, and fullscreen controls fully visible — including in fullscreen, where the search box sits below the browser's exit hint.
 
 ## Data trust
 

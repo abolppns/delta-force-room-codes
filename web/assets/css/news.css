@@ -76,3 +76,9 @@
   .tg-card { transition: border-color var(--motion-fast, 150ms ease); }
   .tg-card:hover { border-color: var(--accent, #ff8a1e); }
 }
+
+/* Source tabs reuse .chip-row (app.css owns the scroll fade +
+   scrollbar); just keep the row and cards inside the phone width. */
+.news-source-tabs { max-width: 100%; min-width: 0; }
+.tg-card, .tg-body { min-width: 0; max-width: 100%; }
+.tg-card h3, .tg-card p, .tg-meta { overflow-wrap: anywhere; }

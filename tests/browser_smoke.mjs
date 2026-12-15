@@ -1154,10 +1154,15 @@ try {
   // markers into numeric badges: badge counts must sum to the real
   // marker counts — 68 valuable on the ground floor, 457 all ground
   // markers with valuable-only off, back to 68 when re-enabled.
+  // Single-marker cluster cells show the real marker, not a "1"
+  // badge (friend-audit map fix), so count those icons too.
   const badgeSum = () => page.evaluate(() =>
     [...document.querySelectorAll(".cluster-badge")]
       .reduce((sum, e) => sum + Number(e.textContent.replace(/[۰-۹]/g,
-        (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))), 0));
+        (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))), 0) +
+    [...document.querySelectorAll("#map .leaflet-marker-icon")]
+      .filter((e) => !e.querySelector(".cluster-badge, .wp, .mk-highlight"))
+      .length);
   await page.click("#fitBtn");
   await new Promise((r) => setTimeout(r, 800));
   // The search-result click above may have turned valuable-only off
@@ -1183,15 +1188,26 @@ try {
   // the map. A click is occasionally swallowed while Leaflet
   // re-renders after the first waypoint, so retry it.
   await page.click("#routeBtn");
-  const box = await page.evaluate(() => {
+  // Find clear map points dynamically: controls/panels move with
+  // layout changes, a fixed fraction now lands on a side button.
+  const clearPoint = (fy) => page.evaluate((fy) => {
     const r = document.getElementById("map").getBoundingClientRect();
-    return { x: r.x, y: r.y, w: r.width, h: r.height };
-  });
-  await page.mouse.click(box.x + box.w * 0.85, box.y + box.h * 0.35);
+    for (let fx = 0.08; fx < 0.95; fx += 0.04) {
+      const x = r.x + r.width * fx, y = r.y + r.height * fy;
+      const el = document.elementFromPoint(x, y);
+      if (el && el.closest("#map") &&
+          !el.closest("button, .map-routebar, .map-sidebtns, .floorctl, .leaflet-control, .leaflet-marker-icon"))
+        return { x, y };
+    }
+    return { x: r.x + r.width * 0.5, y: r.y + r.height * fy };
+  }, fy);
+  const p1 = await clearPoint(0.35);
+  await page.mouse.click(p1.x, p1.y);
   await page.waitForFunction(
     () => document.querySelectorAll("#map .wp").length === 1, { timeout: 10000 });
   for (let attempt = 0; attempt < 3; attempt++) {
-    await page.mouse.click(box.x + box.w * 0.85, box.y + box.h * 0.45);
+    const p2 = await clearPoint(0.45);
+    await page.mouse.click(p2.x, p2.y);
     try {
       await page.waitForFunction(
         () => document.querySelectorAll("#map .wp").length === 2, { timeout: 1500 });
@@ -1240,8 +1256,9 @@ try {
   await page.goto(base + "warfare.html", { waitUntil: "networkidle0" });
   const wf = await page.evaluate(() => ({
     cards: document.querySelectorAll(".wf-card").length,
-    incomplete: document.body.textContent.includes("در حال تکمیل") ||
-      document.body.textContent.includes("Being completed"),
+    incomplete: document.body.textContent.includes("اطلاعات ناقص") ||
+      document.body.textContent.includes("هنوز کامل نیست") ||
+      document.body.textContent.includes("Incomplete"),
     scrollW: document.documentElement.scrollWidth,
     innerW: window.innerWidth,
   }));
@@ -1251,8 +1268,9 @@ try {
   await page.goto(base + "warfare-zenith-port.html", { waitUntil: "networkidle0" });
   const wfMap = await page.evaluate(() => ({
     h1: document.querySelector("h1")?.textContent || "",
-    incomplete: document.body.textContent.includes("در حال تکمیل") ||
-      document.body.textContent.includes("Being completed"),
+    incomplete: document.body.textContent.includes("اطلاعات ناقص") ||
+      document.body.textContent.includes("هنوز کامل نیست") ||
+      document.body.textContent.includes("Incomplete"),
     imgs: document.querySelectorAll("main img").length,
   }));
   check("warfare map: Zenith Port skeleton, no invented image",

@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-PENDING_FA = "مسیر دقیق نیازمند تأیید با اسکرین‌شات داخل بازی"
+PENDING_FA = "مسیر دقیق داخل ساختمان هنوز معلوم نیست"
 
 # slug -> (guides.verified_* suffix, ops page)
 MAPS = {

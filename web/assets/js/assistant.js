@@ -438,6 +438,148 @@ function hasAny(haystack, words) {
   return false;
 }
 
+/* ==================================================================
+   Player-facing labels + raw-id safety net (friend audit
+   2026-12-14: «auction_house», «tekniq_alloy» and «purple» reached
+   the player verbatim). Formatters below label known data values
+   at the source; sanitizePlayerText is the last line of defence
+   for anything that still slips through (including model-layer
+   answers echoing raw context fields and restored history).
+   URLs, page links and build codes are protected verbatim — a
+   code the player must paste is never "humanised". The three
+   provider error codes stay verbatim for the same reason: the
+   player has to match them in the provider panel.
+   ================================================================== */
+
+var PLAYER_VALUE_LABELS = {
+  fa: {
+    red: "قرمز", gold: "طلایی", purple: "بنفش", blue: "آبی",
+    green: "سبز", white: "سفید", black: "مشکی",
+    auction_house: "حراجی", tekniq_alloy: "Tekniq Alloy",
+    tekniq_alloy_lv12: "Tekniq Alloy (سطح عملیات ۱۲)",
+    pickup: "برداشت از نقشه", fishing: "ماهی‌گیری",
+    quick_use: "استفاده‌ی سریع", storage: "ذخیره‌سازی",
+    craftwork: "صنایع دستی", intel: "اطلاعات",
+    "household-item": "لوازم خانگی",
+    "electronic-product": "محصولات الکترونیکی",
+    "tool-material": "ابزار و مصالح", "medical-item": "لوازم پزشکی",
+    "energy-fuel": "سوخت و انرژی", "rare-fish": "ماهی کمیاب",
+    fish: "ماهی", "food-drink": "خوراکی و نوشیدنی",
+    meds: "دارویی", repair: "تعمیر",
+    ammo: "مهمات", weapons: "سلاح‌ها", gear: "تجهیزات",
+    consumables: "مصرفی‌ها", attachments: "اتچمنت‌ها",
+    general: "خبر عمومی", update: "به‌روزرسانی", event: "رویداد",
+    guide: "آموزش", news: "خبر",
+    verified: "تأییدشده", approved: "تأییدشده",
+    incomplete: "ناقص", rejected: "ردشده", disabled: "غیرفعال",
+    paused: "متوقف", ok: "سالم",
+    assault: "تهاجمی", recon: "شناسایی", support: "پشتیبانی",
+    engineer: "مهندس", smg: "مسلسل دستی", lmg: "تیربار سبک",
+    shotgun: "شات‌گان", marksman: "تک‌تیرانداز میانی",
+    sniper: "اسنایپر", pistol: "کلت", special: "ویژه",
+    other: "دیگر", helmet: "کلاه", vest: "جلیقه", rig: "ریگ",
+    backpack: "کوله‌پشتی",
+    warfare: "وارفر", operations: "عملیات",
+    detonation: "دتونیشن", easy: "آسان", normal: "نرمال",
+    hard: "سخت", ground: "همکف",
+    full: "کامل", partial: "جزئی", none: "بدون اثر",
+    high_value: "لوت ارزشمند", mandel_brick: "آجر مندل",
+    extract_conditional: "خروج شرطی", extract_paid: "خروج پولی",
+    extract_random: "خروج تصادفی", keycard_room: "اتاق کی‌کارت",
+    c_safe: "گاوصندوق", c_small_safe: "گاوصندوق کوچک",
+    "zero-dam": "زیرو دم", "layali-grove": "لایالی گروو",
+    "space-city": "اسپیس سیتی", "tide-prison": "تاید پریزون"
+  },
+  en: {
+    "zero-dam": "Zero Dam", "layali-grove": "Layali Grove",
+    "space-city": "Space City", "tide-prison": "Tide Prison",
+    auction_house: "Auction House", tekniq_alloy: "Tekniq Alloy",
+    tekniq_alloy_lv12: "Tekniq Alloy (Operations Lv.12)",
+    pickup: "map pickup", quick_use: "quick use",
+    "household-item": "household item",
+    "electronic-product": "electronic product",
+    "tool-material": "tools & materials",
+    "medical-item": "medical item", "energy-fuel": "energy & fuel",
+    "rare-fish": "rare fish", "food-drink": "food & drink",
+    smg: "SMG", lmg: "LMG", high_value: "valuable loot",
+    mandel_brick: "Mandel brick",
+    extract_conditional: "conditional extract",
+    extract_paid: "paid extract", extract_random: "random extract",
+    keycard_room: "keycard room", c_safe: "safe",
+    c_small_safe: "small safe"
+  }
+};
+
+/* Display label for one raw data value; unknown ids are humanised
+   (separators become spaces), never shown snake_case. */
+function playerValueLabel(value, lang) {
+  if (value == null || value === "") return "";
+  var raw = String(value);
+  var table = PLAYER_VALUE_LABELS[lang === "en" ? "en" : "fa"];
+  if (table[raw]) return table[raw];
+  if (table[raw.toLowerCase()]) return table[raw.toLowerCase()];
+  return raw.replace(/[_-]+/g, " ");
+}
+
+var SANITIZE_KEEP = { insufficient_scope: 1, upgrade_required: 1,
+                      telegram_verification_required: 1 };
+
+function sanitizePlayerText(text, lang) {
+  if (typeof text !== "string" || !text) return text || "";
+  lang = lang === "en" ? "en" : "fa";
+  var kept = [];
+  function keep(m) {
+    kept.push(m);
+    return "\u0001" + (kept.length - 1) + "\u0002";
+  }
+  /* Protect what must stay byte-for-byte: URLs, page links with
+     query strings, and code-like tokens carrying a digit
+     (weapon build codes, item ids the player pastes/searches). */
+  var out = text
+    .replace(/https?:\/\/[^\s)]+/g, keep)
+    .replace(/\bwww\.[^\s)]+/g, keep)
+    .replace(/\b[a-z0-9-]+\.html(?:\?[^\s)]*)?/gi, keep)
+    .replace(/\b[A-Za-z0-9]*\d[A-Za-z0-9_-]*_[A-Za-z0-9_-]+\b/g, keep);
+  /* Known raw values first (snake_case, hyphenated, and — in
+     Persian answers — bare English category/colour words).
+     Capitalised words are left alone: they are proper names
+     («Purple Laser», «Auction House»), not raw data values. */
+  var table = PLAYER_VALUE_LABELS[lang];
+  Object.keys(table).sort(function (a, b) {
+    return b.length - a.length;
+  }).forEach(function (raw) {
+    var re = new RegExp("(^|[^A-Za-z0-9_-])" +
+      raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+      "(?![A-Za-z0-9_-])", "g");
+    out = out.replace(re, function (m, pre) {
+      return pre + table[raw];
+    });
+  });
+  /* Generic guard: any remaining snake_case token is humanised. */
+  out = out.replace(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/g,
+    function (tok) {
+      return SANITIZE_KEEP[tok] ? tok : tok.replace(/_/g, " ");
+    });
+  return out.replace(/\u0001(\d+)\u0002/g, function (m, i) {
+    return kept[Number(i)];
+  });
+}
+
+/* Sanitise an answer result in place: prose + source labels.
+   hrefs and door/build codes are never touched. */
+function sanitizeAnswerResult(result, lang) {
+  if (!result) return result;
+  if (typeof result.text === "string") {
+    result.text = sanitizePlayerText(result.text, lang);
+  }
+  (result.sources || []).forEach(function (s) {
+    if (s && typeof s.label === "string") {
+      s.label = sanitizePlayerText(s.label, lang);
+    }
+  });
+  return result;
+}
+
 /* Colloquial / synonym expansion (Phase 3, 2026-12-13): append the
    canonical words the router already knows when the user types the
    everyday word — «گاوصندوق», «اکسترکت», «اسلحه», «هلمت», «چیدمان» —
@@ -497,6 +639,22 @@ function createLocalEngine(data, translate) {
   }
 
   function mapName(map, lang) { return lang === "fa" ? map.fa : map.en; }
+
+  /* Operator class label: i18n first, then the FA label table —
+     the raw class id («assault») never reaches the player. */
+  function operatorClassLabel(cls, lang) {
+    var label = tr("operators.classes." + cls);
+    if (label && label !== "operators.classes." + cls) return label;
+    return playerValueLabel(cls, lang);
+  }
+  /* Vendor/source strings as stored in gear/consumable data. */
+  function sourceValueLabel(v, lang) {
+    if (lang !== "fa") return String(v);
+    var fa = { "Auction House": "حراجی",
+               "Tekniq Alloy (Operations Lv.12)":
+                 "Tekniq Alloy (سطح عملیات ۱۲)" };
+    return fa[v] || playerValueLabel(v, lang);
+  }
 
   /* Warm tone (Spider, 2026-12-13: «خیلی خشک»): friendly casual
      wording, simple everyday words — between formal writing and
@@ -600,8 +758,10 @@ function createLocalEngine(data, translate) {
     }
     if (entry.status && entry.status !== "verified") {
       parts.push(lang === "fa"
-        ? "وضعیتش هم تو داده‌ها «" + entry.status + "» ثبت شده."
-        : "Its status in the data is \"" + entry.status + "\", by the way.");
+        ? "وضعیتش هم تو داده‌ها «" +
+          playerValueLabel(entry.status, lang) + "» ثبت شده."
+        : "Its status in the data is \"" +
+          playerValueLabel(entry.status, lang) + "\", by the way.");
     } else if (entry.sources && entry.sources.length) {
       parts.push(lang === "fa"
         ? "با " + entry.sources.length + " منبع عمومی هم چک شده."
@@ -646,10 +806,14 @@ function createLocalEngine(data, translate) {
     }
     if (statuses.length) {
       parts.push(lang === "fa"
-        ? "وضعیت بعضی کدها هم تو داده‌ها «" + statuses.join("، ") +
-          "» ثبت شده."
-        : "Some codes have status \"" + statuses.join(", ") +
-          "\" in the data, by the way.");
+        ? "وضعیت بعضی کدها هم تو داده‌ها «" +
+          statuses.map(function (x) {
+            return playerValueLabel(x, lang);
+          }).join("، ") + "» ثبت شده."
+        : "Some codes have status \"" +
+          statuses.map(function (x) {
+            return playerValueLabel(x, lang);
+          }).join(", ") + "\" in the data, by the way.");
     } else if (minSources) {
       parts.push(lang === "fa"
         ? "هر کد دست‌کم با " + minSources + " منبع عمومی هم چک شده."
@@ -747,10 +911,7 @@ function createLocalEngine(data, translate) {
   function answerOperator(op, lang) {
     var L = lang === "fa" ? "fa" : "en";
     var lines = [];
-    var classLabel = tr("operators.classes." + op.class);
-    if (classLabel === "operators.classes." + op.class) {
-      classLabel = op.class;
-    }
+    var classLabel = operatorClassLabel(op.class, lang);
     lines.push(op.name.en + " — " + (lang === "fa" ? "کلاس " : "class ") +
                classLabel +
                (op.real_name && op.real_name[L]
@@ -759,11 +920,7 @@ function createLocalEngine(data, translate) {
                  : "") + ".");
     if (op.description && op.description[L]) lines.push(op.description[L]);
     (op.abilities || []).forEach(function (ab) {
-      var kindKeys = { trait: "operators.kind_trait",
-        gadget: "operators.kind_gadget",
-        tactical: "operators.kind_tactical",
-        passive: "operators.kind_passive" };
-      var kind = kindKeys[ab.kind] ? tr(kindKeys[ab.kind]) : ab.kind;
+      var kind = abilityKindLabel(ab.kind, lang);
       var line = "• " + ab.name.en + " (" + kind + ")";
       if (ab.description && ab.description[L]) {
         line += ": " + ab.description[L];
@@ -792,8 +949,7 @@ function createLocalEngine(data, translate) {
   function answerClassList(cls, lang) {
     var list = operators().filter(function (op) { return op.class === cls; });
     if (!list.length) return unknown(lang);
-    var classLabel = tr("operators.classes." + cls);
-    if (classLabel === "operators.classes." + cls) classLabel = cls;
+    var classLabel = operatorClassLabel(cls, lang);
     return {
       intent: "operator-class",
       text: vary("operator-class", lang, [
@@ -990,7 +1146,7 @@ function createLocalEngine(data, translate) {
         if (c.area && c.area[lang === "fa" ? "fa" : "en"]) {
           parts.push(c.area[lang === "fa" ? "fa" : "en"]);
         }
-        if (c.rarity) parts.push(c.rarity);
+        if (c.rarity) parts.push(rarityLabel(c.rarity, lang));
         if (c.uses != null) {
           parts.push(lang === "fa" ? c.uses + " بار استفاده"
                                    : c.uses + " uses");
@@ -1051,7 +1207,7 @@ function createLocalEngine(data, translate) {
       if (c.rarity) byRarity[c.rarity] = (byRarity[c.rarity] || 0) + 1;
     });
     var rarityText = Object.keys(byRarity).sort().map(function (r) {
-      return r + ": " + byRarity[r];
+      return rarityLabel(r, lang) + ": " + byRarity[r];
     }).join(lang === "fa" ? "، " : ", ");
     return {
       intent: "keycard-count",
@@ -1164,8 +1320,7 @@ function createLocalEngine(data, translate) {
     if (!ops.length) return dataMissing(lang);
     var lines = Object.keys(CLASS_WORDS).map(function (cls) {
       var list = ops.filter(function (op) { return op.class === cls; });
-      var label = tr("operators.classes." + cls);
-      if (label === "operators.classes." + cls) label = cls;
+      var label = operatorClassLabel(cls, lang);
       return "• " + label + " (" + list.length + "): " +
         list.map(function (op) { return op.name.en; })
           .join(lang === "fa" ? "، " : ", ");
@@ -1269,16 +1424,19 @@ function createLocalEngine(data, translate) {
       var spots = (f0.distribution || []).map(function (d) {
         var m = ASSISTANT_MAPS.filter(function (x) {
           return x.slug === d.map; })[0];
-        return (m ? mapName(m, lang) : d.map) +
+        return (m ? mapName(m, lang)
+                  : playerValueLabel(d.map, lang)) +
           (d.spot ? " — " + (lang === "fa" ? d.spot.fa : d.spot.en) : "");
       });
       return { intent: "fishing", codes: [], sources: src,
                suggestions: suggestions(lang),
                text: opener("fishing", lang) + fishName(f0, lang) +
                  (top0 ? (lang === "fa"
-                   ? ": بالاترین رده‌اش تو داده‌ها " + top0.rarity +
+                   ? ": بالاترین رده‌اش تو داده‌ها " +
+                     rarityLabel(top0.rarity, lang) +
                      " با وزن " + top0.weight_kg + " کیلوگرمه."
-                   : ": its top tier in the data is " + top0.rarity +
+                   : ": its top tier in the data is " +
+                     rarityLabel(top0.rarity, lang) +
                      " at " + top0.weight_kg + " kg.") : ".") +
                  (spots.length ? "\n" + (lang === "fa" ? "مکان‌ها: "
                    : "Spots: ") + spots.join(lang === "fa" ? "، " : ", ")
@@ -1315,7 +1473,7 @@ function createLocalEngine(data, translate) {
     var mapNames = mapsWithFish.map(function (slug) {
       var m = ASSISTANT_MAPS.filter(function (x) {
         return x.slug === slug; })[0];
-      return m ? mapName(m, lang) : slug;
+      return m ? mapName(m, lang) : playerValueLabel(slug, lang);
     });
     return { intent: "fishing", codes: [], sources: src,
              suggestions: suggestions(lang),
@@ -1353,7 +1511,9 @@ function createLocalEngine(data, translate) {
     });
     if (!found) return null;
     var label = tr(found.labelKey);
-    if (label === found.labelKey) label = found.page;
+    if (label === found.labelKey) {
+      label = lang === "fa" ? "بخش موردنظر سایت" : "that site section";
+    }
     return {
       intent: "navigation",
       text: vary("navigation", lang, [
@@ -1371,35 +1531,53 @@ function createLocalEngine(data, translate) {
     };
   }
 
+  /* Help / capabilities (friend audit 2026-12-14): the exact chip
+     question «چه سؤال‌هایی می‌تونم بپرسم؟» used to fall through to
+     fuzzy item search and answer about a random collectible.
+     isHelpQuery runs BEFORE entity matching in the router, so a
+     help question can never become an item answer. Bare «کمک» /
+     «راهنما» / "help" only count when the query is just that —
+     «راهنمای اتاق کد» and "help with Luna" keep their real intent. */
+  function isHelpQuery(q) {
+    var strong = [
+      "چه سوال", "سوال هایی میتونم", "سوال هایی می تونم",
+      "سوال هایی می توانم", "چه سوال هایی", "چی بپرسم",
+      "چه بپرسم", "چی میتونم بپرسم", "چی می تونم بپرسم",
+      "چه کارهایی بلدی", "چه کارایی بلدی", "چی بلدی",
+      "چه چیزهایی بلدی", "چه چیزایی بلدی", "قابلیت هات چیه",
+      "قابلیتهات چیه", "چه کارهایی میتونی", "چه کارهایی می تونی",
+      "چی میتونی جواب بدی", "چی می تونی جواب بدی",
+      "what can i ask", "what can you do", "what do you do",
+      "how can you help", "what questions can i ask"
+    ];
+    if (hasAny(q, strong)) return true;
+    return /^(کمک|کمکم کن|راهنما|راهنماییم کن|help|help me|کمک کن)$/
+      .test(q);
+  }
+
   function answerHelp(lang) {
     return {
       intent: "help",
       text: lang === "fa"
-        ? "حتماً! اینا رو می‌تونم از داده‌های سایت جواب بدم:\n" +
-          "• کد درِ امروزِ یک نقشه یا همه‌ی نقشه‌ها\n" +
-          "• اطلاعات و توانایی‌های هر اپراتور و فهرست هر کلاس\n" +
-          "• باس و مکان‌های مهم هر نقشه\n" +
-          "• تعداد و جزئیات کی‌کارت‌ها\n" +
-          "• مشخصات و مقایسه‌ی سلاح‌ها و مهمات، تجهیزات و مصرفی‌ها\n" +
-          "• دستور ساخت، کلکتیبل‌ها، ماهی‌گیری و بلک سایت\n" +
-          "• آخرین خبرها، نقشه‌های وارفر و تاریخچه‌ی کدها\n" +
-          "• نقشه‌ی فعال الان و چرخش نقشه‌ها، کد ساخت بیلد هر سلاح و راهنمای اتاق کد\n" +
-          "• ماشین‌حساب سود لوت و برنامه‌ریز مسیر، و راهنمای مقایسه‌ی بیلدها و سلاح‌ها\n" +
-          "• گاوصندوق و نقطه‌ی خروج و باس روی نقشه، پیشنهاد مسیر و تجهیزات با بودجه و ترکیب تیم از روی داده‌ها، و جستجوی خبر با موضوع\n" +
-          "• پیدا کردن بخش‌های سایت\n" +
+        ? "حتماً! اینا نمونه سؤال‌هایی‌ان که از داده‌های سایت جواب می‌دم:\n" +
+          "• کدها: «کد امروز اسپیس سیتی چیه؟» یا «کدهای امروز همه‌ی نقشه‌ها»\n" +
+          "• چرخش نقشه: «الان کدوم نقشه فعاله؟»\n" +
+          "• نقشه و کی‌کارت: «زیرو دم چند کی‌کارت داره؟» یا «باس براکش کیه؟»\n" +
+          "• اپراتورها: «لونا چه توانایی‌هایی داره؟» یا «اپراتورهای شناسایی کدومان؟»\n" +
+          "• سلاح و بیلد: «مشخصات M4A1 چیه؟» یا «بیلد AK-12 رو بده»\n" +
+          "• مسیر و تجهیزات: «یه مسیر لوت برای زیرو دم پیشنهاد بده» یا «با ۵۰۰ هزار بودجه ست تجهیزات پیشنهاد بده»\n" +
+          "• خبرها: «آخرین خبرها چیه؟» یا «خبر گارنا چیه؟»\n" +
+          "• بقیه‌ی داده‌ها: مهمات، مصرفی‌ها، کرفتینگ، کلکتیبل‌ها، ماهی‌گیری، بلک سایت، وارفر و تاریخچه‌ی کدها رو هم می‌تونم بگم.\n" +
           "اگه چیزی تو داده‌ها نباشه، صادقانه می‌گم و حدس نمی‌زنم. خب، از کجا شروع کنیم؟"
-        : "Sure! Here's what I can answer from the site data:\n" +
-          "• Today's door code for one map or all maps\n" +
-          "• Any operator's info and abilities, and each class list\n" +
-          "• Each map's boss and key areas\n" +
-          "• Keycard counts and details\n" +
-          "• Weapon and ammo stats and comparisons, gear and consumables\n" +
-          "• Crafting recipes, collectibles, fishing and Black Site\n" +
-          "• Latest news, Warfare maps and code history\n" +
-          "• Which map is active now, weapon build codes and code-room guides\n" +
-          "• The loot profit calculator and route planner, and how to compare builds and weapons\n" +
-          "• Safes, extracts and boss markers on the map, route / gear-by-budget / team suggestions from the data, and news search by topic\n" +
-          "• Finding sections of the site\n" +
+        : "Sure! Here are example questions I can answer from the site data:\n" +
+          "• Codes: \"What is today's Space City code?\" or \"Today's codes for all maps\"\n" +
+          "• Map rotation: \"Which map is active now?\"\n" +
+          "• Maps & keycards: \"How many keycards does Zero Dam have?\" or \"Who is the Brakkesh boss?\"\n" +
+          "• Operators: \"What are Luna's abilities?\" or \"Which operators are recon?\"\n" +
+          "• Weapons & builds: \"M4A1 stats\" or \"Give me an AK-12 build\"\n" +
+          "• Routes & gear: \"Suggest a loot route for Zero Dam\" or \"Suggest a gear set under a 500k budget\"\n" +
+          "• News: \"What is the latest news?\" or \"News about Garena\"\n" +
+          "• More data: ammo, consumables, crafting, collectibles, fishing, Black Site, Warfare and code history too.\n" +
           "If something isn't in the data, I'll say so honestly instead of guessing. So, where shall we start?",
       codes: [],
       sources: [],
@@ -1702,9 +1880,7 @@ function createLocalEngine(data, translate) {
   }
   function rarityLabel(r, lang) {
     if (!r) return na(lang);
-    var fa = { red: "قرمز", gold: "طلایی", purple: "بنفش",
-               blue: "آبی", green: "سبز", white: "سفید" };
-    return lang === "fa" ? (fa[r] || r) + " (" + r + ")" : r;
+    return playerValueLabel(r, lang);
   }
   var SUPERLATIVE = ["بهترین", "بیشترین", "قوی ترین", "قویترین",
     "گران ترین", "گرانترین", "ارزان ترین", "ارزانترین", "سریع ترین",
@@ -1726,8 +1902,15 @@ function createLocalEngine(data, translate) {
     lmg: "تیربار سبک", shotgun: "شات‌گان", marksman: "تک‌تیرانداز میانی",
     sniper: "اسنایپر", pistol: "کلت", special: "ویژه", other: "دیگر" };
   function weaponClassLabel(cls, lang) {
-    return lang === "fa" ? (WEAPON_CLASS_FA[cls] || cls || na(lang))
-                         : (cls || na(lang));
+    if (!cls) return na(lang);
+    return lang === "fa" ? (WEAPON_CLASS_FA[cls] ||
+                            playerValueLabel(cls, lang))
+                         : playerValueLabel(cls, lang);
+  }
+  function firingModeLabel(mode, lang) {
+    if (lang !== "fa") return String(mode);
+    var fa = { Single: "تک‌تیر", Auto: "خودکار", Burst: "رگباری" };
+    return fa[mode] || playerValueLabel(mode, lang);
   }
   function weaponLine(w, lang) {
     return w.name + " — " + (lang === "fa" ? "دمیج " : "damage ") +
@@ -1758,7 +1941,9 @@ function createLocalEngine(data, translate) {
       (lang === "fa" ? "مهمات: " : "Ammo: ") + val(w.ammo, lang) +
       (lang === "fa" ? "، حالت شلیک: " : ", firing modes: ") +
         (w.firing_modes && w.firing_modes.length
-          ? w.firing_modes.join(", ") : na(lang)),
+          ? w.firing_modes.map(function (m) {
+              return firingModeLabel(m, lang);
+            }).join(lang === "fa" ? "، " : ", ") : na(lang)),
       (lang === "fa" ? "وزن: " : "Weight: ") + val(w.weight_kg, lang) +
         (lang === "fa" ? " کیلوگرم، اندازه: " : " kg, size: ") +
         val(w.size, lang),
@@ -1867,7 +2052,8 @@ function createLocalEngine(data, translate) {
   function answerAmmo(a, lang) {
     var ent = remember("ammo", a.item_id, a.name);
     var vs = (a.vs_armor || []).map(function (v) {
-      return (lang === "fa" ? "سطح " : "Lv") + v.level + ": " + v.outcome +
+      return (lang === "fa" ? "سطح " : "Lv") + v.level + ": " +
+        playerValueLabel(v.outcome, lang) +
         (v.damage_pct != null ? " (" + v.damage_pct + "%)" : "");
     }).join(lang === "fa" ? "، " : ", ");
     var lines = [a.name,
@@ -1952,7 +2138,19 @@ function createLocalEngine(data, translate) {
   function slotLabel(s, lang) {
     var fa = { helmet: "کلاه", vest: "جلیقه", rig: "ریگ",
                backpack: "کوله‌پشتی" };
-    return lang === "fa" ? (fa[s] || s || na(lang)) : (s || na(lang));
+    if (!s) return na(lang);
+    return lang === "fa" ? (fa[s] || playerValueLabel(s, lang))
+                         : playerValueLabel(s, lang);
+  }
+  function protectedPartsLabel(parts, lang) {
+    if (lang !== "fa") return String(parts);
+    var fa = { Head: "سر", Chest: "سینه", Abdomen: "شکم",
+               Shoulders: "شانه‌ها", Ears: "گوش‌ها", Face: "صورت",
+               "Upper Face": "بالای صورت",
+               "Lower Face": "پایین صورت", "Face Only": "فقط صورت" };
+    return String(parts).split("/").map(function (x) {
+      return fa[x] || playerValueLabel(x, lang);
+    }).join("، ");
   }
   function pricedLines(item, lang) {
     return (lang === "fa" ? "رده: " : "Rarity: ") +
@@ -1973,17 +2171,20 @@ function createLocalEngine(data, translate) {
         val(g.durability, lang) +
         (g.protected_parts
           ? (lang === "fa" ? "، بخش‌های محافظت‌شده: " : ", protected parts: ") +
-            g.protected_parts : ""));
+            protectedPartsLabel(g.protected_parts, lang) : ""));
     }
     if (g.slots != null) {
       lines.push((lang === "fa" ? "جایگاه: " : "Slots: ") +
         val(g.slots, lang) +
-        (g.slots_kind ? " (" + g.slots_kind + ")" : ""));
+        (g.slots_kind
+          ? " (" + playerValueLabel(g.slots_kind, lang) + ")" : ""));
     }
     lines.push(pricedLines(g, lang));
     if (g.source && g.source.length) {
       lines.push((lang === "fa" ? "منبع در داده‌ها: " : "Source in data: ") +
-        g.source.join(", "));
+        g.source.map(function (x) {
+          return sourceValueLabel(x, lang);
+        }).join(lang === "fa" ? "، " : ", "));
     }
     return mk("gear", lines.join("\n"),
       src("بخش تجهیزات", "Gear", "gear.html", lang), lang, ent);
@@ -2057,14 +2258,17 @@ function createLocalEngine(data, translate) {
   }
   function answerConsumable(c, lang) {
     var ent = remember("consumable", c.slug, nameOf(c, "en"));
-    var lines = [nameOf(c, lang) + " (" + val(c.type, lang) + ")"];
+    var lines = [nameOf(c, lang) + " (" +
+      (c.type ? playerValueLabel(c.type, lang) : na(lang)) + ")"];
     var desc = c.description && (c.description[lang === "fa" ? "fa" : "en"] ||
                                  c.description.en);
     if (desc) lines.push(desc);
     lines.push(pricedLines(c, lang));
     if (c.source && c.source.length) {
       lines.push((lang === "fa" ? "منبع در داده‌ها: " : "Source in data: ") +
-        c.source.join(", "));
+        c.source.map(function (x) {
+          return sourceValueLabel(x, lang);
+        }).join(lang === "fa" ? "، " : ", "));
     }
     return mk("consumable", lines.join("\n"),
       src("مواد مصرفی", "Consumables", "consumables.html", lang), lang, ent);
@@ -2093,18 +2297,24 @@ function createLocalEngine(data, translate) {
   }
   function answerCollectible(c, lang) {
     var ent = remember("collectible", c.slug, nameOf(c, "en"));
+    var catLabel = c.category
+      ? tr("collectibles.category." + c.category) : "";
+    if (catLabel === "collectibles.category." + c.category) {
+      catLabel = playerValueLabel(c.category, lang);
+    }
     var lines = [nameOf(c, lang) +
-      (c.category ? " (" + c.category + ")" : "")];
+      (c.category ? " (" + catLabel + ")" : "")];
     lines.push(pricedLines(c, lang));
     var sources = (c.sources || []).map(function (s) {
       if (s.kind === "pickup") {
         var m = ASSISTANT_MAPS.filter(function (x) {
           return x.slug === s.map;
         })[0];
-        return (m ? mapName(m, lang) : val(s.map, lang)) +
+        return (m ? mapName(m, lang)
+                  : playerValueLabel(s.map, lang)) +
           (s.area ? " — " + (lang === "fa" ? s.area.fa : s.area.en) : "");
       }
-      return s.kind;
+      return playerValueLabel(s.kind, lang);
     });
     lines.push((lang === "fa" ? "منبع/مکان در داده‌ها: "
                               : "Source/places in data: ") +
@@ -2215,14 +2425,16 @@ function createLocalEngine(data, translate) {
       ? "تو سایت " + fmtN(recipes.length, lang) +
         " دستور ساخت داریم" +
         (cat ? " و " + fmtN(scoped.length, lang) + " تای آن‌ها برای " +
-               cat + " است" : "") + ":\n"
+               playerValueLabel(cat, lang) + " است" : "") + ":\n"
       : "The site data lists " + recipes.length + " crafting recipes" +
-        (cat ? ", " + scoped.length + " for " + cat : "") + ":\n") +
+        (cat ? ", " + scoped.length + " for " +
+               playerValueLabel(cat, lang) : "") + ":\n") +
       (cat ? topLines(scoped, lang, function (r) {
               return nameOf(r, lang);
             }, 12)
            : Object.keys(counts).sort().map(function (c) {
-              return "• " + c + ": " + fmtN(counts[c], lang);
+              return "• " + playerValueLabel(c, lang) + ": " +
+                fmtN(counts[c], lang);
             }).join("\n")),
       src("کرفتینگ", "Crafting", "crafting.html", lang), lang);
   }
@@ -2337,8 +2549,7 @@ function createLocalEngine(data, translate) {
   function answerOperatorCompare(a, b, lang) {
     remember("operator", b.slug, b.name.en);
     function brief(op) {
-      var cls = tr("operators.classes." + op.class);
-      if (cls === "operators.classes." + op.class) cls = op.class;
+      var cls = operatorClassLabel(op.class, lang);
       var abilities = (op.abilities || []).map(function (ab) {
         var desc = ab.description &&
           (lang === "fa" ? ab.description.fa : ab.description.en);
@@ -2376,6 +2587,11 @@ function createLocalEngine(data, translate) {
   }
 
   /* ----- news / warfare / history ----- */
+  function newsCategoryLabel(cat, lang) {
+    var label = tr("news.categories." + cat);
+    if (label && label !== "news.categories." + cat) return label;
+    return playerValueLabel(cat, lang);
+  }
   function answerNews(q, lang) {
     /* Phase 3: topic search + patch/update summary over the
        approved news only. Topic words are matched against the
@@ -2453,7 +2669,8 @@ function createLocalEngine(data, translate) {
         var summary = (lang === "fa" ? it.summary_fa : it.summary_en) ||
                       it.summary_fa || it.summary_en || "";
         return "• " + title + " (" + String(it.date || "").slice(0, 10) +
-          (it.category ? "، " + it.category : "") + ")" +
+          (it.category ? (lang === "fa" ? "، " : ", ") +
+             newsCategoryLabel(it.category, lang) : "") + ")" +
           (summary ? "\n  " + summary.slice(0, 220) +
             (summary.length > 220 ? "…" : "") : "") +
           (it.verified === false
@@ -2618,7 +2835,9 @@ function createLocalEngine(data, translate) {
       var e = s.entry;
       var name = (lang === "fa" ? e.n.fa : e.n.en) || e.n.en || e.n.fa;
       return "• " + name + " (" +
-        (lang === "fa" ? (typeFa[e.t] || e.t) : e.t) + ")";
+        (lang === "fa" ? (typeFa[e.t] ||
+                          playerValueLabel(e.t, lang))
+                       : playerValueLabel(e.t, lang)) + ")";
     });
     var sources = [];
     top.forEach(function (s) {
@@ -2685,7 +2904,9 @@ function createLocalEngine(data, translate) {
     var variant = tr("rotation.variant_" +
       String(entry.variant || "").toLowerCase());
     if (!variant || variant.indexOf("rotation.") === 0) {
-      variant = entry.variant || "";
+      variant = entry.variant
+        ? playerValueLabel(String(entry.variant).toLowerCase(), lang)
+        : "";
     }
     return variant ? name + " (" + variant + ")" : name;
   }
@@ -3061,7 +3282,9 @@ function createLocalEngine(data, translate) {
     if (v && v !== "map.floors." + floor) return v;
     var fa = { ground: "همکف", f1: "طبقه ۱", f2: "طبقه ۲",
                f3: "طبقه ۳", f4: "طبقه ۴" };
-    return lang === "fa" ? (fa[floor] || floor) : floor;
+    return lang === "fa" ? (fa[floor] ||
+                            playerValueLabel(floor, lang))
+                         : playerValueLabel(floor, lang);
   }
   function floorSuffix(row, lang) {
     return row && row[4] && row[4] !== "ground"
@@ -3082,7 +3305,8 @@ function createLocalEngine(data, translate) {
                extract_paid: "paid extract",
                extract_random: "random extract",
                keycard_room: "keycard room" };
-    return (lang === "fa" ? fa : en)[type] || type;
+    return (lang === "fa" ? fa : en)[type] ||
+      playerValueLabel(type, lang);
   }
   /* Representative marker: type priority first, ground floor
      preferred — labelled a sample wherever it is linked. */
@@ -3416,7 +3640,9 @@ function createLocalEngine(data, translate) {
     if (v && v !== keys[kind]) return v;
     var fa = { tactical: "تاکتیکی", gadget: "گجت", trait: "ویژگی",
                passive: "پسیو" };
-    return lang === "fa" ? (fa[kind] || kind) : kind;
+    return lang === "fa" ? (fa[kind] ||
+                            playerValueLabel(kind, lang))
+                         : playerValueLabel(kind, lang);
   }
   function answerTeamSuggestion(q, lang, preferred) {
     var ops = operators();
@@ -3444,8 +3670,7 @@ function createLocalEngine(data, translate) {
       ? "یه ترکیب " + size + " نفره بر اساس پوشش کلاس‌ها تو داده‌های سایت (رتبه‌بندی متا یا «بهترین تیم» تو داده‌ها نیست؛ از هر کلاس یه نمونه آوردم و بقیه‌ی هم‌کلاس‌ها رو هم می‌تونی جاشون بذاری):"
       : "A " + size + "-player composition based on class coverage in the site data (no meta or \"best team\" ranking in the data; one example per class, and you can swap in any same-class operator):"];
     picks.forEach(function (op) {
-      var cls = tr("operators.classes." + op.class);
-      if (cls === "operators.classes." + op.class) cls = op.class;
+      var cls = operatorClassLabel(op.class, lang);
       var abilities = (op.abilities || []).map(function (ab) {
         return ab.name.en + " (" + abilityKindLabel(ab.kind, lang) + ")";
       }).join(lang === "fa" ? "، " : ", ");
@@ -3637,9 +3862,12 @@ function createLocalEngine(data, translate) {
     var a = pair[0], b = pair[1];
     function brief(x) {
       return "• " + x.weapon + " — " + (x.label || na(lang)) + "\n  " +
-        (lang === "fa" ? "حالت: " : "Mode: ") + val(x.mode, lang) +
+        (lang === "fa" ? "حالت: " : "Mode: ") +
+        (x.mode ? playerValueLabel(x.mode, lang) : na(lang)) +
         (x.modes && x.modes.length
-          ? " (" + x.modes.join(", ") + ")" : "") +
+          ? " (" + x.modes.map(function (m) {
+              return playerValueLabel(m, lang);
+            }).join(lang === "fa" ? "، " : ", ") + ")" : "") +
         (lang === "fa" ? "، برچسب: " : ", tag: ") +
         (x.tag || na(lang)) + "\n  " +
         (lang === "fa" ? "کد ساخت: " : "Build code: ") + x.code;
@@ -3695,9 +3923,13 @@ function createLocalEngine(data, translate) {
   function answer(query, lang, options) {
     lang = lang === "en" ? "en" : "fa";
     var q = expandQuery(normalizeText(query));
-    if (!q) return Promise.resolve(unknown(lang));
+    if (!q) {
+      return Promise.resolve(
+        sanitizeAnswerResult(unknown(lang), lang));
+    }
     if (isOffTopic(query)) {
-      return Promise.resolve(offTopicAnswer(lang, tr));
+      return Promise.resolve(
+        sanitizeAnswerResult(offTopicAnswer(lang, tr), lang));
     }
     /* Parent layers may seed follow-up context explicitly:
        answer(query, lang, {context: {kind, id, name}}). */
@@ -3705,6 +3937,13 @@ function createLocalEngine(data, translate) {
       lastEntity = { kind: options.context.kind,
                      id: options.context.id || null,
                      name: options.context.name || null };
+    }
+
+    /* Help first: never let a capabilities question fall through
+       to fuzzy entity search (friend audit 2026-12-14). */
+    if (isHelpQuery(q)) {
+      return Promise.resolve(
+        sanitizeAnswerResult(answerHelp(lang), lang));
     }
 
     var map = findMap(q);
@@ -3729,8 +3968,7 @@ function createLocalEngine(data, translate) {
         hasAny(q, ["بخرم", "بگیرم", "چی", "budget", "بودجه"])));
     var wantsKeycard = hasAny(q, ["کی کارت", "کیکارت", "keycard",
                                   "key card"]);
-    var wantsHelp = hasAny(q, ["کمک", "help", "چه سؤال", "چه سوال",
-                               "what can i ask", "چی میتونی", "چه چیزهایی"]);
+    var wantsHelp = isHelpQuery(q);
     var wantsList = hasAny(q, ["انواع", "لیست", "فهرست", "همه", "کدوم",
                                "کدام", "کدومان", "کدوما", "کیان", "کیا",
                                "چیا", "چند تا", "چندتا", "list", "types",
@@ -4137,7 +4375,7 @@ function createLocalEngine(data, translate) {
     }
     if (!result) result = searchIndexAnswer(q, lang);
     if (!result) result = answerNavigation(q, lang) || unknown(lang);
-    return Promise.resolve(result);
+    return Promise.resolve(sanitizeAnswerResult(result, lang));
   }
 
   return {
@@ -5284,8 +5522,8 @@ function createLayeredEngine(local, data, translate, config, fetchFn,
     }
     return defaultSettings();
   }
-  function layerAnswer(layer, out, localResult, context) {
-    return {
+  function layerAnswer(layer, out, localResult, context, lang) {
+    return sanitizeAnswerResult({
       intent: "model",
       layer: layer,
       model: out.model || null,
@@ -5296,7 +5534,7 @@ function createLayeredEngine(local, data, translate, config, fetchFn,
            ? out.sources : contextSources(context)),
       codes: [],
       suggestions: localResult.suggestions || []
-    };
+    }, lang);
   }
   function runLayer(layer, query, lang, context, s) {
     if (layer === "free") {
@@ -5419,7 +5657,7 @@ function createLayeredEngine(local, data, translate, config, fetchFn,
           }
           return runLayer(mode, query, lang, context, s)
             .then(function (out) {
-              return layerAnswer(mode, out, result, context);
+              return layerAnswer(mode, out, result, context, lang);
             })
             .catch(function (err) {
               return failureResult(mode, err, lang, result);
@@ -5443,7 +5681,7 @@ function createLayeredEngine(local, data, translate, config, fetchFn,
           var layer = order[idx];
           return runLayer(layer, query, lang, context, s)
             .then(function (out) {
-              var answer = layerAnswer(layer, out, result, context);
+              var answer = layerAnswer(layer, out, result, context, lang);
               if (isNotFoundText(out.text) && idx < order.length - 1) {
                 lastNotFound = answer;
                 return attempt(idx + 1);
@@ -5481,6 +5719,8 @@ function createAssistantEngine(data, translate, config, fetchFn, extras) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     createLocalEngine: createLocalEngine,
+    sanitizePlayerText: sanitizePlayerText,
+    playerValueLabel: playerValueLabel,
     createAssistantEngine: createAssistantEngine,
     createHybridEngine: createHybridEngine,
     createLayeredEngine: createLayeredEngine,
@@ -5660,7 +5900,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
     }
 
     function fillBotBubble(bubble, result) {
-        String(result.text || "").split("\n").forEach(function (line) {
+        sanitizePlayerText(String(result.text || ""), DFT.lang)
+          .split("\n").forEach(function (line) {
           if (line) bubble.appendChild(DFT.el("p", "bubble-line", line));
         });
         (result.codes || []).forEach(function (c) {
@@ -5682,7 +5923,8 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
         if (result.sources && result.sources.length) {
           var src = DFT.el("div", "src");
           result.sources.forEach(function (s) {
-            var a = DFT.el("a", null, s.label +
+            var a = DFT.el("a", null,
+              sanitizePlayerText(s.label, DFT.lang) +
               (DFT.lang === "fa" ? " \u2190" : " \u2192"));
             a.href = s.href;
             if (/^https?:\/\//.test(s.href || "")) {
@@ -5718,7 +5960,9 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
             /* Copy includes the codes, not just the prose — the code
                is usually the part the user wants to paste. */
             var lines = [];
-            if (result.text) lines.push(result.text);
+            if (result.text) {
+              lines.push(sanitizePlayerText(result.text, DFT.lang));
+            }
             (result.codes || []).forEach(function (c) {
               lines.push(c.map + ": " + c.code);
             });

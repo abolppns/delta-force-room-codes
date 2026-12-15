@@ -1473,3 +1473,103 @@ main h1, main h2 { scroll-margin-top: 96px; }
   .hub-codes-grid { grid-template-columns: repeat(2, 1fr); }
   .hub-timer-value { font-size: 20px; }
 }
+
+/* ---------- Player-facing polish (friend audit, 2026-12-15) ----------
+   Filter/chip rows must look scrollable, anchored section titles must
+   clear the floating sticky header, and nothing may widen the page
+   on a 390px or 320px phone. Appended last so it wins over the
+   glass-theme block above without rewriting it. */
+
+/* overflow-x: clip (not hidden) stops sideways page scroll without
+   creating a scroll container, so position: sticky keeps working. */
+html, body { overflow-x: clip; }
+html { scroll-padding-top: 92px; }
+img, video, canvas, svg { max-width: 100%; }
+main, .toolbar, .list-tools, .card, .hub-card { min-width: 0; max-width: 100%; }
+
+/* Every anchor target (headings, sections, id'd blocks) lands below
+   the sticky glass header (10px offset + ~58px pill) instead of
+   underneath it. List pages also carry the sticky .list-tools bar,
+   so their targets clear that too. */
+main h1, main h2, main h3, main h4,
+main section, main [id], .section-title, .guide-card,
+#last-7-days, .compare-panel { scroll-margin-top: 92px; }
+body:has(.list-tools) main h2, body:has(.list-tools) main h3,
+body:has(.list-tools) main section, body:has(.list-tools) main [id] {
+  scroll-margin-top: min(44vh, 320px);
+}
+
+/* Chip/filter rows: keep the sideways scroll, but show it — a soft
+   fade at both edges plus a thin always-visible scrollbar, so a
+   half-cut chip reads as "swipe for more", not as a clipped bug. */
+.chip-row, .poster-row, .rotation-table-wrap, .history-table-wrap,
+.compare-wrap, #ammo-table {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-inline: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 22px, #000 calc(100% - 22px), transparent);
+}
+.chip-row { padding: 2px 14px 8px; }
+.chip-row::-webkit-scrollbar, .poster-row::-webkit-scrollbar,
+.rotation-table-wrap::-webkit-scrollbar, .history-table-wrap::-webkit-scrollbar,
+.compare-wrap::-webkit-scrollbar, #ammo-table::-webkit-scrollbar {
+  display: block; height: 4px;
+}
+.chip-row::-webkit-scrollbar-thumb, .poster-row::-webkit-scrollbar-thumb,
+.rotation-table-wrap::-webkit-scrollbar-thumb,
+.history-table-wrap::-webkit-scrollbar-thumb,
+.compare-wrap::-webkit-scrollbar-thumb, #ammo-table::-webkit-scrollbar-thumb {
+  background: var(--accent); border-radius: 999px;
+}
+.chip-row::-webkit-scrollbar-track, .poster-row::-webkit-scrollbar-track,
+.rotation-table-wrap::-webkit-scrollbar-track,
+.history-table-wrap::-webkit-scrollbar-track,
+.compare-wrap::-webkit-scrollbar-track, #ammo-table::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* A long chip label wraps inside the chip instead of being cut off,
+   and one chip can never be wider than the phone. */
+.filter-chip, .rotation-chip, .squad-chip {
+  flex: 0 0 auto;
+  max-width: min(85vw, 320px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  line-height: 1.5;
+  padding-block: 8px;
+}
+.rotation-chips, .squad-chip-row, .search-suggestions { max-width: 100%; }
+
+/* Tools-hub tabs: scroll sideways with the same fade instead of
+   squeezing/clipping tab labels at 320px. */
+.hub-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.hub-tabs::-webkit-scrollbar { display: none; }
+.hub-tab { flex: 1 0 auto; padding-inline: 12px; }
+
+/* Sticky filter bar stays inside the viewport width on small phones
+   and its rows can shrink instead of pushing the page sideways. */
+.list-tools { box-sizing: border-box; }
+.list-tools .toolbar, .list-tools .chip-row { min-width: 0; }
+@media (max-width: 480px) {
+  .list-tools { top: 76px; padding-inline: 10px; }
+  .filter-chip { padding-inline: 14px; }
+  .hub-tab { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .chip-row { gap: 6px; padding-inline: 10px; }
+  .filter-chip { font-size: 12.5px; padding-inline: 11px; }
+  .hub-tab { font-size: 11.5px; padding-inline: 9px; }
+}

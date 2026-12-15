@@ -56,3 +56,10 @@
   clip-path: var(--clip-card); padding: 10px; }
 .wf-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .wf-gallery figcaption { color: var(--text-muted); font-size: var(--text-sm); padding-top: 8px; }
+
+/* Small-phone safety (friend audit, 2026-12-15): search field and
+   chips wrap/shrink inside the viewport instead of clipping. */
+.wf-search, .wf-card, .wf-panel, .wf-banner { min-width: 0; max-width: 100%; }
+.wf-search input { min-width: 0; width: min(320px, 100%); max-width: 100%; }
+.wf-chip { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+.wf-card h3, .wf-empty { overflow-wrap: anywhere; }

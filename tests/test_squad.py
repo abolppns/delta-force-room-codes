@@ -234,7 +234,7 @@ class TestSquadPage(unittest.TestCase):
         self.assertIn('DFT.fetchFeed("telegram-news")', self.js)
         fa = load("web/i18n/fa.json")["squad"]["notify_hint"]
         en = load("web/i18n/en.json")["squad"]["notify_hint"]
-        self.assertIn("سرور پوش نداره", fa)
+        self.assertIn("وقتی صفحه بسته‌ست، اعلانی نمیاد", fa)
         self.assertIn("no push server", en)
         self.assertIn("not real background push", en)
 
@@ -260,7 +260,7 @@ class TestSquadPage(unittest.TestCase):
         self.assertEqual(fa["title"]["squad"], "تیم من")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v37";', self.sw)
+        self.assertIn('var CACHE = "dft-v38";', self.sw)
         self.assertIn('"./squad.html"', self.sw)
         self.assertIn('"./assets/js/squad.js"', self.sw)
 

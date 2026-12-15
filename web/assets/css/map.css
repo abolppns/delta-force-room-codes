@@ -465,3 +465,108 @@ html[dir="rtl"] .map-routebar { direction: rtl; }
   border-radius: 0;
   clip-path: none;
 }
+
+/* ---------- Controls not clipped (friend audit, 2026-12-15) -------
+   The clipped-corner clip-paths cut into the corner controls (zoom
+   top-left, floor switcher bottom-right, chips, side buttons), so
+   the map frame and its controls use plain rounded corners now.
+   Fullscreen reserves a top strip for the browser's own
+   "press Esc to exit" hint so it never covers the search box. */
+.map-wrap {
+  max-width: 100%;
+  clip-path: none;
+  border-radius: 18px;
+}
+.map-sbtn, .map-chip, .floorctl button.on,
+.map-wrap .leaflet-bar { clip-path: none; }
+.map-sbtn { border-radius: 12px; }
+.map-chip { border-radius: 999px; }
+.map-topbar { box-sizing: border-box; max-width: 100%; }
+.map-card, .map-sidebtns { min-width: 0; }
+.map-card .hint { overflow-wrap: anywhere; }
+.map-sbtn {
+  min-width: var(--touch-min);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.map-results { max-height: min(240px, 50dvh); }
+.floorctl { box-sizing: border-box; max-width: min(34vw, 132px); }
+.map-wrap .leaflet-control-layers { box-sizing: border-box; }
+.map-wrap .leaflet-popup-content-wrapper { max-width: min(78vw, 320px); }
+.leaflet-popup-content { overflow-wrap: anywhere; }
+.map-wrap .leaflet-control-attribution {
+  max-width: 62%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* Category chips: same scroll affordance as the site filter rows —
+   edge fade + thin visible scrollbar. The floor switcher keeps its
+   bottom-right space; the route bar clears chips + scrollbar. */
+.map-chips {
+  box-sizing: border-box;
+  max-width: calc(100% - 20px);
+  padding-bottom: 10px;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+}
+.map-chips::-webkit-scrollbar { display: block; height: 4px; }
+.map-chips::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 999px; }
+.map-chips::-webkit-scrollbar-track { background: transparent; }
+.map-chip { max-width: min(70vw, 260px); white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.map-routebar { bottom: 78px; max-width: calc(100% - 20px); }
+
+/* Fullscreen (native or pseudo): drop the top bar and zoom control
+   below the browser's Esc hint strip and the device safe area. */
+.map-wrap:fullscreen .map-topbar,
+.map-wrap.map-pseudo-fs .map-topbar {
+  top: calc(58px + env(safe-area-inset-top, 0px));
+}
+.map-wrap:fullscreen .leaflet-top,
+.map-wrap.map-pseudo-fs .leaflet-top {
+  top: calc(48px + env(safe-area-inset-top, 0px));
+}
+.map-wrap:fullscreen .map-chips,
+.map-wrap.map-pseudo-fs .map-chips {
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 480px) {
+  /* Side buttons wrap to a second row instead of squeezing four
+     labels into one clipped row; each keeps a 44px touch target. */
+  .map-sidebtns { flex-wrap: wrap; }
+  .map-sidebtns .map-sbtn { flex: 1 1 30%; min-height: var(--touch-min); }
+  .map-sidebtns #fsBtn { flex: 0 0 48px; }
+  .map-card { margin-left: 54px; }
+  .map-chips { padding-right: 96px; }
+  .floorctl { min-width: 76px; }
+}
+@media (max-width: 340px) {
+  .map-topbar { right: 8px; left: 8px; gap: 6px; }
+  .map-card { margin-left: 52px; padding: 8px 10px; }
+  .map-sidebtns .map-sbtn { flex-basis: 44%; font-size: 12px; padding-inline: 6px; }
+  .map-chips { inset-inline: 8px; padding-right: 88px; }
+  .floorctl { min-width: 70px; max-width: 30vw; }
+}
+
+/* Friend-audit follow-up: the side-button container must not block
+   map taps (route waypoints), and on phones the four buttons stay
+   in one compact row instead of two rows over the map. */
+.map-sidebtns { pointer-events: none; }
+.map-sidebtns .map-sbtn { pointer-events: auto; }
+@media (max-width: 480px) {
+  .map-sidebtns { flex-wrap: nowrap; }
+  .map-sidebtns .map-sbtn {
+    flex: 1 1 auto; min-width: 0; padding: 8px 4px;
+    font-size: 11.5px; white-space: nowrap;
+  }
+  .map-sidebtns #fsBtn { flex: 0 0 42px; }
+}

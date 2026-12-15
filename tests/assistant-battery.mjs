@@ -50,8 +50,9 @@ const look = (o, k) => {
 
 /* [query, lang, intents, includes?]  |  {seq:[[q,lang],...], intents, includes} */
 const C = [];
-const add = (q, lang, intents, includes) =>
-  C.push({ q, lang, intents: [].concat(intents), includes: includes || [] });
+const add = (q, lang, intents, includes, excludes) =>
+  C.push({ q, lang, intents: [].concat(intents),
+           includes: includes || [], excludes: excludes || [] });
 const seq = (steps, intents, includes) =>
   C.push({ seq: steps, intents: [].concat(intents), includes: includes || [] });
 
@@ -281,6 +282,40 @@ add("بخش سلاح‌ها کجاست؟", "fa", ["navigation", "weapon-list"]);
 add("مهمات کجاست", "fa", ["navigation", "ammo-list"]);
 add("چه سؤال‌هایی می‌توانم بپرسم؟", "fa", "help");
 add("what can I ask", "en", "help");
+/* Friend audit 2026-12-14: the colloquial chip question answered
+   about a random collectible, and raw ids (auction_house,
+   tekniq_alloy, purple) reached the player. Help must win over
+   fuzzy item search in every spelling, grouped by topic. */
+for (const q of ["چه سؤال‌هایی می‌تونم بپرسم؟",
+                 "چه سوال هایی میتونم بپرسم",
+                 "چه کارهایی بلدی", "راهنما", "کمک", "چی بپرسم"]) {
+  add(q, "fa", "help",
+      ["کدها", "چرخش نقشه", "کی‌کارت", "اپراتورها", "بیلد",
+       "مسیر و تجهیزات", "خبرها"]);
+}
+add("what can I ask?", "en", "help",
+    ["Codes", "Map rotation", "keycards", "Operators", "builds",
+     "Routes & gear", "News"]);
+add("help", "en", "help", ["Codes", "News"]);
+/* Help words inside a real question must not hijack it. */
+add("راهنمای اتاق کد زیرو دم چطوره؟", "fa", "code-room");
+add("help with Luna abilities", "en", "operator", ["Luna"]);
+/* Raw-id absence: labelled values, never snake_case / raw colour. */
+add("قلب آفریقا", "fa", "collectible",
+    ["صنایع دستی", "قرمز", "حراجی", "Tekniq Alloy"],
+    ["auction_house", "tekniq_alloy", "craftwork", "(red)"]);
+add("Heart of Africa", "en", "collectible",
+    ["Auction House", "Tekniq Alloy"],
+    ["auction_house", "tekniq_alloy"]);
+add("کیکارت‌های بنفش زیرو دم", "fa", "keycard-list",
+    ["بنفش"], ["purple"]);
+add("کلاه‌های بنفش", "fa", "gear-list", ["بنفش"], ["purple"]);
+add("کلاه فولادی", "fa", "gear",
+    ["حراجی", "سر"], ["Auction House", "Head"]);
+add("تزریق‌کننده ساده", "fa", "consumable",
+    ["دارویی", "حراجی"], ["meds", "Auction House"]);
+add("دستورهای ساخت چند تان", "fa", "crafting-list",
+    ["مهمات", "اتچمنت‌ها"], ["ammo", "attachments"]);
 
 /* --- fuzzy / variants / digits --- */
 add("لوناا توانایی هاش", "fa", "operator");            // typo extra letter
@@ -452,10 +487,19 @@ for (const c of C) {
   const okIntent = c.intents.includes(result.intent);
   const okIncludes = c.includes.every((s) =>
     text.toLowerCase().includes(s.toLowerCase()));
-  const ok = okIntent && okIncludes;
+  const okExcludes = (c.excludes || []).every((s) =>
+    !(result.text || "").toLowerCase().includes(s.toLowerCase()));
+  /* No raw snake_case id in ANY answer prose (URLs stripped;
+     provider error codes are the documented exception). */
+  const prose = (result.text || "")
+    .replace(/https?:\/\/[^\s)]+/g, " ")
+    .replace(/\b(insufficient_scope|upgrade_required|telegram_verification_required)\b/g, " ");
+  const rawId = prose.match(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/);
+  const ok = okIntent && okIncludes && okExcludes && !rawId;
   if (ok) pass++;
   else fails.push({ q: steps.map((s) => s[0]).join(" → "), lang,
     want: c.intents, got: result.intent, includes: c.includes,
+    excludes: c.excludes || [], rawId: rawId && rawId[0],
     text: (result.text || "").slice(0, 160) });
   if (verbose) console.log(`${ok ? "PASS" : "FAIL"} [${result.intent}] ${steps.map((s) => s[0]).join(" → ")}`);
 }
@@ -467,6 +511,7 @@ else {
   for (const f of fails)
     console.log(`FAIL want=${f.want.join("|")} got=${f.got} q=${f.q}` +
       (f.includes.length ? ` includes=${f.includes.join(",")}` : "") +
+      (f.rawId ? ` rawId=${f.rawId}` : "") +
       `\n     ${f.text.replace(/\n/g, " / ")}`);
 }
 process.exit(pass === total ? 0 : 1);

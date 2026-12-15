@@ -76,7 +76,9 @@
 /* dft-v36 (2026-12-13): English news note i18n. */
 /* dft-v37 (2026-12-14): tools hub overview (live rotation timers,
    today's codes, organized tool cards) on tools.html. */
-var CACHE = "dft-v37";
+/* dft-v38 (2026-12-15): friend-audit fixes — assistant help,
+   player-facing text, map fit/controls, route stop details. */
+var CACHE = "dft-v38";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
