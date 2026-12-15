@@ -115,11 +115,18 @@ try {
     const page = await ctx.newPage();
     await page.setViewport({ width, height: 844 });
     const errors = [];
-  // Hermetic: never hit the real analytics endpoint in tests.
+  // Hermetic: never hit the real analytics endpoint in tests, and
+    // never the live Worker either — since 2026-12-15 the page asks
+    // it for today's codes whenever the static feed is not today's,
+    // which in CI (network available) rescued the empty/error
+    // scenarios below with real codes and broke the state checks.
+    // An empty JSON answer is exactly the Worker's "nothing usable"
+    // case, so each doctored state renders as designed.
     await page.setRequestInterception(true);
     page.on("request", (r) => {
       const u = r.url();
       if (u.includes("gc.zgo.at") || u.includes(".goatcounter.com") || u.endsWith("/sw.js")) r.respond({status:200,contentType:"application/javascript",body:""});
+      else if (u.includes(".workers.dev/")) r.respond({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:"{}"});
       else r.continue();
     });
     page.on("pageerror", (e) => errors.push(String(e)));

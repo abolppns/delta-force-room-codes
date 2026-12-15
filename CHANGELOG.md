@@ -7,7 +7,21 @@ All notable changes to Delta Force Tracker. Format follows
 
 ### Fixed
 
-- **CI green again (2026-12-15).** Two stale test expectations, no site change: the external-URL test now allows exactly the two live codes/news endpoints on Spider's own Worker in `app.js` (same origin the CSP already pins, anything else still fails), and the guide-pending test follows the player-facing rewrite — it now checks the route is stated unknown and not guessed, in both languages, instead of the old verbatim phrase.
+- **Browser tests are hermetic again (2026-12-15).** The live-Worker
+  fallback above also fired inside CI, where the network is available:
+  the render-state empty/error scenarios were rescued with real codes
+  from `GET /codes`, and the smoke test's news expectations could be
+  replaced by `GET /news`. Both browser suites now answer every
+  `*.workers.dev/` request with the Worker's own "nothing usable"
+  empty JSON, exactly like the existing analytics stub, so each
+  doctored state renders as designed and no assertion was weakened;
+  map tiles and other cdn.th.gl images are answered locally too
+  (the no-Referer tile check still runs on the recorded requests),
+  and the map-hub smoke checks wait for the hub code box itself,
+  not just the keycards, so they cannot race the codes fetch.
+  No site change.
+
+- **CI stale-test fixes (2026-12-15).** Two stale test expectations, no site change: the external-URL test now allows exactly the two live codes/news endpoints on Spider's own Worker in `app.js` (same origin the CSP already pins, anything else still fails), and the guide-pending test follows the player-facing rewrite — it now checks the route is stated unknown and not guessed, in both languages, instead of the old verbatim phrase.
 
 - **No scheduled data depends on GitHub's schedule trigger anymore (2026-12-15).** The codes fix below is extended to every scheduled feed: official Steam news gets the same three paths (schedule + freshness-guarded push trigger + live Worker `GET /news` with the same official-only filter, asked only when the static feed is over 12 hours old, edge-cached 30 minutes); Telegram news, weapons and the health check get freshness-guarded push triggers (health also runs after data workflows, and only counts failures when something is truly stale). Telegram news deliberately has no live path — draft approval still gates publishing — and weapons sources stay disabled/paused. Map rotation already needed no schedule (computed client-side). This package supersedes `fixes-codes-reliable.zip`; push only this one. SW cache `dft-v40`.
 

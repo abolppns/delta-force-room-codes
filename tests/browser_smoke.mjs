@@ -143,11 +143,19 @@ try {
   page.on("request", (r) => {
     if (r.url().includes("/map-tiles/")) tileReferers.push(r.headers()["referer"] || null);
   });
-  // Hermetic: never hit the real analytics endpoint in tests.
+  // Hermetic: never hit the real analytics endpoint in tests, and
+  // never the live Worker either — since 2026-12-15 the page asks it
+  // for today's codes / fresh official news whenever the static feed
+  // is stale, which in CI (network available) silently replaced the
+  // fixture data these checks read their expectations from. An empty
+  // JSON answer is exactly the Worker's "nothing usable" case, so
+  // the page keeps the static feed and its honest stale badge.
   await page.setRequestInterception(true);
   page.on("request", (r) => {
     const u = r.url();
     if (u.includes("gc.zgo.at") || u.includes(".goatcounter.com")) r.respond({status:200,contentType:"application/javascript",body:""});
+    else if (u.includes(".workers.dev/")) r.respond({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:"{}"});
+    else if (u.includes("cdn.th.gl")) r.respond({status:200,contentType:"image/webp",body:Buffer.from("UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA","base64")});
     else r.continue();
   });
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
@@ -547,7 +555,9 @@ try {
   // --- Map hubs: Zero Dam keycards + code ---
   await page.goto(base + "ops-zero-dam.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(
-    () => document.querySelectorAll("#hub-keycards .card").length === 19, { timeout: 10000 });
+    () => document.querySelectorAll("#hub-keycards .card").length === 19 &&
+      (document.querySelector("#hub-code-box .code-value")?.textContent || "").length > 0,
+    { timeout: 10000 });
   const kCount = await page.evaluate(() => document.querySelectorAll("#hub-keycards .card").length);
   check("hub zero-dam: 19 keycards render", kCount === 19, `got ${kCount}`);
   const kImgs = await page.evaluate(() => [...document.querySelectorAll("#hub-keycards img")].map((i) => i.getAttribute("src")));
@@ -585,7 +595,9 @@ try {
   // --- Map hub: Space City (15 keycards, its own code) ---
   await page.goto(base + "ops-space-city.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(
-    () => document.querySelectorAll("#hub-keycards .card").length === 15, { timeout: 10000 });
+    () => document.querySelectorAll("#hub-keycards .card").length === 15 &&
+      (document.querySelector("#hub-code-box .code-value")?.textContent || "").length > 0,
+    { timeout: 10000 });
   const sc = await page.evaluate(() => ({
     cards: document.querySelectorAll("#hub-keycards .card").length,
     code: document.querySelector("#hub-code-box .code-value")?.textContent || "",
