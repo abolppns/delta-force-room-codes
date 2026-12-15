@@ -217,6 +217,16 @@ class TestJavaScript(unittest.TestCase):
                 text = text.replace("https://gc.zgo.at/count.js", "")
                 text = text.replace(
                     '"https://" + code + ".goatcounter.com/count"', "")
+            if path.name == "app.js":
+                # Live codes/news fallback (2026-12-15): Spider's own
+                # Worker, exact two endpoints only; CSP connect-src
+                # already pins the same origin.
+                for url in (
+                        "https://delta-assistant-proxy."
+                        "abwalfdlmhmwdy40.workers.dev/codes",
+                        "https://delta-assistant-proxy."
+                        "abwalfdlmhmwdy40.workers.dev/news"):
+                    text = text.replace(url, "")
             if path.name == "codes-shared.js":
                 text = text.replace(
                     "https://github.com/abolppns/delta-force-room-codes/issues/new?",

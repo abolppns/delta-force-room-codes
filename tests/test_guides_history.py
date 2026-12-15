@@ -80,10 +80,15 @@ class TestGuideClaimsMatchMapData(unittest.TestCase):
 
     def test_every_guide_is_pending(self):
         self.assertEqual(self.fa["guides"]["pending_badge"], PENDING_FA)
-        self.assertIn(PENDING_FA, self.fa["guides"]["step_pending"])
-        self.assertIn("screenshot",
+        # Player-facing rewrite (2026-12-15): step text no longer
+        # repeats the badge verbatim, but must still say the exact
+        # in-building route is unknown and is not guessed.
+        step = self.fa["guides"]["step_pending"]
+        self.assertIn("هنوز دقیق نمی\u200cدونیم", step)
+        self.assertIn("حدس نمی\u200cزنیم", step)
+        self.assertIn("not known yet",
                       self.en["guides"]["pending_badge"].lower())
-        self.assertIn("screenshot",
+        self.assertIn("won't guess",
                       self.en["guides"]["step_pending"].lower())
         # The pending step is rendered on every card, marker or not.
         self.assertIn('DFT.t("guides.step_pending")', self.codes_js)
