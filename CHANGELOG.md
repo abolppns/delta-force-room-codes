@@ -7,6 +7,13 @@ All notable changes to Delta Force Tracker. Format follows
 
 ### Fixed
 
+- **Missing public docs restored (2026-12-16).** `docs/ai-assistant.md`
+  and `docs/wireframes.html` were absent from the public repo while the
+  assistant and design tests still require them, so CI failed on every
+  push regardless of the browser-test fixes. Both files are restored
+  (the wireframes' paused-feed banner no longer mentions source
+  permissions); no test was weakened and the site itself is unchanged.
+
 - **Browser tests are hermetic again (2026-12-15).** The live-Worker
   fallback above also fired inside CI, where the network is available:
   the render-state empty/error scenarios were rescued with real codes
