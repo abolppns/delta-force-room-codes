@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-15T01:58:48.715486Z",
+      "fetched_at": "2026-12-16T02:26:18.494249Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-15T01:58:49.788610Z",
+      "fetched_at": "2026-12-16T02:26:19.629276Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-15T01:58:51.671936Z",
+      "fetched_at": "2026-12-16T02:26:21.533202Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,17 +31,17 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-15T01:58:53.626444Z",
+      "fetched_at": "2026-12-16T02:26:23.616892Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
-      "posts": 11,
+      "posts": 14,
       "status": "ok",
       "url": "https://t.me/deltaforcemobile",
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-15T01:58:55.591002Z",
+      "fetched_at": "2026-12-16T02:26:25.496743Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,11 +51,11 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-15T01:58:57.568425Z",
+      "fetched_at": "2026-12-16T02:26:27.415173Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
-      "posts": 14,
+      "posts": 15,
       "status": "ok",
       "url": "https://t.me/DeltaForceVam",
       "username": "DeltaForceVam"
@@ -64,14 +64,141 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 45,
+    "draft": 49,
     "event": 7,
     "general": 7,
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-15T01:59:05.616795Z",
+  "generated_at": "2026-12-16T02:26:37.610233Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2026-12-15T15:10:48Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcemobile-1144",
+      "image": "assets/img/news/tg-deltaforcemobile-1144.webp",
+      "image_credit": "deltaforcemobile",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1144"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "ЁЛКА НАРЯЖЕНА, ЧУДЕСА НАЧИНАЮТСЯ 🎁 Праздник уже стучится в двери, а значит, самое время зажигать праздничные огоньки и запускать для вас новогодние конкурсы 🎆 👟 Первые сюрпризы уже спешат к вам: 🟣 1 Место - MSI Crosshair 16 HX 💻 🟣 2 Место - Apple iPhone 18 Pro 256гб 📱 🟣 3 Место - Nintendo Switch 2…",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "ЁЛКА НАРЯЖЕНА, ЧУДЕСА НАЧИНАЮТСЯ 🎁",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-15T08:49:50Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcevam-1787",
+      "image": null,
+      "image_credit": null,
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "fa",
+      "sources": [
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1787"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "دوتا اکانت فوری خریدارم ولیو 1B تا 25 میلیون یه اکانت خوب باشه گان مندل و کارکترم داشته باشه حتما تا 50میلیون کسی اگه همچین مشخصاتی داره پیام بده @Edi_vam",
+      "summary_source": "دوتا اکانت فوری خریدارم ولیو 1B تا 25 میلیون یه اکانت خوب باشه گان مندل و کارکترم داشته باشه حتما تا 50میلیون کسی اگه همچین مشخصاتی داره پیام بده @Edi_vam",
+      "title_en": "",
+      "title_fa": "دوتا اکانت فوری خریدارم",
+      "title_source": "دوتا اکانت فوری خریدارم",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-15T05:53:00Z",
+      "disagreements": [],
+      "extra_detail": "✨ Яблоки и зимние награды По предварительной информации, с 18 декабря в Ахсарахе появятся яблони благословения. Новые благословенные яблоки можно будет обменять на награды, в том числе на коллекционную фигурку из коллаборации с Phantom Blade Zero. ✏Новости Delta Force",
+      "id": "tg-deltaforce_ru-2076",
+      "image": "assets/img/news/tg-deltaforce_ru-2076.webp",
+      "image_credit": "deltaforce_ru",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2076"
+        },
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/28"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "❗️ Фестиваль тёплой зимы уже совсем скоро! ● С 18 декабря по всему миру Ахсарах появятся Яблони благословения. Начнётся сбор новых видов Благословенных яблок, которые можно будет обменивать на различные награды.",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "❗️ Фестиваль тёплой зимы уже совсем скоро!",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-15T04:48:02Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcemobile-1142",
+      "image": "assets/img/news/tg-deltaforcemobile-1142.webp",
+      "image_credit": "deltaforcemobile",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1142"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "МОНЕТЫ СТАЛИ ДОСТУПНЫ ВСЕМ  Ведь на Donatov.net самые низкие цены на Delta Coins #deltaforcemobile",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "МОНЕТЫ СТАЛИ ДОСТУПНЫ ВСЕМ ",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-14T19:20:02Z",
@@ -677,7 +804,7 @@
           "name_en": "Official channel",
           "name_fa": "کانال رسمی بازی",
           "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3908"
+          "url": "https://t.me/deltaforcegameofficial/3909"
         }
       ],
       "status": "approved",
@@ -1005,6 +1132,57 @@
     },
     {
       "category": "general",
+      "date": "2026-12-09T09:03:36Z",
+      "disagreements": [],
+      "extra_detail": "🥵🥵🥵🥵🥵 Оперативники, время подвести итоги события! 📊 Спасибо всем за активность — ваше участие делает сообщество Delta Force ещё сильнее. 💪 🏆 ТОП-8 самых активных: 1. @Columbino_Golubino - 14,783 баллов 2. @MrDonLionFox - 13,210 баллов 3. @CIyde_AM - 13,148 баллов 4. @Businkaqiq - 12,529 баллов 5. @Fa1rness21 - 12,223 баллов 6. @LukEverley - 11,985 баллов 7. @Crypto7853 - 10,312 баллов 8.",
+      "id": "tg-deltaforcegameofficial-3869",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3891"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3892"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3893"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3895"
+        }
+      ],
+      "status": "rejected",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "🤔 Каждый оперативник обладает уникальными способностями и своим стилем игры. Но с кого лучше начать знакомство с Delta Force? Кого из оперативников вы бы посоветовали новичку и почему? 💬 Делитесь своими вариантами в комментариях!",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "🤔 Каждый оперативник обладает уникальными способностями и своим стилем игры.",
+      "verified": true
+    },
+    {
+      "category": "general",
       "date": "2026-12-09T07:00:38Z",
       "disagreements": [],
       "extra_detail": "",
@@ -1208,71 +1386,6 @@
       "title_fa": "",
       "title_source": "G.T.I.",
       "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-08T11:01:18Z",
-      "disagreements": [],
-      "extra_detail": "🥵🥵🥵🥵🥵 Оперативники, время подвести итоги события! 📊 Спасибо всем за активность — ваше участие делает сообщество Delta Force ещё сильнее. 💪 🏆 ТОП-8 самых активных: 1. @Columbino_Golubino - 14,783 баллов 2. @MrDonLionFox - 13,210 баллов 3. @CIyde_AM - 13,148 баллов 4. @Businkaqiq - 12,529 баллов 5. @Fa1rness21 - 12,223 баллов 6. @LukEverley - 11,985 баллов 7. @Crypto7853 - 10,312 баллов 8.",
-      "id": "tg-deltaforcegameofficial-3869",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3888"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3889"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3890"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3891"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3892"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3893"
-        }
-      ],
-      "status": "rejected",
-      "summary_en": "",
-      "summary_fa": "",
-      "summary_source": "Три оперативника. Один финиш. Никакой честной игры. 💀 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "title_en": "",
-      "title_fa": "",
-      "title_source": "Три оперативника.",
-      "verified": true
     },
     {
       "category": "general",
