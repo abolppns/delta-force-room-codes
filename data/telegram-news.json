@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-17T00:13:26.512708Z",
+      "fetched_at": "2026-12-17T13:18:02.862129Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-17T00:13:27.353840Z",
+      "fetched_at": "2026-12-17T13:18:04.843441Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-17T00:13:29.180260Z",
+      "fetched_at": "2026-12-17T13:18:08.409976Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-17T00:13:31.296134Z",
+      "fetched_at": "2026-12-17T13:18:09.858311Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-17T00:13:33.210422Z",
+      "fetched_at": "2026-12-17T13:18:12.033253Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-17T00:13:35.254494Z",
+      "fetched_at": "2026-12-17T13:18:14.346472Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,14 +64,104 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 54,
+    "draft": 57,
     "event": 7,
     "general": 7,
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-17T00:13:37.460571Z",
+  "generated_at": "2026-12-17T13:18:19.586842Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2026-12-17T12:19:43Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2079",
+      "image": "assets/img/news/tg-deltaforce_ru-2079.webp",
+      "image_credit": "deltaforce_ru",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2079"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "❗️ Карта AZ3 - «Сверхкритическая» уже завтра • «Заражение распространяется! Немедленно покиньте опасную зону!» • Сложная операция станет доступна после достижения 30-го уровня в режиме «Операция». • Стоимость допуска: 600 000 ед. сплава «Техник».",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "❗️ Карта AZ3 - «Сверхкритическая» уже завтра",
+      "verified": false
+    },
+    {
+      "category": "update",
+      "date": "2026-12-17T12:05:55Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2078",
+      "image": null,
+      "image_credit": null,
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2078"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "❗️ Появились первые анимации новых карт Запись сделана на приватном сервере, поэтому сложно оценить её подлинность. Но анимация осмотра получилась красивой, особенно эффект глубины на картах. 💬 А какое ваше мнение по новым картам? ﻿🦾 Delta News • 💎 Купить валюту",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "❗️ Появились первые анимации новых карт",
+      "verified": false
+    },
+    {
+      "category": "update",
+      "date": "2026-12-17T12:03:12Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcegameofficial-3914",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3914.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3914"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "❗❗❗❗❗ Оперативники, внимание! 🎄 17 декабря выходит очередное обновление. Игровой процесс не прервётся — при необходимости просто перезапустите игру. Главное в этом обновлении: 🎄 Зимнее событие «Под зимним деревом» ☢️ Новый режим «Операций»: AZ3 — Сверхкритическая 🎁 Праздничное событие «С новой…",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "❗❗❗❗❗",
+      "verified": true
+    },
     {
       "category": "general",
       "date": "2026-12-16T13:12:58Z",
@@ -160,6 +250,36 @@
       "title_en": "",
       "title_fa": "",
       "title_source": "❗️ А что, если?",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-15T18:53:34Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2076",
+      "image": "assets/img/news/tg-deltaforce_ru-2076.webp",
+      "image_credit": "deltaforce_ru",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/28"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "✨ Яблоки и зимние награды По предварительной информации, с 18 декабря в Ахсарахе появятся яблони благословения. Новые благословенные яблоки можно будет обменять на награды, в том числе на коллекционную фигурку из коллаборации с Phantom Blade Zero. ✏Новости Delta Force",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "✨ Яблоки и зимние награды",
       "verified": false
     },
     {
@@ -287,43 +407,6 @@
       "title_en": "",
       "title_fa": "دوتا اکانت فوری خریدارم",
       "title_source": "دوتا اکانت فوری خریدارم",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-15T05:53:00Z",
-      "disagreements": [],
-      "extra_detail": "✨ Яблоки и зимние награды По предварительной информации, с 18 декабря в Ахсарахе появятся яблони благословения. Новые благословенные яблоки можно будет обменять на награды, в том числе на коллекционную фигурку из коллаборации с Phantom Blade Zero. ✏Новости Delta Force",
-      "id": "tg-deltaforce_ru-2076",
-      "image": "assets/img/news/tg-deltaforce_ru-2076.webp",
-      "image_credit": "deltaforce_ru",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforce_ru",
-          "name_en": "Russian news channel",
-          "name_fa": "کانال روسی اخبار",
-          "official": false,
-          "url": "https://t.me/deltaforce_ru/2076"
-        },
-        {
-          "channel": "delta_force_newsru",
-          "name_en": "Delta RU channel",
-          "name_fa": "کانال روسی دلتا",
-          "official": false,
-          "url": "https://t.me/delta_force_newsru/28"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "",
-      "summary_source": "❗️ Фестиваль тёплой зимы уже совсем скоро! ● С 18 декабря по всему миру Ахсарах появятся Яблони благословения. Начнётся сбор новых видов Благословенных яблок, которые можно будет обменивать на различные награды.",
-      "title_en": "",
-      "title_fa": "",
-      "title_source": "❗️ Фестиваль тёплой зимы уже совсем скоро!",
       "verified": false
     },
     {
@@ -877,6 +960,36 @@
       "verified": false
     },
     {
+      "category": "update",
+      "date": "2026-12-12T08:04:53Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcegameofficial-3899",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3899.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": true,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3899"
+        }
+      ],
+      "status": "approved",
+      "summary_en": "Operations servers in Europe and North/South America merge in stages: 14 December hard maps on mobile, 18 December hard maps on PC, normal maps in late December. Asia has not been announced yet.",
+      "summary_fa": "ادغام سرورهای حالت عملیات در اروپا و آمریکای شمالی و جنوبی مرحله‌ای انجام می‌شود: ۱۴ دسامبر نقشه‌های سخت موبایل، ۱۸ دسامبر نقشه‌های سخت رایانه و اواخر دسامبر نقشه‌های عادی. ادغام سرورهای آسیا هنوز اعلام نشده است.",
+      "summary_source": "Уважаемые оперативники! Мы знаем, что у вас возникло много вопросов о запланированном объединении серверов с Garena, о котором мы впервые рассказали во время трансляции разработчиков, посвящённой 12-му сезону.",
+      "title_en": "Server merge with Garena from 14 December",
+      "title_fa": "ادغام سرورها با Garena از ۱۴ دسامبر",
+      "title_source": "Уважаемые оперативники!",
+      "verified": true
+    },
+    {
       "category": "general",
       "date": "2026-12-12T06:20:52Z",
       "disagreements": [],
@@ -1097,43 +1210,6 @@
       "title_fa": "باندل تازه با M7 و M700 و G18",
       "title_source": "باندل جدیدی که فردا به استور بازی میاد و همزمان ایونت جدیدی به بازی میاد که میتونید توکن…",
       "verified": false
-    },
-    {
-      "category": "update",
-      "date": "2026-12-10T14:03:21Z",
-      "disagreements": [],
-      "extra_detail": "Уважаемые оперативники! Мы знаем, что у вас возникло много вопросов о запланированном объединении серверов с Garena, о котором мы впервые рассказали во время трансляции разработчиков, посвящённой 12-му сезону. Теперь мы готовы поделиться графиком объединения, которое начнётся 14 декабря в режиме «Операции» в Европе, Северной и Южной Америке.",
-      "id": "tg-deltaforcegameofficial-3899",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3899.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": true,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3894"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3899"
-        }
-      ],
-      "status": "approved",
-      "summary_en": "Operations servers in Europe and North/South America merge in stages: 14 December hard maps on mobile, 18 December hard maps on PC, normal maps in late December. Asia has not been announced yet.",
-      "summary_fa": "ادغام سرورهای حالت عملیات در اروپا و آمریکای شمالی و جنوبی مرحله‌ای انجام می‌شود: ۱۴ دسامبر نقشه‌های سخت موبایل، ۱۸ دسامبر نقشه‌های سخت رایانه و اواخر دسامبر نقشه‌های عادی. ادغام سرورهای آسیا هنوز اعلام نشده است.",
-      "summary_source": "❗❗❗❗❗ Оперативники, праздничный сезон уже наступил! 🎄 11 декабря стартует событие «Уютная зима», в котором вы сможете получить бесплатные билеты для розыгрыша легендарных обликов оружия. Кроме того, в середине сезона нас ждёт ряд изменений игрового баланса. ❗ Подробнее читайте на нашем сайте.",
-      "title_en": "Server merge with Garena from 14 December",
-      "title_fa": "ادغام سرورها با Garena از ۱۴ دسامبر",
-      "title_source": "❗❗❗❗❗",
-      "verified": true
     },
     {
       "category": "general",
@@ -2053,6 +2129,36 @@
       "verified": false
     },
     {
+      "category": "update",
+      "date": "2026-12-04T11:00:37Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2056",
+      "image": "assets/img/news/tg-deltaforce_ru-2056.webp",
+      "image_credit": "deltaforce_ru",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/122"
+        }
+      ],
+      "status": "approved",
+      "summary_en": "Channel report: new fish species, a fishing rod and new cards were spotted on the test servers; a red-quality syringe was also found, but the channel itself is unsure about it and it may be a display error.",
+      "summary_fa": "گزارش کانال: در سرورهای آزمایشی گونه‌های تازه‌ی ماهی، چوب ماهی‌گیری و کارت‌های تازه دیده شده است؛ یک سرنگ با کیفیت قرمز هم پیدا شده، اما خود کانال درباره‌ی آن مطمئن نیست و ممکن است خطای نمایش باشد.",
+      "summary_source": "На тестовых серверах нашли новые предметы и карты В игре обнаружили новые виды рыб, удочку и несколько карт — их можно разглядеть на скриншоте. Также нашли шприц с красным уровнем редкости. Но его характеристики пока не указаны, поэтому это может быть ошибкой отображения.",
+      "title_en": "Test-server finds: fish, a fishing rod and new cards",
+      "title_fa": "یافته‌های سرور آزمایشی: ماهی، چوب ماهی‌گیری و کارت تازه",
+      "title_source": "На тестовых серверах нашли новые предметы и карты",
+      "verified": false
+    },
+    {
       "category": "guide",
       "date": "2026-12-04T07:00:32Z",
       "disagreements": [],
@@ -2113,14 +2219,14 @@
       "verified": false
     },
     {
-      "category": "update",
-      "date": "2026-12-03T07:00:47Z",
+      "category": "event",
+      "date": "2026-12-03T11:00:40Z",
       "disagreements": [],
-      "extra_detail": "На тестовых серверах нашли новые предметы и карты В игре обнаружили новые виды рыб, удочку и несколько карт — их можно разглядеть на скриншоте. Также нашли шприц с красным уровнем редкости. Но его характеристики пока не указаны, поэтому это может быть ошибкой отображения.",
-      "id": "tg-deltaforce_ru-2056",
-      "image": "assets/img/news/tg-deltaforce_ru-2056.webp",
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2058",
+      "image": "assets/img/news/tg-deltaforce_ru-2058.webp",
       "image_credit": "deltaforce_ru",
-      "important": true,
+      "important": false,
       "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
@@ -2130,23 +2236,16 @@
           "name_en": "Delta_force6 channel",
           "name_fa": "کانال Delta_force6",
           "official": false,
-          "url": "https://t.me/Delta_force6/118"
-        },
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/122"
+          "url": "https://t.me/Delta_force6/119"
         }
       ],
       "status": "approved",
-      "summary_en": "Channel report: new fish species, a fishing rod and new cards were spotted on the test servers; a red-quality syringe was also found, but the channel itself is unsure about it and it may be a display error.",
-      "summary_fa": "گزارش کانال: در سرورهای آزمایشی گونه‌های تازه‌ی ماهی، چوب ماهی‌گیری و کارت‌های تازه دیده شده است؛ یک سرنگ با کیفیت قرمز هم پیدا شده، اما خود کانال درباره‌ی آن مطمئن نیست و ممکن است خطای نمایش باشد.",
-      "summary_source": "В Delta Force нашли удочку, рыб и новые карты На тестовых серверах обнаружили новые виды рыб, удочку и несколько карт — их можно разглядеть на скриншоте. Также в игре нашли шприц красного качества редкости. Но его характеристики не указаны, поэтому это может быть ошибкой отображения.",
-      "title_en": "Test-server finds: fish, a fishing rod and new cards",
-      "title_fa": "یافته‌های سرور آزمایشی: ماهی، چوب ماهی‌گیری و کارت تازه",
-      "title_source": "В Delta Force нашли удочку, рыб и новые карты",
+      "summary_en": "Channel report: the bundle includes the Vlinder and MCX LT “Critical Dose” skins, a spray of the same series, an avatar, a calling card, exclusive voice lines, TurBrick and weapon EXP tokens; it also has draw tickets for weapon and vehicle skins, and the Vlinder skin is guaranteed after 50 draws.",
+      "summary_fa": "گزارش کانال: باندل شامل اسکین Vlinder و اسکین MCX LT با نام Critical Dose، اسپری رنگ همین سری، آواتار، کارت ویزیت، صدای اختصاصی، TurBrick و توکن تجربه‌ی سلاح است؛ بلیت قرعه‌کشی اسکین سلاح و وسیله‌ی نقلیه هم دارد و اسکین Vlinder پس از 50 قرعه‌کشی تضمینی است.",
+      "summary_source": "Что входит в набор «Критическая доза» В наборе с легендарной Бабочкой «Критическая доза» — облики для Бабочки и MCX LT, аэрозольная краска, аватар, визитная карточка и эксклюзивная тематическая озвучка.",
+      "title_en": "What is in the legendary Critical Dose bundle",
+      "title_fa": "محتوای باندل افسانه‌ای Critical Dose",
+      "title_source": "Что входит в набор «Критическая доза»",
       "verified": false
     },
     {
@@ -2177,43 +2276,6 @@
       "title_en": "",
       "title_fa": "",
       "title_source": "Обновление на подходе!",
-      "verified": false
-    },
-    {
-      "category": "event",
-      "date": "2026-12-02T15:43:18Z",
-      "disagreements": [],
-      "extra_detail": "Что входит в набор «Критическая доза» В наборе с легендарной Бабочкой «Критическая доза» — облики для Бабочки и MCX LT, аэрозольная краска, аватар, визитная карточка и эксклюзивная тематическая озвучка. Также в комплект входят TurBrick, жетоны опыта оружия и билеты для розыгрышей обликов оружия и транспорта. Скин на Бабочку гарантирован после 50 розыгрышей.",
-      "id": "tg-deltaforce_ru-2058",
-      "image": "assets/img/news/tg-deltaforce_ru-2058.webp",
-      "image_credit": "deltaforce_ru",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforce_ru",
-          "name_en": "Russian news channel",
-          "name_fa": "کانال روسی اخبار",
-          "official": false,
-          "url": "https://t.me/deltaforce_ru/2058"
-        },
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/119"
-        }
-      ],
-      "status": "approved",
-      "summary_en": "Channel report: the bundle includes the Vlinder and MCX LT “Critical Dose” skins, a spray of the same series, an avatar, a calling card, exclusive voice lines, TurBrick and weapon EXP tokens; it also has draw tickets for weapon and vehicle skins, and the Vlinder skin is guaranteed after 50 draws.",
-      "summary_fa": "گزارش کانال: باندل شامل اسکین Vlinder و اسکین MCX LT با نام Critical Dose، اسپری رنگ همین سری، آواتار، کارت ویزیت، صدای اختصاصی، TurBrick و توکن تجربه‌ی سلاح است؛ بلیت قرعه‌کشی اسکین سلاح و وسیله‌ی نقلیه هم دارد و اسکین Vlinder پس از 50 قرعه‌کشی تضمینی است.",
-      "summary_source": "❗️ Что входит в набор с легендарной Бабочкой? • Бабочка - Критическая доза (облик). • MCX LT - Критическая доза (облик). • Аэрозольная краска серии Критическая доза. • Аватар. • Визитная карточка. • Эксклюзивная тематическая озвучка. • TurBrick. • Жетоны опыта оружия (Weapon EXP Token).",
-      "title_en": "What is in the legendary Critical Dose bundle",
-      "title_fa": "محتوای باندل افسانه‌ای Critical Dose",
-      "title_source": "❗️ Что входит в набор с легендарной Бабочкой?",
       "verified": false
     },
     {
