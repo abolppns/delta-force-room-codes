@@ -1,11 +1,29 @@
 {
   "counts": {
-    "events": 10,
+    "events": 11,
     "items": 20,
-    "updates": 5
+    "updates": 4
   },
-  "generated_at": "2026-12-14T11:28:46.579420Z",
+  "generated_at": "2026-12-17T13:42:17.836356Z",
   "items": [
+    {
+      "date": "2026-12-17T11:00:08Z",
+      "feed": "Community Announcements",
+      "id": "1852363463728820",
+      "kind": "news",
+      "summary": "Hello, Operators: We'll be rolling out an update on 12/17 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main contents of this update are as follows: Operations & Warfare Events ● Under the Winter Tree Event Time: 12/18–1/3 Details: Close your eyes and feel the pull of happiness right beneath your feet! During the event, leave a winter greeting on the \"Winter Festival\"…",
+      "title": "Winter rewards keep coming! AZ3 - Supercritical opens for a limited time.",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728820"
+    },
+    {
+      "date": "2026-12-17T08:01:00Z",
+      "feed": "Community Announcements",
+      "id": "1852363463728198",
+      "kind": "event",
+      "summary": "Dear Operators, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF and Gingy are stepping up as captains in Delta Force Streamer Rumble. Watch them bid for teammates in a live player auction, build their dream squads and battle for up to $50,000 in cash prizes. Six teams. Four rounds. One title. Will the captains spend big on their dream teammates, or save draft coins to get first pick of the tactical cards? Catch the live draft, then watch those cards turn the tide in the Finals. ● LIVE Dates (PST / UTC−8): December 17, 11:00 AM: Player Draft December 19, 11:00 AM: Finals ● Prize Pool: Up to…",
+      "title": "Delta Force | Season Aurora Streamer Rumble",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728198"
+    },
     {
       "date": "2026-12-14T09:59:48Z",
       "feed": "Community Announcements",
@@ -167,31 +185,13 @@
       "summary": "Dear Operators, We'll be rolling out the Halloween Update on 10/22 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Operations Events ● Trickster Store Event Time: 10/23–11/9 Details: The Operations Halloween Major Event is live for a limited time! Play the \"Raven's Deal\" modes and Loot & Extraction missions to collect Major Event Tokens, then head to…",
       "title": "Halloween Update | Raven's Deal & Trickster Store Arrive",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114032350"
-    },
-    {
-      "date": "2026-10-15T13:00:40Z",
-      "feed": "Community Announcements",
-      "id": "1846651706677613",
-      "kind": "update",
-      "summary": "Dear Operators, We'll be rolling out an update on 10/15 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Events in All Modes ● 7-Day Login Event Time: 10/16–10/25 Details: Your logins during the event count cumulatively toward the sign-in. Sign in for all 7 days to claim the Graffiti Art - PSG-1. Event Rewards: TurBrick - Deltaversary Gifts, Armament…",
-      "title": "Polaris Patrol: New Mini-Mode Arrives, Operator & Firearm Balance Adjustments",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706677613"
-    },
-    {
-      "date": "2026-10-12T12:50:16Z",
-      "feed": "Community Announcements",
-      "id": "1846018067940847",
-      "kind": "news",
-      "summary": "Dear Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. Recently, our security team discovered that a large number of players have been maliciously manipulating the matchmaking mechanism to move supplies between game matches. These illegal RMT transactions primarily involved moving supplies through queue sniping, severely undermining the fairness of the in-game environment. In response to this behavior, the security team will fully recover…",
-      "title": "G.T.I. Security | Penalties for RMT",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067940847"
     }
   ],
-  "last_success_at": "2026-12-14T11:28:46.579420Z",
+  "last_success_at": "2026-12-17T13:42:17.836356Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-14T11:28:46.853213Z",
+      "fetched_at": "2026-12-17T13:42:18.066959Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
