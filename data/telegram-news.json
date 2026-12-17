@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-17T13:18:02.862129Z",
+      "fetched_at": "2026-12-17T22:11:20.473600Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-17T13:18:04.843441Z",
+      "fetched_at": "2026-12-17T22:11:21.354988Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-17T13:18:08.409976Z",
+      "fetched_at": "2026-12-17T22:11:24.036290Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,17 +31,17 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-17T13:18:09.858311Z",
+      "fetched_at": "2026-12-17T22:11:25.115891Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
-      "posts": 14,
+      "posts": 15,
       "status": "ok",
       "url": "https://t.me/deltaforcemobile",
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-17T13:18:12.033253Z",
+      "fetched_at": "2026-12-17T22:11:27.091287Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,11 +51,11 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-17T13:18:14.346472Z",
+      "fetched_at": "2026-12-17T22:11:29.828735Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
-      "posts": 17,
+      "posts": 19,
       "status": "ok",
       "url": "https://t.me/DeltaForceVam",
       "username": "DeltaForceVam"
@@ -64,14 +64,111 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 57,
+    "draft": 60,
     "event": 7,
     "general": 7,
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-17T13:18:19.586842Z",
+  "generated_at": "2026-12-17T22:11:39.154144Z",
   "items": [
+    {
+      "category": "event",
+      "date": "2026-12-17T19:20:06Z",
+      "disagreements": [],
+      "extra_detail": "باندل جدیدی که فردا به بازی میاد شامل گان های : MK4 , SMG-45 , QBZ95-1 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop 🎥YouTube💬@DeltaForce_Vam 😀Instagram💬deltaforce_vam",
+      "id": "tg-deltaforcevam-1792",
+      "image": "assets/img/news/tg-deltaforcevam-1792.webp",
+      "image_credit": "DeltaForceVam",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "en",
+      "sources": [
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1792"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1793"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "فردا بالاخره درجه سختی هارد برای Az3 به بازی میاد 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop 🎥YouTube💬@DeltaForce_Vam 😀Instagram💬deltaforce_vam",
+      "summary_fa": "",
+      "summary_source": "فردا بالاخره درجه سختی هارد برای Az3 به بازی میاد 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop 🎥YouTube💬@DeltaForce_Vam 😀Instagram💬deltaforce_vam",
+      "title_en": "فردا بالاخره درجه سختی هارد برای Az3 به بازی میاد",
+      "title_fa": "",
+      "title_source": "فردا بالاخره درجه سختی هارد برای Az3 به بازی میاد",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-17T15:20:48Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcemobile-1145",
+      "image": "assets/img/news/tg-deltaforcemobile-1145.webp",
+      "image_credit": "deltaforcemobile",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1145"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "Схватка стримеров 💰 Шесть капитанов. Четыре раунда. На кону до $50,000. Смотри, как твои любимые стримеры торгуются за тиммейтов и сражаются за титул. 17 дек. | Драфт игроков 19 дек. | Финал 11:00 PST Кто, по-твоему, победит? #DeltaForceMobile",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "Схватка стримеров 💰",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-17T15:00:40Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force6-139",
+      "image": "assets/img/news/tg-delta_force6-139.webp",
+      "image_credit": "Delta_force6",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/139"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "Идея для делюкс-скинов в Delta Force Что, если бы у делюкс-скинов появились собственные киллбоксы? Их можно было бы оформлять в разных цветовых палитрах — как и само оружие. Пока это лишь идея, но такое дополнение позволило бы сделать внешний вид оружия ещё выразительнее.",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "Идея для делюкс-скинов в Delta Force",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-17T12:19:43Z",
@@ -136,7 +233,7 @@
       "category": "update",
       "date": "2026-12-17T12:03:12Z",
       "disagreements": [],
-      "extra_detail": "",
+      "extra_detail": "👀 Зимние события и новые режимы В сегодняшнем обновлении Delta Force — событие «Под зимним деревом», праздничное «С новой добычей!» и «Припасы Таджа» в «Операциях». Для «Операций» также анонсирован режим AZ3 «Сверхкритическая», а для «Сражений» — «Устоять любой ценой». Ещё вернутся праздничные аркадные режимы. В магазине заявлены награды за вход в течение семи дней.",
       "id": "tg-deltaforcegameofficial-3914",
       "image": "assets/img/news/tg-deltaforcegameofficial-3914.webp",
       "image_credit": "deltaforcegameofficial",
@@ -151,6 +248,13 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3914"
+        },
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/29"
         }
       ],
       "status": "draft",
@@ -443,7 +547,7 @@
       "category": "general",
       "date": "2026-12-14T19:20:02Z",
       "disagreements": [],
-      "extra_detail": "Vam Tournament Mod : 1vs1 ( Operations) Prize : 7.000.000 T Mobile جهت ریجستر به گروه زیر جوین بدید مشخصات خاسته شده ارسال کنید تگ لازم نیست از هر تیمی هم هر مقدار باشن میتونن ریجستر کنن https://t.me/+59gsANZfza00OTFk ✔️Channel 💬 @DeltaForceVam 👯‍♂️…فقد چند تا اسلات دیگه باقی مونده کسایی که میخان شرکت کنن جوین گروه بشن و ریجستر کنن https://t.me/+59gsANZfza00OTFk",
+      "extra_detail": "Vam Tournament Mod : 1vs1 ( Operations) Prize : 7.000.000T PC جهت ریجستر به گروه زیر جوین بدید مشخصات خاسته شده ارسال کنید تگ لازم نیست از هر تیمی هم هر مقدار باشن میتونن ریجستر کنن https://t.me/+e3OKR46hWVQyZWFk ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop 🎥YouTube💬@DeltaForce_Vam 😀Instagram💬deltaforce_vam",
       "id": "tg-deltaforcevam-1785",
       "image": "assets/img/news/tg-deltaforcevam-1785.webp",
       "image_credit": "DeltaForceVam",
@@ -471,7 +575,7 @@
           "name_en": "Persian channel",
           "name_fa": "کانال فارسی دلتا",
           "official": false,
-          "url": "https://t.me/DeltaForceVam/1789"
+          "url": "https://t.me/DeltaForceVam/1791"
         }
       ],
       "status": "draft",
