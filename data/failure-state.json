@@ -13,10 +13,10 @@
       "last_failure_at": null
     },
     "weapons-feed": {
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "issue_number": null,
-      "last_error": "last_success_at is 212.5h old (max 168h), status paused",
-      "last_failure_at": "2026-12-18T22:23:52.939396Z"
+      "last_error": "last_success_at is 214.0h old (max 168h), status paused",
+      "last_failure_at": "2026-12-18T23:53:01.832738Z"
     }
   },
   "version": 1
