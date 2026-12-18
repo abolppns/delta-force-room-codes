@@ -80,9 +80,9 @@
    player-facing text, map fit/controls, route stop details. */
 /* dft-v39 (2026-12-15): live door-codes fallback via the Worker when
    the static feed is not today's (GitHub schedule drops events). */
-/* dft-v40 (2026-12-15): live official-news fallback via the Worker
+/* dft-v41 (2026-12-15): live official-news fallback via the Worker
    when the static Steam feed is over 12 hours old. */
-var CACHE = "dft-v40";
+var CACHE = "dft-v41";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

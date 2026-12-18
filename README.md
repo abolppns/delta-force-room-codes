@@ -67,7 +67,7 @@ The mobile bottom bar holds the five most-used sections: **Home, Map, Raid, Load
 | **Squad & personal** | Squad planner with class coverage and share links, favorites hub, missions with done-checks, code/news notifications, personal data export/import without keys |
 | **News** | Categorized FA/EN summaries from six public Telegram channels plus official Steam announcements; duplicates merged, disagreements shown, unofficial reports labeled |
 | **Assistant** | Four layers (local engine, free model chain, on-device model, your own API key); answers only from site data and never generates door codes; ask "What can I ask?" for a clear list of topics it can help with |
-| **Experience** | Mobile-first RTL/LTR in plain, player-friendly Persian and English, Persian numerals and times, continuous background music across pages, a light in-Telegram page, automatic updates, offline support |
+| **Experience** | Mobile-first RTL/LTR in plain, player-friendly Persian and English, Persian numerals and times, continuous background music across pages, an advanced Telegram Mini App (codes, live rotation, search, tools, news, favorites, offline cache), automatic updates, offline support |
 
 ## Player experience
 
