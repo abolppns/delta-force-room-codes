@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-17T22:11:20.473600Z",
+      "fetched_at": "2026-12-18T05:30:30.536654Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-17T22:11:21.354988Z",
+      "fetched_at": "2026-12-18T05:30:31.992859Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-17T22:11:24.036290Z",
+      "fetched_at": "2026-12-18T05:30:33.627322Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-17T22:11:25.115891Z",
+      "fetched_at": "2026-12-18T05:30:35.793190Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-17T22:11:27.091287Z",
+      "fetched_at": "2026-12-18T05:30:37.418534Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-17T22:11:29.828735Z",
+      "fetched_at": "2026-12-18T05:30:39.484350Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,14 +64,44 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 60,
+    "draft": 61,
     "event": 7,
     "general": 7,
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-17T22:11:39.154144Z",
+  "generated_at": "2026-12-18T05:30:45.658379Z",
   "items": [
+    {
+      "category": "update",
+      "date": "2026-12-18T04:38:22Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcemobile-1146",
+      "image": "assets/img/news/tg-deltaforcemobile-1146.webp",
+      "image_credit": "deltaforcemobile",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1146"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "Обновление на подходе! С 18 декабря сразитесь с AZ3 - Supercritical в Operations или держите оборону в Stand Your Ground, новом временном режиме Warfare. Выполняйте задания, чтобы получать Уютные зимние жетоны и обменивать их на праздничные награды. Полные подробности: #DeltaForceMobile",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "Обновление на подходе!",
+      "verified": false
+    },
     {
       "category": "event",
       "date": "2026-12-17T19:20:06Z",
