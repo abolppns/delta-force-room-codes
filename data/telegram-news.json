@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-18T22:06:22.307237Z",
+      "fetched_at": "2026-12-19T05:22:18.510625Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-18T22:06:23.505119Z",
+      "fetched_at": "2026-12-19T05:22:20.349427Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-18T22:06:25.107435Z",
+      "fetched_at": "2026-12-19T05:22:21.543961Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,17 +31,17 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-18T22:06:27.201764Z",
+      "fetched_at": "2026-12-19T05:22:23.677890Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
-      "posts": 16,
+      "posts": 17,
       "status": "ok",
       "url": "https://t.me/deltaforcemobile",
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-18T22:06:29.365818Z",
+      "fetched_at": "2026-12-19T05:22:25.824881Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-18T22:06:31.152860Z",
+      "fetched_at": "2026-12-19T05:22:27.614079Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-18T22:06:36.982567Z",
+  "generated_at": "2026-12-19T05:22:31.503356Z",
   "items": [
     {
       "category": "general",
@@ -270,7 +270,7 @@
       "category": "general",
       "date": "2026-12-17T15:20:48Z",
       "disagreements": [],
-      "extra_detail": "",
+      "extra_detail": "🎁 Дропы Twitch на Streamer Rumble уже здесь! Смотрите 60 минут, чтобы разблокировать аватар Feast Mode 17–18 декабря и M1911 – Winter Tale 19 декабря! 📅 17–19 декабря | 11:00–23:59 PST ежедневно Подключайтесь и забирайте награды! #DeltaForceMobile",
       "id": "tg-deltaforcemobile-1145",
       "image": "assets/img/news/tg-deltaforcemobile-1145.webp",
       "image_credit": "deltaforcemobile",
@@ -285,6 +285,13 @@
           "name_fa": "کانال موبایل بازی",
           "official": false,
           "url": "https://t.me/deltaforcemobile/1145"
+        },
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1148"
         }
       ],
       "status": "draft",
