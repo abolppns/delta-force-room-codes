@@ -1,114 +1,107 @@
 {
   "codes": [
     {
-      "code": "6048",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "2719",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Zero Dam",
       "sources": [
         "deltaforcetools",
-        "aimsector",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-18",
+      "valid_from": "2026-12-19",
       "valid_until": null
     },
     {
-      "code": "8706",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "0467",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Layali Grove",
       "sources": [
         "deltaforcetools",
-        "aimsector",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-18",
+      "valid_from": "2026-12-19",
       "valid_until": null
     },
     {
-      "code": "4073",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "4261",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Brakkesh",
       "sources": [
         "deltaforcetools",
-        "aimsector",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-18",
+      "valid_from": "2026-12-19",
       "valid_until": null
     },
     {
-      "code": "2013",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "8904",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Space City",
       "sources": [
         "deltaforcetools",
-        "aimsector",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-18",
+      "valid_from": "2026-12-19",
       "valid_until": null
     },
     {
-      "code": "4647",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "8497",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Tide Prison",
       "sources": [
         "deltaforcetools",
-        "aimsector",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-18",
+      "valid_from": "2026-12-19",
       "valid_until": null
     },
     {
-      "code": "6001",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "6104",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "AZ3",
       "sources": [
         "deltaforcetools",
-        "aimsector",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-18",
+      "valid_from": "2026-12-19",
       "valid_until": null
     }
   ],
-  "generated_at": "2026-12-18T00:28:39.966461Z",
-  "last_success_at": "2026-12-18T00:28:39.966461Z",
+  "generated_at": "2026-12-19T04:59:16.568424Z",
+  "last_success_at": "2026-12-19T04:59:16.568424Z",
   "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC). Never treat a reset hour as fact.",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-18T00:28:42.000647Z",
+      "fetched_at": "2026-12-19T04:59:18.642376Z",
       "id": "deltaforcetools",
-      "source_date": "2026-12-18",
+      "source_date": "2026-12-19",
       "status": "ok",
       "url": "https://deltaforcetools.gg/"
     },
     {
-      "fetched_at": "2026-12-18T00:28:42.988599Z",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "id": "aimsector",
-      "source_date": "2026-12-18",
-      "status": "ok",
+      "status": "failed",
       "url": "https://www.aimsector.com/games/deltaforce/daily-door-codes"
     },
     {
-      "fetched_at": "2026-12-18T00:28:44.396955Z",
+      "fetched_at": "2026-12-19T04:59:21.011959Z",
       "id": "dfloadout",
-      "source_date": "2026-12-18",
+      "source_date": "2026-12-19",
       "status": "ok",
       "url": "https://dfloadout.gg/en/mat-khau-hang-ngay"
     },
     {
-      "fetched_at": "2026-12-18T00:28:47.086006Z",
+      "fetched_at": "2026-12-19T04:59:23.754138Z",
       "id": "deltaforcecodes",
-      "source_date": "2026-12-18",
+      "source_date": "2026-12-19",
       "status": "ok",
       "url": "https://deltaforce.codes/"
     }

@@ -1,43 +1,43 @@
 {
   "codes": [
     {
-      "code": "6048",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "2719",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Zero Dam",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "8706",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "0467",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Layali Grove",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "4073",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "4261",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Brakkesh",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "2013",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "8904",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Space City",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "4647",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "8497",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "Tide Prison",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
     },
     {
-      "code": "6001",
-      "fetched_at": "2026-12-18T00:28:39.966461Z",
+      "code": "6104",
+      "fetched_at": "2026-12-19T04:59:16.568424Z",
       "map": "AZ3",
       "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
       "status": "verified"
@@ -46,5 +46,5 @@
   "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC). Never treat a reset hour as fact.",
   "source": "deltaforcetools + aimsector + dfloadout + deltaforcecodes",
   "status": "verified",
-  "updated_at": "2026-12-18T00:28:39.966461Z"
+  "updated_at": "2026-12-19T04:59:16.568424Z"
 }
