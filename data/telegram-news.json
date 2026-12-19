@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-19T05:22:18.510625Z",
+      "fetched_at": "2026-12-19T12:22:37.141531Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-19T05:22:20.349427Z",
+      "fetched_at": "2026-12-19T12:22:38.535976Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-19T05:22:21.543961Z",
+      "fetched_at": "2026-12-19T12:22:40.835849Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-19T05:22:23.677890Z",
+      "fetched_at": "2026-12-19T12:22:42.561803Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-19T05:22:25.824881Z",
+      "fetched_at": "2026-12-19T12:22:44.825502Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-19T05:22:27.614079Z",
+      "fetched_at": "2026-12-19T12:22:46.747046Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,8 +70,38 @@
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-19T05:22:31.503356Z",
+  "generated_at": "2026-12-19T12:22:50.069207Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2026-12-19T04:00:42Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcemobile-1145",
+      "image": "assets/img/news/tg-deltaforcemobile-1145.webp",
+      "image_credit": "deltaforcemobile",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1148"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "🎁 Дропы Twitch на Streamer Rumble уже здесь! Смотрите 60 минут, чтобы разблокировать аватар Feast Mode 17–18 декабря и M1911 – Winter Tale 19 декабря! 📅 17–19 декабря | 11:00–23:59 PST ежедневно Подключайтесь и забирайте награды! #DeltaForceMobile",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "🎁 Дропы Twitch на Streamer Rumble уже здесь!",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-18T14:54:54Z",
@@ -264,43 +294,6 @@
       "title_en": "فردا بالاخره درجه سختی هارد برای Az3 به بازی میاد",
       "title_fa": "",
       "title_source": "فردا بالاخره درجه سختی هارد برای Az3 به بازی میاد",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-17T15:20:48Z",
-      "disagreements": [],
-      "extra_detail": "🎁 Дропы Twitch на Streamer Rumble уже здесь! Смотрите 60 минут, чтобы разблокировать аватар Feast Mode 17–18 декабря и M1911 – Winter Tale 19 декабря! 📅 17–19 декабря | 11:00–23:59 PST ежедневно Подключайтесь и забирайте награды! #DeltaForceMobile",
-      "id": "tg-deltaforcemobile-1145",
-      "image": "assets/img/news/tg-deltaforcemobile-1145.webp",
-      "image_credit": "deltaforcemobile",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcemobile",
-          "name_en": "Mobile channel",
-          "name_fa": "کانال موبایل بازی",
-          "official": false,
-          "url": "https://t.me/deltaforcemobile/1145"
-        },
-        {
-          "channel": "deltaforcemobile",
-          "name_en": "Mobile channel",
-          "name_fa": "کانال موبایل بازی",
-          "official": false,
-          "url": "https://t.me/deltaforcemobile/1148"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "",
-      "summary_source": "Схватка стримеров 💰 Шесть капитанов. Четыре раунда. На кону до $50,000. Смотри, как твои любимые стримеры торгуются за тиммейтов и сражаются за титул. 17 дек. | Драфт игроков 19 дек. | Финал 11:00 PST Кто, по-твоему, победит? #DeltaForceMobile",
-      "title_en": "",
-      "title_fa": "",
-      "title_source": "Схватка стримеров 💰",
       "verified": false
     },
     {
@@ -813,7 +806,7 @@
       "category": "event",
       "date": "2026-12-14T17:01:53Z",
       "disagreements": [],
-      "extra_detail": "🥵🥵🥵🥵🥵 Оперативники, время подвести итоги события! 📊 Спасибо всем за активность — ваше участие делает сообщество Delta Force ещё сильнее. 💪 🏆 ТОП-8 самых активных: 1. @Atomic_liberty - 9,105 баллов 2. @KOGQ13 - 9,074 баллов 3. @Clone_Frome_AhSarah - 8,613 баллов 4. @KyBcEmI - 8,242 баллов 5. @V3n0mgame - 7,710 баллов 6. @X3ktoya - 7,369 баллов 7. @alphalegioner - 7,248 баллов 8.",
+      "extra_detail": "Всё, что я хочу на Рождество, — это сквад, который умеет танцевать. 🎄🕺 #DeltaForceMobile",
       "id": "tg-deltaforcegameofficial-3900",
       "image": "assets/img/news/tg-deltaforcegameofficial-3900.webp",
       "image_credit": "deltaforcegameofficial",
@@ -830,46 +823,11 @@
           "url": "https://t.me/deltaforcegameofficial/3908"
         },
         {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3909"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3911"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3912"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3913"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3915"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3916"
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1143"
         }
       ],
       "status": "approved",
@@ -1000,6 +958,43 @@
       "title_fa": "",
       "title_source": "🤑 Где взять заём онлайн — подборка компаний из реестра ЦБ",
       "verified": false
+    },
+    {
+      "category": "event",
+      "date": "2026-12-13T14:01:29Z",
+      "disagreements": [],
+      "extra_detail": "باندل جدیدی که فردا به استور بازی میاد و همزمان ایونت جدیدی به بازی میاد که میتونید توکن های اسپین این باندل رو رایگان بگیرید و بگیریدش این باندل شامل : M7 , M700 , G18 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop 🎥YouTube💬@DeltaForce_Vam 😀Instagram💬deltaforce_vam",
+      "id": "tg-deltaforcevam-1778",
+      "image": "assets/img/news/tg-deltaforcevam-1778.webp",
+      "image_credit": "DeltaForceVam",
+      "important": false,
+      "needs_translation": true,
+      "sample": true,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3903"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1778"
+        }
+      ],
+      "status": "approved",
+      "summary_en": "Channel report: a new bundle is coming to the shop, alongside an event to earn its spin tokens for free.",
+      "summary_fa": "گزارش کانال: باندل تازه به فروشگاه می‌آید و هم‌زمان رویدادی برای گرفتن رایگان توکن‌های چرخش آن برگزار می‌شود.",
+      "summary_source": "Событие «Билеты розыгрыша в подарок» уже началось! Войдите в игру суммарно 7 дней в течение события и получите 660 билетов розыгрыша! 🎁 Используя эти билеты, вы сможете бесплатно получить один из легендарных обликов оружия серии «Тихое начало»: Автомат M7, Снайперская винтовка M700, G18 🗓 Период…",
+      "title_en": "New bundle with M7, M700 and G18",
+      "title_fa": "باندل تازه با M7 و M700 و G18",
+      "title_source": "Событие «Билеты розыгрыша в подарок» уже началось!",
+      "verified": true
     },
     {
       "category": "general",
@@ -1475,36 +1470,6 @@
       "title_en": "",
       "title_fa": "",
       "title_source": "Праздничный сезон наступил, Операторы!",
-      "verified": false
-    },
-    {
-      "category": "event",
-      "date": "2026-12-10T15:53:13Z",
-      "disagreements": [],
-      "extra_detail": "",
-      "id": "tg-deltaforcevam-1778",
-      "image": "assets/img/news/tg-deltaforcevam-1778.webp",
-      "image_credit": "DeltaForceVam",
-      "important": false,
-      "needs_translation": false,
-      "sample": true,
-      "source_lang": "fa",
-      "sources": [
-        {
-          "channel": "DeltaForceVam",
-          "name_en": "Persian channel",
-          "name_fa": "کانال فارسی دلتا",
-          "official": false,
-          "url": "https://t.me/DeltaForceVam/1778"
-        }
-      ],
-      "status": "approved",
-      "summary_en": "Channel report: a new bundle is coming to the shop, alongside an event to earn its spin tokens for free.",
-      "summary_fa": "گزارش کانال: باندل تازه به فروشگاه می‌آید و هم‌زمان رویدادی برای گرفتن رایگان توکن‌های چرخش آن برگزار می‌شود.",
-      "summary_source": "باندل جدیدی که فردا به استور بازی میاد و همزمان ایونت جدیدی به بازی میاد که میتونید توکن های اسپین این باندل رو رایگان بگیرید و بگیریدش این باندل شامل : M7 , M700 , G18 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop…",
-      "title_en": "New bundle with M7, M700 and G18",
-      "title_fa": "باندل تازه با M7 و M700 و G18",
-      "title_source": "باندل جدیدی که فردا به استور بازی میاد و همزمان ایونت جدیدی به بازی میاد که میتونید توکن…",
       "verified": false
     },
     {
