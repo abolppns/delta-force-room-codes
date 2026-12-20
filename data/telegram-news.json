@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-19T21:25:30.411486Z",
+      "fetched_at": "2026-12-20T05:12:16.911195Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-19T21:25:31.512364Z",
+      "fetched_at": "2026-12-20T05:12:18.106323Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-19T21:25:33.261908Z",
+      "fetched_at": "2026-12-20T05:12:19.971109Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-19T21:25:35.331717Z",
+      "fetched_at": "2026-12-20T05:12:22.121460Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-19T21:25:37.403845Z",
+      "fetched_at": "2026-12-20T05:12:23.968149Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-19T21:25:39.249084Z",
+      "fetched_at": "2026-12-20T05:12:25.984251Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-19T21:25:45.290423Z",
+  "generated_at": "2026-12-20T05:12:29.831430Z",
   "items": [
     {
       "category": "general",
@@ -698,36 +698,6 @@
       "verified": false
     },
     {
-      "category": "general",
-      "date": "2026-12-15T14:48:16Z",
-      "disagreements": [],
-      "extra_detail": "",
-      "id": "tg-deltaforcemobile-1143",
-      "image": null,
-      "image_credit": null,
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcemobile",
-          "name_en": "Mobile channel",
-          "name_fa": "کانال موبایل بازی",
-          "official": false,
-          "url": "https://t.me/deltaforcemobile/1143"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "",
-      "summary_source": "Всё, что я хочу на Рождество, — это сквад, который умеет танцевать. 🎄🕺 #DeltaForceMobile",
-      "title_en": "",
-      "title_fa": "",
-      "title_source": "Всё, что я хочу на Рождество, — это сквад, который умеет танцевать.",
-      "verified": false
-    },
-    {
       "category": "event",
       "date": "2026-12-15T13:03:22Z",
       "disagreements": [],
@@ -955,6 +925,43 @@
       "title_fa": "دورود به همگی دوستان از این به بعد داخل این چنل همه تورنمت ها و کاستوم روما گذاشته میشه و…",
       "title_source": "دورود به همگی دوستان از این به بعد داخل این چنل همه تورنمت ها و کاستوم روما گذاشته میشه و…",
       "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-14T17:01:53Z",
+      "disagreements": [],
+      "extra_detail": "Всё, что я хочу на Рождество, — это сквад, который умеет танцевать. 🎄🕺 #DeltaForceMobile",
+      "id": "tg-deltaforcemobile-1143",
+      "image": null,
+      "image_credit": null,
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3908"
+        },
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1143"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "Всё, чего я хочу на Рождество, — это отряд, который умеет танцевать. 🎄🕺 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "Всё, чего я хочу на Рождество, — это отряд, который умеет танцевать.",
+      "verified": true
     },
     {
       "category": "general",
