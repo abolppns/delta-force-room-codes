@@ -82,7 +82,7 @@
    the static feed is not today's (GitHub schedule drops events). */
 /* dft-v41 (2026-12-15): live official-news fallback via the Worker
    when the static Steam feed is over 12 hours old. */
-var CACHE = "dft-v41";
+var CACHE = "dft-v42";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -163,6 +163,7 @@ var SHELL = [
   "./assets/js/codes.js",
   "./assets/js/rotation.js",
   "./assets/js/missions.js",
+  "./assets/js/snapshot.js",
   "./assets/js/tools.js",
   "./assets/js/tools-hub.js",
   "./assets/js/squad.js",

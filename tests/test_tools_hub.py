@@ -75,7 +75,7 @@ class ToolsHubTest(unittest.TestCase):
                     ".hub-codes-grid", ".hub-tools-grid", ".hub-task"):
             self.assertIn(cls, self.css)
         sw = read("web/sw.js")
-        self.assertIn('var CACHE = "dft-v41";', sw)
+        self.assertIn('var CACHE = "dft-v42";', sw)
         self.assertIn('"./assets/js/tools-hub.js"', sw)
 
 

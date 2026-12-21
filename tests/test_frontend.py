@@ -217,6 +217,16 @@ class TestJavaScript(unittest.TestCase):
                 text = text.replace("https://gc.zgo.at/count.js", "")
                 text = text.replace(
                     '"https://" + code + ".goatcounter.com/count"', "")
+            if path.name == "app.js":
+                # Live codes/news fallback (2026-12-15): Spider's own
+                # Worker, exact two endpoints only; CSP connect-src
+                # already pins the same origin.
+                for url in (
+                        "https://delta-assistant-proxy."
+                        "abwalfdlmhmwdy40.workers.dev/codes",
+                        "https://delta-assistant-proxy."
+                        "abwalfdlmhmwdy40.workers.dev/news"):
+                    text = text.replace(url, "")
             if path.name == "codes-shared.js":
                 text = text.replace(
                     "https://github.com/abolppns/delta-force-room-codes/issues/new?",
@@ -297,7 +307,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v41"', sw)
+        self.assertIn('CACHE = "dft-v42"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

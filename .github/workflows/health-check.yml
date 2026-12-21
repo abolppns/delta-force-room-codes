@@ -103,9 +103,16 @@ jobs:
           # Before 01:30 UTC the rotation grace still applies.
           if now.hour == 0 or (now.hour == 1 and now.minute < 30):
               codes_fresh = True
+          def paused(path):
+              try:
+                  return json.load(open(path)).get("status") == "paused"
+              except Exception:
+                  return False
           fresh = (codes_fresh
                    and age_h("data/news-feed.json", "last_success_at") < 336
-                   and age_h("data/weapons-feed.json", "last_success_at") < 168)
+                   and (paused("data/weapons-feed.json")
+                        or age_h("data/weapons-feed.json",
+                                 "last_success_at") < 168))
           print(f"all_fresh={fresh}")
           with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
               fh.write(f"fresh={'true' if fresh else 'false'}\n")

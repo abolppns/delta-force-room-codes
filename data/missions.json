@@ -1,11 +1,502 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-12-13T00:00:00Z",
-  "status": "empty",
-  "season": "12-aurora",
-  "sources": [
-    {"id": "official-structure", "url": "https://store.steampowered.com/news/app/2507950", "note": "Official posts document the season-mission structure and event missions; the full per-season list is only on the in-game Season Missions screen."}
+ "schema_version": 1,
+ "generated_at": "2026-12-21T00:00:00Z",
+ "status": "partial",
+ "season": "12-aurora",
+ "sources": [
+  {
+   "id": "in-game-screenshots-2026-12-21",
+   "note": "Transcribed by hand from in-game screenshots supplied 2026-12-21. Personal account data omitted. Prices and remaining times are that day's snapshot."
+  }
+ ],
+ "data_note": "Partial verified snapshot from in-game screenshots on 2026-12-21. Fields not visible in screenshots stay unstated; truncated names are labelled, not guessed.",
+ "snapshot_date": "2026-12-21",
+ "sections": {
+  "modes": [
+   {
+    "title": {
+     "en": "Hot Zone — Casual",
+     "fa": "منطقه داغ — معمولی"
+    },
+    "body": {
+     "en": "Infiltrate the Hot Zone, capture and decode a MandelCell, or eliminate all rival squads to win a round. No time limit; level 1 required.",
+     "fa": "وارد منطقه داغ شو، یک سلول مندل را بگیر و رمزگشایی کن یا همه تیم‌های رقیب را حذف کن تا راند را ببری. محدودیت زمانی ندارد و سطح 1 لازم است."
+    },
+    "meta": "Snapshot 2026-12-21 · 8 maps selected in screenshot"
+   },
+   {
+    "title": {
+     "en": "1v1",
+     "fa": "تک‌به‌تک"
+    },
+    "body": {
+     "en": "Bring your gear into a 1v1 standoff and choose the battlefield. You do not lose your gear on defeat. No time limit; level 1 required.",
+     "fa": "تجهیزاتت را به نبرد تک‌به‌تک ببر و میدان را انتخاب کن. اگر ببازی تجهیزاتت را از دست نمی‌دهی. محدودیت زمانی ندارد و سطح 1 لازم است."
+    },
+    "meta": "2026-10-09 – 2027-01-26"
+   },
+   {
+    "title": {
+     "en": "Mode select",
+     "fa": "انتخاب حالت بازی"
+    },
+    "body": {
+     "en": "The mode screen also lists Operations (Extraction), Warfare, and Detonation — plant or defuse the bomb to win.",
+     "fa": "صفحه انتخاب حالت، عملیات استخراج، جنگ بزرگ و انفجار را هم نشان می‌دهد؛ در انفجار باید بمب را کار بگذاری یا خنثی کنی."
+    },
+    "meta": ""
+   }
   ],
-  "data_note": "No verified mission list is published yet. Entries are added only from checked sources (in-game screenshots transcribed by hand); unknown fields stay null.",
-  "missions": []
+  "az3_event": [
+   {
+    "title": {
+     "en": "AZ3 — Supercritical Operation",
+     "fa": "عملیات فوق‌بحرانی AZ3"
+    },
+    "body": {
+     "en": "Hard difficulty with a high drop rate. Entry value 600,000, level 30 required, 30:00 time limit.",
+     "fa": "درجه سختی سخت و نرخ افتادن لوت بالا است. ارزش ورود 600,000، سطح لازم 30 و زمان مسابقه 30:00 است."
+    },
+    "meta": "2026-12-18 03:30 – 2027-01-26 05:30 (as displayed)"
+   }
+  ],
+  "season": [
+   {
+    "title": {
+     "en": "Season Mission: Aurora",
+     "fa": "مأموریت فصل: شفق"
+    },
+    "body": {
+     "en": "Three tracks: Operation Directive (Phase One: First Glow), Collector, and Fate Contracts. The screenshot showed 35 days remaining.",
+     "fa": "سه مسیر دارد: دستور عملیات (مرحله یک: نخستین درخشش)، گردآورنده و قراردادهای سرنوشت. در عکس، 35 روز مانده بود."
+    },
+    "meta": "Snapshot 2026-12-21"
+   },
+   {
+    "title": {
+     "en": "3x3 Safe Box — seasonal access",
+     "fa": "صندوق امن 3×3 — دسترسی فصلی"
+    },
+    "body": {
+     "en": "Complete all Operation Directive phases and the season main story, plus 2 Collector missions and 2 Fate Contracts.",
+     "fa": "همه مرحله‌های دستور عملیات و داستان اصلی فصل را کامل کن و 2 مأموریت گردآورنده و 2 قرارداد سرنوشت انجام بده."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "3x3 Safe Box — season-exclusive appearance",
+     "fa": "صندوق امن 3×3 — ظاهر اختصاصی فصل"
+    },
+    "body": {
+     "en": "After unlocking seasonal access, complete all 6 Collector missions and all 7 Fate Contracts.",
+     "fa": "بعد از باز کردن دسترسی فصلی، هر 6 مأموریت گردآورنده و هر 7 قرارداد سرنوشت را کامل کن."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "Visible season missions",
+     "fa": "مأموریت‌های دیده‌شده فصل"
+    },
+    "body": {
+     "en": "Heartless Doctor; Deep Customization - 1; Strategic Advance - 4; Desmoulins's File: Pilot - 3 and Security Director - 3. Ahsarah Hotline–Officer mission names were truncated in the screenshot, so their full names are not guessed.",
+     "fa": "دکتر بی‌رحم؛ شخصی‌سازی عمیق 1؛ پیشروی راهبردی 4؛ پرونده دمولن: خلبان 3 و مدیر امنیت 3. نام مأموریت‌های خط تلفن احسارا در عکس بریده بود، پس نام کاملشان حدس زده نمی‌شود."
+    },
+    "meta": ""
+   }
+  ],
+  "events": [
+   {
+    "title": {
+     "en": "Desmoulins Reborn",
+     "fa": "تولد دوباره دمولن"
+    },
+    "body": {
+     "en": "Anais Desmoulins stats shown: Firepower 70, Range 80, Mobility 90, Defense 40. Desmoulins's File and Adjutant's To-Do (25 tasks) are shown; Director's To-Do unlocks after completing Desmoulins's File.",
+     "fa": "مشخصات آنائیس دمولن: قدرت آتش 70، برد 80، تحرک 90 و دفاع 40. پرونده دمولن و کارهای دستیار با 25 کار دیده می‌شود؛ کارهای مدیر بعد از کامل کردن پرونده دمولن باز می‌شود."
+    },
+    "meta": "35 days remaining in 2026-12-21 screenshot"
+   },
+   {
+    "title": {
+     "en": "AZ3 — Supercritical Operation",
+     "fa": "عملیات فوق‌بحرانی AZ3"
+    },
+    "body": {
+     "en": "Hard, high drop rate, entry value 600,000, level 30, 30:00 limit.",
+     "fa": "سخت، نرخ افتادن لوت بالا، ارزش ورود 600,000، سطح 30 و زمان 30:00."
+    },
+    "meta": "2026-12-18 03:30 – 2027-01-26 05:30"
+   }
+  ],
+  "fate": [
+   {
+    "title": {
+     "en": "Seven Fate Contracts",
+     "fa": "7 قرارداد سرنوشت"
+    },
+    "body": {
+     "en": "High-difficulty seasonal challenges, in any order: Absolute Zero - Conquest Flagship; Thrifty: Two Sides of One Coin; Final Contact; Lifeline; Boss Hunt; Expert Handler - Return; Timely Support.",
+     "fa": "چالش‌های سخت فصلی با هر ترتیب: صفر مطلق ـ فتح کشتی پرچم‌دار؛ صرفه‌جو: دو روی یک سکه؛ تماس نهایی؛ خط نجات؛ شکار رئیس؛ کاربر ماهر ـ بازگشت؛ پشتیبانی به‌موقع."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "Thrifty: Two Sides of One Coin",
+     "fa": "صرفه‌جو: دو روی یک سکه"
+    },
+    "body": {
+     "en": "Extract with total earnings of at least 3,000,000 Tekniq Alloys in Zero Dam/Layali Grove/AZ3 Normal, Eternal Night or Supercritical Operation; and separately in Space City/Brakkesh/Prison Normal or Hard Operation. Failed extraction resets progress. Only one mission can be accepted at a time. Rewards shown: 2,500, one pack/item, and 777.7K.",
+     "fa": "یک بار در سد صفر، بیشه لیالی یا AZ3 معمولی، شب ابدی یا فوق‌بحرانی با درآمد دست‌کم 3,000,000 خارج شو و یک بار جدا در شهر فضایی، برکش یا زندان معمولی یا سخت. خروج ناموفق پیشرفت را صفر می‌کند. هم‌زمان فقط یک مأموریت می‌توانی قبول کنی. پاداش دیده‌شده: 2,500، یک بسته و 777.7 هزار."
+    },
+    "meta": ""
+   }
+  ],
+  "store": [
+   {
+    "title": {
+     "en": "Nox — Naked Snake",
+     "fa": "ناکس — مار برهنه"
+    },
+    "body": {
+     "en": "Delta Force × Metal Gear Solid Delta: Snake Eater draw. Rewards may be drawn directly or exchanged with Naked Snake Coins; Prize Pool and Fortune Store are shown.",
+     "fa": "قرعه همکاری دلتافورس و متال گیر سالید دلتا: مارخوار. پاداش‌ها مستقیم گرفته می‌شوند یا با سکه مار برهنه عوض می‌شوند؛ مخزن جایزه و فروشگاه بخت هم دیده می‌شود."
+    },
+    "meta": "10d 14h remaining on 2026-12-21"
+   },
+   {
+    "title": {
+     "en": "Ahsarah Bazaar",
+     "fa": "بازار احسارا"
+    },
+    "body": {
+     "en": "6-item grand-opening supply bundle.",
+     "fa": "بسته 6 قلمی افتتاحیه بازار."
+    },
+    "meta": "$0.99 · −96% from $25 · 10d 14h remaining on 2026-12-21"
+   },
+   {
+    "title": {
+     "en": "Passkey — Quantum Keys",
+     "fa": "کلید عبور — کلیدهای کوانتومی"
+    },
+    "body": {
+     "en": "Sequential tiers: buy the current tier to unlock the next. x5 for 150 (−50% from 300), x10 for 420 (−30% from 600), x15 for 585 (−35% from 900), next tier 720 (−40% from 1,200; quantity was cut off in the screenshot).",
+     "fa": "مرحله‌ای است؛ بسته فعلی را بخر تا بعدی باز شود. 5 تا با 150، 10 تا با 420، 15 تا با 585 و مرحله بعد 720؛ تعداد مرحله آخر در عکس بریده بود."
+    },
+    "meta": "Snapshot 2026-12-21 · 10d 14h remaining"
+   },
+   {
+    "title": {
+     "en": "Top-up packs",
+     "fa": "بسته‌های شارژ سکه"
+    },
+    "body": {
+     "en": "60 for $0.99; 320 for $4.99; 750 for $9.99; 1,480 for $19.99; 3,950 for $49.99; 8,100 for $99.99. Larger packs include bonus coins.",
+     "fa": "60 سکه با 0.99 دلار؛ 320 با 4.99؛ 750 با 9.99؛ 1,480 با 19.99؛ 3,950 با 49.99؛ 8,100 با 99.99 دلار. بسته‌های بزرگ‌تر سکه اضافه دارند."
+    },
+    "meta": "Prices snapshot 2026-12-21"
+   }
+  ],
+  "departments": [
+   {
+    "title": {
+     "en": "Assault Battalion — Tremor Crisis",
+     "fa": "گردان تهاجم — بحران لرزه"
+    },
+    "body": {
+     "en": "Supply: firearms, file boxes, weapon crates.",
+     "fa": "تأمین: سلاح گرم، جعبه پرونده و جعبه سلاح."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "Medical Bay — Beyond Lifeline",
+     "fa": "بخش پزشکی — فراتر از خط نجات"
+    },
+    "body": {
+     "en": "Supply: meds, collectibles, material crates, med crates.",
+     "fa": "تأمین: دارو، کالای کلکسیونی، جعبه مواد و جعبه پزشکی."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "Tactical Warfare Unit — Gunsmith of Ahsarah",
+     "fa": "واحد جنگ تاکتیکی — اسلحه‌ساز احسارا"
+    },
+    "body": {
+     "en": "Supply: ammo, attachments, ammo crates, item crates.",
+     "fa": "تأمین: مهمات، متعلقات، جعبه مهمات و جعبه کالا."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "Base Support Battalion — Fully Armed",
+     "fa": "گردان پشتیبانی پایگاه — کاملاً مسلح"
+    },
+    "body": {
+     "en": "Supply: protective gear, backpacks/chest rigs, gear crates.",
+     "fa": "تأمین: تجهیزات حفاظتی، کوله و جلیقه و جعبه تجهیزات."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "T&E Lab — Will of the Matrix",
+     "fa": "آزمایشگاه آزمون و ارزیابی — اراده ماتریس"
+    },
+    "body": {
+     "en": "Supply: limited items, event specials, mission items, card holders, collection crates.",
+     "fa": "تأمین: کالای محدود، ویژه رویداد، کالای مأموریت، کارت‌نگهدار و جعبه مجموعه."
+    },
+    "meta": ""
+   }
+  ],
+  "blacksite": [
+   {
+    "title": {
+     "en": "Facilities shown in game",
+     "fa": "امکانات دیده‌شده در بازی"
+    },
+    "body": {
+     "en": "Cyber Warfare Division; Workbench (makes ammo); Pharmacy (meds and repair kits); Armor Bench (armor and rigs); Stash; Central Command HQ; CSD; Firing Range; Diving Center; Collection Room; Decon Chamber. Upgrade facilities to unlock bonuses and produce combat supplies.",
+     "fa": "بخش جنگ سایبری؛ میز کار برای مهمات؛ داروخانه برای دارو و کیت تعمیر؛ میز زره برای زره و جلیقه؛ انبار؛ ستاد فرماندهی مرکزی؛ مرکز آمادگی؛ میدان تیر؛ مرکز غواصی؛ اتاق مجموعه؛ محفظه رفع آلودگی. امکانات را ارتقا بده تا پاداش و تولید تجهیزات جنگی باز شود."
+    },
+    "meta": ""
+   }
+  ],
+  "collection": [
+   {
+    "title": {
+     "en": "Collection Room",
+     "fa": "اتاق مجموعه"
+    },
+    "body": {
+     "en": "Display collectibles extracted from Hazard Operations, show modified weapons on the Weapon Rack, and personalize the room.",
+     "fa": "کالاهای کلکسیونی استخراج‌شده را نمایش بده، اسلحه‌های تغییر‌یافته را روی قفسه اسلحه بگذار و اتاق را شخصی‌سازی کن."
+    },
+    "meta": ""
+   },
+   {
+    "title": {
+     "en": "EDC Tool Kit",
+     "fa": "جعبه ابزار همراه"
+    },
+    "body": {
+     "en": "Certain interactive collectibles can be equipped and used during matches. They take no backpack space and are not lost even if extraction fails. Examples shown: Iridescent Soccer Ball and Ahsarah Cards - Card Box.",
+     "fa": "بعضی کالاهای کلکسیونی تعاملی را می‌شود در مسابقه استفاده کرد. فضای کوله نمی‌گیرند و حتی با خروج ناموفق از دست نمی‌روند. نمونه‌ها: توپ فوتبال رنگین‌کمانی و جعبه کارت‌های احسارا."
+    },
+    "meta": ""
+   }
+  ],
+  "achievements": [
+   {
+    "title": {
+     "en": "135 achievements",
+     "fa": "135 دستاورد"
+    },
+    "body": {
+     "en": "Categories: Commemorative Journey, Delta Force Moment, Operation Career, Firearm Master, and Versatile Operator.",
+     "fa": "دسته‌ها: سفر یادبود، لحظه دلتافورس، مسیر عملیاتی، استاد سلاح و اپراتور همه‌کاره."
+    },
+    "meta": ""
+   }
+  ],
+  "lore": [
+   {
+    "title": {
+     "en": "Zero Dam terminal",
+     "fa": "پایانه سد صفر"
+    },
+    "body": {
+     "en": "Main system offline; residual data fragments detected. A passkey was recognized and chat log No.003 involving Visitor0001 and NULL was being recovered.",
+     "fa": "سامانه اصلی خاموش است و تکه‌های داده مانده پیدا شده. گذرواژه پذیرفته شد و گزارش گفت‌وگوی شماره 003 میان بازدیدکننده 0001 و نال در حال بازیابی بود."
+    },
+    "meta": ""
+   }
+  ],
+  "desmoulins": [
+   {
+    "title": {
+     "en": "Desmoulins Reborn — event stats",
+     "fa": "تولد دوباره دمولن — مشخصات رویداد"
+    },
+    "body": {
+     "en": "Anais Desmoulins event screen stats: Firepower 70, Range 80, Mobility 90, Defense 40. This is an event/boss screen, not a playable-operator profile.",
+     "fa": "مشخصات آنائیس دمولن در صفحه رویداد: قدرت آتش 70، برد 80، تحرک 90 و دفاع 40. این صفحه رویداد و رئیس است، نه پروفایل اپراتور قابل بازی."
+    },
+    "meta": "Snapshot 2026-12-21"
+   }
+  ]
+ },
+ "missions": [
+  {
+   "id": "heartless-doctor",
+   "category": "operation-directive",
+   "name": {
+    "en": "Heartless Doctor",
+    "fa": "دکتر بی‌رحم"
+   },
+   "objective": {
+    "en": "Season Main mission name shown in game; objective was not shown in the screenshot.",
+    "fa": "نام مأموریت اصلی فصل در بازی دیده شد؛ هدفش در عکس دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "deep-customization-1",
+   "category": "operation-directive",
+   "name": {
+    "en": "Deep Customization - 1",
+    "fa": "شخصی‌سازی عمیق 1"
+   },
+   "objective": {
+    "en": "Season side mission name shown; objective was not shown.",
+    "fa": "نام مأموریت فرعی فصل دیده شد؛ هدفش دیده نشد."
+   },
+   "verified": true,
+   "stars": 3
+  },
+  {
+   "id": "strategic-advance-4",
+   "category": "operation-directive",
+   "name": {
+    "en": "Strategic Advance - 4",
+    "fa": "پیشروی راهبردی 4"
+   },
+   "objective": {
+    "en": "Season side mission name shown; objective was not shown.",
+    "fa": "نام مأموریت فرعی فصل دیده شد؛ هدفش دیده نشد."
+   },
+   "verified": true,
+   "stars": 2
+  },
+  {
+   "id": "desmoulins-file-pilot-3",
+   "category": "event",
+   "name": {
+    "en": "Desmoulins's File — Pilot - 3",
+    "fa": "پرونده دمولن — خلبان 3"
+   },
+   "objective": {
+    "en": "Event mission name shown; objective was not shown.",
+    "fa": "نام مأموریت رویداد دیده شد؛ هدفش دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "desmoulins-file-security-director-3",
+   "category": "event",
+   "name": {
+    "en": "Desmoulins's File — Security Director - 3",
+    "fa": "پرونده دمولن — مدیر امنیت 3"
+   },
+   "objective": {
+    "en": "Event mission name shown; objective was not shown.",
+    "fa": "نام مأموریت رویداد دیده شد؛ هدفش دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "absolute-zero-conquest-flagship",
+   "category": "fate-contract",
+   "name": {
+    "en": "Absolute Zero - Conquest Flagship",
+    "fa": "صفر مطلق ـ فتح کشتی پرچم‌دار"
+   },
+   "objective": {
+    "en": "Fate Contract name shown; its objective was not shown in the screenshots.",
+    "fa": "نام قرارداد سرنوشت دیده شد؛ هدفش در عکس‌ها دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "final-contact",
+   "category": "fate-contract",
+   "name": {
+    "en": "Final Contact",
+    "fa": "تماس نهایی"
+   },
+   "objective": {
+    "en": "Fate Contract name shown; its objective was not shown in the screenshots.",
+    "fa": "نام قرارداد سرنوشت دیده شد؛ هدفش در عکس‌ها دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "lifeline",
+   "category": "fate-contract",
+   "name": {
+    "en": "Lifeline",
+    "fa": "خط نجات"
+   },
+   "objective": {
+    "en": "Fate Contract name shown; its objective was not shown in the screenshots.",
+    "fa": "نام قرارداد سرنوشت دیده شد؛ هدفش در عکس‌ها دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "boss-hunt",
+   "category": "fate-contract",
+   "name": {
+    "en": "Boss Hunt",
+    "fa": "شکار رئیس"
+   },
+   "objective": {
+    "en": "Fate Contract name shown; its objective was not shown in the screenshots.",
+    "fa": "نام قرارداد سرنوشت دیده شد؛ هدفش در عکس‌ها دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "expert-handler-return",
+   "category": "fate-contract",
+   "name": {
+    "en": "Expert Handler - Return",
+    "fa": "کاربر ماهر ـ بازگشت"
+   },
+   "objective": {
+    "en": "Fate Contract name shown; its objective was not shown in the screenshots.",
+    "fa": "نام قرارداد سرنوشت دیده شد؛ هدفش در عکس‌ها دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "timely-support",
+   "category": "fate-contract",
+   "name": {
+    "en": "Timely Support",
+    "fa": "پشتیبانی به‌موقع"
+   },
+   "objective": {
+    "en": "Fate Contract name shown; its objective was not shown in the screenshots.",
+    "fa": "نام قرارداد سرنوشت دیده شد؛ هدفش در عکس‌ها دیده نشد."
+   },
+   "verified": true
+  },
+  {
+   "id": "thrifty-two-sides-of-one-coin",
+   "category": "fate-contract",
+   "name": {
+    "en": "Thrifty: Two Sides of One Coin",
+    "fa": "صرفه‌جو: دو روی یک سکه"
+   },
+   "objective": {
+    "en": "Extract with at least 3,000,000 Tekniq Alloys in each of the two map groups listed in the Fate Contracts section. Failed extraction resets progress.",
+    "fa": "در هر دو گروه نقشه بخش قراردادهای سرنوشت با دست‌کم 3,000,000 خارج شو. خروج ناموفق پیشرفت را صفر می‌کند."
+   },
+   "verified": true,
+   "rewards": [
+    "2,500",
+    "one pack/item",
+    "777.7K"
+   ]
+  }
+ ]
 }

@@ -88,6 +88,12 @@ def check_feeds(data_dir, now=None):
             result[feed] = (False, f"missing file: {spec['file']}")
             continue
         status = data.get("status")
+        if status == "paused":
+            # Intentionally switched off (e.g. weapons feed): a paused
+            # feed is a decision, not an outage — never a failure,
+            # however old last_success_at gets.
+            result[feed] = (True, "status paused (intentionally off)")
+            continue
         if status in BAD_STATUSES:
             result[feed] = (False, f"status is {status}")
             continue

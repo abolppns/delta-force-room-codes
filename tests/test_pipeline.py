@@ -1188,6 +1188,21 @@ class TestHealthCheck(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("max 336h", reason)
 
+    def test_paused_feed_is_healthy_however_old(self):
+        # 2026-12-18 false alarm: the weapons feed is intentionally
+        # paused (status "paused"), but its ageing last_success_at
+        # crossed 168 h and health recorded failures + failure-state
+        # commits. A paused feed is a decision, not an outage.
+        path = self.data_dir / "weapons-feed.json"
+        data = json.loads(path.read_text())
+        data["status"] = "paused"
+        data["last_success_at"] = "2026-11-01T00:00:00Z"
+        path.write_text(json.dumps(data))
+        ok, reason = check_health.check_feeds(
+            self.data_dir, now=self.NOW)["weapons-feed"]
+        self.assertTrue(ok)
+        self.assertIn("paused", reason)
+
     def test_missing_file_is_unhealthy(self):
         (self.data_dir / "news-feed.json").unlink()
         ok, reason = check_health.check_feeds(

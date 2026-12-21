@@ -40,6 +40,12 @@
       root.appendChild(cats);
       return;
     }
+    ["season", "events", "fate", "achievements", "lore"].forEach(function (key) {
+      var host = DFT.el("section");
+      host.setAttribute("data-snapshot", key);
+      root.appendChild(host);
+    });
+    if (window.DFTSnapshotRender) window.DFTSnapshotRender(last);
     var done = doneSet();
     var box = DFT.el("div", "cards cols-2");
     missions.forEach(function (m) {
