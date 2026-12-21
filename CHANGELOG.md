@@ -13,6 +13,8 @@ All notable changes to Delta Force Tracker. Format follows
 
 ### Fixed
 
+- **CI #60 i18n key-count pins (2026-12-21).** The screenshot snapshot added 14 `snapshot.*` keys to both languages (1,313 -> 1,327, parity exact), but the pushed package still carried the old fixed counts in `test_fixes8_ui`/`test_fixes9_ui`, so CI run #60 failed those 2 tests. Pins updated to 1,327 (expected-value update, no assertion weakened); browser smoke and render-state suites verified green with a real Chrome.
+
 - **CI green again + paused-feed false alarm removed (2026-12-18).** CI run #59 on the advanced Mini App push failed in "Run all tests" with 3 failures: the new `miniapp.html` had dropped the shared CSP connect-src origins every page carries and used inline `style=` attributes, and the package had been built from a stale base that reverted the `app.js` live-codes/news URL exception in `test_no_external_urls`. The Mini App now carries the same CSP origins, its inline styles became CSS classes, and the exact-endpoint exception is restored (no assertion weakened). Separately, the intentionally paused weapons feed crossed its 168 h max age and health checks began recording failures and failure-state commits although codes/news were healthy; `check_health.py` and the health workflow's freshness guard now treat `status: "paused"` as intentionally off, with a regression test.
 
 
