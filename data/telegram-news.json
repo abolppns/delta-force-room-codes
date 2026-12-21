@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-20T21:42:19.614530Z",
+      "fetched_at": "2026-12-21T05:49:06.343934Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-20T21:42:20.716290Z",
+      "fetched_at": "2026-12-21T05:49:07.320491Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-20T21:42:22.636333Z",
+      "fetched_at": "2026-12-21T05:49:09.147357Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-20T21:42:24.585316Z",
+      "fetched_at": "2026-12-21T05:49:11.351901Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-20T21:42:26.621232Z",
+      "fetched_at": "2026-12-21T05:49:13.278042Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-20T21:42:28.554827Z",
+      "fetched_at": "2026-12-21T05:49:15.213206Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 3,
     "update": 7
   },
-  "generated_at": "2026-12-20T21:42:36.752928Z",
+  "generated_at": "2026-12-21T05:49:20.902544Z",
   "items": [
     {
       "category": "update",
@@ -1185,6 +1185,78 @@
       "verified": true
     },
     {
+      "category": "general",
+      "date": "2026-12-13T16:03:35Z",
+      "disagreements": [],
+      "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 7 по 13 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 1,299 10-летних банов ⛔ 125 банов ПДП ⛔ 7,070 заблокированных устройств ⛔ 2,323 попытка читерства остановлено ⛔ 4,838 игроков отключены принудительно Мобильная версия: ⛔ 155…",
+      "id": "tg-deltaforcegameofficial-3869",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3904"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3905"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3906"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3907"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3908"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3909"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3912"
+        }
+      ],
+      "status": "rejected",
+      "summary_en": "Момент, когда дыхание замедляется 😄 📣 Автор: sheepdogx_df 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "summary_fa": "",
+      "summary_source": "🎬 Выпуск 69 — лучшие моменты недели 🔥 Оперативники, новая подборка уже здесь! Вас ждут напряжённые перестрелки, красивые победы и неожиданные повороты событий.",
+      "title_en": "Момент, когда дыхание замедляется 😄",
+      "title_fa": "",
+      "title_source": "🎬 Выпуск 69 — лучшие моменты недели",
+      "verified": true
+    },
+    {
       "category": "event",
       "date": "2026-12-13T14:01:29Z",
       "disagreements": [],
@@ -1430,64 +1502,6 @@
       "title_fa": "",
       "title_source": "🔥 НОВОГОДНИЙ РОЗЫГРЫШ",
       "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-12T16:01:42Z",
-      "disagreements": [],
-      "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 7 по 13 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 1,299 10-летних банов ⛔ 125 банов ПДП ⛔ 7,070 заблокированных устройств ⛔ 2,323 попытка читерства остановлено ⛔ 4,838 игроков отключены принудительно Мобильная версия: ⛔ 155…",
-      "id": "tg-deltaforcegameofficial-3869",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3902"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3904"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3905"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3906"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3907"
-        }
-      ],
-      "status": "rejected",
-      "summary_en": "Момент, когда дыхание замедляется 😄 📣 Автор: sheepdogx_df 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "summary_fa": "",
-      "summary_source": "🔫 MCX LT — эффективное оружие даже при небольшом бюджете! Оперативники, подготовили для вас три варианта сборки автомата MCX LT. Выбирайте подходящий вариант и проверяйте его в бою! 🔥 🌟Бюджетная сборка Сборка с минимальной стоимостью, предназначенная для карт с уровнем сложности «Легко».",
-      "title_en": "Момент, когда дыхание замедляется 😄",
-      "title_fa": "",
-      "title_source": "🔫 MCX LT — эффективное оружие даже при небольшом бюджете!",
-      "verified": true
     },
     {
       "category": "update",
