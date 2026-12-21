@@ -2,10 +2,19 @@
   "counts": {
     "events": 11,
     "items": 20,
-    "updates": 4
+    "updates": 3
   },
-  "generated_at": "2026-12-17T13:42:17.836356Z",
+  "generated_at": "2026-12-21T16:05:36.699353Z",
   "items": [
+    {
+      "date": "2026-12-21T09:20:24Z",
+      "feed": "Community Announcements",
+      "id": "1852363463746973",
+      "kind": "news",
+      "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "title": "G.T.I. Security | Notice of penalties for violations",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463746973"
+    },
     {
       "date": "2026-12-17T11:00:08Z",
       "feed": "Community Announcements",
@@ -176,22 +185,13 @@
       "summary": "Dear Operators, We'll be rolling out the Halloween Update on 10/29 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Event in Both Modes ● Tactical Armament Giveaway Event Time: 10/29–11/9 Details: Stock up on tactical supplies in this limited-time event! During the event, log in, rack up survival time, or play matches in Operations or Warfare to complete…",
       "title": "Armament Voucher Giveaway Is Live, Vlindflower Returns for a Limited Time!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302230707"
-    },
-    {
-      "date": "2026-10-22T12:00:32Z",
-      "feed": "Community Announcements",
-      "id": "1847286114032350",
-      "kind": "update",
-      "summary": "Dear Operators, We'll be rolling out the Halloween Update on 10/22 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Operations Events ● Trickster Store Event Time: 10/23–11/9 Details: The Operations Halloween Major Event is live for a limited time! Play the \"Raven's Deal\" modes and Loot & Extraction missions to collect Major Event Tokens, then head to…",
-      "title": "Halloween Update | Raven's Deal & Trickster Store Arrive",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847286114032350"
     }
   ],
-  "last_success_at": "2026-12-17T13:42:17.836356Z",
+  "last_success_at": "2026-12-21T16:05:36.699353Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-17T13:42:18.066959Z",
+      "fetched_at": "2026-12-21T16:05:37.235279Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
