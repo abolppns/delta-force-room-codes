@@ -7,16 +7,16 @@
       "last_failure_at": null
     },
     "room-codes": {
+      "consecutive_failures": 1,
+      "issue_number": null,
+      "last_error": "codes not rotated: valid_from 2026-12-21 is before today 2026-12-22 (UTC), status verified",
+      "last_failure_at": "2026-12-22T01:35:09.960759Z"
+    },
+    "weapons-feed": {
       "consecutive_failures": 0,
       "issue_number": null,
       "last_error": null,
       "last_failure_at": null
-    },
-    "weapons-feed": {
-      "consecutive_failures": 4,
-      "issue_number": null,
-      "last_error": "last_success_at is 281.3h old (max 168h), status paused",
-      "last_failure_at": "2026-12-21T19:10:42.805197Z"
     }
   },
   "version": 1
