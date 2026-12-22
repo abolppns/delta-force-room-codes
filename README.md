@@ -214,3 +214,6 @@ Copyright (c) 2026 abolppns (Spider). **All rights reserved** — see [`LICENSE.
 ## Takedown and contact
 
 If you own content shown here and want it removed, or have another request, open an issue at <https://github.com/abolppns/delta-force-room-codes/issues>; we reply within seven days.
+## Liquid-glass theme (2026-12-22)
+
+Deep black + turquoise-green liquid-glass visual layer (`web/assets/css/liquid.css`) over the existing structure: homepage hero slider, quick access and section order are unchanged. Amber is kept for code numerals. Reduced-motion and no-backdrop-filter fallbacks included; service-worker cache bumped to dft-v43.

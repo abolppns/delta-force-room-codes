@@ -54,9 +54,9 @@
 
   /* Shape: angular. Small radii only; the clipped corner (one
      corner cut at 45deg) is the signature — see --clip-*. */
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 18px;
+  --radius-sm: 16px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
   --clip-card: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
   --clip-btn: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
@@ -74,8 +74,8 @@
 
   --shadow-card: 0 10px 26px rgb(0 0 0 / 0.35);
   --shadow-pop: 0 18px 44px rgb(0 0 0 / 0.5);
-  --glass-bg: rgb(25 38 49 / 0.62);
-  --glass-line: rgb(255 255 255 / 0.16);
+  --glass-bg: rgb(4 24 19 / 0.58);
+  --glass-line: rgb(94 234 212 / 0.28);
   --glass-shadow: 0 8px 20px rgb(0 0 0 / 0.30), inset 0 1px 0 rgb(255 255 255 / 0.14);
 }
 
@@ -84,33 +84,33 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #101820;              /* warm near-black, green-tinted ink */
-  --surface: #192631;         /* cards, panels */
-  --surface-2: #263744;       /* inputs, chips, hover */
-  --surface-3: #31485c;       /* pressed / selected */
-  --border: #2b3f4f;          /* hairlines, card outlines */
-  --border-strong: #7f95a5;
+  --bg: #000000;              /* warm near-black, green-tinted ink */
+  --surface: #07110d;         /* cards, panels */
+  --surface-2: #0b1f18;       /* inputs, chips, hover */
+  --surface-3: #123528;       /* pressed / selected */
+  --border: #173d2f;          /* hairlines, card outlines */
+  --border-strong: #5eead4;
 
-  --text: #f2f6f8;            /* warm off-white */
-  --text-muted: #b7c8d3;
-  --text-faint: #9db2c0;
+  --text: #eafff6;            /* warm off-white */
+  --text-muted: #a7d8c8;
+  --text-faint: #8fc7b6;
 
   /* Tactical orange accent (mockup 13 identity). --accent is a
      BUTTON FILL and always pairs with near-black text
      (--on-accent). For accent TEXT or links use --accent-text
      (amber), never --accent: no single orange passes 4.5:1 both
      as a fill under dark text and as text on a light page. */
-  --accent: #d99b42;
-  --accent-hover: #f0b35c;
-  --accent-text: #f5b45e;
+  --accent: #00c896;
+  --accent-hover: #2ee6b0;
+  --accent-text: #5eead4;
   --accent-2: #f5b45e;        /* amber highlight / stencil numerals */
-  --on-accent: #1c1206;
+  --on-accent: #00130d;
 
   /* Stencil tag: ink plate, amber numerals, orange offset edge. */
-  --ink: #0d151d;
+  --ink: #000000;
   --on-ink: #f2f0eb;
   --grid-line: rgb(255 255 255 / 0.035);
-  --glow: rgb(217 155 66 / 0.45);
+  --glow: rgb(0 200 150 / 0.45);
 
   --success: #5cc793;
   --success-bg: #0e2a1c;
@@ -126,7 +126,7 @@
   --on-danger: #2b0d0d;
   --on-info: #0a1f30;
 
-  --focus-ring: #ffb347;
+  --focus-ring: #5eead4;
   --skeleton: #263744;
   --skeleton-shine: #31485c;
 }
