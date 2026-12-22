@@ -17,3 +17,9 @@ main,section{background:transparent!important}
 .card,.panel,.dash-card,.tile,.poster,.wiki-details{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(0,200,150,.06) 48%,rgba(0,0,0,.22))!important;border:1px solid rgba(153,246,228,.55)!important;box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,200,150,.45),inset 1px 0 0 rgba(255,255,255,.18)!important}
 body{background:radial-gradient(90% 55% at 85% -5%,rgba(0,200,150,.38),transparent 60%),radial-gradient(80% 50% at 0% 105%,rgba(20,184,166,.30),transparent 55%),#000}
 header{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(0,0,0,.35))!important;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid rgba(153,246,228,.4)}
+
+/* v4 fix: header readable, content above canvas */
+header{background:rgba(0,10,8,.88)!important;position:relative;z-index:50}
+main{position:relative;z-index:1}
+#gl{z-index:0}
+body>*{position:relative}

@@ -57,24 +57,24 @@
     "  vec3 col = mix(mix(vec3(0.78,0.88,1.0), vec3(0.62,0.78,0.98), uv.y), mix(vec3(0.0,0.020,0.016), vec3(0.020,0.031,0.027), uv.y), uNight);",
     "  /* amber glow, top corner */",
     "  vec2 ga = (uv - vec2(0.88,-0.05)) * vec2(1.0,1.4);",
-    "  col += vec3(0.0,0.784,0.588) * exp(-dot(ga,ga)*3.2) * 0.38;",
+    "  col += vec3(0.0,0.784,0.588) * exp(-dot(ga,ga)*3.2) * 0.14;",
     "  /* teal glow, lower side */",
     "  vec2 gt = (uv - vec2(0.05,1.02)) * vec2(1.0,1.3);",
-    "  col += vec3(0.078,0.722,0.651) * exp(-dot(gt,gt)*3.6) * 0.34;",
+    "  col += vec3(0.078,0.722,0.651) * exp(-dot(gt,gt)*3.6) * 0.12;",
     "  /* violet wash, mid */",
     "  vec2 gv = (uv - vec2(0.15,0.55)) * vec2(1.2,1.0);",
-    "  col += vec3(0.078,0.722,0.651) * exp(-dot(gv,gv)*4.5) * 0.20;",
+    "  col += vec3(0.078,0.722,0.651) * exp(-dot(gv,gv)*4.5) * 0.07;",
     "  /* horizontal sine-warped wave bands with bright crest lines */",
     "  float warp = sin(uv.x*5.2 + t*0.30)*0.038 + sin(uv.x*11.0 - t*0.19)*0.016;",
     "  float band = fract((uv.y + warp)*4.2 - t*0.018);",
     "  float crest = lorentz((band-0.5)*13.0);",
     "  float trough = lorentz((band-0.08)*6.0);",
     "  vec3 bandCol = mix(vec3(0.078,0.722,0.651), vec3(0.0,0.784,0.588), clamp(uv.y*1.15,0.0,1.0));",
-    "  col += bandCol * crest * 0.55;",
+    "  col += bandCol * crest * 0.18;",
     "  col *= 1.0 - trough*0.22;",
     "  /* diagonal finer streaks so vertical edges bend visibly too */",
     "  float diag = fract((uv.x*0.85 + uv.y*0.55 + warp*1.6)*3.1 - t*0.012);",
-    "  col += vec3(0.600,0.965,0.894) * lorentz((diag-0.5)*20.0) * 0.20;",
+    "  col += vec3(0.600,0.965,0.894) * lorentz((diag-0.5)*20.0) * 0.07;",
     "  /* soft vignette */",
     "  vec2 vc = uv - 0.5;",
     "  col *= 1.0 - dot(vc,vc)*0.55;",
@@ -153,7 +153,7 @@
     "    col = world(p + offset);",
     "  }",
     "  col *= 1.0 - darkRim*0.16*inside;",
-    "  col += vec3(1.0,0.96,0.88) * sheen * 0.34;",
+    "  col += vec3(1.0,0.96,0.88) * sheen * 0.12;",
     "  col += vec3(1.0,0.97,0.9) * rippleGleam;",
     "  col += vec3(0.05,0.045,0.03) * inside;   /* slight glass lift */",
     "  gl_FragColor = vec4(col, 1.0);",
@@ -234,7 +234,7 @@
     var els = [];
     var nav = document.querySelector("nav.bottom");
     if(nav) els.push(nav);
-    document.querySelectorAll(".card,.panel,.bottom-nav,.hero,.dash-card,.tile,header").forEach(function(el){
+    document.querySelectorAll(".bottom-nav,.dash-card").forEach(function(el){
       if(el !== nav) els.push(el);
     });
     plateCount = 0;
