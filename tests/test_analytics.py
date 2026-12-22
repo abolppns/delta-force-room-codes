@@ -26,7 +26,7 @@ class AnalyticsTest(unittest.TestCase):
         self.assertIn("dft:pageview", read("web/assets/js/app.js"))
         self.assertIn("dft:pageview", read("web/assets/js/analytics.js"))
     def test_cache_and_guide(self):
-        self.assertIn('var CACHE = "dft-v44";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v45";', read("web/sw.js"))
         self.assertTrue(os.path.exists(os.path.join(ROOT, "docs/analytics-fa.md")))
 
 if __name__ == "__main__":
