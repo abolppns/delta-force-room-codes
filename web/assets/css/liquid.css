@@ -23,3 +23,9 @@ header{background:rgba(0,10,8,.88)!important;position:relative;z-index:50}
 main{position:relative;z-index:1}
 #gl{z-index:0}
 body>*{position:relative}
+.glass-select{position:relative}
+.glass-select select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.glass-select-btn{width:100%;min-height:52px;padding:12px 16px;border-radius:18px;text-align:right;font:inherit;font-weight:700;color:var(--text);background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(0,40,30,.35));border:1px solid rgba(153,246,228,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.glass-select-list{position:absolute;z-index:80;inset-inline:0;top:calc(100% + 8px);border-radius:22px;padding:8px;background:linear-gradient(160deg,rgba(6,30,24,.92),rgba(0,0,0,.92));border:1px solid rgba(153,246,228,.45);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 24px 54px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);max-height:320px;overflow:auto}
+.glass-select-item{display:block;width:100%;text-align:right;padding:14px 16px;border:0;border-radius:16px;background:transparent;color:var(--text);font:inherit;font-weight:700}
+.glass-select-item.sel{background:linear-gradient(160deg,#99f6e4,#00c896);color:#00130d}

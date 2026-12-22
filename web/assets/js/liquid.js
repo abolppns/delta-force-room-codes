@@ -329,3 +329,27 @@
     if(!document.hidden) dirty = true;
   });
 })();
+/* Custom glass select: replaces native white dropdown sheet. */
+(function(){
+  function enhance(sel){
+    if(sel.dataset.glass) return; sel.dataset.glass="1";
+    var wrap=document.createElement("div");wrap.className="glass-select";
+    sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);
+    var btn=document.createElement("button");btn.type="button";btn.className="glass-select-btn";
+    var list=document.createElement("div");list.className="glass-select-list";list.hidden=true;
+    function label(){var o=sel.options[sel.selectedIndex];btn.textContent=o?o.textContent:"";btn.textContent+="  ▾";}
+    function build(){list.innerHTML="";Array.prototype.forEach.call(sel.options,function(o){
+      var item=document.createElement("button");item.type="button";item.className="glass-select-item"+(o.selected?" sel":"");
+      item.textContent=o.textContent;
+      item.addEventListener("click",function(){sel.value=o.value;sel.dispatchEvent(new Event("change",{bubbles:true}));label();list.hidden=true;build();});
+      list.appendChild(item);});}
+    btn.addEventListener("click",function(e){e.stopPropagation();build();list.hidden=!list.hidden;});
+    document.addEventListener("click",function(){list.hidden=true;});
+    sel.addEventListener("change",label);
+    wrap.appendChild(btn);wrap.appendChild(list);label();
+    new MutationObserver(function(){label();build();}).observe(sel,{childList:true});
+  }
+  function run(){document.querySelectorAll("select").forEach(enhance);}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+  setTimeout(run,800);setTimeout(run,2000);
+})();
