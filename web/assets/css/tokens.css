@@ -129,35 +129,51 @@
   --focus-ring: #5eead4;
   --skeleton: #263744;
   --skeleton-shine: #31485c;
+
+  /* Liquid-glass surfaces (liquid.css reads these), dark. */
+  --lq-gl-display: block;
+  --lq-body-bg: radial-gradient(90% 55% at 85% -5%, rgb(0 200 150 / .38), transparent 60%), radial-gradient(80% 50% at 0% 105%, rgb(20 184 166 / .30), transparent 55%), #000;
+  --lq-card-bg: linear-gradient(145deg, rgb(255 255 255 / .10), rgb(0 200 150 / .06) 48%, rgb(0 0 0 / .22));
+  --lq-card-line: rgb(153 246 228 / .55);
+  --lq-card-shadow: 0 22px 50px rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .55), inset 0 -1px 0 rgb(0 200 150 / .45), inset 1px 0 0 rgb(255 255 255 / .18);
+  --lq-nav-bg: linear-gradient(145deg, rgb(0 0 0 / .55), rgb(0 30 24 / .45));
+  --lq-nav-line: rgb(94 234 212 / .4);
+  --lq-header-bg: rgb(0 10 8 / .88);
+  --lq-header-line: rgb(153 246 228 / .4);
+  --lq-control-bg: linear-gradient(145deg, rgb(255 255 255 / .10), rgb(0 40 30 / .35));
+  --lq-control-line: rgb(153 246 228 / .5);
+  --lq-list-bg: #04140f;
+  --lq-list-line: rgb(153 246 228 / .45);
+  --lq-list-shadow: 0 24px 54px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .2);
 }
 
 /* ---- Light theme ---- */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* Light identity: warm paper / sand, same orange, deepened
-     amber for text so every pair stays AA. */
-  --bg: #f6f1e7;
-  --surface: #fffdf8;
-  --surface-2: #efe7d8;
-  --surface-3: #e2d5bd;
-  --border: #d8cbb2;
-  --border-strong: #7a6a4f;
+  /* Light identity (v48): cool mint paper with the same teal as
+     the dark theme; deep teal for text/links so every pair is AA. */
+  --bg: #eef6f3;
+  --surface: #ffffff;
+  --surface-2: #e2efea;
+  --surface-3: #cfe5dc;
+  --border: #b9d6cb;
+  --border-strong: #3f6f62;
 
-  --text: #211a12;
-  --text-muted: #5c5240;
-  --text-faint: #6f5f3c;  /* 11px chip counts: >=4.5:1 on bg/surface/surface-2 (was #857452, 4.04:1 on bg) */
+  --text: #0c1f19;
+  --text-muted: #35564b;
+  --text-faint: #3f6157;  /* 11px chip counts: >=4.5:1 on bg/surface/surface-2 (was #857452, 4.04:1 on bg) */
 
-  --accent: #ff7a1a;          /* button fill only — see dark block */
-  --accent-hover: #f95d04;
-  --accent-text: #9a3a00;     /* accent TEXT/links on light backgrounds */
-  --accent-2: #9a3a00;
-  --on-accent: #1c0e00;
+  --accent: #00c896;          /* button fill only — see dark block (teal since v48) */
+  --accent-hover: #2ee6b0;
+  --accent-text: #0a6552;     /* accent TEXT/links on light backgrounds */
+  --accent-2: #0a6552;
+  --on-accent: #00130d;
 
-  --ink: #211a12;
-  --on-ink: #fffdf8;
-  --grid-line: rgb(33 26 18 / 0.05);
-  --glow: rgb(249 93 4 / 0.35);
+  --ink: #0c1f19;
+  --on-ink: #f2fffa;
+  --grid-line: rgb(12 31 25 / 0.05);
+  --glow: rgb(0 160 120 / 0.30);
 
   --success: #166b3f;
   --success-bg: #dff3e6;
@@ -173,15 +189,31 @@
   --on-danger: #ffffff;
   --on-info: #ffffff;
 
-  --focus-ring: #9a3a00;
-  --skeleton: #e9dfcd;
-  --skeleton-shine: #f3ecdd;
+  --focus-ring: #0a6552;
+  --skeleton: #d7e8e1;
+  --skeleton-shine: #eaf4f0;
 
-  --shadow-card: 0 1px 3px rgb(33 26 18 / 0.14);
-  --shadow-pop: 0 8px 24px rgb(33 26 18 / 0.2);
-  --glass-bg: rgb(255 253 248 / 0.86);
-  --glass-line: rgb(122 106 79 / 0.38);
-  --glass-shadow: 0 8px 20px rgb(33 26 18 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --shadow-card: 0 1px 3px rgb(12 31 25 / 0.14);
+  --shadow-pop: 0 8px 24px rgb(12 31 25 / 0.2);
+  --glass-bg: rgb(255 255 255 / 0.86);
+  --glass-line: rgb(63 111 98 / 0.38);
+  --glass-shadow: 0 8px 20px rgb(12 31 25 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.65);
+
+  /* Liquid-glass surfaces (liquid.css reads these), light. */
+  --lq-gl-display: none;
+  --lq-body-bg: radial-gradient(90% 55% at 85% -5%, rgb(0 200 150 / .18), transparent 60%), radial-gradient(80% 50% at 0% 105%, rgb(20 184 166 / .14), transparent 55%), #eef6f3;
+  --lq-card-bg: linear-gradient(145deg, rgb(255 255 255 / .92), rgb(240 250 246 / .86) 48%, rgb(226 239 234 / .9));
+  --lq-card-line: rgb(10 101 82 / .28);
+  --lq-card-shadow: 0 10px 28px rgb(12 31 25 / .12), inset 0 1px 0 rgb(255 255 255 / .9);
+  --lq-nav-bg: linear-gradient(145deg, rgb(255 255 255 / .94), rgb(232 245 240 / .92));
+  --lq-nav-line: rgb(10 101 82 / .3);
+  --lq-header-bg: rgb(255 255 255 / .94);
+  --lq-header-line: rgb(10 101 82 / .22);
+  --lq-control-bg: #ffffff;
+  --lq-control-line: rgb(10 101 82 / .45);
+  --lq-list-bg: #ffffff;
+  --lq-list-line: rgb(10 101 82 / .35);
+  --lq-list-shadow: 0 18px 40px rgb(12 31 25 / .22);
 }
 
 /* System preference when the user has not chosen a theme. */
@@ -189,29 +221,29 @@
   :root:not([data-theme]) {
     color-scheme: light;
 
-    /* Light identity: warm paper / sand, same orange, deepened
-       amber for text so every pair stays AA. */
-    --bg: #f6f1e7;
-    --surface: #fffdf8;
-    --surface-2: #efe7d8;
-    --surface-3: #e2d5bd;
-    --border: #d8cbb2;
-    --border-strong: #7a6a4f;
+    /* Light identity (v48): cool mint paper with the same teal as
+       the dark theme; deep teal for text/links so every pair is AA. */
+    --bg: #eef6f3;
+    --surface: #ffffff;
+    --surface-2: #e2efea;
+    --surface-3: #cfe5dc;
+    --border: #b9d6cb;
+    --border-strong: #3f6f62;
 
-    --text: #211a12;
-    --text-muted: #5c5240;
-    --text-faint: #6f5f3c;  /* 11px chip counts: >=4.5:1 on bg/surface/surface-2 (was #857452, 4.04:1 on bg) */
+    --text: #0c1f19;
+    --text-muted: #35564b;
+    --text-faint: #3f6157;  /* 11px chip counts: >=4.5:1 on bg/surface/surface-2 (was #857452, 4.04:1 on bg) */
 
-    --accent: #ff7a1a;          /* button fill only — see dark block */
-    --accent-hover: #f95d04;
-    --accent-text: #9a3a00;     /* accent TEXT/links on light backgrounds */
-    --accent-2: #9a3a00;
-    --on-accent: #1c0e00;
+    --accent: #00c896;          /* button fill only — see dark block (teal since v48) */
+    --accent-hover: #2ee6b0;
+    --accent-text: #0a6552;     /* accent TEXT/links on light backgrounds */
+    --accent-2: #0a6552;
+    --on-accent: #00130d;
 
-    --ink: #211a12;
-    --on-ink: #fffdf8;
-    --grid-line: rgb(33 26 18 / 0.05);
-    --glow: rgb(249 93 4 / 0.35);
+    --ink: #0c1f19;
+    --on-ink: #f2fffa;
+    --grid-line: rgb(12 31 25 / 0.05);
+    --glow: rgb(0 160 120 / 0.30);
 
     --success: #166b3f;
     --success-bg: #dff3e6;
@@ -227,15 +259,31 @@
     --on-danger: #ffffff;
     --on-info: #ffffff;
 
-    --focus-ring: #9a3a00;
-    --skeleton: #e9dfcd;
-    --skeleton-shine: #f3ecdd;
+    --focus-ring: #0a6552;
+    --skeleton: #d7e8e1;
+    --skeleton-shine: #eaf4f0;
 
-    --shadow-card: 0 1px 3px rgb(33 26 18 / 0.14);
-    --shadow-pop: 0 8px 24px rgb(33 26 18 / 0.2);
-    --glass-bg: rgb(255 253 248 / 0.86);
-    --glass-line: rgb(122 106 79 / 0.38);
-    --glass-shadow: 0 8px 20px rgb(33 26 18 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.65);
+    --shadow-card: 0 1px 3px rgb(12 31 25 / 0.14);
+    --shadow-pop: 0 8px 24px rgb(12 31 25 / 0.2);
+    --glass-bg: rgb(255 255 255 / 0.86);
+    --glass-line: rgb(63 111 98 / 0.38);
+    --glass-shadow: 0 8px 20px rgb(12 31 25 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.65);
+
+    /* Liquid-glass surfaces (liquid.css reads these), light. */
+    --lq-gl-display: none;
+    --lq-body-bg: radial-gradient(90% 55% at 85% -5%, rgb(0 200 150 / .18), transparent 60%), radial-gradient(80% 50% at 0% 105%, rgb(20 184 166 / .14), transparent 55%), #eef6f3;
+    --lq-card-bg: linear-gradient(145deg, rgb(255 255 255 / .92), rgb(240 250 246 / .86) 48%, rgb(226 239 234 / .9));
+    --lq-card-line: rgb(10 101 82 / .28);
+    --lq-card-shadow: 0 10px 28px rgb(12 31 25 / .12), inset 0 1px 0 rgb(255 255 255 / .9);
+    --lq-nav-bg: linear-gradient(145deg, rgb(255 255 255 / .94), rgb(232 245 240 / .92));
+    --lq-nav-line: rgb(10 101 82 / .3);
+    --lq-header-bg: rgb(255 255 255 / .94);
+    --lq-header-line: rgb(10 101 82 / .22);
+    --lq-control-bg: #ffffff;
+    --lq-control-line: rgb(10 101 82 / .45);
+    --lq-list-bg: #ffffff;
+    --lq-list-line: rgb(10 101 82 / .35);
+    --lq-list-shadow: 0 18px 40px rgb(12 31 25 / .22);
   }
 }
 

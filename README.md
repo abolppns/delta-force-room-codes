@@ -21,6 +21,13 @@
 
 **دیده‌بان دلتا** همراه فارسی/انگلیسی بازیکن دلتا فورس است: کدهای روزانه‌ی درها، نقشه‌های تعاملی، چرخش نقشه‌ها، کی‌کارت و اپراتور، ابزار برنامه‌ریزی عملیات، خبرها و دستیار هوش مصنوعی — رایگان و بدون حساب کاربری. سایت به‌صورت پیش‌فرض فارسی و راست‌چین است و با یک دکمه انگلیسی می‌شود: **[ورود به سایت](https://abolppns.github.io/delta-force-room-codes/)**
 
+**تغییرات نسخهٔ ۰٫۹٫۱ (۱ دی ۱۴۰۵):**
+
+- **کد درها فقط با توافق دست‌کم دو منبع از سه منبع** منتشر می‌شود. اگر فقط یک منبع جواب بدهد، کد منتشر نمی‌شود و کد قبلی با برچسب «قدیمی» می‌ماند. اگر یک منبع از سه منبع با دو منبع دیگر فرق داشته باشد، رأی اکثریت منتشر می‌شود.
+- **آمار بازدید:** سایت فقط تعداد کلی بازدیدها را با GoatCounter می‌شمارد، بدون کوکی و بدون پروفایل شخصی، و تنظیم Do Not Track مرورگر را رعایت می‌کند.
+- **محدودیت دستیار:** پروکسی دستیار برای هر IP و برای کل روز سقف مشترک دارد (پیش‌فرض: ۱۰ پرسش در دقیقه برای هر IP، ۱۲۰ پرسش در روز برای هر IP، ۳۰۰ پرسش در روز برای همه). بعد از رسیدن به سقف، موتور محلی همچنان جواب می‌دهد.
+- **خبرهای تلگرام:** فقط خبرهای تأییدشده و پوسترهایشان روی سایت می‌روند. پیش‌نویس‌ها در پوشهٔ `drafts/` می‌مانند و منتشر نمی‌شوند.
+
 </div>
 
 ## Contents
@@ -81,7 +88,7 @@ The project's core rule is simple: **uncertain data is never presented as certai
 | Status | Meaning |
 |---|---|
 | **Today's code** | Confirmed by agreement of at least two independent sources |
-| **Today's code, not fully confirmed** | Current, but without full confirmation — use with care |
+| **Single source only** | Only one source answered today: nothing is published, and the previous code stays with a stale badge (since 0.9.1) |
 | **Fresh fetch failed / Stale** | The last confirmed code, shown dimmed with a clear warning — never as today's code |
 | **In conflict** | Sources disagree; the previous code stays until fresh agreement arrives |
 | **Unknown / Not announced** | No reliable public data; left empty instead of invented |
@@ -99,9 +106,11 @@ The assistant answers only about the game and only from this site's data. Off-to
 | 3. On-device model | A small model you explicitly download and install in the browser | One download, then no quota | Questions stay on the device |
 | 4. Your own API key | Your key for a supported provider | Your own quota | The key stays in your browser and goes directly to that provider; it never reaches this site |
 
+**Proxy limits (since 0.9.1):** the free-model proxy enforces shared limits that hold across all Cloudflare isolates: per-IP rate limits (10 questions and 30 data reads per minute) and real daily caps kept in one Durable Object (120 questions per IP per day, 300 per day for everyone; values in `wrangler.toml`). An optional Cloudflare Turnstile check can be switched on; it is off by default. When a limit is hit, the local engine still answers.
+
 ## Privacy and offline
 
-- **No account, no login, no personal tracking.** Aggregate, cookie-free page-view counting via GoatCounter: no cookies, no fingerprinting, and the browser's Do Not Track setting is respected.
+- **No account, no login, no personal tracking.** The site does use analytics, limited to aggregate, cookie-free page-view counts via GoatCounter: no cookies, no fingerprinting, no personal profile, and the browser's Do Not Track setting is respected. Nothing is sent when no site code is configured.
 - Settings, favorites, and your personal API key are stored only in your own browser.
 - **Offline-ready PWA:** the app shell and latest fetched data remain available offline; new versions install automatically and are announced.
 - **No secrets in the page:** the free-model proxy holds no client-side key. See [`SECURITY.md`](SECURITY.md).
@@ -112,8 +121,8 @@ There is no server or database. Scheduled jobs read public pages and APIs, valid
 
 | Feed | Schedule | Rule |
 |---|---|---|
-| Door codes | Every 30 minutes, on every push, and live on demand | Only on **2-of-3 source agreement**; on disagreement the previous codes stay and the feed is marked "in conflict" |
-| Telegram news | Every 6 hours and on every push | Categorized, deduplicated, FA/EN summaries, **draft approval before publishing** |
+| Door codes | Every 30 minutes, on every push, and live on demand | Only on **2-of-3 majority**: at least two sources must agree and outnumber any other answer; one wrong source is outvoted, one source alone never publishes; with no majority the previous codes stay and the feed is marked "in conflict" |
+| Telegram news | Every 6 hours and on every push | Categorized, deduplicated, FA/EN summaries. New stories wait in `drafts/` (never deployed); **only approved stories and their posters are published** |
 | Official news | Every 6 hours, on every push, and live on demand | Steam announcements only |
 | Weapons & builds | Paused (checked daily and on every push) | The weapons feed is off; the last healthy content stays and says so |
 | Health check | Hourly, on every push, and after data updates | Flags stale feeds and a missed code rotation the same morning |
@@ -216,4 +225,4 @@ Copyright (c) 2026 abolppns (Spider). **All rights reserved** — see [`LICENSE.
 If you own content shown here and want it removed, or have another request, open an issue at <https://github.com/abolppns/delta-force-room-codes/issues>; we reply within seven days.
 ## Liquid-glass theme (2026-12-22)
 
-Deep black + turquoise-green liquid-glass visual layer (`web/assets/css/liquid.css`) over the existing structure: homepage hero slider, quick access and section order are unchanged. Amber is kept for code numerals. Reduced-motion and no-backdrop-filter fallbacks included; service-worker cache bumped to dft-v43.
+Deep black + turquoise-green liquid-glass visual layer (`web/assets/css/liquid.css`) over the existing structure: homepage hero slider, quick access and section order are unchanged. Amber is kept for code numerals. Reduced-motion and no-backdrop-filter fallbacks included. Since 0.9.1 (service-worker cache `dft-v48`) the light theme has its own readable mint-paper glass palette, the glass dropdowns follow the page language and are keyboard/screen-reader accessible, and the WebGL layer runs once per page instead of once per in-app navigation.

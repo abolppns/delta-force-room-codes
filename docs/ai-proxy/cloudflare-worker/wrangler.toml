@@ -40,3 +40,35 @@ RATE_PER_MINUTE = "10"
 RATE_PER_DAY_PER_IP = "120"
 RATE_GLOBAL_PER_DAY = "300"
 MAX_OUTPUT_TOKENS = "2000"
+# --- Optional Turnstile gate (v48). OFF by default: no secret is
+# needed to deploy. To turn it on: create a Turnstile widget, run
+#   npx wrangler secret put TURNSTILE_SECRET_KEY
+# set this to "true", and send the widget token as "turnstile" in the
+# /ask body (see ../../ai-assistant.md).
+TURNSTILE_ENABLED = "false"
+
+# --- Shared abuse limits (v48, audit). Declared here so a CI deploy
+# creates them; nothing to set up in the dashboard and no secret.
+# Workers Rate Limiting bindings: per-IP requests per 60 s, counted by
+# Cloudflare across isolates (period must be 10 or 60).
+# namespace_id is any account-unique number we choose.
+[[ratelimits]]
+name = "ASK_RATE_LIMITER"
+namespace_id = "48001"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "READ_RATE_LIMITER"
+namespace_id = "48002"
+simple = { limit = 30, period = 60 }
+
+# One global Durable Object for the real daily caps
+# (RATE_GLOBAL_PER_DAY, RATE_PER_DAY_PER_IP). SQLite-backed, which the
+# Workers Free plan supports.
+[[durable_objects.bindings]]
+name = "USAGE_COUNTER"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v48-usage-counter"
+new_sqlite_classes = ["UsageCounter"]

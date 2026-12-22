@@ -92,7 +92,8 @@ try {
   check("music never paused", state.paused === false && state.pauses === 0,
         `pauses=${state.pauses}`);
   check("music time advanced", state.time > t0, `${t0} -> ${state.time}`);
-  check("bottom nav aria-current=codes", state.current === "codes.html");
+  // Bottom nav (mockup-13): codes.html lives under the Map tab.
+  check("bottom nav aria-current=map tab on codes", state.current === "operations.html");
   await page.screenshot({ path: "/tmp/soft-codes.png" });
   // Back button returns to operators, music still playing.
   await page.goBack();
@@ -105,9 +106,10 @@ try {
   });
   check("back button soft + music alive",
         back.tag === "same-element" && back.paused === false);
-  // Bottom-nav link specifically (not just any anchor): operators.
-  await page.click('.bottom-nav-link[href="operators.html"]');
-  await page.waitForFunction(() => location.pathname.endsWith("operators.html"),
+  // Bottom-nav link specifically (not just any anchor): Loadout tab.
+  await page.evaluate(() =>
+    document.querySelector('.bottom-nav-link[href="builds.html"]').click());
+  await page.waitForFunction(() => location.pathname.endsWith("builds.html"),
     { timeout: 10000 });
   await new Promise((r) => setTimeout(r, 800));
   const bn = await page.evaluate(() => {
@@ -118,7 +120,7 @@ try {
   });
   check("bottom-nav click soft-navs, music alive, aria-current moves",
         bn.tag === "same-element" && bn.paused === false &&
-        bn.current === "operators.html", JSON.stringify(bn));
+        bn.current === "builds.html", JSON.stringify(bn));
   // Drawer link specifically: open drawer, tap News.
   await page.click("#nav-toggle");
   await page.waitForFunction(() =>

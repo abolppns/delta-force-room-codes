@@ -50,12 +50,22 @@ test("dfloadout ambiguous date only counts when it resolves to today", () => {
   assert.equal(parseDfLoadout(DF_HTML, "2026-12-16").source_date, null);
 });
 
-test("vote: 2+ fresh agreeing verified, disagreement conflict, stale none", () => {
+test("vote: 2-of-3 majority verified, single source/no majority return no codes", () => {
   const fresh = (id, codes = CODES) =>
     ({ id, ok: true, codes, source_date: TODAY });
   assert.equal(vote([fresh("a"), fresh("b")], TODAY).status, "verified");
-  assert.equal(vote([fresh("a")], TODAY).status, "unverified");
+  const single = vote([fresh("a")], TODAY);
+  assert.equal(single.status, "single-source");
+  assert.equal(single.codes, null);
   const other = { ...CODES, AZ3: "9999" };
+  const majority = vote([fresh("a"), fresh("b"), fresh("c", other)], TODAY);
+  assert.equal(majority.status, "verified");
+  assert.deepEqual(majority.codes, CODES);
+  assert.deepEqual(majority.fresh, ["a", "b"]);
+  assert.deepEqual(majority.outvoted, ["c"]);
+  const three = vote([fresh("a"), fresh("b", other),
+    fresh("c", { ...CODES, AZ3: "1111" })], TODAY);
+  assert.equal(three.status, "conflict");
   const conflict = vote([fresh("a"), fresh("b", other)], TODAY);
   assert.equal(conflict.status, "conflict");
   assert.equal(conflict.codes, null);

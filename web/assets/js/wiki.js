@@ -58,8 +58,14 @@
       return codes[MAPS[idx].map] || null;
     }
 
+    /* v48 (audit H2): before the strings load DFT.t() returns "";
+       never blank or key-ify the static Persian hero text then. */
+    function setText(node, value) {
+      if (node && value) node.textContent = value;
+    }
+
     function renderText() {
-      title.textContent = DFT.t("maps." + MAPS[idx].key);
+      setText(title, DFT.t("maps." + MAPS[idx].key));
       titleEn.textContent = MAPS[idx].map.toUpperCase();
       var code = currentCode();
       codeEl.textContent = code || (feedData ? "----" : "\u2026");
@@ -70,19 +76,18 @@
       var fresh = entry && DFT.codeFreshness
         ? DFT.codeFreshness(entry, feedData, feedFromCache) : "fresh";
       var label = document.getElementById("hero-code-label");
-      if (label) {
-        label.textContent = !code && !feedData
+      setText(label, !code && !feedData
           ? DFT.t("common.loading")
           : fresh === "fresh"
             ? DFT.t("home.hero_today_code")
-            : DFT.t("home." + fresh + "_badge");
-      }
+            : DFT.t("home." + fresh + "_badge"));
       badge.classList.toggle("is-stale", fresh === "stale");
       copyBtn.disabled = !code;
       mapLink.href = MAPS[idx].href;
       posters.forEach(function (poster, i) {
-        poster.setAttribute("aria-label",
-          DFT.t("home.hero_select", { map: DFT.t("maps." + MAPS[i].key) }));
+        var name = DFT.t("maps." + MAPS[i].key);
+        if (name) poster.setAttribute("aria-label",
+          DFT.t("home.hero_select", { map: name }));
       });
     }
 
@@ -124,9 +129,26 @@
       }, 320);
     }
 
+    /* Soft navigation removes the hero and clears page intervals
+       (but not our `timer` variable). Never restart on a detached
+       hero (audit F10): tear down the document/window listeners. */
+    function alive() { return document.contains(hero); }
+    function teardown() {
+      stop();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("resize", centerStrip);
+    }
     function start() {
+      if (!alive()) { teardown(); return; }
       if (reduced.matches || timer) return; // never auto-advance reduced
-      timer = setInterval(function () { show(idx + 1); }, ADVANCE_MS);
+      timer = setInterval(function () {
+        if (!alive()) { teardown(); return; }
+        show(idx + 1);
+      }, ADVANCE_MS);
+    }
+    function onVisibility() {
+      if (!alive()) { teardown(); return; }
+      if (document.hidden) stop(); else start();
     }
     function stop() {
       if (timer) { clearInterval(timer); timer = null; }
@@ -150,9 +172,7 @@
     hero.addEventListener("focusout", resumeLater);
     hero.addEventListener("touchstart", stop, { passive: true });
     hero.addEventListener("touchend", resumeLater, { passive: true });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop(); else start();
-    });
+    document.addEventListener("visibilitychange", onVisibility);
     if (reduced.addEventListener) {
       reduced.addEventListener("change", function () {
         if (reduced.matches) stop(); else start();
@@ -209,7 +229,10 @@
       var cached = DFT.readFeedCache("room-codes");
       if (cached && cached.codes) hero.setCodes(cached.codes, cached, true);
     }
-    DFT.ready.then(function () { view.load(); });
+    DFT.ready.then(function () {
+      if (hero) hero.render();   // hero text only once strings exist
+      view.load();
+    });
     DFT.onLanguageChange = function () {
       view.render();
       if (hero) hero.render();

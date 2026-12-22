@@ -44,6 +44,8 @@ Usage:
 """
 
 import argparse
+import urllib.parse
+import shutil
 import hashlib
 import io
 import json
@@ -63,10 +65,24 @@ from scripts.core import validate as _validate  # noqa: E402
 from scripts.core.http import FetchError, PoliteFetcher  # noqa: E402
 from scripts.core.write import atomic_write, canonical_json, read_json  # noqa: E402
 
+# v48 (audit sec#4): two files. The ARCHIVE (every draft, approved
+# and rejected story + draft posters) lives in drafts/, which the Pages
+# deploy never copies. The PUBLISHED file data/telegram-news.json and
+# web/assets/img/news/ hold approved stories only, so unreviewed or
+# rejected text/posters are no longer hosted on the site's domain.
 DATA_FILE = ROOT / "data" / "telegram-news.json"
+ARCHIVE_FILE = ROOT / "drafts" / "telegram-news.json"
 SCHEMA_FILE = ROOT / "schemas" / "telegram-news.schema.json"
 IMG_DIR = ROOT / "web" / "assets" / "img" / "news"
+DRAFT_IMG_DIR = ROOT / "drafts" / "img" / "news"
 IMG_URL_PREFIX = "assets/img/news/"
+
+# Poster downloads (audit sec#12): only Telegram's CDN hosts, a hard
+# byte cap before decoding and a pixel cap for Pillow (a 4 MB
+# decompression bomb could otherwise allocate ~500 MB on the runner).
+IMAGE_HOST_SUFFIXES = (".telesco.pe", ".telegram-cdn.org", ".cdn-telegram.org")
+MAX_DOWNLOAD_BYTES = 4_000_000
+MAX_IMAGE_PIXELS = 40_000_000
 
 USER_AGENT = ("DeltaForceTracker/1.0 "
               "(+https://github.com/abolppns/delta-force-room-codes)")
@@ -337,37 +353,64 @@ def story_to_item(group):
 
 # ---------------------------------------------------------------- images
 
-def save_image(fetcher, url, item_id, max_width=MAX_IMAGE_WIDTH):
+def image_url_allowed(url):
+    """True only for https URLs on Telegram's poster CDN hosts."""
+    try:
+        parts = urllib.parse.urlsplit(str(url))
+    except ValueError:
+        return False
+    host = (parts.hostname or "").lower()
+    return parts.scheme == "https" and any(
+        host.endswith(sfx) or host == sfx.lstrip(".")
+        for sfx in IMAGE_HOST_SUFFIXES)
+
+
+def save_image(fetcher, url, item_id, max_width=MAX_IMAGE_WIDTH,
+               img_dir=None):
     """Download + shrink a poster locally. Returns site-relative path.
 
-    WebP via Pillow when available (the workflow installs it); without
-    Pillow the original is kept only if already small. Never hotlink:
-    on any failure the item simply has no image and the page shows
-    the section's default local banner.
+    The file lands in img_dir (default: drafts/img/news — a new story
+    is a draft; publish() copies it to web/assets/img/news/ only once
+    the story is approved). WebP via Pillow when available (the
+    workflow installs it); without Pillow the original is kept only if
+    already small. Never hotlink: on any failure the item simply has
+    no image and the page shows the section's default local banner.
     """
+    img_dir = Path(img_dir) if img_dir else DRAFT_IMG_DIR
+    if not image_url_allowed(url):
+        log(f"image host not allowed for {item_id}: {str(url)[:80]}")
+        return None
     try:
         raw = fetcher.fetch(url)
     except FetchError as exc:
         log(f"image fetch failed for {item_id}: {exc}")
         return None
-    if len(raw) > 4_000_000:
+    if len(raw) > MAX_DOWNLOAD_BYTES:
         log(f"image too large ({len(raw)} B) for {item_id}; skipped")
         return None
-    IMG_DIR.mkdir(parents=True, exist_ok=True)
+    img_dir.mkdir(parents=True, exist_ok=True)
     try:
         from PIL import Image
     except ImportError:
         if len(raw) <= MAX_IMAGE_BYTES and \
                 raw[:3] == b"\xff\xd8\xff":
             name = f"{item_id}.jpg"
-            (IMG_DIR / name).write_bytes(raw)
+            (img_dir / name).write_bytes(raw)
             return IMG_URL_PREFIX + name
         log(f"Pillow unavailable and image not small JPEG; "
             f"skipped for {item_id}")
         return None
+    import warnings
+    Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
     try:
-        img = Image.open(io.BytesIO(raw)).convert("RGB")
-    except Exception as exc:  # corrupt/unsupported image: skip, not fatal
+        with warnings.catch_warnings():
+            # A DecompressionBombWarning is an error here, not a hint.
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            img = Image.open(io.BytesIO(raw))
+            if img.width * img.height > MAX_IMAGE_PIXELS:
+                raise ValueError(f"{img.width}x{img.height} px over the cap")
+            img = img.convert("RGB")
+    except Exception as exc:  # corrupt/unsupported/bomb: skip, not fatal
         log(f"image decode failed for {item_id}: {exc}")
         return None
     if img.width > max_width:
@@ -379,7 +422,7 @@ def save_image(fetcher, url, item_id, max_width=MAX_IMAGE_WIDTH):
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=quality, method=6)
         if buf.tell() <= MAX_IMAGE_BYTES or quality == 36:
-            (IMG_DIR / name).write_bytes(buf.getvalue())
+            (img_dir / name).write_bytes(buf.getvalue())
             return IMG_URL_PREFIX + name
     return None
 
@@ -455,6 +498,130 @@ def build_document(items, channel_status):
     }
 
 
+def _poster_name(item):
+    image = item.get("image") or ""
+    if not image.startswith(IMG_URL_PREFIX):
+        return None
+    name = image[len(IMG_URL_PREFIX):]
+    return name if name and "/" not in name and ".." not in name else None
+
+
+_URL_RE = re.compile(r"(?:https?://|www\.|t\.me/)\S+", re.I)
+_HANDLE_RE = re.compile(r"(?<![\w@])@[A-Za-z0-9_]{3,}")
+
+
+def scrub_public_text(text):
+    """Links and @handles are dropped from scraped text before it is
+    published (spam/scam links in channel posts, audit sec#4). The
+    original post is always linked from sources[].url instead."""
+    if not isinstance(text, str):
+        return text
+    text = _URL_RE.sub("", text)
+    text = _HANDLE_RE.sub("", text)
+    return re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
+def publish(items, channel_status, data_file=DATA_FILE, img_dir=IMG_DIR,
+            draft_img_dir=DRAFT_IMG_DIR):
+    """Write the PUBLIC feed: approved stories only (audit sec#4).
+
+    * Approved posters are copied from drafts/img/news into
+      web/assets/img/news (once); an approved item whose poster is
+      nowhere falls back to the section banner (image null).
+    * Every file in web/assets/img/news that no approved story uses
+      is removed from the site: a draft's poster moves back to the
+      draft folder, anything else (rejected, orphan) is deleted.
+    * Draft-folder posters of rejected stories are deleted.
+    Returns the published document (written only when it changed).
+    """
+    img_dir, draft_img_dir = Path(img_dir), Path(draft_img_dir)
+    by_name = {}
+    for item in items:
+        name = _poster_name(item)
+        if name:
+            by_name[name] = item
+    approved = []
+    for item in items:
+        if item.get("status") != "approved":
+            continue
+        item = dict(item)
+        for field in ("summary_source", "title_source", "extra_detail"):
+            item[field] = scrub_public_text(item.get(field, ""))
+        name = _poster_name(item)
+        if name:
+            pub, draft = img_dir / name, draft_img_dir / name
+            if not pub.exists() and draft.exists():
+                img_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(draft, pub)
+            if pub.exists():
+                if draft.exists():
+                    draft.unlink()
+            else:
+                item["image"] = None
+                item["image_credit"] = None
+        approved.append(item)
+    keep = {_poster_name(i) for i in approved if _poster_name(i)}
+    if img_dir.is_dir():
+        for path in img_dir.iterdir():
+            if not path.is_file() or path.name in keep:
+                continue
+            owner = by_name.get(path.name)
+            if owner is not None and owner.get("status") == "draft":
+                draft_img_dir.mkdir(parents=True, exist_ok=True)
+                target = draft_img_dir / path.name
+                if not target.exists():
+                    shutil.move(str(path), target)
+                    continue
+            path.unlink()
+    if draft_img_dir.is_dir():
+        for path in draft_img_dir.iterdir():
+            owner = by_name.get(path.name)
+            if path.is_file() and (owner is None
+                                   or owner.get("status") == "rejected"):
+                path.unlink()
+    doc = build_document(approved, channel_status)
+    _validate.check_or_raise(doc, SCHEMA_FILE)
+    old = read_json(data_file)
+    if isinstance(old, dict):
+        same = dict(old, generated_at=doc["generated_at"])
+        if canonical_json(same) == canonical_json(doc):
+            return old  # nothing changed but the clock
+    atomic_write(data_file, canonical_json(doc))
+    return doc
+
+
+def load_archive(archive_file=ARCHIVE_FILE, data_file=DATA_FILE):
+    """The review archive; seeded once from the public file (v48
+    migration: before v48 every draft lived in data/)."""
+    doc = read_json(archive_file)
+    if isinstance(doc, dict) and isinstance(doc.get("items"), list):
+        return doc
+    seed = read_json(data_file)
+    return seed if isinstance(seed, dict) else {}
+
+
+def publish_only(archive_file=ARCHIVE_FILE, data_file=DATA_FILE):
+    """No fetch: (re)build drafts/ + the public approved-only file.
+    Idempotent; also performs the one-time v48 migration."""
+    archive = load_archive(archive_file, data_file)
+    items = archive.get("items") or []
+    channels = archive.get("channels") or []
+    if not channels:
+        log("ERROR: no archive or public feed to publish from")
+        return 1
+    full = build_document(items, channels)
+    full["generated_at"] = archive.get("generated_at") or full["generated_at"]
+    _validate.check_or_raise(full, SCHEMA_FILE)
+    old = read_json(archive_file)
+    if canonical_json(full) != canonical_json(old or {}):
+        Path(archive_file).parent.mkdir(parents=True, exist_ok=True)
+        atomic_write(Path(archive_file), canonical_json(full))
+    doc = publish(items, channels, data_file)
+    log(f"published {doc['counts']['approved']} approved stor(y/ies); "
+        f"archive holds {len(items)}")
+    return 0
+
+
 # ---------------------------------------------------------------- fetch
 
 def fetch_channel(fetcher, channel, backfill_days=None, max_pages=6):
@@ -491,7 +658,7 @@ def fetch_channel(fetcher, channel, backfill_days=None, max_pages=6):
 
 
 def run(fetcher=None, backfill_days=None, max_items=None,
-        with_images=True, data_file=DATA_FILE):
+        with_images=True, data_file=DATA_FILE, archive_file=ARCHIVE_FILE):
     fetcher = fetcher or PoliteFetcher(USER_AGENT, timeout=20,
                                        retries=2, delay=2.0)
     all_posts, channel_status, failures = [], [], 0
@@ -542,7 +709,7 @@ def run(fetcher=None, backfill_days=None, max_items=None,
         new_items = new_items[:max_items or 40]
     log(f"{len(kept)} posts -> {len(new_items)} stories")
 
-    old_doc = read_json(data_file) or {}
+    old_doc = load_archive(archive_file, data_file)
     old_items = old_doc.get("items", []) if isinstance(old_doc, dict) else []
     old_approved = sum(1 for i in old_items
                        if i.get("status") == "approved")
@@ -563,7 +730,7 @@ def run(fetcher=None, backfill_days=None, max_items=None,
         if path:
             item["image"] = path
             item["image_credit"] = item["sources"][0]["channel"]
-            total_image_bytes += (ROOT / "web" / path).stat().st_size
+            total_image_bytes += (DRAFT_IMG_DIR / Path(path).name).stat().st_size
     for item in new_items:
         item.pop("_image_url", None)
     log(f"new poster bytes: {total_image_bytes}")
@@ -581,10 +748,14 @@ def run(fetcher=None, backfill_days=None, max_items=None,
         return 1
     if canonical_json(doc) == canonical_json(old_doc):
         log("no change; nothing written")
+        publish(items, channel_status, data_file)
         return 0
-    atomic_write(data_file, canonical_json(doc))
-    log(f"wrote {data_file.name}: +{added} new, {updated} updated, "
-        f"{doc['counts']}")
+    Path(archive_file).parent.mkdir(parents=True, exist_ok=True)
+    atomic_write(Path(archive_file), canonical_json(doc))
+    published = publish(items, channel_status, data_file)
+    log(f"wrote {Path(archive_file).name} (archive): +{added} new, "
+        f"{updated} updated, {doc['counts']}; published "
+        f"{published['counts']['approved']} approved")
     if failures:
         log(f"note: {failures} channel(s) failed this run; "
             "their old items were kept")
@@ -599,7 +770,12 @@ def main(argv=None):
     ap.add_argument("--max-items", type=int, default=40,
                     help="backfill cap (default 40)")
     ap.add_argument("--no-images", action="store_true")
+    ap.add_argument("--publish-only", action="store_true",
+                    help="no fetch: rebuild the public approved-only "
+                         "file from drafts/telegram-news.json")
     args = ap.parse_args(argv)
+    if args.publish_only:
+        return publish_only()
     if args.backfill_days is not None and not 1 <= args.backfill_days <= 90:
         ap.error("--backfill-days must be 1..90")
     return run(backfill_days=args.backfill_days,

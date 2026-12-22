@@ -112,15 +112,16 @@
          that takes the whole map down with it. */
       var empty = document.createElement("div");
       empty.className = "mk-hit";
-      empty.style.width = "36px";
-      empty.style.height = "36px";
+      empty.style.width = "44px";
+      empty.style.height = "44px";
       return L.divIcon({ className: "", html: empty,
-        iconSize: [36, 36], iconAnchor: [18, 18] });
+        iconSize: [44, 44], iconAnchor: [22, 22] });
     }
     var k = iconScale();
     var w = Math.round(r[2] * k);
     var h = Math.round(r[3] * k);
-    var hit = Math.max(36, w, h);
+    // 44px touch target (audit M4); the sprite stays its own size.
+    var hit = Math.max(44, w, h);
     var wrap = document.createElement("div");
     wrap.className = "mk-hit";
     wrap.style.width = hit + "px";
@@ -172,13 +173,24 @@
     return box;
   }
 
+  /* Accessible name for a marker (audit M4): Leaflet markers are
+     role=button, and an unnamed one is announced as just "button".
+     The title gives the type, category and floor. */
+  function markerLabel(type, floor, group) {
+    var parts = [nameFor(type)];
+    if (group) parts.push(groupName(group));
+    if (floor && floor !== "ground") parts.push(floorName(floor));
+    return parts.filter(Boolean).join(" \u00b7 ");
+  }
+
   function buildMarkers() {
     FLOORS.forEach(function (f) { floorGroups[f] = {}; });
     MARKERS.forEach(function (r, i) {
       var type = r[0], lat = r[1], lng = r[2], group = r[3], floor = r[4];
       if (!floorGroups[floor]) floorGroups[floor] = {};
       if (!floorGroups[floor][group]) floorGroups[floor][group] = L.layerGroup();
-      var m = L.marker([lat, lng], { icon: iconFor(type) });
+      var m = L.marker([lat, lng], { icon: iconFor(type),
+        title: markerLabel(type, floor, group) });
       m._vtype = type;
       m._vgroup = floorGroups[floor][group];
       m.bindPopup(function () { return popupContent(type, floor, group); });
@@ -291,7 +303,8 @@
       var rows = cells[key];
       if (rows.length === 1) {
         var r = rows[0];
-        var single = L.marker([r[1], r[2]], { icon: iconFor(r[0]) });
+        var single = L.marker([r[1], r[2]], { icon: iconFor(r[0]),
+          title: markerLabel(r[0], r[4], r[3]) });
         single.bindPopup(function () {
           return popupContent(r[0], r[4], r[3]);
         });
@@ -316,6 +329,7 @@
       badge.style.lineHeight = (size - 4) + "px";
       badge.textContent = fmtNum(n);
       var m = L.marker([lat, lng], {
+        title: fmtNum(n),
         icon: L.divIcon({ className: "", html: badge,
           iconSize: [size, size],
           iconAnchor: [Math.round(size / 2), Math.round(size / 2)] })

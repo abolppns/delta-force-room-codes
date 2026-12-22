@@ -440,19 +440,34 @@ class TestVote(unittest.TestCase):
             TODAY)
         self.assertEqual((outcome, codes), ("verified", DEC10_CODES))
 
-    def test_single_source_unverified(self):
+    def test_single_source_not_published(self):
+        # v48 (audit sec#6): one voice never publishes.
         outcome, codes, _ = vote.vote_door_codes(
             [self._result("a", DEC10_CODES)], TODAY)
-        self.assertEqual((outcome, codes), ("unverified", DEC10_CODES))
+        self.assertEqual((outcome, codes), ("single-source", None))
 
-    def test_disagreement_is_conflict(self):
+    def test_two_of_three_majority_outvotes_one(self):
+        # v48: a single wrong source can no longer block today's codes.
         other = dict(DEC10_CODES, **{"Zero Dam": "9999"})
         outcome, codes, detail = vote.vote_door_codes(
             [self._result("a", DEC10_CODES), self._result("b", DEC10_CODES),
              self._result("c", other)], TODAY)
+        self.assertEqual((outcome, codes), ("verified", DEC10_CODES))
+        self.assertEqual(detail["outvoted"], ["c"])
+        self.assertIn("split", detail)
+
+    def test_disagreement_without_majority_is_conflict(self):
+        other = dict(DEC10_CODES, **{"Zero Dam": "9999"})
+        outcome, codes, detail = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES), self._result("b", other)], TODAY)
         self.assertEqual(outcome, "conflict")
         self.assertIsNone(codes)
         self.assertIn("split", detail)
+        third = dict(DEC10_CODES, **{"AZ3": "1111"})
+        outcome, codes, _ = vote.vote_door_codes(
+            [self._result("a", DEC10_CODES), self._result("b", other),
+             self._result("c", third)], TODAY)
+        self.assertEqual((outcome, codes), ("conflict", None))
 
     def test_stale_date_does_not_vote(self):
         outcome, codes, detail = vote.vote_door_codes(
@@ -469,12 +484,12 @@ class TestVote(unittest.TestCase):
 
     def test_incomplete_set_does_not_vote(self):
         # One complete voter + one incomplete: only one source can vote,
-        # so the publish is unverified, not verified.
+        # so nothing is published (v48 2-of-3 rule).
         partial = {"Zero Dam": "0713", "Brakkesh": "0841"}
         outcome, codes, detail = vote.vote_door_codes(
             [self._result("a", DEC10_CODES), self._result("b", partial)],
             TODAY)
-        self.assertEqual((outcome, codes), ("unverified", DEC10_CODES))
+        self.assertEqual((outcome, codes), ("single-source", None))
         self.assertEqual(len(detail["incomplete"]), 1)
 
     def test_failed_source_ignored(self):
@@ -925,12 +940,51 @@ class RunnerCase(unittest.TestCase):
         self.assertIn("[monitor] deltaforcecodes: failed", proc.stderr)
         self.validate_all()
 
-    def test_room_codes_conflict_keeps_previous(self):
-        # dfloadout disagrees on Zero Dam -> conflict, exit 2.
+    def _split_three_ways(self):
+        """v48: dfloadout AND aimsector each disagree on Zero Dam, so the
+        three voters hold three different sets — no 2-of-3 majority."""
+        for sub, name, code in (
+                ("dfloadout", "daily-passwords-2026-12-10.html", b">9999<"),
+                ("aimsector", "daily-door-codes-2026-12-10.html", b">8888<")):
+            path = self.fx / sub / name
+            path.write_bytes(path.read_bytes().replace(b">0713<", code, 1))
+
+    def _heal_split(self):
+        for sub, name, code in (
+                ("dfloadout", "daily-passwords-2026-12-10.html", b">9999<"),
+                ("aimsector", "daily-door-codes-2026-12-10.html", b">8888<")):
+            path = self.fx / sub / name
+            path.write_bytes(path.read_bytes().replace(code, b">0713<", 1))
+
+    def test_room_codes_majority_outvotes_one_source(self):
+        # v48 2-of-3: dfloadout alone disagrees -> still verified with
+        # the two agreeing voters, the odd one logged as outvoted.
         mutated = (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
                    ).read_bytes().replace(b">0713<", b">9999<", 1)
         (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
          ).write_bytes(mutated)
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        v1 = self.read_v1("room-codes.json")
+        self.assertEqual(v1["status"], "verified")
+        self.assertEqual({c["map"]: c["code"] for c in v1["codes"]},
+                         DEC10_CODES)
+        self.assertEqual(v1["codes"][0]["sources"],
+                         ["deltaforcetools", "aimsector"])
+        self.assertIn("outvoted", proc.stderr)
+        self.validate_all()
+
+    def test_room_codes_single_source_not_published(self):
+        # v48: two voters gone -> one voice -> nothing new published.
+        (self.fx / "aimsector" / "daily-door-codes-2026-12-10.html").unlink()
+        (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html").unlink()
+        proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
+        self.assertEqual(proc.returncode, 1, proc.stderr)
+        self.assertIn("single-source", proc.stderr)
+
+    def test_room_codes_conflict_keeps_previous(self):
+        # Three voters, three different sets -> conflict, exit 2.
+        self._split_three_ways()
         proc = self.run_runner("--feed", "room-codes", "--today", TODAY)
         self.assertEqual(proc.returncode, 2, proc.stderr)
         v1 = self.read_v1("room-codes.json")
@@ -944,10 +998,7 @@ class RunnerCase(unittest.TestCase):
         # Issue #9: while a conflict persists, a second run with the
         # same disagreeing sources must not write a new feed file — no
         # timestamp-only churn, no commit spam.
-        mutated = (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
-                   ).read_bytes().replace(b">0713<", b">9999<", 1)
-        (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
-         ).write_bytes(mutated)
+        self._split_three_ways()
         first = self.run_runner("--feed", "room-codes", "--today", TODAY)
         self.assertEqual(first.returncode, 2, first.stderr)
         self.assertIn("wrote v1 + v0 mirror", first.stderr)  # conflict starts
@@ -959,10 +1010,7 @@ class RunnerCase(unittest.TestCase):
         self.assertEqual((self.data_dir / "room-codes.json").read_bytes(),
                          before)  # byte-identical: nothing written
         # A real change (the disagreement ends) still writes.
-        (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
-         ).write_bytes(
-            (self.fx / "dfloadout" / "daily-passwords-2026-12-10.html"
-             ).read_bytes().replace(b">9999<", b">0713<", 1))
+        self._heal_split()
         third = self.run_runner("--feed", "room-codes", "--today", TODAY)
         self.assertEqual(third.returncode, 0, third.stderr)
         self.assertIn("wrote v1 + v0 mirror", third.stderr)

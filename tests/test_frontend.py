@@ -231,6 +231,13 @@ class TestJavaScript(unittest.TestCase):
                 text = text.replace(
                     "https://github.com/abolppns/delta-force-room-codes/issues/new?",
                     "")
+            if path.name == "miniapp.js":
+                # Telegram mini app (moved out of miniapp.html in v48):
+                # its own production URL for share links + Telegram's
+                # share endpoint, both exact.
+                text = text.replace(
+                    "https://abolppns.github.io/delta-force-room-codes/", "")
+                text = text.replace("https://t.me/share/url?url=", "")
             self.assertNotIn("http://", text, f"{path} has an http:// URL")
             self.assertNotIn("https://", text, f"{path} has an https:// URL")
         for path in WEB.glob("*.html"):
@@ -307,7 +314,7 @@ class TestPwa(unittest.TestCase):
         # addAll into the existing dft-v8 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v47"', sw)
+        self.assertIn('CACHE = "dft-v48"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

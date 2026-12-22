@@ -68,9 +68,21 @@
     row.appendChild(text);
     var timer = DFT.el("div", "hub-timer" + (isNext ? " is-next" : ""));
     if (timerNote) timer.appendChild(DFT.el("small", null, timerNote));
-    var value = DFT.el("span", "hub-timer-value", timerText);
+    /* v48 (audit M8): a countdown, not a clock time — localized
+       digits plus a visible unit ("min:sec"), and a spoken label. */
+    var isClock = /^\d+(:\d\d){1,2}$/.test(timerText);
+    var value = DFT.el("span", "hub-timer-value",
+      isClock ? DFT.fmtNum(timerText) : timerText);
     value.setAttribute("dir", "ltr");
     timer.appendChild(value);
+    if (isClock) {
+      var unit = DFT.t(timerText.split(":").length === 3
+        ? "tools.hub_timer_hms" : "tools.hub_timer_ms");
+      timer.appendChild(DFT.el("small", "hub-timer-unit", unit));
+      timer.setAttribute("role", "timer");
+      timer.setAttribute("aria-label",
+        DFT.t("tools.hub_timer_aria", { t: DFT.fmtNum(timerText) + " " + unit }));
+    }
     row.appendChild(timer);
     return row;
   }

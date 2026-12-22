@@ -5935,12 +5935,15 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
           });
           bubble.appendChild(src);
         }
+        /* v48 (audit M9): source badge + copy action share ONE row
+           (.msg-foot) instead of loose stacked lines. */
+        var footRow = DFT.el("div", "msg-foot");
         if (result.layer) {
-          var foot = DFT.el("div", "answer-layer",
+          var foot = DFT.el("span", "answer-layer",
             layerLabel(result.layer, result.model) +
             (result.failed
               ? " (" + str("assistant.layer_failed") + ")" : ""));
-          bubble.appendChild(foot);
+          footRow.appendChild(foot);
         }
         if (result.openSettings) {
           var openBtn = DFT.el("button", "copybtn open-settings-btn",
@@ -5969,8 +5972,9 @@ if (typeof document !== "undefined" && typeof window !== "undefined" &&
             DFT.copyText(lines.join("\n"), str("assistant.copied"));
           });
           actions.appendChild(copyAns);
-          bubble.appendChild(actions);
+          footRow.appendChild(actions);
         }
+        if (footRow.childNodes.length) bubble.appendChild(footRow);
     }
 
     function addBotAnswer(result, restoring, placeholderRow, afterId) {

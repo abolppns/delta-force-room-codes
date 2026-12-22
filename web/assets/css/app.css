@@ -1573,3 +1573,67 @@ body:has(.list-tools) main section, body:has(.list-tools) main [id] {
   .filter-chip { font-size: 12.5px; padding-inline: 11px; }
   .hub-tab { font-size: 11.5px; padding-inline: 9px; }
 }
+
+/* ---------- v48 audit fixes (2026-12-22) ----------
+   M6 tap targets >= 40px, M7 hero subtitle scrim, M1 reserved
+   space against layout shift, M8 countdown unit, L9 accordion
+   chevrons, L13 input corners. */
+
+/* M6: links and summaries that were 18-37px tall. */
+.wrong-code-link,
+.guide-card-link,
+.guide-map-link,
+.site-footer a,
+.hub-go,
+.tg-extra > summary,
+.tg-card a {
+  display: inline-flex; align-items: center;
+  min-block-size: 44px;
+}
+a.brand { min-block-size: 44px; }
+summary.section-title { min-block-size: 44px; cursor: pointer; }
+.hub-tab { min-block-size: 44px; }
+/* Mission checkbox: the whole row is the label; the box is 24px. */
+.mission-done {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-block-size: 44px; cursor: pointer;
+}
+.mission-done input[type="checkbox"],
+.squad-check input[type="checkbox"] {
+  inline-size: 24px; block-size: 24px; accent-color: var(--accent);
+}
+
+/* M7: the subtitle sits on a busy photo; give it its own dark
+   plate (contrast no longer depends on the photo) and a readable
+   size on desktop. */
+.hero-sub {
+  display: inline-block; max-width: 100%;
+  padding: 4px 12px; border-radius: 12px;
+  background: rgb(0 0 0 / 0.62);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  .hero-sub { font-size: 15px; }
+}
+.hero-actions .btn-ghost { border-color: rgb(94 234 212 / 0.6); }
+
+/* M1: reserve the final size of blocks that fill in after load so
+   content below them does not jump (CLS). Values measured at 390px
+   and 1440px with the real feed. */
+#codes { min-height: 1380px; }
+@media (min-width: 900px) { #codes { min-height: 460px; } }
+#statusbar:empty, #home-statusbar:empty { min-height: 44px; }
+#hub-live-body { min-height: 440px; }
+
+/* M8: the countdown names its unit ("min:sec"). */
+.hub-timer-unit { display: block; margin-top: 2px; font-size: 10.5px; color: var(--text-muted); }
+
+/* L9: decorative stripe never squeezes or clips a wrapping title. */
+.section-title { flex-wrap: wrap; }
+.section-title::after { margin-inline-start: auto; flex-shrink: 0; }
+@media (max-width: 420px) {
+  summary.section-title::after { display: none; }
+}
+
+/* L13: text inputs match the rounded glass controls. */
+.tools-input { border-radius: 18px; }

@@ -46,7 +46,7 @@ class MapUiFixes(unittest.TestCase):
     def test_marker_icons_scale_with_zoom(self):
         self.assertIn("function iconScale()", self.engine)
         self.assertIn('map.on("zoomend", refreshMarkerIcons)', self.engine)
-        self.assertIn("Math.max(36, w, h)", self.engine)  # tap target
+        self.assertIn("Math.max(44, w, h)", self.engine)  # 44px tap target (v48)
 
     def test_bottom_padding_clears_floating_nav(self):
         self.assertIn(
@@ -59,7 +59,7 @@ class MapUiFixes(unittest.TestCase):
         self.assertIn("z-index: 45", self.app_css)  # nav 40 < 45 < backdrop 55
 
     def test_sw_cache_bumped(self):
-        self.assertIn('CACHE = "dft-v47"', read("web/sw.js"))
+        self.assertIn('CACHE = "dft-v48"', read("web/sw.js"))
 
 
 if __name__ == "__main__":

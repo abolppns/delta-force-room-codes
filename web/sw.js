@@ -82,7 +82,14 @@
    the static feed is not today's (GitHub schedule drops events). */
 /* dft-v41 (2026-12-15): live official-news fallback via the Worker
    when the static Steam feed is over 12 hours old. */
-var CACHE = "dft-v47";
+/* dft-v48 (2026-12-22, audit fixes): liquid.js runs once per
+   document (no WebGL leak on soft navigation), accessible glass
+   selects, light theme fixed, i18n keeps static text on failure.
+   Precache now bypasses the HTTP cache (cache:"reload") so a new
+   version never stores the previous deploy's bytes (GitHub Pages
+   serves max-age=600), and every offline miss answers an honest
+   504 instead of an undefined response. */
+var CACHE = "dft-v48";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -107,6 +114,8 @@ var SHELL = [
   "./news.html",
   "./assistant.html",
   "./miniapp.html",
+  "./assets/js/miniapp.js",
+  "./assets/css/miniapp.css",
   "./history.html",
   "./about.html",
   "./keycards.html",
@@ -341,6 +350,25 @@ var SHELL = [
   "./assets/img/maps/tide-prison-banner.webp",
   "./assets/img/maps/brakkesh-banner.webp",
   "./assets/img/maps/az3-banner.webp",
+  /* v48: Warfare hub posters precached so warfare.html is complete offline (audit F9). */
+  "./assets/img/maps/warfare-poster-01.webp",
+  "./assets/img/maps/warfare-poster-02.webp",
+  "./assets/img/maps/warfare-poster-03.webp",
+  "./assets/img/maps/warfare-poster-04.webp",
+  "./assets/img/maps/warfare-poster-05.webp",
+  "./assets/img/maps/warfare-poster-06.webp",
+  "./assets/img/maps/warfare-poster-07.webp",
+  "./assets/img/maps/warfare-poster-08.webp",
+  "./assets/img/maps/warfare-poster-09.webp",
+  "./assets/img/maps/warfare-poster-10.webp",
+  "./assets/img/maps/warfare-poster-11.webp",
+  "./assets/img/maps/warfare-poster-12.webp",
+  "./assets/img/maps/warfare-poster-13.webp",
+  "./assets/img/maps/warfare-poster-14.webp",
+  "./assets/img/maps/warfare-poster-15.webp",
+  "./assets/img/maps/warfare-poster-17.webp",
+  "./assets/img/maps/warfare-poster-18.webp",
+  "./assets/img/maps/warfare-poster-19.webp",
   "./assets/icons/icons.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -395,7 +423,10 @@ self.addEventListener("install", function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
       return Promise.allSettled(SHELL.map(function (entry) {
-        return cache.add(entry);
+        // cache:"reload" skips the browser HTTP cache: without it a
+        // worker installed within 10 min of the last visit stored
+        // the OLD app.js/liquid.js under the new version (audit F6).
+        return cache.add(new Request(entry, { cache: "reload" }));
       }));
     }).catch(function () { /* shell fills in at runtime instead */ })
       .then(function () { return self.skipWaiting(); })
@@ -474,7 +505,11 @@ self.addEventListener("fetch", function (event) {
           var network = fetch(req).then(function (res) {
             if (isCacheable(req, res)) cache.put(req, res.clone());
             return res;
-          }).catch(function () { return cached; });
+          }).catch(function () {
+            // Offline with nothing cached: an honest 504, never
+            // respondWith(undefined) (audit F8).
+            return cached || new Response("", { status: 504, statusText: "Offline" });
+          });
           return cached || network;
         });
       })
@@ -493,6 +528,8 @@ self.addEventListener("fetch", function (event) {
           return fetch(req).then(function (res) {
             if (isCacheable(req, res)) cache.put(req, res.clone());
             return res;
+          }).catch(function () {
+            return new Response("", { status: 504, statusText: "Offline" });
           });
         });
       })
@@ -517,7 +554,13 @@ self.addEventListener("fetch", function (event) {
       }).catch(function () {
         // Offline navigation with nothing cached: fall back to the home page.
         if (req.mode === "navigate") {
-          return caches.match("./index.html", { ignoreSearch: true });
+          return caches.match("./index.html", { ignoreSearch: true })
+            .then(function (home) {
+              return home || new Response("Offline", {
+                status: 504, statusText: "Offline",
+                headers: { "Content-Type": "text/plain; charset=utf-8" }
+              });
+            });
         }
         return new Response("", { status: 504, statusText: "Offline" });
       });

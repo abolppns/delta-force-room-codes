@@ -1,15 +1,26 @@
 """Delta Watch — voting and freshness (Phase 3).
 
-Door codes are published only on agreement, never on a single voice:
+Door codes are published only on agreement, never on a single voice
+(v48, audit sec#6 — "2-of-3 majority"):
 
   * A source votes only when it returned a complete set of all six maps
     AND the date the source itself claims for the codes (source_date)
     equals today's UTC date. Anything else is stale, not a vote.
-  * 2+ fresh sources that agree on all six maps -> "verified".
-  * 1 fresh source only -> publish as "unverified".
-  * Fresh sources that disagree -> "conflict": keep the previous data,
-    mark the feed conflict, exit non-zero.
+  * Fresh voters are grouped by their full six-map set. If the largest
+    group has 2+ members and is strictly larger than every other
+    group -> "verified" with that set; any voter outside it is
+    recorded as outvoted in detail["outvoted"] (2-of-3 majority: one
+    wrong or compromised source can no longer block today's codes).
+  * Exactly 1 fresh voter -> "single-source": NOT published (a single
+    site that is wrong, compromised or trolling must not reach every
+    user); the previous feed is kept and marked stale.
+  * 2+ fresh voters with no strict majority of 2+ (e.g. 1-vs-1) ->
+    "conflict": keep the previous data, mark the feed conflict, exit
+    non-zero.
   * No fresh source (all stale or failed) -> "stale" or "no-data".
+
+  "unverified" is no longer produced by the vote; the status stays in
+  the schema for older feeds/history.
 
 The official HQ Tool Station is the ground truth for manual verification,
 not a voter: its page is JS-rendered and plain urllib sees no codes there
@@ -73,7 +84,7 @@ def vote_door_codes(results, today):
     today: "YYYY-MM-DD" (UTC).
 
     Returns (outcome, codes, detail) where outcome is one of
-    "verified" | "unverified" | "conflict" | "stale" | "no-data",
+    "verified" | "single-source" | "conflict" | "stale" | "no-data",
     codes is the winning {map: code} dict or None, and detail is a dict
     with per-source notes (for the log and the feed's sources array).
     """
@@ -102,17 +113,35 @@ def vote_door_codes(results, today):
         return "no-data", None, detail
 
     if len(fresh) == 1:
-        return "unverified", dict(fresh[0]["codes"]), detail
+        # One voice is never enough to publish (2-of-3 rule).
+        return "single-source", None, detail
 
-    first = fresh[0]["codes"]
-    for other in fresh[1:]:
-        if other["codes"] != first:
-            split = {
-                m: {r["source_id"]: r["codes"].get(m) for r in fresh}
-                for m in MAPS
-                if len({r["codes"].get(m) for r in fresh}) > 1
-            }
-            detail["split"] = split
-            return "conflict", None, detail
-    return "verified", dict(first), detail
+    groups = []  # [(codes, [results])] in first-seen order
+    for res in fresh:
+        for codes, members in groups:
+            if codes == res["codes"]:
+                members.append(res)
+                break
+        else:
+            groups.append((res["codes"], [res]))
+    groups.sort(key=lambda g: len(g[1]), reverse=True)
+    top_codes, top = groups[0]
+    runner_up = len(groups[1][1]) if len(groups) > 1 else 0
+    if len(top) >= 2 and len(top) > runner_up:
+        outvoted = [r["source_id"] for r in fresh if r not in top]
+        if outvoted:
+            detail["outvoted"] = outvoted
+            detail["split"] = _split(fresh)
+        return "verified", dict(top_codes), detail
 
+    detail["split"] = _split(fresh)
+    return "conflict", None, detail
+
+
+def _split(fresh):
+    """Per-map disagreement table for the log: {map: {source: code}}."""
+    return {
+        m: {r["source_id"]: r["codes"].get(m) for r in fresh}
+        for m in MAPS
+        if len({r["codes"].get(m) for r in fresh}) > 1
+    }

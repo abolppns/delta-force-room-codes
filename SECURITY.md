@@ -12,7 +12,12 @@
 
 Very little personal data, by design:
 
-- **No user accounts, no login, no tracking, no analytics.**
+- **No user accounts, no login, no cookies, no cross-site tracking.**
+  The site does count **aggregate, cookieless pageviews** with
+  GoatCounter (`gc.zgo.at` / `*.goatcounter.com`): no cookies, no
+  personal profile, Do Not Track is respected, and nothing is sent
+  when the maintainer has not set a site code. See the third-party
+  list below.
 - **Browser-local storage only.** Preferences (language, theme, music,
   assistant mode and settings, chat history for the session) and the
   last fetched data for offline use are stored in your own browser
@@ -44,6 +49,26 @@ Very little personal data, by design:
   the maintainer sets a site code; respects Do Not Track), and — only if you enable them —
   your chosen API provider and the on-device model download. A strict
   Content-Security-Policy on every page enforces this allowlist.
+
+## Hardening added in v48 (2026-12-22 audit)
+
+- The assistant proxy has real shared limits: Cloudflare Rate Limiting
+  bindings (per IP per minute) and a Durable Object for the global and
+  per-IP daily caps, plus an optional Turnstile gate (off by default).
+  The Origin check is kept, but it is not treated as authentication.
+- Every GitHub Action is pinned by full commit SHA and the Worker's
+  `wrangler` by exact version.
+- Unreviewed and rejected Telegram drafts and their posters are no
+  longer deployed to the site; only approved stories are published.
+- Door codes need at least two agreeing sources (2-of-3 majority);
+  one source alone never publishes.
+- The Telegram mini app runs without `'unsafe-inline'`; the main
+  site busts out of frames (GitHub Pages cannot send
+  `frame-ancestors`).
+- `telegram-web-app.js` (mini app only) is loaded from Telegram
+  without Subresource Integrity: Telegram serves it unversioned and
+  changes it in place, so a fixed hash would break the mini app. The
+  page's CSP and the fact that it holds no keys are the mitigation.
 
 ## Assistant safety
 

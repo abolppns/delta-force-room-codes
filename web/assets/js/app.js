@@ -6,6 +6,21 @@
 
 "use strict";
 
+/* Anti-framing (audit sec#11). GitHub Pages cannot send
+   X-Frame-Options / frame-ancestors (a <meta> CSP ignores it), so the
+   site busts out of any frame. The Telegram mini app (miniapp.html)
+   does not load app.js and may still be framed by Telegram Web. */
+(function () {
+  var framed;
+  try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (!framed) return;
+  // Hide first (browsers may silently block a frame-bust without a
+  // user gesture), then try to take over the top window.
+  document.documentElement.style.visibility = "hidden";
+  try { window.top.location.replace(window.self.location.href); }
+  catch (e) { /* blocked: the page stays hidden inside the frame */ }
+})();
+
 (function () {
   var ICONS_URL = "assets/icons/icons.svg";
   var I18N_URL = "i18n/";
@@ -54,15 +69,29 @@
     return cur;
   }
 
-  function t(key, vars) {
+  /* Raw lookup: undefined when neither the active nor the fallback
+     language has the key (or no strings have loaded yet). */
+  function translate(key) {
     var value = strings ? lookup(strings, key) : undefined;
     if (value === undefined && fallbackStrings) {
       value = lookup(fallbackStrings, key);
     }
-    if (value === undefined) return key;
+    return typeof value === "string" ? value : undefined;
+  }
+
+  function t(key, vars) {
+    var value = translate(key);
+    if (value === undefined) {
+      // v48 (audit H2): before any strings have loaded (slow or
+      // failed i18n fetch) return "" instead of the raw key, so a
+      // page never shows "maps.zero_dam" / "common.loading". Once
+      // strings exist, a genuinely missing key still shows itself.
+      return (strings || fallbackStrings) ? key : "";
+    }
     if (vars) {
       Object.keys(vars).forEach(function (k) {
-        value = value.replace("{" + k + "}", String(vars[k]));
+        // replace EVERY occurrence of the placeholder (audit F15)
+        value = value.split("{" + k + "}").join(String(vars[k]));
       });
     }
     return value;
@@ -77,22 +106,33 @@
   }
 
   function applyStrings() {
-    document.querySelectorAll("[data-i18n]").forEach(function (node) {
-      node.textContent = t(node.getAttribute("data-i18n"));
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (node) {
-      node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder")));
-    });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
-      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
-    });
+    // Nothing loaded (offline first visit before the SW exists):
+    // keep the static fallback text in the HTML untouched.
+    if (!strings && !fallbackStrings) return;
+    // A key with no translation leaves the node's existing text
+    // alone instead of overwriting it with the key (audit H2).
+    function each(sel, attr, apply) {
+      document.querySelectorAll(sel).forEach(function (node) {
+        var v = translate(node.getAttribute(attr));
+        if (v !== undefined) apply(node, v);
+      });
+    }
+    each("[data-i18n]", "data-i18n", function (n, v) { n.textContent = v; });
+    each("[data-i18n-placeholder]", "data-i18n-placeholder",
+      function (n, v) { n.setAttribute("placeholder", v); });
+    each("[data-i18n-aria]", "data-i18n-aria",
+      function (n, v) { n.setAttribute("aria-label", v); });
     /* Photo batch: banner/boss alt text follows the UI language. */
-    document.querySelectorAll("[data-i18n-alt]").forEach(function (node) {
-      node.setAttribute("alt", t(node.getAttribute("data-i18n-alt")));
-    });
+    each("[data-i18n-alt]", "data-i18n-alt",
+      function (n, v) { n.setAttribute("alt", v); });
     document.documentElement.lang = lang;
-    document.documentElement.dir = t("meta.dir");
-    document.title = pageTitle();
+    var dir = translate("meta.dir");
+    if (dir === "rtl" || dir === "ltr") document.documentElement.dir = dir;
+    var title = pageTitle();
+    if (title) document.title = title;
+    // Widgets that mirror translated DOM text (glass selects) re-read.
+    try { document.dispatchEvent(new CustomEvent("dft:strings", { detail: { lang: lang } })); }
+    catch (e) { /* old engine */ }
   }
 
   /* Per-page document titles (Fixes 8): every page gets its own
@@ -153,7 +193,10 @@
   function pageTitle() {
     var file = window.location.pathname.split("/").pop() || "index.html";
     var key = PAGE_TITLES[file];
-    return key ? t(key) + " — " + t("app.name") : t("app.name");
+    var app = translate("app.name");
+    if (!app) return "";
+    var page = key ? translate(key) : undefined;
+    return page ? page + " — " + app : app;
   }
 
   var langSeq = 0;
@@ -161,33 +204,34 @@
     var seq = ++langSeq;
     lang = code;
     try { localStorage.setItem("dft-lang", code); } catch (e) { /* private mode */ }
-    var p = loadStrings(code);
-    if (code !== FALLBACK_LANG && !fallbackStrings) {
-      p = p.then(function (s) {
-        strings = s;
-        return loadStrings(FALLBACK_LANG);
-      }).then(function (s) {
-        fallbackStrings = s;
-        return strings;
-      });
-    } else {
-      p = p.then(function (s) { strings = s; return s; });
-    }
-    return p.then(function () {
+    // v48 (audit H2): fetch the active language and the fallback in
+    // PARALLEL (was two round trips in series before anything
+    // rendered). A failure of either one is tolerated: whatever
+    // arrived is applied, and the static HTML text stays for the
+    // rest.
+    var needFallback = code !== FALLBACK_LANG && !fallbackStrings;
+    var main = loadStrings(code).then(
+      function (s) { return s; }, function () { return null; });
+    var fb = needFallback ? loadStrings(FALLBACK_LANG).then(
+      function (s) { return s; }, function () { return null; }) : Promise.resolve(null);
+    return Promise.all([main, fb]).then(function (res) {
       if (seq !== langSeq) return; // a newer toggle won the race
+      if (res[1]) fallbackStrings = res[1];
+      if (res[0]) {
+        strings = res[0];
+        if (code === FALLBACK_LANG) fallbackStrings = res[0];
+      } else if (code !== FALLBACK_LANG && fallbackStrings && !strings) {
+        // Active language failed and nothing was shown yet: show the
+        // fallback language rather than nothing.
+        strings = fallbackStrings;
+        lang = FALLBACK_LANG;
+      }
+      if (!strings && !fallbackStrings) return; // keep static text
       applyStrings();
       updateLangButton();
       if (window.DFT && typeof window.DFT.onLanguageChange === "function") {
-        window.DFT.onLanguageChange();
+        try { window.DFT.onLanguageChange(); } catch (e) { /* page widget */ }
       }
-    }).catch(function () {
-      if (seq !== langSeq) return;
-      // i18n fetch failed (offline first visit / CDN hiccup): try the
-      // other language once; if that fails too, keep static fallback
-      // text instead of rejecting DFT.ready and blanking every page.
-      if (!strings && code !== FALLBACK_LANG) return setLang(FALLBACK_LANG);
-      applyStrings();
-      updateLangButton();
     });
   }
 
@@ -202,8 +246,12 @@
   function updateLangButton() {
     var btn = document.getElementById("lang-toggle");
     if (!btn) return;
-    btn.textContent = lang === "fa" ? "EN" : "فا";
-    btn.setAttribute("aria-label", t("common.language") + ": " + t("meta.name"));
+    var visible = lang === "fa" ? "EN" : "فا";
+    btn.textContent = visible;
+    // Accessible name starts with the visible text so voice control
+    // ("tap EN") works (axe label-content-name-mismatch, audit L1).
+    var other = lang === "fa" ? "English" : "فارسی";
+    btn.setAttribute("aria-label", visible + " — " + other);
   }
 
   /* ---------- theme ---------- */
@@ -216,7 +264,7 @@
       root.removeAttribute("data-theme"); // follow prefers-color-scheme
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", mode === "light" ? "#f6f1e7" : "#101820");
+    if (meta) meta.setAttribute("content", mode === "light" ? "#eef6f3" : "#000000");
     var btn = document.getElementById("theme-toggle");
     if (btn) {
       btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
@@ -1146,6 +1194,7 @@
       node.classList.contains("bottom-nav") ||
       node.classList.contains("back-to-top") ||
       node.classList.contains("music-bar") ||
+      node.id === "gl" ||                 /* liquid WebGL canvas: one per document (audit F3) */
       node.id === "soft-nav-live";
   }
   function closeDrawerSoft() {

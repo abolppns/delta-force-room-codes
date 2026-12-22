@@ -243,7 +243,12 @@ class TestSquadPage(unittest.TestCase):
             html = page.read_text(encoding="utf-8")
             if 'id="drawer"' not in html:
                 continue  # miniapp: codes-only, no drawer by design
-            self.assertEqual(html.count('href="squad.html"'), 1,
+            # Exactly one squad link IN THE DRAWER (v48 drift fix: a
+            # hub tile elsewhere on the page, e.g. tools.html, may
+            # link to squad.html too).
+            start = html.index('id="drawer"')
+            drawer = html[start:html.index("</nav>", start)]
+            self.assertEqual(drawer.count('href="squad.html"'), 1,
                              page.name)
             self.assertIn('data-i18n="nav.squad"', html, page.name)
         self.assertIn('a[href="squad.html"]', self.app)
@@ -260,7 +265,7 @@ class TestSquadPage(unittest.TestCase):
         self.assertEqual(fa["title"]["squad"], "تیم من")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v47";', self.sw)
+        self.assertIn('var CACHE = "dft-v48";', self.sw)
         self.assertIn('"./squad.html"', self.sw)
         self.assertIn('"./assets/js/squad.js"', self.sw)
 

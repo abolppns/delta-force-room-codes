@@ -36,7 +36,10 @@ class TestFreshnessUI(unittest.TestCase):
         cls.shared = read("web/assets/js/codes-shared.js")
         cls.wiki = read("web/assets/js/wiki.js")
         cls.hub = read("web/assets/js/hub.js")
-        cls.miniapp = read("web/miniapp.html")
+        # v48: the mini app's logic moved to assets/js/miniapp.js
+        # (CSP without 'unsafe-inline'); check page + script together.
+        cls.miniapp = (read("web/miniapp.html") +
+                       read("web/assets/js/miniapp.js"))
         cls.css = read("web/assets/css/app.css")
 
     def test_stale_rule_valid_from_before_today(self):
@@ -88,7 +91,7 @@ class TestFreshnessUI(unittest.TestCase):
         self.assertIn("copy_failed", en["common"])
 
     def test_sw_cache_bumped(self):
-        self.assertIn('var CACHE = "dft-v47"', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v48"', read("web/sw.js"))
 
 
 class TestI18n(unittest.TestCase):

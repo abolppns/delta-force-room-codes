@@ -211,9 +211,10 @@ class TestPageTitles(unittest.TestCase):
         # operators_count/sections_title/tile_*/view_all, nav.primary).
         # Phase 2 tools page added 70 keys (tools.* 68 + nav.tools +
         # title.tools). Phase 4 squad page added 87 (squad.* 85 +
-        # nav.squad + title.squad); the total is the current count.
-        self.assertEqual(len(en_keys), 1327, f"en key count {len(en_keys)}")
-        self.assertEqual(len(fa_keys), 1327, f"fa key count {len(fa_keys)}")
+        # nav.squad + title.squad). v48 audit fixes added 3
+        # (tools.hub_timer_ms/_hms/_aria); the total is the current count.
+        self.assertEqual(len(en_keys), 1330, f"en key count {len(en_keys)}")
+        self.assertEqual(len(fa_keys), 1330, f"fa key count {len(fa_keys)}")
         for page, key in TITLE_KEYS.items():
             self.assertIn(key, en_keys, f"missing in en: {key}")
             self.assertIn(key, fa_keys, f"missing in fa: {key}")
@@ -240,8 +241,11 @@ class TestPageTitles(unittest.TestCase):
         for page, key in TITLE_KEYS.items():
             self.assertIn(f'"{page}": "{key}"', js, f"PAGE_TITLES misses {page}")
         # Title = page title + app name, so the tab shows both.
-        self.assertIn('t(key) + " — " + t("app.name")', js)
-        self.assertIn("document.title = pageTitle()", js)
+        # v48: a missing translation falls back to the app name alone.
+        self.assertIn('page + " — " + app', js)
+        # v48: an empty title (i18n not loaded yet) keeps the static one.
+        self.assertIn("var title = pageTitle();", js)
+        self.assertIn("if (title) document.title = title;", js)
         self.assertNotIn("innerHTML", js)
 
     def test_static_titles_and_og_tags(self):

@@ -358,15 +358,24 @@
     }
 
     /* Silent re-fetch: no skeleton, no re-render unless the codes or
-       status actually changed, so an open page never jumps. */
+       status actually changed, so an open page never jumps.
+       v48 (audit F11): poll, visibilitychange, online and the minute
+       timer can all fire together. One fetch at a time (callers
+       share the in-flight promise), and a sequence number drops any
+       answer that a newer load() superseded, so an older cached
+       answer can never overwrite a fresher live one. */
+    var inflight = null;
+    var fetchSeq = 0;
     function refresh() {
       if (!stillAlive()) return Promise.resolve();
+      if (inflight) return inflight;
       if (document.hidden || navigator.onLine === false) {
         schedulePoll();
         return Promise.resolve();
       }
-      return DFT.fetchFeed("room-codes").then(function (result) {
-        if (!stillAlive()) return;
+      var mySeq = fetchSeq;
+      inflight = DFT.fetchFeed("room-codes").then(function (result) {
+        if (!stillAlive() || mySeq !== fetchSeq) return;
         if (!result.data || result.fromCache) {
           pollDelay = Math.min(pollDelay * 2, POLL_MAX_MS);
           if (result.data && !lastResult) {
@@ -402,7 +411,9 @@
           renderStatus(result);
         }
         schedulePoll();
-      });
+      }).then(function () { inflight = null; },
+              function () { inflight = null; schedulePoll(); });
+      return inflight;
     }
 
     function onVisible() {
@@ -415,7 +426,9 @@
     function load() {
       var container = cfg.codesEl;
       DFT.skeletonCards(container, 6);
+      var mySeq = ++fetchSeq;
       DFT.fetchFeed("room-codes").then(function (result) {
+        if (mySeq !== fetchSeq) return;
         lastResult = result;
         if (!result.data) {
           container.textContent = "";

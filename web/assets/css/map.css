@@ -570,3 +570,23 @@ html[dir="rtl"] .map-routebar { direction: rtl; }
   }
   .map-sidebtns #fsBtn { flex: 0 0 42px; }
 }
+
+/* v48 (audit M5/F12): on phones the map leaves room to scroll the
+   page past it, and the floor switcher has a FIXED width so it can
+   never grow into the chips row on devices with a wider system font
+   (the chips row reserves 96px; 76px panel + 10px margin fits). The
+   per-floor counts are hidden there (they stay in each marker's
+   popup); every floor button keeps a >= 40px touch target. */
+@media (max-width: 480px) {
+  .map-wrap { height: min(62dvh, 540px); min-height: 380px; }
+  .floorctl { width: 76px; min-width: 0; max-width: 76px; padding: 4px; }
+  .floorctl .ft { font-size: 10px; margin-bottom: 2px; }
+  .floorctl button {
+    min-height: 40px; margin: 1px 0; padding: 4px 6px; font-size: 12px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .floorctl button .ct { display: none; }
+}
+@media (max-width: 340px) {
+  .floorctl { width: 70px; max-width: 70px; }
+}

@@ -4,11 +4,23 @@
    the glass plates; near each rounded-rect bevel it bends the
    sample point (SDF + Snell-ish), centers stay clear.
    Fallback: CSS glass over animated glow blobs (eco / no WebGL).
+
+   Runs ONCE per document (v48 audit fix F3): soft navigation
+   re-executes page scripts, so a second run only re-attaches the
+   existing #gl canvas and marks the plates dirty. Before this, each
+   in-app page change added another WebGL context, another rAF loop
+   and another set of window listeners on a detached canvas.
+   The canvas is appended at the END of <body> so the skip link
+   stays the first focusable element (a11y, CI smoke check).
    ============================================================ */
 (function(){
   "use strict";
-  var statusEl = document.getElementById("glStatus");
-  function setStatus(t){ if(statusEl) statusEl.textContent = t; }
+  var existing = window.__deltaLiquid;
+  if (existing && existing.canvas) {
+    if (!existing.canvas.isConnected) document.body.appendChild(existing.canvas);
+    if (typeof existing.kick === "function") existing.kick();
+    return;
+  }
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cores = navigator.hardwareConcurrency || 4;
@@ -18,7 +30,11 @@
            : (cores <= 4 || mem <= 4) ? "balanced" : "full";
   if(reduced && tier === "full") tier = "balanced"; /* static frame below */
 
-  var canvas=document.createElement("canvas");canvas.id="gl";canvas.setAttribute("aria-hidden","true");document.body.prepend(canvas);
+  var canvas = document.createElement("canvas");
+  canvas.id = "gl";
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.setAttribute("role", "presentation");
+  document.body.appendChild(canvas);
   var gl = null;
   if(tier !== "eco"){
     try{
@@ -27,9 +43,8 @@
     }catch(e){ gl = null; }
   }
   if(!gl){
-    setStatus("حالت سبک CSS");
-    var el0=document.getElementById("tierStatus"); if(el0) el0.textContent="سبک";
-    window.__deltaLiquid={setStrength:function(){},setNight:function(){},addTap:function(){},setTier:function(){ location.reload(); }};
+    window.__deltaLiquid = {canvas:canvas, tier:"eco", kick:function(){},
+      setStrength:function(){}, setNight:function(){}, addTap:function(){}};
     return;
   }
 
@@ -177,15 +192,27 @@
   var frameGap = tier === "full" ? 16 : 34;
   var strength = 1.35, night = 1, nightTarget = 1;
   var taps = new Float32Array(12); var tapIdx = 0;
-  window.__deltaLiquid = {taps:taps, setStrength:function(v){strength=v;}, setNight:function(v){nightTarget=v;}, addTap:function(x,y,st){ taps[tapIdx*4]=x; taps[tapIdx*4+1]=y; taps[tapIdx*4+2]=(performance.now()-startTime)/1000; taps[tapIdx*4+3]=st||1; tapIdx=(tapIdx+1)%3; }};
+  var api = window.__deltaLiquid = {canvas:canvas, tier:tier, taps:taps,
+    setStrength:function(v){strength=v;},
+    setNight:function(v){nightTarget=v;},
+    addTap:function(x,y,st){ taps[tapIdx*4]=x; taps[tapIdx*4+1]=y; taps[tapIdx*4+2]=(performance.now()-startTime)/1000; taps[tapIdx*4+3]=st||1; tapIdx=(tapIdx+1)%3; },
+    kick:function(){}};
   var pixelCap = tier === "full" ? 615000 : 255000;
   var startTime = performance.now();
 
+  var dead = false;
   function fallback(reason){
     running = false;
+    dead = true;
     if(rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
     document.body.classList.remove("gl");
-    setStatus("حالت سبک CSS");
+    api.tier = "eco";
+    /* Free the GPU context instead of leaving it to the GC. */
+    try{
+      var lose = gl && gl.getExtension("WEBGL_lose_context");
+      if(lose && reason !== "context-lost") lose.loseContext();
+    }catch(e){ /* ignore */ }
   }
 
   try{
@@ -272,6 +299,8 @@
   var slowFrames = 0, frameCount = 0, lastRaw = 0;
   function loop(now){
     if(!running) return;
+    /* Never draw into a detached canvas: stop until kick() re-attaches. */
+    if(!canvas.isConnected){ running = false; rafId = 0; return; }
     rafId = requestAnimationFrame(loop);
     if(document.hidden) return;
     /* FPS watchdog: downgrade tier if many slow frames */
@@ -280,45 +309,46 @@
       if(frameCount >= 22){ if(slowFrames >= 14) downgrade(); slowFrames=0; frameCount=0; } }
     lastRaw = now;
     if(now - lastFrame < frameGap) return;
-    var dt = Math.min(0.05, (now-lastFrame)/1000 || 0.016);
+    /* Light theme hides the canvas (liquid.css): skip the GPU work. */
+    if(document.documentElement.getAttribute("data-theme") === "light") return;
     lastFrame = now;
     draw(now);
   }
   function downgrade(){
-    if(tier === "full"){ tier="balanced"; pixelCap=255000; frameGap=34; resize(); setTierStatus(); }
-    else if(tier === "balanced"){ tier="eco"; fallback("watchdog"); setTierStatus(); }
+    if(tier === "full"){ tier="balanced"; api.tier=tier; pixelCap=255000; frameGap=34; resize(); }
+    else if(tier === "balanced"){ tier="eco"; fallback("watchdog"); }
   }
-  function setTierStatus(){
-    var el = document.getElementById("tierStatus");
-    if(el) el.textContent = tier==="full"?"کامل":tier==="balanced"?"متعادل":"سبک";
-    setStatus(tier==="eco" ? "حالت سبک CSS" : "WebGL فعال");
+  function start(){
+    if(dead || reduced || running) return;
+    running = true;
+    lastRaw = 0;
+    rafId = requestAnimationFrame(loop);
   }
-  window.__deltaLiquid.setTier = function(t){
-    if(t==="eco"){ tier="eco"; fallback("user"); }
-    else { tier=t; pixelCap = t==="full"?615000:255000; frameGap = t==="full"?16:34;
-      document.body.classList.add("gl"); resize(); dirty=true;
-      if(!running && !reduced){ running=true; rafId=requestAnimationFrame(loop); } }
-    setTierStatus();
-  };
-  setTierStatus();
 
   document.body.classList.add("gl");
   resize();
   measure();
   draw(performance.now());
-  setStatus(reduced ? "WebGL ثابت" : "WebGL فعال");
 
+  var redrawQueued = false;
+  function redrawStatic(){
+    if(redrawQueued || dead) return; redrawQueued = true;
+    requestAnimationFrame(function(){ redrawQueued = false; dirty = true; draw(performance.now()); });
+  }
   if(!reduced){
-    running = true;
-    rafId = requestAnimationFrame(loop);
+    start();
   } else {
     /* static/light: one frame, re-draw only when plates move */
-    var redrawQueued = false;
-    document.addEventListener("delta:plates-dirty", function(){
-      if(redrawQueued) return; redrawQueued = true;
-      requestAnimationFrame(function(){ redrawQueued = false; dirty = true; draw(performance.now()); });
-    });
+    document.addEventListener("delta:plates-dirty", redrawStatic);
   }
+  /* Called when a soft navigation re-runs this script. */
+  api.kick = function(){
+    if(dead) return;
+    if(!canvas.isConnected) document.body.appendChild(canvas);
+    document.body.classList.add("gl");
+    dirty = true;
+    if(reduced) redrawStatic(); else start();
+  };
 
   function markDirty(){ dirty = true; }
   window.addEventListener("resize", function(){ resize(); }, {passive:true});
@@ -329,27 +359,305 @@
     if(!document.hidden) dirty = true;
   });
 })();
-/* Custom glass select: replaces native white dropdown sheet. */
+/* ============================================================
+   Glass select (v48 rewrite, audit F4/F5/H3).
+   A select-only combobox that replaces the native white dropdown
+   sheet but keeps the real <select> as the source of truth:
+   - the label always mirrors the selected option's CURRENT text:
+     it re-reads on change, on option text mutations (i18n), on the
+     app's "dft:strings" event (language change) and when page code
+     sets .value / .selectedIndex directly (tools.js "load route");
+   - ARIA: role=combobox + aria-haspopup=listbox + aria-expanded +
+     aria-controls + aria-activedescendant, labelled by the page's
+     own <label for>; the list is role=listbox with role=option /
+     aria-selected items;
+   - keyboard: Enter/Space/ArrowDown/ArrowUp open; arrows, Home,
+     End move; Enter/Space pick; Esc closes and returns focus; Tab
+     closes;
+   - the native select leaves the tab order (tabindex=-1) and the
+     accessibility tree (aria-hidden);
+   - the open list is opaque, lives at body level (position:fixed,
+     above the bottom nav), flips upward when there is no room and
+     is capped to the visible viewport;
+   - only one list is open at a time; an outside tap closes it and
+     is swallowed, so it never activates whatever lies underneath;
+   - selects added later (squad slots, weapon compare, assistant
+     provider) are enhanced by one body-level MutationObserver.
+   Runs once per document; a soft-nav re-run just rescans.
+   ============================================================ */
 (function(){
+  "use strict";
+  if (window.__deltaGlassSelect) { window.__deltaGlassSelect.scan(); return; }
+
+  var proto = HTMLSelectElement.prototype;
+  var valueDesc = Object.getOwnPropertyDescriptor(proto, "value");
+  var indexDesc = Object.getOwnPropertyDescriptor(proto, "selectedIndex");
+  var uid = 0;
+  var open = null;          /* the currently open instance */
+  var instances = [];
+
+  function nextId(prefix){ uid += 1; return prefix + "-" + uid; }
+
   function enhance(sel){
-    if(sel.dataset.glass) return; sel.dataset.glass="1";
-    var wrap=document.createElement("div");wrap.className="glass-select";
-    sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);
-    var btn=document.createElement("button");btn.type="button";btn.className="glass-select-btn";
-    var list=document.createElement("div");list.className="glass-select-list";list.hidden=true;
-    function label(){var o=sel.options[sel.selectedIndex];btn.textContent=o?o.textContent:"";btn.textContent+="  ▾";}
-    function build(){list.innerHTML="";Array.prototype.forEach.call(sel.options,function(o){
-      var item=document.createElement("button");item.type="button";item.className="glass-select-item"+(o.selected?" sel":"");
-      item.textContent=o.textContent;
-      item.addEventListener("click",function(){sel.value=o.value;sel.dispatchEvent(new Event("change",{bubbles:true}));label();list.hidden=true;build();});
-      list.appendChild(item);});}
-    btn.addEventListener("click",function(e){e.stopPropagation();build();list.hidden=!list.hidden;});
-    document.addEventListener("click",function(){list.hidden=true;});
-    sel.addEventListener("change",label);
-    wrap.appendChild(btn);wrap.appendChild(list);label();
-    new MutationObserver(function(){label();build();}).observe(sel,{childList:true});
+    if (sel.dataset.glass || sel.multiple || sel.size > 1 ||
+        sel.hasAttribute("data-native")) return;
+    sel.dataset.glass = "1";
+    var wrap = document.createElement("div");
+    wrap.className = "glass-select";
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+
+    if (!sel.id) sel.id = nextId("gsel");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "glass-select-btn";
+    btn.id = sel.id + "-btn";
+    btn.setAttribute("role", "combobox");
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    var text = document.createElement("span");
+    text.className = "glass-select-text";
+    btn.appendChild(text);
+
+    var list = document.createElement("div");
+    list.className = "glass-select-list";
+    list.id = sel.id + "-list";
+    list.setAttribute("role", "listbox");
+    list.hidden = true;
+    btn.setAttribute("aria-controls", list.id);
+
+    /* Name: the page's own <label for=...>, else the select's
+       aria-label. The hidden select leaves the tab order and the
+       accessibility tree. */
+    var lab = sel.id ? document.querySelector('label[for="' + sel.id + '"]') : null;
+    if (lab) {
+      if (!lab.id) lab.id = sel.id + "-label";
+      btn.setAttribute("aria-labelledby", lab.id + " " + btn.id);
+      lab.addEventListener("click", function(e){ e.preventDefault(); btn.focus(); });
+    } else if (sel.getAttribute("aria-label")) {
+      btn.setAttribute("aria-label", sel.getAttribute("aria-label"));
+    }
+    sel.setAttribute("tabindex", "-1");
+    sel.setAttribute("aria-hidden", "true");
+
+    var inst = { sel: sel, wrap: wrap, btn: btn, list: list, text: text, active: -1 };
+
+    function label(){
+      var o = sel.options[indexDesc.get.call(sel)];
+      text.textContent = o ? o.textContent : "";
+      btn.disabled = !!sel.disabled;
+    }
+    inst.label = label;
+
+    function build(){
+      list.replaceChildren();
+      var cur = indexDesc.get.call(sel);
+      Array.prototype.forEach.call(sel.options, function(o, i){
+        var item = document.createElement("div");
+        item.className = "glass-select-item" + (i === cur ? " sel" : "");
+        item.id = list.id + "-o" + i;
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", i === cur ? "true" : "false");
+        if (o.disabled) item.setAttribute("aria-disabled", "true");
+        item.textContent = o.textContent;
+        item.addEventListener("click", function(e){
+          e.stopPropagation();
+          if (o.disabled) return;
+          pick(i);
+          close(true);
+        });
+        list.appendChild(item);
+      });
+    }
+    inst.build = build;
+
+    function setActive(i){
+      var items = list.children;
+      if (!items.length) return;
+      i = Math.max(0, Math.min(items.length - 1, i));
+      if (inst.active >= 0 && items[inst.active]) items[inst.active].classList.remove("active");
+      inst.active = i;
+      items[i].classList.add("active");
+      btn.setAttribute("aria-activedescendant", items[i].id);
+      if (items[i].scrollIntoView) items[i].scrollIntoView({ block: "nearest" });
+    }
+
+    function pick(i){
+      if (i < 0 || i >= sel.options.length || sel.options[i].disabled) return;
+      if (indexDesc.get.call(sel) !== i) {
+        indexDesc.set.call(sel, i);
+        sel.dispatchEvent(new Event("input", { bubbles: true }));
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      label();
+    }
+
+    function place(){
+      var r = btn.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var nav = document.querySelector(".bottom-nav");
+      var navTop = vh;
+      if (nav) {
+        var nr = nav.getBoundingClientRect();
+        if (nr.height && getComputedStyle(nav).display !== "none") navTop = Math.min(vh, nr.top);
+      }
+      var header = document.querySelector(".site-header");
+      var headBottom = 0;
+      if (header) {
+        var hr = header.getBoundingClientRect();
+        if (hr.bottom > 0 && getComputedStyle(header).position !== "static") headBottom = Math.max(0, hr.bottom);
+      }
+      var gap = 8;
+      var below = navTop - r.bottom - gap * 2;
+      var above = r.top - headBottom - gap * 2;
+      var want = Math.min(320, list.scrollHeight || 320);
+      var up = below < Math.min(want, 200) && above > below;
+      var room = Math.max(120, up ? above : below);
+      list.style.maxHeight = Math.min(320, room) + "px";
+      list.style.left = Math.round(r.left) + "px";
+      list.style.width = Math.round(r.width) + "px";
+      if (up) {
+        list.style.top = "";
+        list.style.bottom = Math.round(vh - r.top + gap) + "px";
+      } else {
+        list.style.bottom = "";
+        list.style.top = Math.round(r.bottom + gap) + "px";
+      }
+      list.classList.toggle("up", up);
+    }
+    inst.place = place;
+
+    function openList(){
+      if (sel.disabled) return;
+      if (open && open !== inst) open.close(false);
+      build();
+      list.dir = getComputedStyle(wrap).direction;
+      document.body.appendChild(list);
+      list.hidden = false;
+      place();
+      btn.setAttribute("aria-expanded", "true");
+      wrap.classList.add("open");
+      open = inst;
+      setActive(Math.max(0, indexDesc.get.call(sel)));
+    }
+    function close(focusBtn){
+      if (list.hidden) return;
+      list.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      btn.removeAttribute("aria-activedescendant");
+      wrap.classList.remove("open");
+      if (list.parentNode) list.parentNode.removeChild(list);
+      if (open === inst) open = null;
+      inst.active = -1;
+      if (focusBtn) btn.focus();
+    }
+    inst.close = close;
+
+    btn.addEventListener("click", function(){
+      if (list.hidden) openList(); else close(false);
+    });
+    btn.addEventListener("keydown", function(e){
+      var k = e.key;
+      var isOpen = !list.hidden;
+      if (!isOpen) {
+        if (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" || k === " " || k === "Spacebar") {
+          e.preventDefault(); openList();
+        }
+        return;
+      }
+      var n = list.children.length;
+      if (k === "Escape" || k === "Esc") { e.preventDefault(); close(true); }
+      else if (k === "Tab") { close(false); }
+      else if (k === "ArrowDown") { e.preventDefault(); setActive(inst.active + 1); }
+      else if (k === "ArrowUp") { e.preventDefault(); setActive(inst.active - 1); }
+      else if (k === "Home") { e.preventDefault(); setActive(0); }
+      else if (k === "End") { e.preventDefault(); setActive(n - 1); }
+      else if (k === "PageDown") { e.preventDefault(); setActive(inst.active + 5); }
+      else if (k === "PageUp") { e.preventDefault(); setActive(inst.active - 5); }
+      else if (k === "Enter" || k === " " || k === "Spacebar") {
+        e.preventDefault(); pick(inst.active); close(true);
+      }
+    });
+    sel.addEventListener("change", label);
+
+    /* Page code that sets .value/.selectedIndex without firing
+       "change" (tools.js load-route, squad.js) must still update
+       the visible label. Instance-level accessors wrap the native
+       ones; behaviour of the real select is unchanged. */
+    try {
+      Object.defineProperty(sel, "value", {
+        configurable: true,
+        get: function(){ return valueDesc.get.call(sel); },
+        set: function(v){ valueDesc.set.call(sel, v); label(); }
+      });
+      Object.defineProperty(sel, "selectedIndex", {
+        configurable: true,
+        get: function(){ return indexDesc.get.call(sel); },
+        set: function(v){ indexDesc.set.call(sel, v); label(); }
+      });
+    } catch (e) { /* very old engine: change/mutation paths still work */ }
+
+    /* Option list or option TEXT changed (i18n writes option
+       textContent): re-label, and rebuild the open list. */
+    new MutationObserver(function(){
+      label();
+      if (!list.hidden) { build(); setActive(Math.max(0, indexDesc.get.call(sel))); }
+    }).observe(sel, { childList: true, subtree: true, characterData: true,
+                      attributes: true, attributeFilter: ["disabled", "selected"] });
+
+    wrap.appendChild(btn);
+    label();
+    instances.push(inst);
   }
-  function run(){document.querySelectorAll("select").forEach(enhance);}
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
-  setTimeout(run,800);setTimeout(run,2000);
+
+  function prune(){
+    instances = instances.filter(function(inst){
+      if (inst.sel.isConnected) return true;
+      inst.close(false);
+      return false;
+    });
+  }
+  function scan(root){
+    prune();
+    (root || document).querySelectorAll("select").forEach(enhance);
+  }
+  function relabelAll(){
+    instances.forEach(function(inst){ inst.label(); if (!inst.list.hidden) inst.build(); });
+  }
+
+  /* One set of document listeners for every select. */
+  document.addEventListener("click", function(e){
+    if (!open) return;
+    var inst = open;
+    if (inst.wrap.contains(e.target) || inst.list.contains(e.target)) return;
+    /* Outside tap: close and swallow, so it never activates the
+       control under the finger (the old "tap trap"). */
+    e.preventDefault();
+    e.stopPropagation();
+    inst.close(false);
+  }, true);
+  window.addEventListener("resize", function(){ if (open) open.place(); }, { passive: true });
+  window.addEventListener("scroll", function(){ if (open) open.place(); }, { passive: true, capture: true });
+  document.addEventListener("dft:strings", relabelAll);
+
+  window.__deltaGlassSelect = { scan: scan, relabel: relabelAll };
+
+  function boot(){
+    scan();
+    new MutationObserver(function(muts){
+      for (var i = 0; i < muts.length; i++) {
+        var added = muts[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType !== 1) continue;
+          if (n.tagName === "SELECT") enhance(n);
+          else if (n.querySelector && n.querySelector("select")) scan(n);
+        }
+        if (muts[i].removedNodes.length) prune();
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+  if (window.DFT && window.DFT.ready && window.DFT.ready.then) window.DFT.ready.then(relabelAll);
 })();

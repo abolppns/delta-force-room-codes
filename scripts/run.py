@@ -233,6 +233,9 @@ class Runner:
             })
         previous = self._previous(feed)
 
+        if detail.get("outvoted"):
+            log(f"[warn] {feed}: outvoted by the 2-of-3 majority: "
+                f"{detail['outvoted']} (split: {detail.get('split')})")
         if outcome in ("verified", "unverified"):
             agreeing = [r["source_id"] for r in voter_results
                         if r["ok"] and r.get("source_date") == self.today
@@ -286,8 +289,10 @@ class Runner:
                     log(f"[skip] {feed}: conflict unchanged; nothing written")
             return 2
 
-        # stale / no-data: keep the previous file, mark it stale if we have one.
-        log(f"[error] {feed}: no fresh source ({outcome}); "
+        # stale / no-data / single-source: keep the previous file, mark
+        # it stale if we have one. "single-source" = exactly one fresh
+        # voter; one voice never publishes (2-of-3 rule, vote.py).
+        log(f"[error] {feed}: no fresh majority ({outcome}); "
             f"fresh={detail['fresh']}, stale={detail['stale']}, "
             f"failed={detail['failed']}, incomplete={detail['incomplete']}")
         if previous is not None and previous.get("status") != "stale":

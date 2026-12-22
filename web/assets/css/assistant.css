@@ -534,3 +534,25 @@ body.settings-open { overflow: hidden; }
 }
 .chat-shell, .chat-log, .msg .bubble { min-width: 0; max-width: 100%; }
 .msg .bubble { overflow-wrap: anywhere; }
+
+/* v48 (audit M9): answer footer = one row: layer badge (pill) + copy
+   action (>= 44px button), wrapping only when the column is narrow. */
+.msg-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 10px;
+}
+.msg-foot .answer-layer {
+  margin: 0; display: inline-flex; align-items: center;
+  min-height: 32px; padding: 4px 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  background: var(--surface-2); line-height: 1.4;
+}
+.msg-foot .msg-actions { margin: 0; }
+.msg-foot .copyans {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border); border-radius: var(--radius-pill);
+  min-height: 44px; padding: 6px 14px;
+}
+/* Reserve the empty-state block's height so the greeting does not
+   jump when the chips render (audit M1, CLS). */
+.chat-empty { min-height: 280px; }

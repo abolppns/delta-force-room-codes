@@ -130,6 +130,9 @@ SCHEMA_FOR = {
     "gear.json": "gear.schema.json",
     "consumables.json": "consumables.schema.json",
     "search-index.json": "search-index.schema.json",
+    # v48 (audit sec#10): these were never checked by --all.
+    "telegram-news.json": "telegram-news.schema.json",
+    "missions.json": "missions.schema.json",
 }
 
 
@@ -144,6 +147,9 @@ def main(argv):
     if "--all" in argv:
         for data_name, schema_name in SCHEMA_FOR.items():
             pairs.append((ROOT / "schemas" / schema_name, ROOT / "data" / data_name))
+        # The Telegram review archive (not deployed) uses the same schema.
+        pairs.append((ROOT / "schemas" / "telegram-news.schema.json",
+                      ROOT / "drafts" / "telegram-news.json"))
         # Phase 9: one data file per Operations map, all against the
         # same schema (data/maps/<slug>.json, built by
         # scripts/build_map_data.py).

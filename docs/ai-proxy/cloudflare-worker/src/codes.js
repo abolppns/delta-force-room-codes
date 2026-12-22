@@ -8,9 +8,10 @@
  * Worker when the static feed is not today's: the Worker fetches the
  * same three public voter pages the Python pipeline uses, parses
  * them with the same structure anchors, and applies the same vote
- * (complete six-map set + source's own date == today UTC; 2+ fresh
- * agreeing = verified, 1 = unverified, disagreement = conflict and
- * NO codes are returned). Nothing is invented and no secret is
+ * (complete six-map set + source's own date == today UTC; a strict
+ * majority of 2+ fresh voters with the same six-map set = verified,
+ * the odd one out is reported as outvoted; a single fresh voter or
+ * no majority returns NO codes — status "single-source" / "conflict"). Nothing is invented and no secret is
  * involved: the sources are public pages, fetched with an honest
  * User-Agent, at most once per cache window (10 min) no matter how
  * many visitors ask.
@@ -54,6 +55,10 @@ export const CODE_SOURCES = [
 const CODE_RE = /^[0-9]{4}$/;
 const UA = "DeltaWatch/1.0 (+https://github.com/abolppns/delta-force-room-codes)";
 export const CODES_CACHE_SECONDS = 600;
+/* An empty answer ("not yet rotated", conflict, single source) is
+ * cached briefly too, so a crowd in that window does not turn every
+ * visit into three upstream scrapes. */
+export const CODES_NEGATIVE_CACHE_SECONDS = 120;
 
 function canonical(name) {
   return ALIASES[String(name || "").trim().toLowerCase()] || null;
@@ -146,24 +151,39 @@ export function isComplete(codes) {
     (m) => typeof codes[m] === "string" && CODE_RE.test(codes[m]));
 }
 
-/* Same vote as scripts/core/vote.py. Returns
- * { status, codes|null, fresh:[ids] }. */
+/* Same vote as scripts/core/vote.py (v48, 2-of-3 majority). Returns
+ * { status, codes|null, fresh:[ids], outvoted:[ids] }. */
+function sameSet(a, b) {
+  return MAPS.every((m) => a[m] === b[m]);
+}
+
 export function vote(results, today) {
   const fresh = results.filter(
     (r) => r.ok && isComplete(r.codes) && r.source_date === today);
-  if (!fresh.length) return { status: "stale", codes: null, fresh: [] };
-  const first = fresh[0].codes;
-  for (const other of fresh.slice(1)) {
-    if (MAPS.some((m) => other.codes[m] !== first[m])) {
-      return { status: "conflict", codes: null,
-               fresh: fresh.map((r) => r.id) };
-    }
+  if (!fresh.length) return { status: "stale", codes: null, fresh: [], outvoted: [] };
+  if (fresh.length === 1) {
+    // One voice never publishes.
+    return { status: "single-source", codes: null,
+             fresh: fresh.map((r) => r.id), outvoted: [] };
   }
-  return {
-    status: fresh.length >= 2 ? "verified" : "unverified",
-    codes: first,
-    fresh: fresh.map((r) => r.id),
-  };
+  const groups = [];
+  for (const r of fresh) {
+    const g = groups.find((x) => sameSet(x.codes, r.codes));
+    if (g) g.members.push(r); else groups.push({ codes: r.codes, members: [r] });
+  }
+  groups.sort((a, b) => b.members.length - a.members.length);
+  const top = groups[0];
+  const runnerUp = groups[1] ? groups[1].members.length : 0;
+  if (top.members.length >= 2 && top.members.length > runnerUp) {
+    return {
+      status: "verified",
+      codes: top.codes,
+      fresh: top.members.map((r) => r.id),
+      outvoted: fresh.filter((r) => !top.members.includes(r)).map((r) => r.id),
+    };
+  }
+  return { status: "conflict", codes: null,
+           fresh: fresh.map((r) => r.id), outvoted: [] };
 }
 
 async function fetchSource(source, today, fetchFn) {
@@ -172,7 +192,9 @@ async function fetchSource(source, today, fetchFn) {
     const res = await fetchFn(source.url, {
       headers: { "User-Agent": UA, Accept: "text/html" },
       signal: AbortSignal.timeout(8000),
-      cf: { cacheTtl: CODES_CACHE_SECONDS, cacheEverything: false },
+      // cacheEverything: HTML is only edge-cached with it on, so the
+      // public sources see one fetch per window (audit sec#7).
+      cf: { cacheTtl: CODES_CACHE_SECONDS, cacheEverything: true },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const html = await res.text();
@@ -219,7 +241,7 @@ export async function liveCodes(fetchFn = fetch, now = new Date()) {
     codes: MAPS.map((map) => ({
       map, code: outcome.codes[map], valid_from: today,
       valid_until: null, fetched_at: generated,
-      status: outcome.status === "verified" ? "verified" : "unverified",
+      status: "verified",
       sources: outcome.fresh,
     })),
   };

@@ -1142,7 +1142,9 @@ class TestAssistantLayersStatic(unittest.TestCase):
         # WebLLM loads ONLY via dynamic import on explicit action:
         # no static script tag, no top-level import.
         html = PAGE.read_text(encoding="utf-8")
-        self.assertNotIn("web-llm", html)
+        # v48: the CSP names the pinned WebLLM path (script-src), but
+        # the page itself has no <script> that loads it.
+        self.assertNotRegex(html, r"<script[^>]*web-llm")
         self.assertIn("import(WEBLLM_CDN)", js)
         for needle in (".settings-choices", ".settings-input",
                        ".answer-layer", ".quota-pop"):
@@ -1175,7 +1177,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_sw_preserves_device_model_caches(self):
         sw = (ROOT / "web" / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v47";', sw)
+        self.assertIn('var CACHE = "dft-v48";', sw)
         self.assertIn('k.indexOf("dft-") === 0', sw)
 
 

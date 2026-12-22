@@ -35,8 +35,18 @@
  * can only distort the tamperer's own answer.
  */
 
-import { liveCodes, CODES_CACHE_SECONDS } from "./codes.js";
+import { liveCodes, CODES_CACHE_SECONDS, CODES_NEGATIVE_CACHE_SECONDS } from "./codes.js";
 import { liveNews, NEWS_CACHE_SECONDS } from "./news.js";
+import {
+  UsageCounter, clientIp, edgeRateLimited, dailyLimited, turnstileOk,
+} from "./limits.js";
+
+// The Durable Object class must be exported from the Worker's main
+// module (wrangler.toml [[durable_objects.bindings]]).
+export { UsageCounter };
+
+/* Short cache for EMPTY live answers (/codes, /news): see codes.js. */
+const NEGATIVE_CACHE_SECONDS = CODES_NEGATIVE_CACHE_SECONDS;
 
 const DEFAULT_ALLOWED_ORIGIN = "https://abolppns.github.io";
 const MAX_BODY_BYTES = 16_384;
@@ -47,12 +57,11 @@ const MAX_CONTEXT_TOTAL_CHARS = 6_000;
 const MAX_ANSWER_CHARS = 2_000;
 const UPSTREAM_TIMEOUT_MS = 20_000;
 
-/* Best-effort, per-isolate rate limiting. Cloudflare may run several
- * isolates, so this is a brake, not a guarantee; the hard ceilings are
- * the provider quotas themselves (Workers AI daily Neurons / upstream
- * rate limits), and every failure falls back to LocalEngine. For a
- * strict global cap add a Cloudflare Rate Limiting rule on the Worker
- * route (see README-fa.md). */
+/* First-line, per-isolate brake. Since v48 the REAL limits are the
+ * shared ones in limits.js (Rate Limiting bindings + the UsageCounter
+ * Durable Object for the global/per-IP daily caps, both declared in
+ * wrangler.toml); this in-memory brake stays as a fallback when a
+ * binding is missing or erroring. */
 const buckets = new Map(); // ip -> { minuteStart, minuteCount, dayStart, dayCount }
 let globalDay = { start: 0, count: 0 };
 
@@ -138,7 +147,9 @@ function validatePayload(data) {
       ? item.href : null;
     context.push({ label, href, text });
   }
-  return { query, lang, context };
+  const turnstile = typeof data.turnstile === "string"
+    ? data.turnstile.slice(0, 4096) : "";
+  return { query, lang, context, turnstile };
 }
 
 function buildMessages({ query, lang, context }) {
@@ -443,7 +454,8 @@ export default {
       // static feed is not today's. Edge-cached for 10 minutes, so
       // the three public sources see at most ~6 fetches/hour from us
       // however many visitors ask; per-IP brake on top.
-      if (usageRateLimited(request)) {
+      if (usageRateLimited(request) ||
+          await edgeRateLimited(env.READ_RATE_LIMITER, clientIp(request))) {
         return fail(429, "rate limited", origin);
       }
       const cacheKey = new Request(
@@ -462,11 +474,13 @@ export default {
       }
       const feed = await liveCodes();
       const body = JSON.stringify(feed);
-      if (cache && feed.codes.length) {
+      if (cache) {
+        // Empty answers are cached too, briefly (audit sec#7), so the
+        // "not yet rotated" window costs one upstream round per 2 min.
+        const ttl = feed.codes.length ? CODES_CACHE_SECONDS : NEGATIVE_CACHE_SECONDS;
         const stored = new Response(body, {
           headers: { "Content-Type": "application/json; charset=utf-8",
-                     "Cache-Control":
-                       `public, max-age=${CODES_CACHE_SECONDS}` },
+                     "Cache-Control": `public, max-age=${ttl}` },
         });
         if (ctx.waitUntil) ctx.waitUntil(cache.put(cacheKey, stored));
         else await cache.put(cacheKey, stored);
@@ -481,7 +495,8 @@ export default {
       // Live official Steam news (see news.js): the site asks only
       // when its static feed is over 12 hours old. Edge-cached for
       // 30 minutes; empty items = keep the static feed, honestly stale.
-      if (usageRateLimited(request)) {
+      if (usageRateLimited(request) ||
+          await edgeRateLimited(env.READ_RATE_LIMITER, clientIp(request))) {
         return fail(429, "rate limited", origin);
       }
       const bucket = Math.floor(Date.now() / (NEWS_CACHE_SECONDS * 1000));
@@ -500,11 +515,11 @@ export default {
       }
       const feed = await liveNews();
       const body = JSON.stringify(feed);
-      if (cache && feed.items.length) {
+      if (cache) {
+        const ttl = feed.items.length ? NEWS_CACHE_SECONDS : NEGATIVE_CACHE_SECONDS;
         const stored = new Response(body, {
           headers: { "Content-Type": "application/json; charset=utf-8",
-                     "Cache-Control":
-                       `public, max-age=${NEWS_CACHE_SECONDS}` },
+                     "Cache-Control": `public, max-age=${ttl}` },
         });
         if (ctx.waitUntil) ctx.waitUntil(cache.put(cacheKey, stored));
         else await cache.put(cacheKey, stored);
@@ -516,7 +531,8 @@ export default {
       });
     }
     if (request.method === "GET" && url.pathname === "/usage") {
-      if (usageRateLimited(request)) {
+      if (usageRateLimited(request) ||
+          await edgeRateLimited(env.READ_RATE_LIMITER, clientIp(request))) {
         return fail(429, "rate limited", origin);
       }
       return json(usageSnapshot(env), 200, origin);
@@ -530,6 +546,12 @@ export default {
     }
     const declared = Number(request.headers.get("Content-Length") || 0);
     if (declared > MAX_BODY_BYTES) return fail(413, "body too large", origin);
+    const ip = clientIp(request);
+    // Shared per-IP minute limit (Rate Limiting binding), then the
+    // per-isolate brake.
+    if (await edgeRateLimited(env.ASK_RATE_LIMITER, ip)) {
+      return fail(429, "rate limited", origin);
+    }
     if (rateLimited(request, env)) return fail(429, "rate limited", origin);
 
     let raw;
@@ -548,6 +570,16 @@ export default {
       payload = null;
     }
     if (!payload) return fail(400, "invalid payload", origin);
+    // Optional Turnstile proof (TURNSTILE_ENABLED, default off).
+    if (!(await turnstileOk(env, payload.turnstile, ip))) {
+      return fail(403, "verification required", origin);
+    }
+    // Real global + per-IP daily caps (Durable Object). Counted only
+    // for valid requests that will reach the model.
+    const daily = await dailyLimited(env, ip,
+      intEnv(env, "RATE_PER_DAY_PER_IP", 120),
+      intEnv(env, "RATE_GLOBAL_PER_DAY", 300));
+    if (daily && daily.limited) return fail(429, "daily limit reached", origin);
 
     usageState().requests += 1;
     let text;
@@ -578,4 +610,4 @@ export default {
 };
 
 // Exported for unit tests only.
-export const _test = { validatePayload, buildMessages, cleanAnswer, modelChain, DEFAULT_MODEL_CHAIN, usageSnapshot, estimateNeurons, recordAttempt, resetUsage: () => { usageDay = null; } };
+export const _test = { NEGATIVE_CACHE_SECONDS, validatePayload, buildMessages, cleanAnswer, modelChain, DEFAULT_MODEL_CHAIN, usageSnapshot, estimateNeurons, recordAttempt, resetUsage: () => { usageDay = null; } };

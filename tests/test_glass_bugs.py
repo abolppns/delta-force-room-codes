@@ -36,8 +36,9 @@ class GlassBugs(unittest.TestCase):
     def test_light_glass_tokens(self):
         tokens = read("web/assets/css/tokens.css")
         # both light blocks (explicit + prefers-color-scheme)
-        self.assertEqual(tokens.count("--glass-bg: rgb(255 253 248 / 0.86);"), 2)
-        self.assertEqual(tokens.count("--glass-line: rgb(122 106 79 / 0.38);"), 2)
+        # v48 light theme: cool mint paper (was warm sand).
+        self.assertEqual(tokens.count("--glass-bg: rgb(255 255 255 / 0.86);"), 2)
+        self.assertEqual(tokens.count("--glass-line: rgb(63 111 98 / 0.38);"), 2)
 
     def test_hero_cache_first_and_loading_label(self):
         wiki = read("web/assets/js/wiki.js")
@@ -51,7 +52,7 @@ class GlassBugs(unittest.TestCase):
         self.assertIn('.bottom-nav-link[aria-current="page"] span { color: var(--on-accent); }', css)
 
     def test_cache_bumped(self):
-        self.assertIn('var CACHE = "dft-v47";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v48";', read("web/sw.js"))
 
 
 if __name__ == "__main__":

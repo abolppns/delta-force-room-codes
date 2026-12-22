@@ -43,6 +43,7 @@ after 3 failed runs (~90 minutes).
 """
 
 import argparse
+import os
 import json
 import sys
 import urllib.error
@@ -141,8 +142,11 @@ def post_webhook(url, message, timeout=10):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", default="data")
-    parser.add_argument("--webhook-url", default=None,
-                        help="Optional alert webhook (Discord/Telegram).")
+    parser.add_argument("--webhook-url",
+                        default=os.environ.get("HEALTH_WEBHOOK_URL") or None,
+                        help="Optional alert webhook (Discord/Telegram). "
+                             "Default: $HEALTH_WEBHOOK_URL (the workflow "
+                             "passes the secret via env, not argv).")
     parser.add_argument("--now", default=None,
                         help="ISO-8601 UTC 'now' override (tests / "
                              "replaying a check); default: real clock.")

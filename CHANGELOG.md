@@ -5,6 +5,38 @@ All notable changes to Delta Force Tracker. Format follows
 
 ## [Unreleased]
 
+## [0.9.1] — 2026-12-22 (audit fixes, SW cache `dft-v48`)
+
+Fixes from the 2026-12-22 code, security and UI audits. CI is green again (the liquid-glass theme had broken two checks).
+
+### Changed
+
+- **Door codes: 2-of-3 majority (security #6).** At least two fresh sources must agree on the full six-map set and outnumber every other answer. One wrong or compromised source is now outvoted and logged instead of blocking today's codes. A single source alone no longer publishes: the feed reports `single-source`, keeps the previous codes and shows them as stale. A 1-vs-1 split stays a conflict. The same rule is used by the scripts and the Worker's live `/codes`.
+- **Telegram news: only approved stories are published (security #4).** Drafts and rejected stories, with their posters, move to `drafts/` (not deployed). `scripts/telegram_news.py --publish-only` rebuilds the public `data/telegram-news.json` and `web/assets/img/news/` from approved items only. The Telegram workflow runs it every time, so its first run after this release also moves the old drafts out. `scripts/approve_news.py` works on the archive and republishes.
+- **Assistant proxy limits (security #1).** New `src/limits.js`: Workers Rate Limiting bindings per IP per minute (`/ask` 10, reads 30) and one SQLite Durable Object (`USAGE_COUNTER`) for the real global and per-IP daily caps (300 a day for everyone, 120 a day per IP). These replace per-isolate guesses. Optional Turnstile gate, off by default. Empty `/codes` and `/news` answers are cached briefly so they cannot be used to make many upstream requests (#7). Everything is declared in `wrangler.toml`, with no dashboard step.
+- **Analytics statement (security #8).** SECURITY.md and the README now say plainly that the site counts aggregate, cookieless pageviews with GoatCounter. The old text said "no analytics".
+- **Deploy waits for CI (code F7).** Code pushes deploy only after CI passed on `main`. Data workflows still trigger the deploy, and the deploy job validates every feed before publishing.
+- **Light theme (UI H1).** The light theme has its own mint-paper palette and liquid-glass tokens. Before, dark text sat on the black liquid background.
+
+### Fixed
+
+- liquid.js: the canvas now goes after the skip link, and the `innerHTML` sink is gone (code F1, F2: the CI blockers). The WebGL layer runs once per document, so in-app navigation no longer leaks a context and an animation loop each time (F3). The hard-coded Persian status strings were removed (F13).
+- Glass dropdowns follow the page language and programmatic value changes, work in LTR, and have listbox/option roles, keyboard support and visible focus. An outside tap no longer activates the control under it (F4, F5, UI H3).
+- i18n: both languages are fetched in parallel, the fallback is kept, and a missing string never shows a raw key. Page titles fall back to the app name (UI H2). `t()` now replaces every copy of a placeholder (F15). There are 3 new keys for the tools-hub timer (1,327 -> 1,330). The timer no longer reads like a clock time (UI M8).
+- Service worker `dft-v48`: precache bypasses the HTTP cache (F6), offline misses return an honest 504 (F8), and the Warfare posters are precached (F9).
+- Door-code refresh is single-flight (F11). The home hero slider stops when its page is gone after soft navigation (F10).
+- CSP `script-src` is narrowed to the pinned WebLLM path, without `blob:` (security #2). The mini app's inline code moved to `miniapp.js`/`miniapp.css`, so it no longer needs `'unsafe-inline'`, and its links are checked (#5). The main site busts out of frames (#11).
+- GitHub Actions are pinned by full commit SHA, and `wrangler` is pinned to an exact version with a lockfile (#3). Workflow inputs and secrets go through `env:` (#9). Data commits only happen when validation passed (#10).
+- Telegram posters download only from Telegram CDN hosts, with a pixel cap (#12). The schema pins source URLs.
+- UI: layout shift is reduced (reserved sizes for codes and the tools hub, M1). The Operations map pages are in search (M3). Map markers have a 44 px tap target and an accessible name (M4). Less map crowding on mobile (M5). Tap targets are at least 40 px (M6), the hero subtitle sits on a scrim (M7), and the assistant answer footer is one row (M9). The language button's name starts with its visible text (L1).
+
+### Tests
+
+- New: `tests/test_audit_fixes.py` (28, including a real-browser check `tests/audit_fixes_check.mjs`) and `docs/ai-proxy/cloudflare-worker/test/limits.test.mjs`. Worker tests: 30 of 30 pass.
+- Expected values updated for the intended changes: i18n count 1,330, mint light-theme tokens, 44 px marker tap target, the CSP that names WebLLM, and the page-title fallback. `tests/soft_nav_check.mjs` (local only) was updated to the current bottom nav.
+
+### Earlier changes since 0.9.0 (previously listed under Unreleased)
+
 ### Added
 
 - **Season screenshot snapshot (2026-12-21).** In-game screenshots transcribed into their existing sections: Hot Zone and 1v1 modes on Operations; AZ3 Supercritical on the AZ3 hub; Aurora season missions, the 3x3 Safe Box path, all seven Fate Contracts (full Thrifty objectives/rewards), Desmoulins Reborn, achievements and the Zero Dam terminal on Missions & Quests (no longer empty; objectives not visible in screenshots are labelled as not shown and truncated names are not guessed); Nox — Naked Snake, Ahsarah Bazaar, Passkey Quantum Keys and top-up packs on Market; departments/supply and Black Site notes on Black Site; Collection Room and EDC Tool Kit on Collectibles; Desmoulins event stats on Operators. Prices and remaining times are labelled as the 2026-12-21 snapshot. No personal account data is published. SW cache `dft-v42`. This package also carries the unpushed CI-health fixes, so it supersedes `fixes-ci-health.zip`.
