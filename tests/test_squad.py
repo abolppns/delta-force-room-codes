@@ -260,7 +260,7 @@ class TestSquadPage(unittest.TestCase):
         self.assertEqual(fa["title"]["squad"], "تیم من")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v43";', self.sw)
+        self.assertIn('var CACHE = "dft-v44";', self.sw)
         self.assertIn('"./squad.html"', self.sw)
         self.assertIn('"./assets/js/squad.js"', self.sw)
 

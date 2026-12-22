@@ -51,7 +51,7 @@ class GlassBugs(unittest.TestCase):
         self.assertIn('.bottom-nav-link[aria-current="page"] span { color: var(--on-accent); }', css)
 
     def test_cache_bumped(self):
-        self.assertIn('var CACHE = "dft-v43";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v44";', read("web/sw.js"))
 
 
 if __name__ == "__main__":
