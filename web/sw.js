@@ -123,6 +123,7 @@ var SHELL = [
   "./rotation.html",
   "./missions.html",
   "./tools.html",
+  "./community.html",
   "./squad.html",
   "./search.html",
   "./operations.html",

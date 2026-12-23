@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Delta Watch tools hub — live map rotation, today's door codes, loot profit calculator and route planner.">
+<meta property="og:title" content="Community — Delta Watch">
+<meta property="og:description" content="Delta Watch tools hub — live map rotation, today's door codes, loot profit calculator and route planner.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://cdn.th.gl; style-src 'self'; script-src 'self' https://gc.zgo.at https://esm.run/@mlc-ai/web-llm@0.2.89 https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/ 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://*.goatcounter.com https://delta-assistant-proxy.abwalfdlmhmwdy40.workers.dev https://openrouter.ai https://api.groq.com https://freemodel.in https://generativelanguage.googleapis.com https://esm.run https://cdn.jsdelivr.net https://huggingface.co https://cdn-lfs.huggingface.co https://*.hf.co https://raw.githubusercontent.com http://localhost:* http://127.0.0.1:*; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/liquid.css">
+<title>Community — Delta Watch</title>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="nav.skip_link">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button id="nav-toggle" class="icon-btn" type="button" aria-expanded="false" aria-controls="drawer" data-i18n-aria="nav.menu" aria-label="Menu"></button>
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-name" data-i18n="app.name">Delta Watch</span>
+    </a>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" data-i18n-aria="common.theme" aria-label="Theme"></button>
+      <button id="music-toggle" class="icon-btn" type="button" data-i18n-aria="music.toggle_label" aria-label="Music" aria-pressed="false"></button>
+      <button id="lang-toggle" class="icon-btn" type="button" aria-label="Language">EN</button>
+    </div>
+  </div>
+</header>
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Main">
+  <div class="drawer-inner">
+    <div class="drawer-group">
+      <a class="nav-link" href="index.html" data-i18n="nav.home">Home</a>
+      <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
+      <a class="nav-link" href="rotation.html" data-i18n="nav.rotation">Map rotation</a>
+      <a class="nav-link" href="missions.html" data-i18n="nav.missions">Missions</a>
+      <a class="nav-link" href="tools.html" data-i18n="nav.tools">Tools</a>
+      <a class="nav-link" href="squad.html" data-i18n="nav.squad">My squad</a>
+      <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">دستیار دلتا</a>
+      <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
+      <a class="nav-link nav-sub" href="ops-zero-dam.html" data-i18n="maps.zero_dam">Zero Dam</a>
+      <a class="nav-link nav-sub" href="ops-layali-grove.html" data-i18n="maps.layali">Layali Grove</a>
+      <a class="nav-link nav-sub" href="ops-space-city.html" data-i18n="maps.space_city">Space City</a>
+      <a class="nav-link nav-sub" href="ops-tide-prison.html" data-i18n="maps.tide_prison">Tide Prison</a>
+      <a class="nav-link nav-sub" href="ops-brakkesh.html" data-i18n="maps.brakkesh">Brakkesh</a>
+      <a class="nav-link nav-sub" href="ops-az3.html" data-i18n="maps.az3">AZ3</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="warfare.html" data-i18n="nav.warfare">Warfare</a>
+    </div>
+    <div class="drawer-group">
+      <a class="nav-link" href="builds.html" data-i18n="nav.builds">Builds</a>
+      <a class="nav-link" href="weapons.html" data-i18n="nav.weapons">Weapons</a>
+      <a class="nav-link" href="news.html" data-i18n="nav.news">News</a>
+      <a class="nav-link" href="history.html" data-i18n="nav.history">History</a>
+      <a class="nav-link" href="market.html" data-i18n="nav.market">Market &amp; boss</a>
+      <a class="nav-link" href="about.html" data-i18n="nav.about">About</a>
+    </div>
+    <div class="drawer-group">
+      <p class="drawer-heading" data-i18n="nav.database">Database</p>
+      <a class="nav-link" href="operators.html" data-i18n="nav.operators">Operators</a>
+      <a class="nav-link" href="ammo-chart.html" data-i18n="nav.ammo_chart">Ammo chart</a>
+      <a class="nav-link" href="fishing.html" data-i18n="nav.fishing">Fishing</a>
+      <a class="nav-link" href="blacksite.html" data-i18n="nav.blacksite">Black Site</a>
+      <a class="nav-link" href="collectibles.html" data-i18n="nav.collectibles">Collectibles</a>
+      <a class="nav-link" href="crafting.html" data-i18n="nav.crafting">Crafting</a>
+      <a class="nav-link" href="gear.html" data-i18n="nav.gear">Gear</a>
+      <a class="nav-link" href="consumables.html" data-i18n="nav.consumables">Consumables</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section class="card"><h1>جامعه و پیشرفت</h1><p class="muted">علاقه‌مندی، چالش روزانه، امتیاز و نشان روی همین گوشی ذخیره می‌شود.</p></section>
+<section class="card"><h2>⭐ علاقه‌مندی‌ها</h2><div id="fav-list"></div>
+<label>نام صفحه یا مورد <input id="fav-name" class="tools-input"></label>
+<label>لینک <input id="fav-url" class="tools-input" placeholder="codes.html"></label>
+<button id="fav-add" class="btn" type="button">افزودن</button>
+<h3>پشتیبان علاقه‌مندی‌ها</h3>
+<button id="fav-export" class="btn" type="button">دانلود پشتیبان</button>
+<label>بازیابی پشتیبان <input id="fav-import" type="file" accept="application/json"></label></section>
+<section class="card"><h2>🎯 چالش روزانه و امتیاز</h2><p id="challenge"></p><p id="points"></p><p id="badges"></p>
+<button id="challenge-done" class="btn" type="button">انجام شد</button>
+<h3>رتبه‌بندی</h3><p class="muted">رتبه‌بندی سراسری بدون سرور ممکن نیست؛ امتیاز تو روی همین گوشی است.</p><p id="leaderboard"></p></section>
+<section class="card"><h2>👥 پیدا کردن تیم</h2>
+<label>نام بازی <input id="team-name" class="tools-input"></label>
+<label>نقشه یا حالت <input id="team-mode" class="tools-input"></label>
+<button id="team-make" class="btn" type="button">ساخت متن دعوت</button>
+<textarea id="team-text" class="tools-input" rows="3" readonly></textarea>
+<button id="team-copy" class="btn" type="button">کپی متن</button></section>
+<section class="card"><h2>🐞 گزارش خطا</h2>
+<label>توضیح خطا <textarea id="report-text" class="tools-input" rows="3"></textarea></label>
+<a id="report-link" class="btn" href="https://github.com/abolppns/delta-force-room-codes/issues/new" target="_blank" rel="noopener">ثبت گزارش</a></section>
+<section class="card"><h2>❓ پرسش‌های پرتکرار</h2>
+<details><summary>کدها کی عوض می‌شوند؟</summary><p>حدود نیمه‌شب به وقت جهانی، نزدیک 3:30 تهران.</p></details>
+<details><summary>علاقه‌مندی‌ها کجا ذخیره می‌شوند؟</summary><p>روی همین گوشی؛ با پشتیبان می‌توانی منتقلشان کنی.</p></details>
+<details><summary>چرا رتبه‌بندی سراسری نیست؟</summary><p>سایت سرور ندارد و امتیازها محلی‌اند.</p></details></section>
+<section class="card"><h2>✉️ خبرنامه هفتگی</h2><p class="muted">ارسال ایمیل هفتگی بدون سرور ممکن نیست؛ خبرهای تازه در صفحه خبرها و ربات تلگرام منتشر می‌شود.</p>
+<a class="btn" href="news.html">دیدن خبرها</a></section>
+</main>
+
+<footer class="site-footer">
+  <span dir="ltr">© 2026 abolppns — All rights reserved</span> ·
+  <span data-i18n="about.disclaimer_title">Unofficial fan project</span> ·
+  <a href="about.html" data-i18n="nav.about">About</a>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/analytics-config.js"></script>
+<script src="assets/js/analytics.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/community.js"></script>
+  <script src="assets/js/liquid.js" defer></script>
+<script src="assets/js/autoupdate.js" defer></script>
+</body>
+</html>
