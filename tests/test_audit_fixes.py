@@ -100,7 +100,7 @@ class TestServiceWorker(unittest.TestCase):
         self.assertGreaterEqual(self.sw.count('statusText: "Offline"'), 4)
 
     def test_version_and_new_files(self):
-        self.assertIn('var CACHE = "dft-v49";', self.sw)
+        self.assertIn('var CACHE = "dft-v50";', self.sw)
         for rel in ("./assets/js/miniapp.js", "./assets/css/miniapp.css",
                     "./assets/img/maps/warfare-poster-01.webp"):
             self.assertIn(f'"{rel}"', self.sw)

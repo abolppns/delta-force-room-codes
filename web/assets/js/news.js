@@ -1,7 +1,8 @@
 /* Delta Watch — News screen.
    Two sources, one page:
    - Telegram channels (data/telegram-news.json): merged stories from
-     six public channels; only status="approved" items render.
+     six public channels; approved + fresh draft items render,
+     drafts labelled «گزارش کانال» (unverified).
      Category filter tabs, poster cards (mockup-15), relative time,
      source channel, «مهم» badge, share + original link, 20/page.
    - Official Steam announcements (data/news-feed.json): the original
@@ -116,7 +117,7 @@
     if (tgResult && tgResult.data) {
       present = {};
       (tgResult.data.items || []).forEach(function (item) {
-        if (item.status === "approved") present[item.category] = true;
+        if (item.status !== "rejected") present[item.category] = true;
       });
       if (catFilter !== "all" && !present[catFilter]) catFilter = "all";
     }
@@ -224,7 +225,7 @@
     }
 
     var src = DFT.el("div", "tg-src");
-    var label = item.verified
+    var label = item.verified && item.status === "approved"
       ? tt("news.official_source", "کانال رسمی", "Official channel")
       : tt("news.channel_report", "گزارش کانال", "Channel report");
     /* Other channels, deduped (merged stories can list the same
@@ -278,7 +279,7 @@
     var container = document.getElementById("tg-news");
     if (!tgResult || !tgResult.data) return;
     var items = (tgResult.data.items || []).filter(function (item) {
-      return item.status === "approved";
+      return item.status === "approved" || item.status === "draft";
     });
     var shown = items.filter(function (item) {
       return catFilter === "all" || item.category === catFilter;

@@ -5,7 +5,7 @@ Reads the six public channels (scripts/adapters/telegram.py) through
 Telegram's public preview https://t.me/s/<channel> — no login, no
 joining, no server, no secrets — and maintains data/telegram-news.json.
 
-Flow (every 6h in .github/workflows/update-telegram-news.yml):
+Flow (hourly in .github/workflows/update-telegram-news.yml):
 
   fetch (polite, rate-limited) -> parse -> skip ads/clips (logged)
   -> categorise -> de-duplicate across channels (one story, primary =
@@ -15,9 +15,12 @@ Flow (every 6h in .github/workflows/update-telegram-news.yml):
   credited; never hotlinked) -> merge into data/telegram-news.json
   as status="draft".
 
-Only status="approved" items render on the site. Spider approves
-drafts with scripts/approve_news.py or by editing the JSON in the
-GitHub web UI (docs/telegram-news-fa.md).
+Fresh stories publish immediately (2026-12-23, Spider: news was
+stale waiting for approval): approved items plus drafts up to
+PUBLIC_DRAFT_MAX_AGE_DAYS old, capped at PUBLIC_MAX_ITEMS newest.
+Unapproved items are forced verified=false so the site labels them
+«گزارش کانال» (channel report, unverified); rejected items never
+publish. Spider can still approve/reject with scripts/approve_news.py.
 
 SUMMARY LIMITATION (honest, by design): GitHub Actions has no LLM
 API key, so the pipeline cannot write a real Persian/English summary.
@@ -88,6 +91,10 @@ USER_AGENT = ("DeltaForceTracker/1.0 "
               "(+https://github.com/abolppns/delta-force-room-codes)")
 
 MAX_ITEMS = 200          # archive cap (approved/sample kept first)
+PUBLIC_MAX_ITEMS = 60    # public feed cap (newest first)
+PUBLIC_DRAFT_MAX_AGE_DAYS = 30   # unapproved stories publish while fresh
+PUBLIC_APPROVED_MAX_AGE_DAYS = 45  # older approved stories retire
+ARCHIVE_MAX_AGE_DAYS = 90  # drafts/rejected older than this are pruned
 MAX_IMAGE_BYTES = 120_000
 MAX_IMAGE_WIDTH = 800
 BACKFILL_IMAGE_WIDTH = 640
@@ -489,6 +496,7 @@ def build_document(items, channel_status):
             counts[i["category"]] = counts.get(i["category"], 0) + 1
         elif i.get("status") == "draft":
             draft += 1
+            counts[i["category"]] = counts.get(i["category"], 0) + 1
     return {
         "schema_version": 1,
         "generated_at": now_iso(),
@@ -523,12 +531,12 @@ def scrub_public_text(text):
 
 def publish(items, channel_status, data_file=DATA_FILE, img_dir=IMG_DIR,
             draft_img_dir=DRAFT_IMG_DIR):
-    """Write the PUBLIC feed: approved stories only (audit sec#4).
+    """Write the PUBLIC feed: approved + fresh draft stories.
 
-    * Approved posters are copied from drafts/img/news into
-      web/assets/img/news (once); an approved item whose poster is
+    * Published posters are copied from drafts/img/news into
+      web/assets/img/news (once); a published item whose poster is
       nowhere falls back to the section banner (image null).
-    * Every file in web/assets/img/news that no approved story uses
+    * Every file in web/assets/img/news that no published story uses
       is removed from the site: a draft's poster moves back to the
       draft folder, anything else (rejected, orphan) is deleted.
     * Draft-folder posters of rejected stories are deleted.
@@ -540,11 +548,23 @@ def publish(items, channel_status, data_file=DATA_FILE, img_dir=IMG_DIR,
         name = _poster_name(item)
         if name:
             by_name[name] = item
-    approved = []
+    now = datetime.now(timezone.utc)
+    def _age_days(it):
+        dt = _parse_dt(it.get("date"))
+        return (now - dt).total_seconds() / 86400 if dt else 9999
+    candidates = []
     for item in items:
-        if item.get("status") != "approved":
-            continue
+        st = item.get("status")
+        if st == "approved" and _age_days(item) <= PUBLIC_APPROVED_MAX_AGE_DAYS:
+            candidates.append(item)
+        elif st == "draft" and _age_days(item) <= PUBLIC_DRAFT_MAX_AGE_DAYS:
+            candidates.append(item)
+    candidates.sort(key=lambda i: i.get("date") or "", reverse=True)
+    approved = []
+    for item in candidates[:PUBLIC_MAX_ITEMS]:
         item = dict(item)
+        if item.get("status") != "approved":
+            item["verified"] = False  # «گزارش کانال» until approved
         for field in ("summary_source", "title_source", "extra_detail"):
             item[field] = scrub_public_text(item.get(field, ""))
         name = _poster_name(item)
@@ -554,8 +574,8 @@ def publish(items, channel_status, data_file=DATA_FILE, img_dir=IMG_DIR,
                 img_dir.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(draft, pub)
             if pub.exists():
-                if draft.exists():
-                    draft.unlink()
+                if draft.exists() and item.get("status") == "approved":
+                    draft.unlink()  # drafts keep their archive poster
             else:
                 item["image"] = None
                 item["image_credit"] = None
@@ -605,6 +625,12 @@ def publish_only(archive_file=ARCHIVE_FILE, data_file=DATA_FILE):
     Idempotent; also performs the one-time v48 migration."""
     archive = load_archive(archive_file, data_file)
     items = archive.get("items") or []
+    _now = datetime.now(timezone.utc)
+    def _old(it):
+        dt = _parse_dt(it.get("date"))
+        return dt is not None and (_now - dt).days > ARCHIVE_MAX_AGE_DAYS
+    items = [i for i in items
+             if not (_old(i) and i.get("status") in ("draft", "rejected"))]
     channels = archive.get("channels") or []
     if not channels:
         log("ERROR: no archive or public feed to publish from")
@@ -617,7 +643,9 @@ def publish_only(archive_file=ARCHIVE_FILE, data_file=DATA_FILE):
         Path(archive_file).parent.mkdir(parents=True, exist_ok=True)
         atomic_write(Path(archive_file), canonical_json(full))
     doc = publish(items, channels, data_file)
-    log(f"published {doc['counts']['approved']} approved stor(y/ies); "
+    log(f"published {len(doc['items'])} stor(y/ies) "
+        f"({doc['counts']['approved']} approved, "
+        f"{doc['counts']['draft']} fresh channel reports); "
         f"archive holds {len(items)}")
     return 0
 

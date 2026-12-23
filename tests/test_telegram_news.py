@@ -185,3 +185,36 @@ class TestFailSafe(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestFreshPublish(unittest.TestCase):
+    def test_fresh_draft_publishes_unverified_old_and_rejected_do_not(self):
+        from datetime import datetime, timedelta, timezone
+        now = datetime.now(timezone.utc)
+        def item(i, status, days):
+            return {"id": i, "status": status, "category": "general",
+                    "important": False, "verified": True,
+                    "date": (now - timedelta(days=days)).strftime(
+                        "%Y-%m-%dT%H:%M:%SZ"),
+                    "title_fa": "", "title_en": "", "title_source": i,
+                    "summary_fa": "", "summary_en": "",
+                    "summary_source": i, "extra_detail": "",
+                    "source_lang": "en", "needs_translation": False,
+                    "image": None, "image_credit": None,
+                    "sources": [{"channel": "c", "name_fa": "c",
+                                 "name_en": "c", "official": True,
+                                 "url": "https://t.me/c/1"}],
+                    "disagreements": [], "sample": False}
+        items = [item("fresh", "draft", 1), item("old", "draft", 60),
+                 item("rej", "rejected", 1), item("ok", "approved", 10),
+                 item("stale-ok", "approved", 90)]
+        chans = [{"username": "c", "name_fa": "c", "name_en": "c",
+                  "official": True, "url": "https://t.me/c",
+                  "status": "ok", "fetched_at": "2026-12-23T00:00:00Z",
+                  "posts": 1}]
+        with tempfile.TemporaryDirectory() as td:
+            doc = tn.publish(items, chans, Path(td) / "n.json",
+                             Path(td) / "img", Path(td) / "dimg")
+        got = {i["id"]: i for i in doc["items"]}
+        self.assertEqual(set(got), {"fresh", "ok"})
+        self.assertFalse(got["fresh"]["verified"])  # «گزارش کانال»
