@@ -97,3 +97,15 @@
     };
   });
 })();
+
+/* Section 5: step checklist ticks saved locally. */
+document.addEventListener("DOMContentLoaded",function(){
+  setTimeout(function(){
+    document.querySelectorAll("#missions-root h3, #missions-root h4").forEach(function(h,i){
+      var b=document.createElement("button");b.type="button";b.className="btn";
+      var key="mission-step-"+i; b.textContent=localStorage.getItem(key)?"✓":"○";
+      b.addEventListener("click",function(){ if(localStorage.getItem(key)){localStorage.removeItem(key);b.textContent="○";}else{localStorage.setItem(key,"1");b.textContent="✓";} });
+      h.appendChild(b);
+    });
+  },800);
+});

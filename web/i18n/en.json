@@ -988,8 +988,7 @@
     "results_count": "{n} results",
     "subtitle": "Keycards, operators, weapons and more.",
     "title": "Search",
-    "try_suggestions": "Try one of these:",
-    "voice": "🎤 Voice"
+    "try_suggestions": "Try one of these:"
   },
   "snapshot": {
     "achievements": "Achievements",
@@ -1441,5 +1440,18 @@
     "title": "Delta Force — game wiki",
     "what_body": "A free-to-play, operator-based tactical first-person shooter by Team Jade and TiMi Studio Group, built in Unreal Engine 5. Play as elite Operators, customize an ever-expanding arsenal, and deploy across multiple modes — with cross-platform play across PC, mobile and console.",
     "what_title": "What Delta Force is"
+  },
+  "guide": {
+    "guide_title": "Game guide",
+    "guide_beginner": "Beginner start: get today's codes, study Zero Dam on the interactive map, go in cheap and play for a safe extract; take heavy loot only when you know the way out.",
+    "guide_graphics": "Graphics and sensitivity: lower shadows and reflections for more frames, raise field of view a little, and set sensitivity so one full mouse or finger swipe turns about one full circle; then fine-tune in practice. General advice, not an official setting.",
+    "guide_locked": "Locked rooms and card places are on the keycards page with each card's photo, and the interactive map shows the room location.",
+    "guide_missions": "Follow missions step by step on the missions page; tick each step as you finish it so you never lose your place.",
+    "suggest_title": "Weapon suggestion by play style",
+    "suggest_close": "Close range",
+    "suggest_long": "Long range",
+    "suggest_balanced": "Balanced",
+    "loot_rank_title": "Best loot by value per weight",
+    "market_chart_title": "Reference price chart"
   }
 }

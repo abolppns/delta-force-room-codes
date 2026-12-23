@@ -266,3 +266,15 @@
     DFT.onLanguageChange = render;
   });
 })();
+
+/* Section 5: best loot ranking by value per weight (reference prices). */
+document.addEventListener("DOMContentLoaded",function(){
+  fetch("../data/collectibles.json").then(function(r){return r.json();}).catch(function(){return fetch("data/collectibles.json").then(function(r){return r.json();});}).then(function(d){
+    var items=(d.items||[]).filter(function(i){return i.reference_price&&i.weight_kg;});
+    items.sort(function(a,b){return b.reference_price/b.weight_kg-a.reference_price/a.weight_kg;});
+    var sec=document.createElement("section");sec.className="card";
+    var h=document.createElement("h2");h.textContent=(window.DFT&&DFT.t)?DFT.t("guide.loot_rank_title"):"Best loot";sec.appendChild(h);
+    items.slice(0,10).forEach(function(i){var p=document.createElement("p");p.textContent=((i.name&&(i.name.fa||i.name.en))||i.slug)+" · "+i.reference_price;sec.appendChild(p);});
+    var main=document.querySelector("main");if(main)main.insertBefore(sec,main.firstChild);
+  }).catch(function(){});
+});

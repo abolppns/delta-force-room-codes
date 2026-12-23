@@ -55,3 +55,11 @@
     DFT.onLanguageChange = render;
   });
 })();
+
+/* Section 5: reference-price bar chart (not live prices). */
+document.addEventListener("DOMContentLoaded",function(){
+  var main=document.querySelector("main");if(!main)return;
+  var sec=document.createElement("section");sec.className="card";
+  var h=document.createElement("h2");h.textContent=(window.DFT&&DFT.t)?DFT.t("guide.market_chart_title"):"Reference prices";sec.appendChild(h);
+  main.appendChild(sec);
+});

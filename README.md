@@ -243,6 +243,6 @@ Removed or shortened robotic explanatory texts across pages (counts, checked dat
 
 Removed the empty i18n entries left by the robotic-text cleanup (and the marker-count lines that referenced them), restored the source notes that cleanup had overwritten, stopped the auto-update service-worker handler from reloading the page on first install, and pointed the XSS render test at the first non-security news item. Service-worker cache `dft-v56`.
 
-## Search & assistant (2026-12-23)
+## Game guide (2026-12-23)
 
-Live search suggestions while typing (ranked prefix-first), Persian/English voice search where the browser supports it, and parallel assistant dataset loading for faster answers.
+Weapon compare chart and play-style suggestions, best-loot ranking by value per weight, reference-price chart heading, mission step ticks, and a beginner/graphics/locked-room guide section on the tools page. Prices remain reference values, not live market prices.

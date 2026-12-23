@@ -1638,11 +1638,4 @@ summary.section-title { min-block-size: 44px; cursor: pointer; }
 /* L13: text inputs match the rounded glass controls. */
 .tools-input { border-radius: 18px; }
 
-/* Section 2 codes: live countdown progress + share/notify + history search */
-.countdown-progress{display:block;height:6px;margin-top:8px;border-radius:999px;background:var(--surface-2);overflow:hidden}
-.countdown-progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width 1s linear}
-.code-row{flex-wrap:wrap}.code-share{flex-shrink:0}
-.history-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
-.history-tools .search-box{flex:1;min-width:200px}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion: reduce){.countdown-progress i{transition:none}}
+.chart-row{display:flex;gap:8px;align-items:center;margin:6px 0}.chart-bar{display:block;height:18px;background:var(--accent,#00c896);border-radius:9px;color:#00130d;font-size:12px;padding:0 8px;min-width:36px}.chart-label{min-width:90px;font-size:12px}

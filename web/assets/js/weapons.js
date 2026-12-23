@@ -288,6 +288,32 @@
     var wrap = DFT.el("div", "compare-wrap");
     wrap.appendChild(table);
     box.appendChild(wrap);
+
+    var chart = DFT.el("div", "compare-chart");
+    ["damage","armor_damage","fire_rate_rpm","capacity"].forEach(function(f){
+      var vals = picked.map(function(w){return Number(statValue(w,f))||0;});
+      var max = Math.max(vals[0],vals[1],1);
+      var row = DFT.el("div","chart-row");
+      row.appendChild(DFT.el("span","chart-label",f));
+      vals.forEach(function(v){ var bar=DFT.el("span","chart-bar"); bar.style.width=Math.round(v/max*100)+"%"; bar.textContent=String(v); row.appendChild(bar); });
+      chart.appendChild(row);
+    });
+    box.appendChild(chart);
+    var sug = DFT.el("div","weapon-suggest");
+    sug.appendChild(DFT.el("h3",null,DFT.t("guide.suggest_title")));
+    [["close","guide.suggest_close"],["long","guide.suggest_long"],["balanced","guide.suggest_balanced"]].forEach(function(s){
+      var b=DFT.el("button","btn",DFT.t(s[1])); b.type="button";
+      b.addEventListener("click",function(){
+        var all=(lastStats.weapons||[]).filter(function(w){return w.stats_available;});
+        all.sort(function(a,c){
+          function score(w){ return s[0]==="close" ? (w.fire_rate_rpm||0)+(w.damage||0)*10 : s[0]==="long" ? (w.damage||0)*20+(w.armor_damage||0)*10 : (w.damage||0)*10+(w.fire_rate_rpm||0)/2; }
+          return score(c)-score(a);
+        });
+        var out=sug.querySelector(".suggest-out")||DFT.el("p","suggest-out"); out.textContent=all.slice(0,3).map(function(w){return w.name;}).join(" · "); sug.appendChild(out);
+      });
+      sug.appendChild(b);
+    });
+    box.appendChild(sug);
     box.appendChild(DFT.el("p", "muted compare-note",
       DFT.t("weapons.compare_better_note")));
     box.appendChild(DFT.el("p", "muted",
