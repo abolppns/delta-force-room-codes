@@ -91,7 +91,7 @@ class TestFreshnessUI(unittest.TestCase):
         self.assertIn("copy_failed", en["common"])
 
     def test_sw_cache_bumped(self):
-        self.assertIn('var CACHE = "dft-v48"', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v49"', read("web/sw.js"))
 
 
 class TestI18n(unittest.TestCase):
