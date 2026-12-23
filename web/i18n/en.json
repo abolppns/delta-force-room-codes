@@ -452,7 +452,12 @@
     "table_no_code": "No code",
     "table_note": "Newest day first.",
     "table_title": "Last 7 days of codes",
-    "title": "Past door codes"
+    "title": "Past door codes",
+    "copy_day": "Copy this day codes",
+    "search_count": "{n} days found",
+    "search_empty": "No day found",
+    "search_label": "Search history",
+    "search_placeholder": "Date or code…"
   },
   "home": {
     "ai_body": "Ask the assistant to help pick a map, gear or raid route.",
@@ -467,6 +472,8 @@
     "copy_code": "Copy code",
     "countdown_label": "Next codes around midnight UTC",
     "countdown_note": "The exact reset time is not published. New codes usually appear around midnight UTC.",
+    "notify_disabled_note": "New-code alerts off",
+    "notify_enabled_note": "New-code alerts on; only while the page is open",
     "countdown_time": "about {h}h {m}m {s}s from now",
     "door_code": "Door code",
     "empty_body": "Nothing has been published for today yet. Check back after the daily reset.",
@@ -520,7 +527,13 @@
     "unverified_banner": "Only one source could be checked today, so these codes are not fully verified.",
     "valid_from": "For {date}",
     "view_all": "View all",
-    "wrong_code": "Wrong code?"
+    "wrong_code": "Wrong code?",
+    "notify_off": "Alerts off",
+    "notify_on": "Alerts on",
+    "notify_unsupported": "Your browser does not support notifications",
+    "share_all": "Share all codes",
+    "share_code": "Share code",
+    "share_copied": "Share text copied"
   },
   "hub": {
     "areas_az3": "Core Reactor, Pressurized Water Reactor, Transport Warehouse, Spent Fuel Processing Plant, Stellarator Research Institute, Old Academy of Sciences",
@@ -988,7 +1001,8 @@
     "results_count": "{n} results",
     "subtitle": "Keycards, operators, weapons and more.",
     "title": "Search",
-    "try_suggestions": "Try one of these:"
+    "try_suggestions": "Try one of these:",
+    "voice": "Voice search"
   },
   "snapshot": {
     "achievements": "Achievements",

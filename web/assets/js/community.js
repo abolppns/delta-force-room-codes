@@ -29,6 +29,6 @@ $("challenge-done").onclick=function(){if(load("dw-challenge-done","")===today)r
 save("dw-points",load("dw-points",0)+10);save("dw-challenge-done",today);renderPoints()};
 $("team-make").onclick=function(){$("team-text").value="دنبال تیم دلتا فورس هستم. نام بازی: "+$("team-name").value+" | حالت یا نقشه: "+$("team-mode").value};
 $("team-copy").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($("team-text").value)};
-$("report-text").oninput=function(){$("report-link").href="https://github.com/abolppns/delta-force-room-codes/issues/new?title="+encodeURIComponent("گزارش خطا")+"&body="+encodeURIComponent($("report-text").value)};
+$("report-text").oninput=function(){var base=$("report-link").href.split("?")[0];$("report-link").href=base+"?title="+encodeURIComponent("گزارش خطا")+"&body="+encodeURIComponent($("report-text").value)};
 renderFav();renderPoints();
 })();
