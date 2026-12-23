@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-23T05:18:38.748301Z",
+      "fetched_at": "2026-12-23T09:14:48.041162Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-23T05:18:39.971148Z",
+      "fetched_at": "2026-12-23T09:14:48.921255Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-23T05:18:41.781339Z",
+      "fetched_at": "2026-12-23T09:14:51.021506Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-23T05:18:43.981582Z",
+      "fetched_at": "2026-12-23T09:14:53.068203Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-23T05:18:45.917858Z",
+      "fetched_at": "2026-12-23T09:14:54.874793Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-23T05:18:47.585076Z",
+      "fetched_at": "2026-12-23T09:14:56.930718Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 3,
     "update": 19
   },
-  "generated_at": "2026-12-23T05:19:15.353913Z",
+  "generated_at": "2026-12-23T09:15:23.658335Z",
   "items": [
     {
       "category": "event",
@@ -321,7 +321,7 @@
     },
     {
       "category": "general",
-      "date": "2026-12-19T09:01:41Z",
+      "date": "2026-12-19T13:01:35Z",
       "disagreements": [],
       "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 14 по 20 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 447 10-летних банов ⛔ 101 банов ПДП ⛔ 9,953 заблокированных устройств ⛔ 1,322 попытка читерства остановлено ⛔ 5,847 игроков отключены принудительно Мобильная версия: ⛔ 177…",
       "id": "tg-deltaforcegameofficial-3913",
@@ -332,13 +332,6 @@
       "sample": false,
       "source_lang": "ru",
       "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3917"
-        },
         {
           "channel": "deltaforcegameofficial",
           "name_en": "Official channel",
@@ -415,15 +408,22 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3930"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3931"
         }
       ],
       "status": "draft",
       "summary_en": "Применил знания на практике 😆 📣 Автор: WANESSTTO 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
       "summary_fa": "🛡 به هر قیمتی مقاومت کنید! عملیات، یک حالت جدید در \"نبردها\" برای مدت زمان محدود در دسترس است! در مسابقات شرکت کنید و چالش ها را کامل کنید تا پاداش بگیرید.",
-      "summary_source": "🛡 Устоять любой ценой! Оперативники, в «Сражениях» на ограниченное время доступен новый режим! Участвуйте в матчах и проходите испытания, чтобы получить награды.",
+      "summary_source": "🪞 «Свет мой, зеркальце, скажи, какой дуэт всех победит?» H1000 бросил вызов, а Leissik его принял. 5 регионов. 10 дуо. Один чемпион.",
       "title_en": "Применил знания на практике 😆",
       "title_fa": "🛡 به هر قیمتی مقاومت کنید!",
-      "title_source": "🛡 Устоять любой ценой!",
+      "title_source": "🪞 «Свет мой, зеркальце, скажи, какой дуэт всех победит?»",
       "verified": true
     },
     {
@@ -829,6 +829,36 @@
       "verified": true
     },
     {
+      "category": "event",
+      "date": "2026-12-16T15:00:40Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcegameofficial-3910",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3910.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/137"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "⌛️ فقط 4 روز تا پایان رویداد فصلی برای سازندگان محتوای دلتا فورس باقی مانده است! نویسندگان، فرصت رقابت برای بخشی از صندوق جایزه 24000 دلاری را از دست ندهید!",
+      "summary_source": "До конца ивента для авторов Delta Force — четыре дня Сезонный ивент для создателей контента Delta Force завершится 19 декабря. Участники могут побороться за часть призового фонда в размере 24 000 долларов.",
+      "title_en": "",
+      "title_fa": "⌛️ فقط 4 روز تا پایان رویداد فصلی برای سازندگان محتوای دلتا فورس باقی مانده است...",
+      "title_source": "До конца ивента для авторов Delta Force — четыре дня",
+      "verified": false
+    },
+    {
       "category": "general",
       "date": "2026-12-16T13:12:58Z",
       "disagreements": [],
@@ -958,6 +988,13 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3916"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3917"
         }
       ],
       "status": "rejected",
@@ -1058,43 +1095,6 @@
       "title_fa": "تنها چیزی که برای کریسمس می خواهم یک تیم است که بتواند برقصد.",
       "title_source": "Всё, что я хочу на Рождество, — это сквад, который умеет танцевать.",
       "verified": false
-    },
-    {
-      "category": "event",
-      "date": "2026-12-15T13:03:22Z",
-      "disagreements": [],
-      "extra_detail": "До конца ивента для авторов Delta Force — четыре дня Сезонный ивент для создателей контента Delta Force завершится 19 декабря. Участники могут побороться за часть призового фонда в размере 24 000 долларов. Чтобы принять участие, нужно создать видео по Delta Force и опубликовать его на YouTube, YouTube Shorts или TikTok. Регистрация и подача работ пока открыты.",
-      "id": "tg-deltaforcegameofficial-3910",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3910.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3910"
-        },
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/137"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "⌛️ فقط 4 روز تا پایان رویداد فصلی برای سازندگان محتوای دلتا فورس باقی مانده است! نویسندگان، فرصت رقابت برای بخشی از صندوق جایزه 24000 دلاری را از دست ندهید!",
-      "summary_source": "⌛️ До завершения сезонного ивента для создателей контента Delta Force остаётся всего 4 дня! Авторы, не упустите возможность побороться за часть призового фонда в $24 000!",
-      "title_en": "",
-      "title_fa": "⌛️ فقط 4 روز تا پایان رویداد فصلی برای سازندگان محتوای دلتا فورس باقی مانده است...",
-      "title_source": "⌛️ До завершения сезонного ивента для создателей контента Delta Force остаётся всего 4…",
-      "verified": true
     },
     {
       "category": "general",
