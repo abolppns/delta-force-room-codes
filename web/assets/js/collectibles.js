@@ -272,9 +272,9 @@ document.addEventListener("DOMContentLoaded",function(){
   fetch("../data/collectibles.json").then(function(r){return r.json();}).catch(function(){return fetch("data/collectibles.json").then(function(r){return r.json();});}).then(function(d){
     var items=(d.items||[]).filter(function(i){return i.reference_price&&i.weight_kg;});
     items.sort(function(a,b){return b.reference_price/b.weight_kg-a.reference_price/a.weight_kg;});
-    var sec=document.createElement("section");sec.className="card";
-    var h=document.createElement("h2");h.textContent=(window.DFT&&DFT.t)?DFT.t("guide.loot_rank_title"):"Best loot";sec.appendChild(h);
-    items.slice(0,10).forEach(function(i){var p=document.createElement("p");p.textContent=((i.name&&(i.name.fa||i.name.en))||i.slug)+" · "+i.reference_price;sec.appendChild(p);});
+    var sec=document.createElement("section");sec.className="card";sec.style.padding="8px 12px";sec.style.margin="0 0 8px";
+    var h=document.createElement("h2");h.style.margin="0 0 4px";h.style.fontSize="1rem";h.textContent=(window.DFT&&DFT.t)?DFT.t("guide.loot_rank_title"):"Best loot";sec.appendChild(h);
+    var line=document.createElement("p");line.style.margin="0";line.textContent=items.slice(0,5).map(function(i){return ((i.name&&(i.name.fa||i.name.en))||i.slug)+" · "+i.reference_price;}).join(" | ");sec.appendChild(line);
     var main=document.querySelector("main");if(main)main.insertBefore(sec,main.firstChild);
   }).catch(function(){});
 });
