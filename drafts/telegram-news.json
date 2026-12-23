@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-22T14:13:03.760678Z",
+      "fetched_at": "2026-12-23T03:53:46.582224Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-22T14:13:05.099269Z",
+      "fetched_at": "2026-12-23T03:53:47.662865Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-22T14:13:11.822762Z",
+      "fetched_at": "2026-12-23T03:53:49.399482Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-22T14:13:17.140671Z",
+      "fetched_at": "2026-12-23T03:53:51.478957Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-22T14:13:18.132348Z",
+      "fetched_at": "2026-12-23T03:53:53.463070Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-22T14:13:20.710391Z",
+      "fetched_at": "2026-12-23T03:53:55.372612Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,14 +64,44 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 74,
-    "event": 7,
-    "general": 7,
+    "draft": 75,
+    "event": 13,
+    "general": 64,
     "guide": 3,
-    "update": 7
+    "update": 19
   },
-  "generated_at": "2026-12-22T14:13:31.018166Z",
+  "generated_at": "2026-12-23T03:54:01.248915Z",
   "items": [
+    {
+      "category": "event",
+      "date": "2026-12-22T15:53:59Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2087",
+      "image": "assets/img/news/tg-deltaforce_ru-2087.webp",
+      "image_credit": "deltaforce_ru",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2087"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "❗️ Шарики с подарками 👀 Событие с подарками в самом разгаре, и мы уверены, что среди вас уже есть те, кому улыбнулась удача! 💬 Делитесь своими приятными сюрпризами в комментариях - расскажите, какие подарки вам удалось получить и что оказалось самым дорогим или неожиданным.",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "❗️ Шарики с подарками",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-22T11:00:34Z",
@@ -291,54 +321,17 @@
     },
     {
       "category": "general",
-      "date": "2026-12-19T07:00:36Z",
-      "disagreements": [],
-      "extra_detail": "",
-      "id": "tg-delta_force6-143",
-      "image": "assets/img/news/tg-delta_force6-143.webp",
-      "image_credit": "Delta_force6",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/143"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "",
-      "summary_source": "Стримерская схватка: на кону до $50 000 Шесть капитанов, четыре раунда и борьба за титул. Стримеры будут торговаться за тиммейтов, а победители смогут разделить приз до $50 000. Драфт игроков пройдет 17 декабря, финал — 19 декабря. Время начала — 11:00 PST.",
-      "title_en": "",
-      "title_fa": "",
-      "title_source": "Стримерская схватка: на кону до $50 000",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-18T15:02:29Z",
+      "date": "2026-12-19T09:01:41Z",
       "disagreements": [],
       "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 14 по 20 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 447 10-летних банов ⛔ 101 банов ПДП ⛔ 9,953 заблокированных устройств ⛔ 1,322 попытка читерства остановлено ⛔ 5,847 игроков отключены принудительно Мобильная версия: ⛔ 177…",
       "id": "tg-deltaforcegameofficial-3913",
       "image": "assets/img/news/tg-deltaforcegameofficial-3913.webp",
       "image_credit": "deltaforcegameofficial",
       "important": true,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
-      "source_lang": "en",
+      "source_lang": "ru",
       "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3916"
-        },
         {
           "channel": "deltaforcegameofficial",
           "name_en": "Official channel",
@@ -415,16 +408,53 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3929"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3930"
         }
       ],
       "status": "draft",
       "summary_en": "Применил знания на практике 😆 📣 Автор: WANESSTTO 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
       "summary_fa": "",
-      "summary_source": "Применил знания на практике 😆 📣 Автор: WANESSTTO 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "summary_source": "🛡 Устоять любой ценой! Оперативники, в «Сражениях» на ограниченное время доступен новый режим! Участвуйте в матчах и проходите испытания, чтобы получить награды. 🎁 Среди наград — ваучеры вооружения и облик транспорта «Колесный истребитель танков — Бешеный бык».",
       "title_en": "Применил знания на практике 😆",
       "title_fa": "",
-      "title_source": "Применил знания на практике 😆",
+      "title_source": "🛡 Устоять любой ценой!",
       "verified": true
+    },
+    {
+      "category": "general",
+      "date": "2026-12-19T07:00:36Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force6-143",
+      "image": "assets/img/news/tg-delta_force6-143.webp",
+      "image_credit": "Delta_force6",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/143"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "Стримерская схватка: на кону до $50 000 Шесть капитанов, четыре раунда и борьба за титул. Стримеры будут торговаться за тиммейтов, а победители смогут разделить приз до $50 000. Драфт игроков пройдет 17 декабря, финал — 19 декабря. Время начала — 11:00 PST.",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "Стримерская схватка: на кону до $50 000",
+      "verified": false
     },
     {
       "category": "general",
@@ -890,6 +920,64 @@
     },
     {
       "category": "general",
+      "date": "2026-12-16T11:01:55Z",
+      "disagreements": [],
+      "extra_detail": "🥵🥵🥵🥵🥵 Оперативники, время подвести итоги события! 📊 Спасибо всем за активность — ваше участие делает сообщество Delta Force ещё сильнее. 💪 🏆 ТОП-8 самых активных: 1. @Atomic_liberty - 9,105 баллов 2. @KOGQ13 - 9,074 баллов 3. @Clone_Frome_AhSarah - 8,613 баллов 4. @KyBcEmI - 8,242 баллов 5. @V3n0mgame - 7,710 баллов 6. @X3ktoya - 7,369 баллов 7. @alphalegioner - 7,248 баллов 8.",
+      "id": "tg-deltaforcegameofficial-3869",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3911"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3912"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3913"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3915"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3916"
+        }
+      ],
+      "status": "rejected",
+      "summary_en": "Момент, когда дыхание замедляется 😄 📣 Автор: sheepdogx_df 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "summary_fa": "",
+      "summary_source": "🔥 Второй сезон турнирной лиги ZABENAFF в Delta Force Mobile! Турнирная лига возвращается с увеличенным денежным призовым фондом! Собирайте команду, покажите своё мастерство и поборитесь за звание сильнейших в «Операциях»!",
+      "title_en": "Момент, когда дыхание замедляется 😄",
+      "title_fa": "",
+      "title_source": "🔥 Второй сезон турнирной лиги ZABENAFF в Delta Force Mobile!",
+      "verified": true
+    },
+    {
+      "category": "general",
       "date": "2026-12-15T18:53:34Z",
       "disagreements": [],
       "extra_detail": "",
@@ -1013,64 +1101,6 @@
       "title_en": "",
       "title_fa": "",
       "title_source": "⌛️ До завершения сезонного ивента для создателей контента Delta Force остаётся всего 4…",
-      "verified": true
-    },
-    {
-      "category": "general",
-      "date": "2026-12-15T09:05:17Z",
-      "disagreements": [],
-      "extra_detail": "🥵🥵🥵🥵🥵 Оперативники, время подвести итоги события! 📊 Спасибо всем за активность — ваше участие делает сообщество Delta Force ещё сильнее. 💪 🏆 ТОП-8 самых активных: 1. @Atomic_liberty - 9,105 баллов 2. @KOGQ13 - 9,074 баллов 3. @Clone_Frome_AhSarah - 8,613 баллов 4. @KyBcEmI - 8,242 баллов 5. @V3n0mgame - 7,710 баллов 6. @X3ktoya - 7,369 баллов 7. @alphalegioner - 7,248 баллов 8.",
-      "id": "tg-deltaforcegameofficial-3869",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3909"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3911"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3912"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3913"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3915"
-        }
-      ],
-      "status": "rejected",
-      "summary_en": "Момент, когда дыхание замедляется 😄 📣 Автор: sheepdogx_df 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "summary_fa": "",
-      "summary_source": "🎄 Оперативники, зима на дворе — пора утепляться! В рамках события с 11 декабря по 3 января «Эксперимент: Тадж в поисках счастья» выполняйте задания в режимах «Операции» и «Сражения», зарабатывайте жетоны исследования и открывайте возможность модифицировать стальной шлем в «Счастливую шапку»!",
-      "title_en": "Момент, когда дыхание замедляется 😄",
-      "title_fa": "",
-      "title_source": "🎄 Оперативники, зима на дворе — пора утепляться!",
       "verified": true
     },
     {
