@@ -228,3 +228,8 @@ If you own content shown here and want it removed, or have another request, open
 Deep black + turquoise-green liquid-glass visual layer (`web/assets/css/liquid.css`) over the existing structure: homepage hero slider, quick access and section order are unchanged. Amber is kept for code numerals. Reduced-motion and no-backdrop-filter fallbacks included. Since 0.9.1 (service-worker cache `dft-v48`) the light theme has its own readable mint-paper glass palette, the glass dropdowns follow the page language and are keyboard/screen-reader accessible, and the WebGL layer runs once per page instead of once per in-app navigation.
 
 - 2026-12-23: fixed the liquid-glass canvas covering the home hero/dashboard (canvas now sits behind content, SW cache dft-v49).
+
+
+## Auto-update (2026-12-23)
+
+Room codes are checked every 5 minutes around the midnight UTC rotation (23:00-02:59 UTC) and every 15 minutes otherwise; the news feed runs hourly. Open pages poll codes/news data every minute and refresh automatically when fresh data arrives, and the service worker checks for updates hourly. Unconfirmed codes are never published as verified (2-of-3 vote unchanged).

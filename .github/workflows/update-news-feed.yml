@@ -14,7 +14,7 @@ on:
   schedule:
     # Every 6 hours. Official news appears a few times a week, so this
     # is more than frequent enough and keeps Actions minutes low.
-    - cron: "41 */6 * * *"
+    - cron: "41 * * * *"
   # Push trigger as a second, reliable path (2026-12-15): GitHub's
   # schedule trigger drops almost every event for this repo (see
   # update-room-codes.yml), so any push to main also runs this check.
