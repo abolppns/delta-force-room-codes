@@ -218,3 +218,44 @@ class TestFreshPublish(unittest.TestCase):
         got = {i["id"]: i for i in doc["items"]}
         self.assertEqual(set(got), {"fresh", "ok"})
         self.assertFalse(got["fresh"]["verified"])  # «گزارش کانال»
+
+
+class TestSection1(unittest.TestCase):
+    def test_coin_shop_ad_skipped(self):
+        ad = post("deltaforcemobile", 99,
+                  "МОНЕТЫ СТАЛИ ДОСТУПНЫ ВСЕМ Ведь на Donatov.net "
+                  "самые низкие цены на Delta Coins #deltaforcemobile")
+        self.assertEqual(tn.skip_reason(ad), "ad")
+        self.assertTrue(tn.is_ad_text(ad["text"]))
+
+    def test_translate_items_fills_fa_and_keeps_polish(self):
+        item = tn.story_to_item([post(
+            "deltaforce_ru", 5,
+            "Событие с подарками в самом разгаре, делитесь "
+            "подарками в комментариях игры сегодня.")])
+        item.pop("_image_url", None)
+        done = tn.translate_items(
+            [item], translator=lambda text, lang: "ترجمهٔ فارسی")
+        self.assertEqual(done, 1)
+        self.assertEqual(item["title_fa"], "ترجمهٔ فارسی")
+        self.assertTrue(item["summary_fa"])
+        self.assertFalse(item["needs_translation"])
+        # Second pass: polished/translated fields are not overwritten.
+        done = tn.translate_items(
+            [item], translator=lambda text, lang: "دیگر")
+        self.assertEqual(done, 0)
+        self.assertEqual(item["title_fa"], "ترجمهٔ فارسی")
+
+    def test_translate_failure_keeps_original(self):
+        item = tn.story_to_item([post(
+            "deltaforce_ru", 6,
+            "Обновление серверов и баланс оружия в игре "
+            "на этой неделе для всех игроков.")])
+        item.pop("_image_url", None)
+        done = tn.translate_items([item], translator=lambda t, l: "")
+        self.assertEqual(done, 0)
+        self.assertEqual(item["title_fa"], "")
+        self.assertTrue(item["needs_translation"])
+
+    def test_short_summary_limit(self):
+        self.assertLessEqual(len(tn.short_summary("слово " * 200)), 221)

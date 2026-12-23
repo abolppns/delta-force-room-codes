@@ -26,6 +26,11 @@ import re
 from .base import BaseAdapter
 from .common import now_iso
 
+# Weekly anti-cheat / penalty notices: official, but separated on
+# the page so they do not crowd out events and updates (2026-12-23).
+SECURITY_WORDS = ["security", "penalt", "violation", "anti-cheat",
+                  "anticheat", "ban wave", "cheat"]
+
 EVENT_WORDS = [
     "event", "draw", "collab", "tournament", "lottery", "celebrat",
     "challenge", "rally", "happy hour", "giveaway", "award", "season",
@@ -57,6 +62,8 @@ def summarize(text, limit=600):
 
 def classify(title):
     low = title.lower()
+    if any(w in low for w in SECURITY_WORDS):
+        return "security"
     if any(w in low for w in EVENT_WORDS):
         return "event"
     if any(w in low for w in UPDATE_WORDS):
@@ -122,6 +129,10 @@ class SteamNewsAdapter(BaseAdapter):
             items.append({
                 "id": item_id,
                 "title": title,
+                # Filled by the runner (Persian machine translation,
+                # cached from the previous feed by id).
+                "title_fa": "",
+                "summary_fa": "",
                 "date": date.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "url": url,
                 "summary": summary,

@@ -853,7 +853,8 @@
     "kinds": {
       "event": "Event",
       "news": "News",
-      "update": "Update"
+      "update": "Update",
+      "security": "Security"
     },
     "loading_title": "Loading news…",
     "official_note": "From the official Steam announcements. We show the title and a short summary; the full post lives on Steam.",
@@ -866,7 +867,14 @@
     "tab_official": "Official announcements",
     "tab_telegram": "Telegram channels",
     "telegram_note": "The latest game news from community channels, summarized and categorized. Unverified items are labeled as channel reports, and the original post is always linked.",
-    "title": "News and events"
+    "title": "News and events",
+    "fresh": "Fresh",
+    "stale": "Older",
+    "official_badge": "Official",
+    "security_title": "Official security notices",
+    "calendar_title": "Events calendar",
+    "calendar_note": "Game events in Tehran time; announcement date of each event.",
+    "translated": "Machine-translated to Persian; original linked."
   },
   "operators": {
     "abilities_empty": "No abilities published for this operator yet.",

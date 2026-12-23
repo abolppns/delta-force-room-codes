@@ -122,8 +122,8 @@ There is no server or database. Scheduled jobs read public pages and APIs, valid
 | Feed | Schedule | Rule |
 |---|---|---|
 | Door codes | Every 30 minutes, on every push, and live on demand | Only on **2-of-3 majority**: at least two sources must agree and outnumber any other answer; one wrong source is outvoted, one source alone never publishes; with no majority the previous codes stay and the feed is marked "in conflict" |
-| Telegram news | Hourly and on every push | Categorized, deduplicated, FA/EN summaries. Fresh stories publish immediately: approved stories plus drafts up to 30 days old, the latter labelled «گزارش کانال» (unverified channel report) with source links; rejected stories never publish and old stories retire automatically |
-| Official news | Every 6 hours, on every push, and live on demand | Steam announcements only |
+| Telegram news | Hourly and on every push | Categorized, deduplicated, machine-translated to Persian with a short Persian summary (original always linked; translation is labelled). Shop/coin-selling ads are filtered out. Fresh stories publish immediately: approved stories plus drafts up to 30 days old, the latter labelled «گزارش کانال» (unverified channel report) with source links; rejected stories never publish and old stories retire automatically |
+| Official news | Hourly, on every push, and live on demand | Steam announcements only, labelled «رسمی» (official) with Persian machine translation; weekly security/penalty notices are separated from events and updates. The news page also has an events calendar in Tehran time and fresh/older labels |
 | Weapons & builds | Paused (checked daily and on every push) | The weapons feed is off; the last healthy content stays and says so |
 | Health check | Hourly, on every push, and after data updates | Flags stale feeds and a missed code rotation the same morning |
 | Map rotation | Computed in your browser | Static seasonal schedule + live timers; no server or schedule needed |

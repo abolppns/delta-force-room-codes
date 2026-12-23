@@ -28,6 +28,7 @@ dates vote as fresh.
 
 import argparse
 import copy
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,6 +39,7 @@ sys.path.insert(0, str(ROOT))
 from scripts.adapters import create_adapter  # noqa: E402
 from scripts.core import compat, failure, validate, vote, write as core_write  # noqa: E402
 from scripts.core.config import ConfigError, load_registry  # noqa: E402
+from scripts.core.translate import translate_fa  # noqa: E402
 from scripts.core.http import FetchError, PoliteFetcher  # noqa: E402
 
 FEEDS = {
@@ -522,10 +524,28 @@ class Runner:
             "events": sum(1 for i in items if i["kind"] == "event"),
             "updates": sum(1 for i in items if i["kind"] == "update"),
         }
+        # Persian translation (2026-12-23): reuse the previous feed's
+        # translation by id; translate only new items, and only when
+        # the workflow opts in (offline tests never touch network).
+        old_by_id = {i["id"]: i
+                     for i in (previous or {}).get("items", [])}
+        for item in items:
+            old = old_by_id.get(item["id"]) or {}
+            item["title_fa"] = old.get("title_fa") or ""
+            item["summary_fa"] = old.get("summary_fa") or ""
+            if os.environ.get("DFT_TRANSLATE_NEWS"):
+                if not item["title_fa"]:
+                    item["title_fa"] = translate_fa(item["title"], "en")
+                if not item["summary_fa"]:
+                    item["summary_fa"] = translate_fa(
+                        item["summary"][:220], "en")
         changed = True
         if previous is not None and previous.get("status") == "verified":
-            old_ids = [i["id"] for i in previous.get("items", [])]
-            changed = old_ids != [i["id"] for i in items]
+            old_sig = [(i["id"], i.get("kind"), bool(i.get("title_fa")))
+                       for i in previous.get("items", [])]
+            new_sig = [(i["id"], i["kind"], bool(i.get("title_fa")))
+                       for i in items]
+            changed = old_sig != new_sig
         if not changed:
             log(f"[ok] {feed}: no change; nothing written")
             return 0

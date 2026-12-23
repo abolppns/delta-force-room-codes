@@ -66,6 +66,7 @@ from scripts.adapters.telegram import (  # noqa: E402
 from scripts.adapters.common import now_iso  # noqa: E402
 from scripts.core import validate as _validate  # noqa: E402
 from scripts.core.http import FetchError, PoliteFetcher  # noqa: E402
+from scripts.core.translate import translate_fa  # noqa: E402
 from scripts.core.write import atomic_write, canonical_json, read_json  # noqa: E402
 
 # v48 (audit sec#4): two files. The ARCHIVE (every draft, approved
@@ -120,7 +121,22 @@ _CATEGORY_WORDS = {
 # --- skip rules: ads and entertainment clips (logged, never silent) --
 _AD_WORDS = ["продам", "продажа аккаунт", "продаю аккаунт", "куплю аккаунт",
              "реклама", "buy account", "sell account", "فروش اکانت",
-             "فروش حساب", "خرید اکانت", "تبلیغ"]
+             "فروش حساب", "خرید اکانت", "تبلیغ",
+             # Coin-selling / top-up shop promos (Spider, 2026-12-23:
+             # a "coins available to everyone, lowest prices" shop ad
+             # reached the site). A channel post selling currency is
+             # an ad, never news.
+             "монеты стали доступны", "купить монеты", "продажа монет",
+             "монеты по низким ценам", "низкие цены на delta coins",
+             "пополнение монет", "донат", "donatov", "funpay",
+             "buy delta coins", "cheap delta coins", "delta coins shop",
+             "فروش سکه", "خرید سکه", "شارژ سکه"]
+# Shop-promo shapes: currency + price/buy wording in one post.
+_AD_PATTERNS = [
+    r"(монет|coins?|سکه).{0,60}(цен|купить|прода|скидк|price|buy|cheap|فروش|خرید|ارزان)",
+    r"(цен|купить|прода|скидк|price|buy|cheap|فروش|خرید|ارزان).{0,60}(монет|coins?|سکه)",
+    r"(donatov|funpay|g2g|plati\.market|startselect)\.",
+]
 _CLIP_WORDS = ["мем", "клип", "смешно", "funny", "meme", "کلیپ", "طنز"]
 
 
@@ -187,6 +203,8 @@ def skip_reason(post):
     low = text.lower()
     if any(w in low for w in _AD_WORDS):
         return "ad"
+    if any(re.search(pat, low) for pat in _AD_PATTERNS):
+        return "ad"
     if any(w in low for w in _CLIP_WORDS):
         return "entertainment"
     if len(text) < 40:
@@ -194,6 +212,57 @@ def skip_reason(post):
     if not post.get("datetime"):
         return "no-datetime"
     return None
+
+
+def short_summary(text, limit=220):
+    """Short extractive summary (the Persian card shows this, translated)."""
+    return extractive_summary(text, limit)
+
+
+def is_ad_text(text):
+    low = (text or "").lower()
+    return (any(w in low for w in _AD_WORDS)
+            or any(re.search(pat, low) for pat in _AD_PATTERNS))
+
+
+def translate_items(items, limit=40, translator=None):
+    """Fill title_fa/summary_fa for items missing them (newest first).
+
+    Machine translation, fail-soft: a failed item keeps its original
+    text and needs_translation=True; the site labels it «گزارش کانال»
+    and links the original. Human-polished fields are never touched
+    (only empty fields are filled), and results persist in the
+    archive, so each story is translated once.
+    """
+    translator = translator or translate_fa
+    done = 0
+    for item in sorted(items, key=lambda i: i.get("date") or "",
+                       reverse=True):
+        if done >= limit:
+            break
+        if item.get("status") == "rejected":
+            continue
+        lang = item.get("source_lang") or "auto"
+        changed = False
+        if not item.get("title_fa") and item.get("title_source"):
+            fa = translator(item["title_source"],
+                            "auto" if lang == "other" else lang)
+            if fa:
+                item["title_fa"] = fa
+                changed = True
+        if not item.get("summary_fa") and item.get("summary_source"):
+            fa = translator(short_summary(item["summary_source"]),
+                            "auto" if lang == "other" else lang)
+            if fa:
+                item["summary_fa"] = fa
+                changed = True
+        if changed:
+            done += 1
+            if item.get("title_fa") and item.get("summary_fa"):
+                item["needs_translation"] = False
+    if done:
+        log(f"translated {done} stor(y/ies) to Persian")
+    return done
 
 
 # ---------------------------------------------------------------- dedup
@@ -311,7 +380,7 @@ def story_to_item(group):
     text = clean_text(primary.get("text"))
     lang = detect_lang(text)
     title = extractive_title(text)
-    summary = extractive_summary(text)
+    summary = short_summary(text)
     # Merge extra detail: longest other-channel text, kept verbatim.
     extra = ""
     for p in group[1:]:
@@ -554,6 +623,9 @@ def publish(items, channel_status, data_file=DATA_FILE, img_dir=IMG_DIR,
         return (now - dt).total_seconds() / 86400 if dt else 9999
     candidates = []
     for item in items:
+        if is_ad_text(item.get("title_source", "") + " "
+                      + item.get("summary_source", "")):
+            continue  # shop/coin ads never publish, even from archive
         st = item.get("status")
         if st == "approved" and _age_days(item) <= PUBLIC_APPROVED_MAX_AGE_DAYS:
             candidates.append(item)
@@ -631,6 +703,7 @@ def publish_only(archive_file=ARCHIVE_FILE, data_file=DATA_FILE):
         return dt is not None and (_now - dt).days > ARCHIVE_MAX_AGE_DAYS
     items = [i for i in items
              if not (_old(i) and i.get("status") in ("draft", "rejected"))]
+    translate_items(items)
     channels = archive.get("channels") or []
     if not channels:
         log("ERROR: no archive or public feed to publish from")
@@ -764,6 +837,7 @@ def run(fetcher=None, backfill_days=None, max_items=None,
     log(f"new poster bytes: {total_image_bytes}")
 
     items, added, updated = merge_items(old_items, new_items)
+    translate_items(items)
     new_approved = sum(1 for i in items if i.get("status") == "approved")
     if new_approved < old_approved:
         log("ERROR: merge would drop approved items; keeping old data")

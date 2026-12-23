@@ -82,3 +82,24 @@
 .news-source-tabs { max-width: 100%; min-width: 0; }
 .tg-card, .tg-body { min-width: 0; max-width: 100%; }
 .tg-card h3, .tg-card p, .tg-meta { overflow-wrap: anywhere; }
+
+/* Section 1 (2026-12-23): freshness, official badge, security group,
+   events calendar (Tehran), translated note. */
+.fresh-chip { padding: 2px 9px; border-radius: 999px; font-size: 11px;
+  font-weight: 800; border: 1px solid var(--border, #2b2f24); }
+.fresh-chip.is-fresh { color: #00130d; background: var(--accent, #00c896); }
+.fresh-chip.is-stale { color: var(--text-muted, #9aa8b5); }
+.news-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.official-badge { background: var(--accent, #00c896); color: #00130d; }
+.security-heading { margin: 18px 0 4px; font-size: 17px; }
+.tg-translated { margin-top: 8px !important; font-size: 12px !important;
+  color: var(--text-muted, #9aa8b5) !important; }
+.events-calendar { margin: 14px 0 6px; }
+.events-calendar h2 { font-size: 19px; margin: 0 0 4px; }
+.calendar-row { display: flex; gap: 8px; align-items: baseline;
+  flex-wrap: wrap; padding: 9px 2px;
+  border-bottom: 1px solid var(--border, #2b2f24); }
+.calendar-date { font-size: 12px; color: var(--accent-text, #5eead4);
+  font-weight: 800; white-space: nowrap; }
+.calendar-row a { color: var(--text, #e8edf2); text-decoration: none;
+  font-weight: 700; overflow-wrap: anywhere; }

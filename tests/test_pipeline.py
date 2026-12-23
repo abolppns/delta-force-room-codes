@@ -275,8 +275,11 @@ class TestSteamParser(unittest.TestCase):
                 fixture("steam/news-2026-12-10.json")})).run()
         self.assertEqual(len(items), 20)
         kinds = {k: sum(1 for i in items if i["kind"] == k)
-                 for k in ("news", "event", "update")}
-        self.assertEqual(kinds, {"news": 5, "event": 10, "update": 5})
+                 for k in ("news", "event", "update", "security")}
+        # Security notices are their own kind since 2026-12-23 so the
+        # page can separate weekly penalty posts from events/updates.
+        self.assertEqual(kinds, {"news": 0, "event": 10, "update": 5,
+                                 "security": 5})
         self.assertEqual(items[0]["id"], "1851095567586660")
         for item in items:
             self.assertTrue(item["title"])

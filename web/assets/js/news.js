@@ -13,7 +13,7 @@
 
 (function () {
   var DFT = window.DFT;
-  var KINDS = ["all", "news", "event", "update"];
+  var KINDS = ["all", "event", "update", "news", "security"];
   var CATS = ["all", "event", "update", "code", "guide", "general"];
   var CAT_FA = { all: "همه", event: "رویداد", update: "به‌روزرسانی",
                  code: "کد", guide: "آموزش", general: "خبر عمومی" };
@@ -61,6 +61,23 @@
     var primary = DFT.lang === "fa" ? item[faField] : item[enField];
     return primary || item[sourceField] || item[faField] ||
            item[enField] || "";
+  }
+
+  /* Fresh = published within 48h; older items are labelled honestly. */
+  function freshnessChip(dateStr) {
+    var d = new Date(dateStr);
+    if (isNaN(d)) return null;
+    var fresh = (Date.now() - d.getTime()) <= 48 * 3600 * 1000;
+    return DFT.el("span", "fresh-chip " + (fresh ? "is-fresh" : "is-stale"),
+      fresh ? tt("news.fresh", "تازه", "Fresh")
+            : tt("news.stale", "قدیمی‌تر", "Older"));
+  }
+  function tehranDate(dateStr) {
+    var d = new Date(dateStr);
+    if (isNaN(d)) return "";
+    return d.toLocaleString(DFT.lang === "fa" ? "fa-IR" : "en-GB",
+      { timeZone: "Asia/Tehran", year: "numeric", month: "short",
+        day: "numeric", hour: "2-digit", minute: "2-digit" });
   }
 
   /* Poster src must be a local webp under assets/img/ — never a
@@ -181,10 +198,19 @@
     var time = DFT.el("time", null, DFT.relativeTime(item.date));
     if (item.date) time.setAttribute("datetime", item.date);
     meta.appendChild(time);
+    var chip = freshnessChip(item.date);
+    if (chip) meta.appendChild(chip);
     body.appendChild(meta);
 
     body.appendChild(DFT.el("h3", null, title));
     if (summary) body.appendChild(DFT.el("p", null, summary));
+    if (DFT.lang === "fa" && item.title_fa &&
+        item.source_lang && item.source_lang !== "fa") {
+      body.appendChild(DFT.el("p", "tg-translated",
+        tt("news.translated",
+           "ترجمه ماشینی فارسی؛ اصل خبر لینک شده است.",
+           "Machine-translated to Persian; original linked.")));
+    }
 
     /* extra_detail is a plain source-language string (no fa/en
        variants in the feed — mostly Russian), so it renders as-is
@@ -354,6 +380,28 @@
     }
   }
 
+  function officialCard(item) {
+    var card = DFT.el("article", "card news-item");
+    var badges = DFT.el("div", "news-badges");
+    badges.appendChild(DFT.el("span", "mode-badge official-badge",
+      tt("news.official_badge", "رسمی", "Official")));
+    badges.appendChild(DFT.el("span", "mode-badge",
+      DFT.t("news.kinds." + item.kind)));
+    var chip = freshnessChip(item.date);
+    if (chip) badges.appendChild(chip);
+    card.appendChild(badges);
+    var title = (DFT.lang === "fa" && item.title_fa) || item.title;
+    var summary = (DFT.lang === "fa" && item.summary_fa) || item.summary;
+    card.appendChild(DFT.el("h3", null, title));
+    card.appendChild(DFT.el("p", "news-meta", tehranDate(item.date)));
+    var details = DFT.cardDetails();
+    if (summary) details.appendChild(DFT.el("p", null, summary));
+    details.appendChild(DFT.externalLink(item.url,
+                                         DFT.t("news.read_more")));
+    card.appendChild(details);
+    return card;
+  }
+
   function renderNews(items) {
     var container = document.getElementById("news");
     container.textContent = "";
@@ -368,27 +416,25 @@
     if (shown.length === 0) {
       container.appendChild(DFT.stateBox("empty", "news.empty_title",
                                          "news.empty_body", false));
+    } else if (kindFilter === "all") {
+      /* Security notices are official but separated below the main
+         list so weekly penalty posts do not crowd out events. */
+      var main = shown.filter(function (i) { return i.kind !== "security"; });
+      var security = shown.filter(function (i) { return i.kind === "security"; });
+      main.slice(0, shownCount).forEach(function (item) {
+        container.appendChild(officialCard(item));
+      });
+      if (security.length) {
+        container.appendChild(DFT.el("h3", "security-heading",
+          tt("news.security_title", "اطلاعیه‌های امنیتی رسمی",
+             "Official security notices")));
+        security.forEach(function (item) {
+          container.appendChild(officialCard(item));
+        });
+      }
     } else {
       shown.slice(0, shownCount).forEach(function (item) {
-        var card = DFT.el("article", "card news-item");
-        var badge = DFT.el("span", "mode-badge",
-                           DFT.t("news.kinds." + item.kind));
-        card.appendChild(badge);
-        card.appendChild(DFT.el("h3", null, item.title));
-        var date = new Date(item.date);
-        var meta = DFT.el("p", "news-meta",
-          isNaN(date) ? "" : date.toLocaleDateString(
-            DFT.lang === "fa" ? "fa-IR" : "en-GB",
-            { year: "numeric", month: "short", day: "numeric" }));
-        card.appendChild(meta);
-        var details = DFT.cardDetails();
-        if (item.summary) {
-          details.appendChild(DFT.el("p", null, item.summary));
-        }
-        details.appendChild(DFT.externalLink(item.url,
-                                             DFT.t("news.read_more")));
-        card.appendChild(details);
-        container.appendChild(card);
+        container.appendChild(officialCard(item));
       });
     }
     var pager = document.getElementById("pager");
@@ -400,7 +446,49 @@
     }
   }
 
+  /* Events calendar (Tehran time): event announcements from both
+     feeds, newest first. Dates are announcement dates — the feeds
+     carry no reliable event start/end, so none is invented. */
+  function renderCalendar() {
+    var box = document.getElementById("events-calendar");
+    if (!box) return;
+    var events = [];
+    if (tgResult && tgResult.data) {
+      (tgResult.data.items || []).forEach(function (item) {
+        if (item.category !== "event" || item.status === "rejected") return;
+        events.push({ date: item.date,
+          title: pick(item, "title_fa", "title_en", "title_source"),
+          url: item.sources && item.sources[0] ? item.sources[0].url : "",
+          official: false });
+      });
+    }
+    if (lastResult && lastResult.data) {
+      (lastResult.data.items || []).forEach(function (item) {
+        if (item.kind !== "event") return;
+        events.push({ date: item.date,
+          title: (DFT.lang === "fa" && item.title_fa) || item.title,
+          url: item.url, official: true });
+      });
+    }
+    events.sort(function (a, b) {
+      return String(b.date).localeCompare(String(a.date));
+    });
+    box.textContent = "";
+    events.slice(0, 6).forEach(function (ev) {
+      var row = DFT.el("div", "calendar-row");
+      row.appendChild(DFT.el("time", "calendar-date", tehranDate(ev.date)));
+      if (ev.official) {
+        row.appendChild(DFT.el("span", "mode-badge official-badge",
+          tt("news.official_badge", "رسمی", "Official")));
+      }
+      row.appendChild(ev.url ? DFT.externalLink(ev.url, ev.title)
+                             : DFT.el("span", null, ev.title));
+      box.appendChild(row);
+    });
+  }
+
   function render() {
+    renderCalendar();
     renderTabs();
     renderTelegram();
     renderFilters();

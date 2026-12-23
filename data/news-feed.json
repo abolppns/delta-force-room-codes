@@ -4,15 +4,17 @@
     "items": 20,
     "updates": 3
   },
-  "generated_at": "2026-12-21T16:05:36.699353Z",
+  "generated_at": "2026-12-23T04:13:16.553958Z",
   "items": [
     {
       "date": "2026-12-21T09:20:24Z",
       "feed": "Community Announcements",
       "id": "1852363463746973",
-      "kind": "news",
+      "kind": "security",
       "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "summary_fa": "سلام اپراتورها، تیم امنیتی دلتا فورس متعهد به حفظ یک تجربه بازی منصفانه است و محدودیت‌های مناسبی را برای افرادی که تقلب می‌کنند یا شرایط خدمات ما را نقض می‌کنند اعمال خواهد کرد. به عنوان توسعه",
       "title": "G.T.I. Security | Notice of penalties for violations",
+      "title_fa": "G.T.I. امنیت | اعلام مجازات برای تخلفات",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463746973"
     },
     {
@@ -21,7 +23,9 @@
       "id": "1852363463728820",
       "kind": "news",
       "summary": "Hello, Operators: We'll be rolling out an update on 12/17 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main contents of this update are as follows: Operations & Warfare Events ● Under the Winter Tree Event Time: 12/18–1/3 Details: Close your eyes and feel the pull of happiness right beneath your feet! During the event, leave a winter greeting on the \"Winter Festival\"…",
+      "summary_fa": "سلام، اپراتورها: ما یک به روز رسانی را در تاریخ 17/12 بدون زمان توقف ارائه خواهیم کرد. گیم پلی و خواستگاری در طول به روز رسانی تحت تأثیر قرار نمی گیرند. اگر بعد از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا تکمیل شود",
       "title": "Winter rewards keep coming! AZ3 - Supercritical opens for a limited time.",
+      "title_fa": "جوایز زمستانی همچنان در راه است! AZ3 - Supercritical برای مدت زمان محدودی باز می شود.",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728820"
     },
     {
@@ -30,16 +34,20 @@
       "id": "1852363463728198",
       "kind": "event",
       "summary": "Dear Operators, NICKMERCS, summit1g, iiTzTimmy, cloakzy, HutchMF and Gingy are stepping up as captains in Delta Force Streamer Rumble. Watch them bid for teammates in a live player auction, build their dream squads and battle for up to $50,000 in cash prizes. Six teams. Four rounds. One title. Will the captains spend big on their dream teammates, or save draft coins to get first pick of the tactical cards? Catch the live draft, then watch those cards turn the tide in the Finals. ● LIVE Dates (PST / UTC−8): December 17, 11:00 AM: Player Draft December 19, 11:00 AM: Finals ● Prize Pool: Up to…",
+      "summary_fa": "اپراتورهای عزیز، NICKMERCS، summit1g، iiTzTimmy، cloakzy، HutchMF و Gingy به عنوان کاپیتان در Delta Force Streamer Rumble حضور دارند. تماشا کنید که آنها برای هم تیمی های خود در حراجی پخش زنده پیشنهاد می دهند، تیم های رویایی خود را می سازند و ب",
       "title": "Delta Force | Season Aurora Streamer Rumble",
+      "title_fa": "دلتا فورس | فصل رامبل استریمر شفق قطبی",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463728198"
     },
     {
       "date": "2026-12-14T09:59:48Z",
       "feed": "Community Announcements",
       "id": "1851729137128633",
-      "kind": "news",
+      "kind": "security",
       "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "summary_fa": "سلام اپراتورها، تیم امنیتی دلتا فورس متعهد به حفظ یک تجربه بازی منصفانه است و محدودیت‌های مناسبی را برای افرادی که تقلب می‌کنند یا شرایط خدمات ما را نقض می‌کنند اعمال خواهد کرد. به عنوان توسعه",
       "title": "G.T.I. Security | Notice of penalties for violations",
+      "title_fa": "G.T.I. امنیت | اعلام مجازات برای تخلفات",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137128633"
     },
     {
@@ -48,16 +56,20 @@
       "id": "1851729137114405",
       "kind": "event",
       "summary": "Hello, operators: We'll be rolling out an update on 12/10 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main contents of this update are as follows: Events in All Modes ● Draw Ticket Gift Event Time: 12/11–1/9 Event Details: The store is also launching the \"Silent Beginning\" series Legendary firearm Lucky Draw! During the event, log in for the specified number of…",
+      "summary_fa": "سلام، اپراتورها: ما یک به روز رسانی را در تاریخ 12/10 بدون هیچ توقفی ارائه خواهیم کرد. گیم پلی و خواستگاری در طول به روز رسانی تحت تأثیر قرار نمی گیرند. اگر بعد از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا تکمیل شود",
       "title": "Cozy Winter Is Coming & Mid-Season Balance Adjustments",
+      "title_fa": "زمستان دنج در حال آمدن است و تنظیمات تعادل میان فصل",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137114405"
     },
     {
       "date": "2026-12-07T09:25:41Z",
       "feed": "Community Announcements",
       "id": "1851095567586660",
-      "kind": "news",
+      "kind": "security",
       "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "summary_fa": "سلام اپراتورها، تیم امنیتی دلتا فورس متعهد به حفظ یک تجربه بازی منصفانه است و محدودیت‌های مناسبی را برای افرادی که تقلب می‌کنند یا شرایط خدمات ما را نقض می‌کنند اعمال خواهد کرد. به عنوان توسعه",
       "title": "G.T.I. Security | Notice of penalties for violations",
+      "title_fa": "G.T.I. امنیت | اعلام مجازات برای تخلفات",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567586660"
     },
     {
@@ -66,16 +78,20 @@
       "id": "1851095567568205",
       "kind": "event",
       "summary": "Dear Operators, We'll be rolling out the update on 12/3 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Operations Events ● Black Friday Special Drink Sale II Event Time: 12/4–12/10 Event Details: Happy Hour returns with more excitement! During the event, drink ingredients are available at limited-time discounts. Use Tekniq Alloys to exchange for mixing…",
+      "summary_fa": "اپراتورهای عزیز، ما به روز رسانی را در تاریخ 12/3 بدون هیچ زمان قطعی ارائه خواهیم کرد. گیم پلی و خواستگاری تحت تاثیر قرار نخواهد گرفت. اگر بعد از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا آپدیت کامل شود. اگر بله",
       "title": "Vlinder Legendary draw is live—Happy Hour continues in Operations!",
+      "title_fa": "قرعه کشی افسانه ای ویلیندر به صورت زنده انجام می شود - ساعت خوش در عملیات ادامه دارد!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567568205"
     },
     {
       "date": "2026-11-30T09:03:54Z",
       "feed": "Community Announcements",
       "id": "1850460852998192",
-      "kind": "news",
+      "kind": "security",
       "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "summary_fa": "سلام اپراتورها، تیم امنیتی دلتا فورس متعهد به حفظ یک تجربه بازی منصفانه است و محدودیت‌های مناسبی را برای افرادی که تقلب می‌کنند یا شرایط خدمات ما را نقض می‌کنند اعمال خواهد کرد. به عنوان توسعه",
       "title": "G.T.I. Security | Notice of penalties for violations",
+      "title_fa": "G.T.I. امنیت | اعلام مجازات برای تخلفات",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852998192"
     },
     {
@@ -84,7 +100,9 @@
       "id": "1850460852985514",
       "kind": "event",
       "summary": "Dear Operators, Delta Force has seen five seasonal updates in 2026. Thank you for playing and sharing your feedback throughout the year.Nominations for the 2026 Steam Awards are now open. To nominate Delta Force for the Labor of Love Award, click the nomination option above this announcement.Nominations close November 30, Pacific Time.",
+      "summary_fa": "اپراتورهای عزیز، دلتا فورس پنج به‌روزرسانی فصلی را در سال 2026 دیده است. از اینکه در طول سال بازی کردید و بازخورد خود را به اشتراک گذاشتید متشکریم. نامزدهای جوایز Steam 2026 اکنون باز هستند. برای نامزدی دلتا فورس برای",
       "title": "Nominate Delta Force for the Labor of Love Award at the 2026 Steam Awards",
+      "title_fa": "دلتا فورس را برای جایزه Labor of Love در جوایز Steam 2026 نامزد کنید",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852985514"
     },
     {
@@ -93,7 +111,9 @@
       "id": "1850460852981299",
       "kind": "event",
       "summary": "Hello, operators: On November 27, the METAL GEAR SOLID Δ: SNAKE EATER collab arrives in Delta Force, and your next mission begins. Get ready to infiltrate. We're planning an update on November 26 and 27. There will be no downtime, and gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, try restarting the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main contents of this update are as follows: Collaboration Operator Appearance ● Nox - Naked Snake Event Time:…",
+      "summary_fa": "سلام اپراتورها: در 27 نوامبر، گروه METAL GEAR SOLID Δ: SNAKE EATER به دلتا فورس می رسد و ماموریت بعدی شما آغاز می شود. برای نفوذ آماده شوید. ما در حال برنامه ریزی برای به روز رسانی در 26 و 27 نوامبر هستیم",
       "title": "The Wait Is Over | METAL GEAR SOLID Δ: SNAKE EATER Collaboration Coming Soon!",
+      "title_fa": "انتظار به پایان رسید | METAL GEAR SOLID Δ: همکاری SNAKE EATER به زودی!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852981299"
     },
     {
@@ -102,16 +122,20 @@
       "id": "1849827110441979",
       "kind": "event",
       "summary": "Hey everyone, Shadow here. Welcome back to Ask Shadow Anything. Today, let's talk about matchmaking, optimization, and a few features and stories you keep asking about as season Aurora started earlier this week. 1. Why does it take so long to find a match?There are two main reasons. The first is how many players are available when you queue, which depends on your region, the time of day, your server node, and the map you've selected. The second is that, as we've added more maps and modes to give you more ways to play, players have become spread across more queues. That means fewer people in…",
+      "summary_fa": "سلام به همه، سایه اینجاست. به Ask Shadow Anything برگردید. امروز، بیایید در مورد خواستگاری، بهینه‌سازی، و چند ویژگی و داستانی صحبت کنیم که با شروع فصل Aurora در اوایل این هفته، مدام در مورد آنها می‌پرسید. 1. چرا د",
       "title": "Ask Shadow Anything——Season Aurora Edition",
+      "title_fa": "از Shadow Anything بپرسید——Season Aurora Edition",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110441979"
     },
     {
       "date": "2026-11-23T09:40:26Z",
       "feed": "Community Announcements",
       "id": "1849827110441038",
-      "kind": "news",
+      "kind": "security",
       "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "summary_fa": "سلام اپراتورها، تیم امنیتی دلتا فورس متعهد به حفظ یک تجربه بازی منصفانه است و محدودیت‌های مناسبی را برای افرادی که تقلب می‌کنند یا شرایط خدمات ما را نقض می‌کنند اعمال خواهد کرد. به عنوان توسعه",
       "title": "G.T.I. Security | Notice of penalties for violations",
+      "title_fa": "G.T.I. امنیت | اعلام مجازات برای تخلفات",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110441038"
     },
     {
@@ -120,7 +144,9 @@
       "id": "1849827110428056",
       "kind": "event",
       "summary": "Hello, operators: We plan to roll out a no-downtime update on 11/19. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete it. If your game client is out of date, you must update to the latest version to log in. The main contents of this update are as follows: Event in Both Modes ● Rally - Join&Win Event Time: 11/20–12/17 Details: During the event, operators can join or create a squad. Squad members who complete active missions earn Milestone points. Reach Milestone goals to claim the corresponding…",
+      "summary_fa": "سلام، اپراتورها: ما قصد داریم یک به روز رسانی بدون توقف را در 19/11 ارائه کنیم. گیم پلی و خواستگاری در طول به روز رسانی تحت تأثیر قرار نمی گیرند. اگر پس از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا آن را کامل کنید.",
       "title": "The Rally event is live, with the tournament collab bundle now available!",
+      "title_fa": "رویداد رالی زنده است، با بسته همکاری مسابقات اکنون در دسترس است!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110428056"
     },
     {
@@ -129,7 +155,9 @@
       "id": "1849458702685194",
       "kind": "update",
       "summary": "In season Aurora, two soldiers from opposing factions cross the line to save a girl. For one night, they choose to stand together. That small act of kindness brings light to a city still at war.Welcome back to Brakkesh. We wanted to give you new reasons to head back across the line, and more ways to get through the fights ahead. Help Ahsarah take back the tower or get HAAVK's cargo through. Just don't be surprised when another squad takes an interest in your plans. Choose a sideIf you're taking on faction work, start with your squad's first call: Ahsarah or HAAVK? Take on Ahsarah's job, and…",
+      "summary_fa": "در فصل Aurora، دو سرباز از جناح های مخالف برای نجات یک دختر از خط عبور می کنند. برای یک شب، آنها انتخاب می کنند که کنار هم بایستند. این عمل کوچک مهربانی به شهری که هنوز در حال جنگ است نور می بخشد. به براکش خوش آمدید.",
       "title": "Dev Blog: Brakkesh 2.0 — Once More Across the Line",
+      "title_fa": "وبلاگ توسعه دهنده: Brakkesh 2.0 - یک بار دیگر در سراسر خط",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702685194"
     },
     {
@@ -138,7 +166,9 @@
       "id": "1849458702682102",
       "kind": "update",
       "summary": "A wall of water is closing on the port. The streets you've just fought through are in its path. Then Riptide hits, and the battle moves up.Welcome to Zenith Port. We're excited to bring UE5 features and Riptide to Warfare: a new look for the battlefield, and a dramatic change to how you fight. Let's show you around. Take in the city — UE5 features at workFor the attacking side, the assault begins at sea. The docks lie ahead, with the city's towers rising behind them. Before you even reach the shore, we want you to feel just how much city there is to fight through.We chose a port because it…",
+      "summary_fa": "دیواری از آب روی بندر بسته می شود. خیابان هایی که شما در آن جنگیدید در مسیر آن هستند. سپس Riptide ضربه می زند، و نبرد به سمت بالا حرکت می کند. به بندر زنیت خوش آمدید. ما برای آوردن ویژگی‌های UE5 و Riptide به Warfar هیجان‌زده هستیم",
       "title": "Dev Blog: Zenith Port — When the Tide Turns",
+      "title_fa": "وبلاگ توسعه دهنده: بندر Zenith - وقتی جزر و مد می چرخد",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702682102"
     },
     {
@@ -147,7 +177,9 @@
       "id": "1849192144182636",
       "kind": "update",
       "summary": "Hello, Operators: We'll be rolling out an update on November 12 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main highlights of this update include: Assault Operator - Martelo Balance Adjustments ● Smoke Halo: ○ Adjusted the sound attenuation range to 50 meters and increased sound attenuation beyond 30 meters; ○ The mechanical sound played when turning the camera while holding Smoke Halo…",
+      "summary_fa": "سلام، اپراتورها: ما یک به روز رسانی را در تاریخ 12 نوامبر ارائه خواهیم کرد، بدون توقف. گیم پلی و خواستگاری تحت تاثیر قرار نخواهد گرفت. اگر بعد از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا بروزرسانی کامل شود",
       "title": "November 12 Update | Balance Adjustments and Bug Fixes",
+      "title_fa": "به روز رسانی 12 نوامبر | تنظیمات تعادل و رفع اشکال",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144182636"
     },
     {
@@ -156,7 +188,9 @@
       "id": "1848664643352219",
       "kind": "event",
       "summary": "Dear Operators, We're rolling out a no-downtime update for PC, mobile, and console on November 10 to launch our brand-new season: Aurora! After the update is complete, jump into the game to explore all the new \"Aurora\" season modes and content, and grab some incredible rewards! If you run into any issues after updating, try restarting the game to finish things up. Full details on this season's update are below. Dive in! Events in All Modes ● Collab Legendary GiftEvent Time: 11/10 - 12/3 Event Details: The Phantom Blade Zero collab is here in full force! Complete active missions to win the…",
+      "summary_fa": "اپراتورهای عزیز، ما در 10 نوامبر یک به‌روزرسانی بدون توقف را برای رایانه‌های شخصی، موبایل و کنسول ارائه می‌کنیم تا فصل کاملاً جدید خود را راه‌اندازی کنیم: Aurora! پس از تکمیل آپدیت، به بازی بپرید تا همه چیزهای جدید \"Aurora\" را کشف کنید",
       "title": "Version Update | New Season \"Aurora\" Massive Events & Rewards & Store Updates",
+      "title_fa": "به روز رسانی نسخه | رویدادها و جوایز عظیم و به‌روزرسانی‌های فروشگاه فصل جدید «آرورا».",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643352219"
     },
     {
@@ -165,7 +199,9 @@
       "id": "1848664643349128",
       "kind": "event",
       "summary": "Dear Operators, We plan to launch a non-stop update for PC, mobile, and console versions on November 10, opening the new season \"Aurora\"! The expected update cadence for the PC version is as follows: At 00:30 UTC+0 on November 10, Operations and Warfare ranked matches will be off-season and temporarily closed. At 01:59 UTC+0 on November 10, the Operations entrance and matchmaking mode will be closed, and the Market and Auction House functions will be disabled. At 02:00 UTC+0 on November 10, the PC update will be available. Tip: If you encounter any issues after the update, try restarting the…",
+      "summary_fa": "اپراتورهای عزیز، ما قصد داریم در تاریخ 10 نوامبر، با افتتاح فصل جدید \"Aurora\"، یک آپدیت بدون توقف برای نسخه های رایانه شخصی، موبایل و کنسول عرضه کنیم! سرعت به روز رسانی مورد انتظار برای نسخه PC به شرح زیر است: در ساعت 00:30 UTC+0 در شماره",
       "title": "Major Update: Season Aurora Is Coming!",
+      "title_fa": "به روز رسانی اصلی: فصل شفق قطبی در راه است!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643349128"
     },
     {
@@ -174,7 +210,9 @@
       "id": "1848664643341010",
       "kind": "event",
       "summary": "Dear Operators, We'll be rolling out the Halloween Update on 11/5 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Event in Both Modes ● Season Reservation Event Time: 11/3 - 11/12 Details: Log in during the event to claim Armament Vouchers and the rare Haavk Guard appearance for the ASh-12. ● Home Stretch Event Time: 11/06 - 11/10 00:29:59 Details:…",
+      "summary_fa": "اپراتورهای عزیز، به روز رسانی هالووین را در تاریخ 11/5 بدون هیچ توقفی ارائه خواهیم کرد. گیم پلی و خواستگاری تحت تاثیر قرار نخواهد گرفت. اگر بعد از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا آپدیت کامل شود",
       "title": "Make your season reservation and claim rewards!",
+      "title_fa": "رزرو فصل خود را انجام دهید و پاداش بگیرید!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643341010"
     },
     {
@@ -183,15 +221,17 @@
       "id": "1847920302230707",
       "kind": "event",
       "summary": "Dear Operators, We'll be rolling out the Halloween Update on 10/29 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Event in Both Modes ● Tactical Armament Giveaway Event Time: 10/29–11/9 Details: Stock up on tactical supplies in this limited-time event! During the event, log in, rack up survival time, or play matches in Operations or Warfare to complete…",
+      "summary_fa": "اپراتورهای عزیز، به روز رسانی هالووین را در تاریخ 10/29 بدون هیچ توقفی ارائه خواهیم کرد. گیم پلی و خواستگاری تحت تاثیر قرار نخواهد گرفت. اگر پس از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا تکمیل شود",
       "title": "Armament Voucher Giveaway Is Live, Vlindflower Returns for a Limited Time!",
+      "title_fa": "هدیه کوپن تسلیحاتی زنده است، Vlindflower برای مدت محدودی برمی گردد!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302230707"
     }
   ],
-  "last_success_at": "2026-12-21T16:05:36.699353Z",
+  "last_success_at": "2026-12-23T04:13:16.553958Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-21T16:05:37.235279Z",
+      "fetched_at": "2026-12-23T04:13:17.351674Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
