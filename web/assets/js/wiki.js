@@ -218,6 +218,8 @@
       offlineEl: document.getElementById("home-offline-bar"),
       countdownEl: document.getElementById("home-countdown"),
       copyAllEl: document.getElementById("home-copy-all"),
+      shareEl: document.getElementById("home-share-all"),
+      notifyEl: document.getElementById("home-notify-codes"),
       onData: function (result) {
         if (hero && result.data) {
           hero.setCodes(result.data.codes, result.data,

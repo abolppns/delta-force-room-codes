@@ -114,10 +114,72 @@
      stay Latin digits — that is what the game accepts. */
   function copyAllText(codes) {
     var lines = [DFT.t("home.title")];
+    var day = codes && codes[0] && codes[0].valid_from;
+    if (day) lines.push(validFromLabel(day));
     codes.forEach(function (code) {
       lines.push(mapName(code) + ": " + code.code);
     });
     return lines.join("\n");
+  }
+
+  function codesUrl() {
+    try { return new URL("codes.html", window.location.href).href; }
+    catch (e) { return "codes.html"; }
+  }
+
+  /* Share via the phone share sheet when available; otherwise the
+     same text lands on the clipboard so Telegram/WhatsApp paste
+     still works everywhere. */
+  function shareText(text) {
+    if (navigator.share) {
+      navigator.share({ title: DFT.t("home.title"), text: text,
+                        url: codesUrl() }).catch(function () {});
+    } else {
+      DFT.copyText(text + "\n" + codesUrl(), DFT.t("home.share_copied"));
+    }
+  }
+
+  /* New-code notification (Section 2): opt-in, shared with the
+     squad page settings (dft-notify). No push server exists on
+     GitHub Pages, so this fires while a codes/home tab is open
+     (including hidden) or on the next visit after a rotation —
+     never while the site is fully closed. The button label and
+     toast say exactly that. */
+  function notifyEnabled() {
+    try {
+      var v = JSON.parse(localStorage.getItem("dft-notify") || "null");
+      return !v || v.codes !== false;
+    } catch (e) { return true; }
+  }
+  function setNotifyEnabled(on) {
+    try {
+      var v = JSON.parse(localStorage.getItem("dft-notify") || "null") || {};
+      v.codes = on;
+      if (v.news === undefined) v.news = true;
+      localStorage.setItem("dft-notify", JSON.stringify(v));
+    } catch (e) { /* private mode */ }
+  }
+  function showCodesNotification(codes) {
+    if (!("Notification" in window) ||
+        Notification.permission !== "granted" || !notifyEnabled()) return;
+    var title = DFT.t("squad.notify_codes_title");
+    var options = {
+      body: DFT.t("squad.notify_codes_body", { codes: (codes || []).map(
+        function (c) { return mapName(c) + " " + c.code; }).join(" · ") }),
+      tag: "dft-codes", icon: "assets/icons/icon-192.png"
+    };
+    function fallback() {
+      try { new Notification(title, options); } catch (e) { /* denied */ }
+    }
+    if ("serviceWorker" in navigator &&
+        navigator.serviceWorker.getRegistration) {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.showNotification) {
+          return reg.showNotification(title, options);
+        }
+        fallback();
+      }).catch(fallback);
+    } else { fallback(); }
   }
 
   function signature(data) {
@@ -141,6 +203,7 @@
     var pollDelay = POLL_MS;
     var pollTimer = null;
     var minuteTimer = null;
+    var secondTimer = null;
     var updatedTimer = null;
     var showUpdated = false;
     var alive = true;
@@ -149,6 +212,7 @@
       alive = false;
       if (pollTimer) clearTimeout(pollTimer);
       if (minuteTimer) clearInterval(minuteTimer);
+      if (secondTimer) clearInterval(secondTimer);
       document.removeEventListener("visibilitychange", onVisible);
       window.removeEventListener("online", onOnline);
     }
@@ -172,11 +236,20 @@
       var left = DFT.timeToMidnightUTC();
       var text = DFT.t("home.countdown_label") + " (" +
         DFT.t("home.countdown_time",
-              { h: DFT.fmtNum(left.h), m: DFT.fmtNum(left.m) }) + ")";
+              { h: DFT.fmtNum(left.h), m: DFT.fmtNum(left.m),
+                s: DFT.fmtNum(left.s || 0) }) + ")";
       node.textContent = "";
       node.appendChild(document.createTextNode(text));
       var note = DFT.el("span", null, " — " + DFT.t("home.countdown_note"));
       node.appendChild(note);
+      var bar = DFT.el("span", "countdown-progress");
+      bar.setAttribute("aria-hidden", "true");
+      var fill = DFT.el("i");
+      var elapsed = 86400 - (left.totalSeconds || 0);
+      fill.style.width = Math.min(100, Math.max(0,
+        elapsed / 864)) + "%";
+      bar.appendChild(fill);
+      node.appendChild(bar);
     }
 
     function renderStatus(result) {
@@ -290,6 +363,18 @@
           setTimeout(function () { btn.removeAttribute("aria-pressed"); }, 2500);
         });
         row.appendChild(btn);
+        var shareBtn = DFT.el("button", "btn btn-ghost code-share", null);
+        shareBtn.type = "button";
+        shareBtn.setAttribute("aria-label",
+          DFT.t("home.share_code") + ": " + mapName(code));
+        shareBtn.appendChild(DFT.icon("icon-share"));
+        shareBtn.appendChild(document.createTextNode(
+          DFT.t("home.share_code")));
+        shareBtn.addEventListener("click", function () {
+          shareText(DFT.t("home.title") + "\n" +
+                    mapName(code) + ": " + code.code);
+        });
+        row.appendChild(shareBtn);
         card.appendChild(row);
 
         var metaParts = [];
@@ -327,6 +412,49 @@
       });
     }
 
+      function wireShareNotify() {
+      var codes = lastResult && lastResult.data
+        ? lastResult.data.codes : [];
+      var share = cfg.shareEl;
+      if (share) {
+        share.disabled = !codes || codes.length === 0;
+        share.onclick = function () {
+          if (codes && codes.length) shareText(copyAllText(codes));
+        };
+      }
+      var notify = cfg.notifyEl;
+      if (notify) {
+        var supported = "Notification" in window;
+        var on = supported && notifyEnabled() &&
+                 Notification.permission === "granted";
+        notify.setAttribute("aria-pressed", on ? "true" : "false");
+        notify.textContent = "";
+        notify.appendChild(DFT.icon("icon-bell"));
+        notify.appendChild(document.createTextNode(DFT.t(
+          !supported ? "home.notify_unsupported"
+          : on ? "home.notify_on" : "home.notify_off")));
+        notify.onclick = function () {
+          if (!supported) {
+            DFT.showToast(DFT.t("home.notify_unsupported")); return;
+          }
+          if (on) {
+            setNotifyEnabled(false);
+            DFT.showToast(DFT.t("home.notify_disabled_note"));
+            wireShareNotify(); return;
+          }
+          Notification.requestPermission().then(function (perm) {
+            if (perm === "granted") {
+              setNotifyEnabled(true);
+              DFT.showToast(DFT.t("home.notify_enabled_note"));
+            } else {
+              DFT.showToast(DFT.t("squad.notify_denied_toast"));
+            }
+            wireShareNotify();
+          });
+        };
+      }
+    }
+
     function wireCopyAll() {
       var btn = cfg.copyAllEl;
       if (!btn) return;
@@ -348,6 +476,7 @@
         renderCodes(lastResult.data.codes, lastResult.data,
           lastResult.fromCache);
         wireCopyAll();
+        wireShareNotify();
       }
     }
 
@@ -396,9 +525,17 @@
         pollDelay = POLL_MS;
         var sig = signature(result.data);
         var changed = sig !== lastSignature;
+        var hadCodes = !!(lastResult && lastResult.data &&
+                          lastResult.data.codes &&
+                          lastResult.data.codes.length);
         lastResult = result;
         lastSignature = sig;
         if (changed) {
+          if (hadCodes && result.data.codes &&
+              result.data.codes.length &&
+              overallFreshness(result.data, false) === "fresh") {
+            showCodesNotification(result.data.codes);
+          }
           showUpdated = true;
           render();
           if (cfg.onData) cfg.onData(result);
@@ -443,6 +580,10 @@
       });
     }
 
+    secondTimer = setInterval(function () {
+      if (!stillAlive() || document.hidden) return;
+      renderCountdown();
+    }, 1000);
     minuteTimer = setInterval(function () {
       if (!stillAlive()) return;
       renderCountdown();

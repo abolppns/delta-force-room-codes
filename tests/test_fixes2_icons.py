@@ -83,11 +83,14 @@ class TestFixes2Icons(unittest.TestCase):
         self.assertTrue(NEW_ICONS <= set(self.symbols),
                         f"missing new icons: {NEW_ICONS - set(self.symbols)}")
         # Fixes2 item 3 (music toggle) added icon-music after the icons
-        # round landed, and Fixes 9 added icon-arrow-up (back-to-top);
-        # the sprite now holds 38 + 34 + 2 symbols.
+        # round landed, Fixes 9 added icon-arrow-up (back-to-top), and
+        # Section 2 codes added icon-share + icon-bell;
+        # the sprite now holds 38 + 34 + 4 symbols.
         self.assertIn("icon-music", self.symbols)
         self.assertIn("icon-arrow-up", self.symbols)
-        self.assertEqual(len(self.symbols), OLD_COUNT + len(NEW_ICONS) + 2)
+        self.assertIn("icon-share", self.symbols)
+        self.assertIn("icon-bell", self.symbols)
+        self.assertEqual(len(self.symbols), OLD_COUNT + len(NEW_ICONS) + 4)
 
     def test_new_symbols_follow_sprite_style(self):
         for icon_id in sorted(NEW_ICONS):

@@ -746,8 +746,10 @@
     var now = new Date();
     var next = new Date(Date.UTC(
       now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0));
-    var mins = Math.max(0, Math.round((next - now) / 60000));
-    return { h: Math.floor(mins / 60), m: mins % 60 };
+    var secs = Math.max(0, Math.floor((next - now) / 1000));
+    return { h: Math.floor(secs / 3600),
+             m: Math.floor((secs % 3600) / 60), s: secs % 60,
+             totalSeconds: secs };
   }
 
   /* One locale-aware number formatter (Fixes 8): fa renders Persian

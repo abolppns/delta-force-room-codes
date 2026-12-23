@@ -230,7 +230,7 @@ class TestRotationUI(unittest.TestCase):
         sw = read("web/sw.js")
         self.assertIn('"./rotation.html"', sw)
         self.assertIn('"./assets/js/rotation.js"', sw)
-        self.assertIn('var CACHE = "dft-v56"', sw)
+        self.assertIn('var CACHE = "dft-v57"', sw)
         # Rotation schedule precached layout-aware (no ../ escape
         # above the live subpath), like the search index.
         self.assertIn('"./data/rotation.json"', sw)

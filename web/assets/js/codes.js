@@ -117,7 +117,9 @@
       bannerEl: document.getElementById("banner-slot"),
       offlineEl: document.getElementById("offline-bar"),
       countdownEl: document.getElementById("countdown"),
-      copyAllEl: document.getElementById("copy-all")
+      copyAllEl: document.getElementById("copy-all"),
+      shareEl: document.getElementById("share-all"),
+      notifyEl: document.getElementById("notify-codes")
     });
     var codesEl = document.getElementById("codes");
     if (codesEl && window.MutationObserver) {

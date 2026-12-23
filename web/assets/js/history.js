@@ -26,6 +26,7 @@ labelled as such; nothing here is today's code. */
     "AZ3": "az3"
   };
   var days = [];
+  var query = "";
 
   function mapName(map) {
     var slug = MAP_SLUGS[map];
@@ -84,6 +85,19 @@ labelled as such; nothing here is today's code. */
     if (metaParts.length) {
       card.appendChild(DFT.el("p", "code-meta", metaParts.join(" · ")));
     }
+    var copyDay = DFT.el("button", "btn btn-ghost",
+      DFT.t("history.copy_day"));
+    copyDay.type = "button";
+    copyDay.addEventListener("click", function () {
+      var lines = [DFT.t("history.title") + " — " + formatDate(day.date)];
+      MAP_ORDER.forEach(function (map) {
+        if (day.codes && day.codes[map]) {
+          lines.push(mapName(map) + ": " + day.codes[map]);
+        }
+      });
+      DFT.copyText(lines.join("\n"), DFT.t("home.all_copied"));
+    });
+    card.appendChild(copyDay);
     MAP_ORDER.forEach(function (map) {
       var code = day.codes && day.codes[map];
       if (!code) return;
@@ -181,7 +195,27 @@ labelled as such; nothing here is today's code. */
       container.appendChild(DFT.stateBox("empty", "history.empty_title", "history.empty_body", false));
       return;
     }
-    days.forEach(function (day) {
+    var shown = days.filter(function (day) {
+      if (!query) return true;
+      var hay = [day.date, formatDate(day.date)].concat(
+        MAP_ORDER.map(function (map) {
+          return map + " " + mapName(map) + " " +
+                 ((day.codes && day.codes[map]) || "");
+        })).join(" ").toLowerCase();
+      return hay.indexOf(query) !== -1;
+    });
+    var count = document.getElementById("history-search-count");
+    if (count) {
+      count.textContent = query
+        ? DFT.t("history.search_count",
+                { n: DFT.fmtNum(shown.length) }) : "";
+    }
+    if (!shown.length) {
+      container.appendChild(DFT.stateBox("empty",
+        "history.search_empty", null, false));
+      return;
+    }
+    shown.forEach(function (day) {
       container.appendChild(renderDay(day));
     });
   }
@@ -228,6 +262,13 @@ labelled as such; nothing here is today's code. */
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    var search = document.getElementById("history-search");
+    if (search) {
+      search.addEventListener("input", function () {
+        query = search.value.trim().toLowerCase();
+        render();
+      });
+    }
     DFT.ready.then(load);
     DFT.onLanguageChange = render;
   });
