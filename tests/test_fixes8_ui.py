@@ -117,6 +117,7 @@ TITLE_PAGES = {
     "missions.html": ("مأموریت‌ها", "Missions & Quests"),
     "tools.html": ("ابزارها", "Tools"),
     "squad.html": ("تیم من", "My squad"),
+    "community.html": ("جامعه و پیشرفت", "Community"),
 }
 
 TITLE_KEYS = {
@@ -166,6 +167,7 @@ TITLE_KEYS = {
     "missions.html": "title.missions",
     "tools.html": "title.tools",
     "squad.html": "title.squad",
+    "community.html": "title.community",
 }
 
 # The five wiki sections that became accordions on the home page,
@@ -213,8 +215,8 @@ class TestPageTitles(unittest.TestCase):
         # title.tools). Phase 4 squad page added 87 (squad.* 85 +
         # nav.squad + title.squad). v48 audit fixes added 3
         # (tools.hub_timer_ms/_hms/_aria); the total is the current count.
-        self.assertEqual(len(en_keys), 1335, f"en key count {len(en_keys)}")
-        self.assertEqual(len(fa_keys), 1335, f"fa key count {len(fa_keys)}")
+        self.assertEqual(len(en_keys), 1336, f"en key count {len(en_keys)}")
+        self.assertEqual(len(fa_keys), 1336, f"fa key count {len(fa_keys)}")
         for page, key in TITLE_KEYS.items():
             self.assertIn(key, en_keys, f"missing in en: {key}")
             self.assertIn(key, fa_keys, f"missing in fa: {key}")

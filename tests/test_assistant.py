@@ -1152,7 +1152,7 @@ class TestAssistantLayersStatic(unittest.TestCase):
 
     def test_csp_four_layers_on_all_pages(self):
         pages = sorted((ROOT / "web").glob("*.html"))
-        self.assertEqual(len(pages), 47)  # +missions +tools +squad
+        self.assertEqual(len(pages), 48)  # +missions +tools +squad
         for page in pages:
             html = page.read_text(encoding="utf-8")
             for origin in ("https://openrouter.ai",

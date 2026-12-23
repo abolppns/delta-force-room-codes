@@ -16,7 +16,7 @@ class CodesSection2(unittest.TestCase):
         cls.history = read("web/assets/js/history.js")
 
     def test_countdown_seconds_and_progress(self):
-        self.assertIn("totalSeconds", self.app)
+        self.assertIn("totalSeconds", self.shared)
         self.assertIn("countdown-progress", self.shared)
         self.assertIn("secondTimer", self.shared)
         for lang in ("fa", "en"):

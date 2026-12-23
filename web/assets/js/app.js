@@ -148,6 +148,7 @@
     "missions.html": "title.missions",
     "tools.html": "title.tools",
     "squad.html": "title.squad",
+    "community.html": "title.community",
     "search.html": "title.search",
     "operations.html": "title.operations",
     "ops-zero-dam.html": "title.ops_zero_dam",
