@@ -243,6 +243,6 @@ Removed or shortened robotic explanatory texts across pages (counts, checked dat
 
 Removed the empty i18n entries left by the robotic-text cleanup (and the marker-count lines that referenced them), restored the source notes that cleanup had overwritten, stopped the auto-update service-worker handler from reloading the page on first install, and pointed the XSS render test at the first non-security news item. Service-worker cache `dft-v56`.
 
+## Languages & owner stats (2026-12-23)
 
-## Community section (2026-12-23)
-Local favorites with backup export/import, daily challenge with points and badges, local-only leaderboard note, team-finding share text, error report link, FAQ, and honest weekly-email limitation (no backend).
+Persian and English are complete (1,324 keys each, parity-tested). Arabic (`web/i18n/ar.json`) and Turkish (`web/i18n/tr.json`) scaffolds exist with core navigation translated and English fallback values — honest partial, not yet selectable in the UI. Owner visit stats: GoatCounter panel https://delta-force-tracker.goatcounter.com (aggregate only, no cookies); Persian guide in `docs/analytics-fa.md`.
