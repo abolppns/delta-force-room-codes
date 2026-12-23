@@ -67,7 +67,12 @@ function check(name, ok, extra = "") {
 
 // Temporary copy of the site so doctored feeds never touch the real ones.
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "dft-states-"));
-fs.cpSync(ROOT, TMP, { recursive: true });
+fs.cpSync(ROOT, TMP, { recursive: true, filter: (src) => {
+  const rel = path.relative(ROOT, src);
+  const top = rel.split(path.sep)[0];
+  return ![".git", "chrome", "node_modules"].includes(top) &&
+    !rel.includes("node_modules") && !rel.includes("__pycache__");
+} });
 const dataDir = path.join(TMP, "data");
 const roomCodesPath = path.join(dataDir, "room-codes.json");
 const weaponsPath = path.join(dataDir, "weapons-feed.json");
@@ -110,7 +115,7 @@ try {
     args: ["--no-sandbox", "--disable-gpu"],
   });
 
-  async function freshPage(width = 390) {
+  async function freshPage(width = 390, delayFeedMs = 0) {
     const ctx = await browser.createBrowserContext();
     const page = await ctx.newPage();
     await page.setViewport({ width, height: 844 });
@@ -123,8 +128,14 @@ try {
     // An empty JSON answer is exactly the Worker's "nothing usable"
     // case, so each doctored state renders as designed.
     await page.setRequestInterception(true);
+    let feedDelayed = false;
     page.on("request", (r) => {
       const u = r.url();
+      if (delayFeedMs && u.includes("room-codes.json") && !feedDelayed) {
+        feedDelayed = true;
+        setTimeout(() => { if (!r.isInterceptResolutionHandled()) r.continue(); }, delayFeedMs);
+        return;
+      }
       if (u.includes("gc.zgo.at") || u.includes(".goatcounter.com") || u.endsWith("/sw.js")) r.respond({status:200,contentType:"application/javascript",body:""});
       else if (u.includes(".workers.dev/")) r.respond({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:"{}"});
       else r.continue();
@@ -354,17 +365,7 @@ try {
   // Delay the feed response by 2.5 s with request interception; the
   // skeleton cards must be visible during the wait (not a race).
   {
-    const { page, ctx } = await freshPage();
-    await page.setRequestInterception(true);
-    let released = false;
-    page.on("request", (req) => {
-      if (req.isInterceptResolutionHandled()) return;
-      if (req.url().includes("room-codes.json") && !released) {
-        setTimeout(() => { released = true; req.continue(); }, 2500);
-      } else {
-        req.continue();
-      }
-    });
+    const { page, ctx } = await freshPage(390, 2500);
     await page.goto(base + "codes.html", { waitUntil: "domcontentloaded" });
     const sawSkeleton = await page.waitForFunction(
       () => document.querySelectorAll("#codes .skeleton").length === 6,
