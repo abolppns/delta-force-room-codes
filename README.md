@@ -233,3 +233,8 @@ Deep black + turquoise-green liquid-glass visual layer (`web/assets/css/liquid.c
 ## Auto-update (2026-12-23)
 
 Room codes are checked every 5 minutes around the midnight UTC rotation (23:00-02:59 UTC) and every 15 minutes otherwise; the news feed runs hourly. Open pages poll codes/news data every minute and refresh automatically when fresh data arrives, and the service worker checks for updates hourly. Unconfirmed codes are never published as verified (2-of-3 vote unchanged).
+
+
+## Robotic text cleanup (2026-12-23)
+
+Removed or shortened robotic explanatory texts across pages (counts, checked dates, repeated guide-price notes); trust and safety labels kept pending owner review.

@@ -204,13 +204,6 @@
 
     body.appendChild(DFT.el("h3", null, title));
     if (summary) body.appendChild(DFT.el("p", null, summary));
-    if (DFT.lang === "fa" && item.title_fa &&
-        item.source_lang && item.source_lang !== "fa") {
-      body.appendChild(DFT.el("p", "tg-translated",
-        tt("news.translated",
-           "ترجمه ماشینی فارسی؛ اصل خبر لینک شده است.",
-           "Machine-translated to Persian; original linked.")));
-    }
 
     /* extra_detail is a plain source-language string (no fa/en
        variants in the feed — mostly Russian), so it renders as-is
