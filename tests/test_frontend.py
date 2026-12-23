@@ -307,14 +307,14 @@ class TestPwa(unittest.TestCase):
         # Card) bumped it to dft-v6; Fixes2 (operator abilities, 34 own
         # Database icons + icon-music, music toggle in app.js and all
         # 25 pages) bumped it to dft-v7; Fixes5 (operator portraits for
-        # all 18 operators, 27 photos) bumped it to dft-v8. Fixes 7
+        # all 18 operators, 27 photos) bumped it to dft-v9. Fixes 7
         # (codes on home, global search, bottom nav, copy-all) adds
         # new files to the shell WITHOUT a bump: the sw.js byte change
         # triggers a service-worker update, whose install re-runs
-        # addAll into the existing dft-v8 cache, so the new entries
+        # addAll into the existing dft-v9 cache, so the new entries
         # land there and nothing already cached is lost.
         self.assertRegex(sw, r'CACHE = "dft-v\d+"')
-        self.assertIn('CACHE = "dft-v52"', sw)
+        self.assertIn('CACHE = "dft-v53"', sw)
         for match in re.findall(r'"((?:\./|\.\./)[^"]+)"', sw):
             rel = match[2:] if match.startswith("./") else match[3:]
             if rel == "":

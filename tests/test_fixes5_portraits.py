@@ -61,7 +61,7 @@ those centrally). Covers:
   - web/assets/css/app.css: .weapon-thumb.head is 96x96 (the headshot
     is shown at its own size, never upscaled); .operator-shot is at
     most 386px wide at a 386/259 ratio with object-fit cover.
-  - web/sw.js: cache stays dft-v8 (never went live) and all 27 images
+  - web/sw.js: cache stays dft-v9 (never went live) and all 27 images
     are precached.
 """
 
@@ -323,7 +323,7 @@ class TestPortraitRender(unittest.TestCase):
         self.assertIn("aspect-ratio: 386 / 259", self.css)
 
     def test_sw_stays_dft_v8_and_precaches_all_36(self):
-        self.assertIn('CACHE = "dft-v52"', self.sw)
+        self.assertIn('CACHE = "dft-v53"', self.sw)
         for slug in WITH_RENDER:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', self.sw,
                           slug)

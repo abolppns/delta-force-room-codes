@@ -6,7 +6,7 @@
    here. Bump CACHE when the shell changes — except that Fixes 7 only
    ADDS files to the shell (search page, search scripts, search
    index): the sw.js byte change itself triggers a service-worker
-   update whose install re-runs addAll into the existing dft-v8
+   update whose install re-runs addAll into the existing dft-v9
    cache, so the new entries land there without a bump. Photo
    batch: the 9 new operator renders join the precache (parity
    with the existing 27); boss photos and the og-image are
@@ -89,7 +89,7 @@
    version never stores the previous deploy's bytes (GitHub Pages
    serves max-age=600), and every offline miss answers an honest
    504 instead of an undefined response. */
-var CACHE = "dft-v52";
+var CACHE = "dft-v53";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

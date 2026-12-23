@@ -100,7 +100,7 @@ class TestServiceWorker(unittest.TestCase):
         self.assertGreaterEqual(self.sw.count('statusText: "Offline"'), 4)
 
     def test_version_and_new_files(self):
-        self.assertIn('var CACHE = "dft-v52";', self.sw)
+        self.assertIn('var CACHE = "dft-v53";', self.sw)
         for rel in ("./assets/js/miniapp.js", "./assets/css/miniapp.css",
                     "./assets/img/maps/warfare-poster-01.webp"):
             self.assertIn(f'"{rel}"', self.sw)
@@ -243,10 +243,17 @@ class TestTelegramPublish(unittest.TestCase):
                          "fetched_at": "2026-12-20T10:00:00Z", "posts": 1}]
             data = tmp / "telegram-news.json"
             doc = tn.publish(items, channels, data, pub, drafts)
-            self.assertEqual([i["id"] for i in doc["items"]], ["ok"])
-            self.assertEqual(doc["counts"]["draft"], 0)
-            self.assertEqual(sorted(p.name for p in pub.iterdir()), ["ok.webp"])
-            self.assertEqual(sorted(p.name for p in drafts.iterdir()), ["wait.webp"])
+            # Fresh drafts publish as unverified channel reports
+            # (2026-12-23 news-fresh); rejected/orphan posters go.
+            self.assertEqual(sorted(i["id"] for i in doc["items"]),
+                             ["ok", "wait"])
+            self.assertEqual(doc["counts"]["draft"], 1)
+            self.assertFalse([i for i in doc["items"]
+                              if i["id"] == "wait"][0].get("verified", True))
+            self.assertEqual(sorted(p.name for p in pub.iterdir()),
+                             ["ok.webp", "wait.webp"])
+            self.assertTrue(not drafts.exists()
+                            or not list(drafts.iterdir()))
             on_disk = json.loads(data.read_text(encoding="utf-8"))
             self.assertNotIn("https://", on_disk["items"][0]["summary_source"])
             self.assertNotIn("t.me/", on_disk["items"][0]["summary_source"])

@@ -28,8 +28,18 @@ def translate_fa(text, source_lang="auto", timeout=15, opener=None):
     text = (text or "").strip()
     if not text or source_lang == "fa":
         return text if source_lang == "fa" else ""
+    if len(text) > 800:
+        chunks, cur = [], ""
+        for sent in __import__("re").split(r"(?<=[.!؟\n])\s+", text):
+            if len(cur) + len(sent) > 800 and cur:
+                chunks.append(cur); cur = sent
+            else:
+                cur = (cur + " " + sent).strip()
+        if cur: chunks.append(cur)
+        parts = [translate_fa(c, source_lang, timeout, opener) for c in chunks]
+        return " ".join(x for x in parts if x).strip() if any(parts) else ""
     url = (_ENDPOINT + "&sl=" + urllib.parse.quote(source_lang or "auto")
-           + "&q=" + urllib.parse.quote(text[:900]))
+           + "&q=" + urllib.parse.quote(text))
     req = urllib.request.Request(url, headers={"User-Agent": _UA})
     try:
         open_fn = opener or urllib.request.urlopen
@@ -43,4 +53,15 @@ def translate_fa(text, source_lang="auto", timeout=15, opener=None):
     # A translation with no Persian script is a failure, not a result.
     if not any("\u0600" <= ch <= "\u06ff" for ch in out):
         return ""
+    return _glossary(out)
+
+
+_GLOSSARY = {
+    "زیرو دم": "زیرو دم", "لایالی گروو": "لایالی گروو",
+    "اسپیس سیتی": "اسپیس سیتی", "براکش": "براکش",
+    "تاید پریزون": "تاید پریزون", "دلتا فورس": "دلتا فورس",
+}
+def _glossary(out):
+    for k, v in _GLOSSARY.items():
+        out = out.replace(k, v)
     return out

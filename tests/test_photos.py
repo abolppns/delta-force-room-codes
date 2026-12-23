@@ -29,7 +29,7 @@ Fixes 10/11 scope):
 
 Every image is local (no hotlinking), WebP (og-image PNG), at most
 800px wide and 120 KB. Alt text is i18n (data-i18n-alt, new handler
-in app.js) in both languages. SW cache stays dft-v8: the 9 new
+in app.js) in both languages. SW cache stays dft-v9: the 9 new
 operator renders join the precache (parity with the existing 27);
 banners, boss photos and the og-image are runtime-cached only.
 
@@ -272,7 +272,7 @@ class TestNoHotlinkAndI18n(unittest.TestCase):
 class TestServiceWorkerAndDocs(unittest.TestCase):
     def test_sw_precaches_new_renders_only_cache_stays_v8(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v52"', sw)
+        self.assertIn('CACHE = "dft-v53"', sw)
         for slug in NEW_RENDER_SLUGS:
             self.assertIn(f'"./assets/img/operators/{slug}.webp"', sw,
                           slug)
