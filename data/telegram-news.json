@@ -70,7 +70,7 @@
     "guide": 0,
     "update": 11
   },
-  "generated_at": "2026-12-23T09:15:23.685623Z",
+  "generated_at": "2026-12-23T10:06:47.081181Z",
   "items": [
     {
       "category": "event",
@@ -1814,7 +1814,7 @@
       "image": "assets/img/news/tg-deltaforce_ru-2066.webp",
       "image_credit": "deltaforce_ru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -1828,10 +1828,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "❗️پوست لوکس برای فصل آینده؟ ❓ چه چیزی شناخته شده است؟ اطلاعات به طور فزاینده ای در شبکه های اجتماعی ظاهر می شود که پوسته لوکس بعدی به M14 اختصاص خواهد یافت. این اطلاعات بر چه اساس است هنوز ناشناخته است.",
       "summary_source": "❗️ Делюкс-скин следующего сезона? ❓ Что известно? В социальных сетях всё чаще появляется информация о том, что следующий делюкс-скин будет посвящён М14. На чём основывается данная информация, пока неизвестно.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "❗️پوست لوکس برای فصل آینده؟",
       "title_source": "❗️ Делюкс-скин следующего сезона?",
       "verified": false
     },
@@ -1844,7 +1844,7 @@
       "image": "assets/img/news/tg-deltaforce_ru-2064.webp",
       "image_credit": "deltaforce_ru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -1858,10 +1858,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "❗️ چه می شود اگر؟.. اگر روزی پوسته هایی برای کارت های اعتباری و کارت ها در بازی ظاهر شود چه؟ چگونه این ایده را دوست دارید؟ آیا جایی برای چنین نوآوری وجود دارد؟ 💬 دوست دارید پوسته های مربوط به چه مواردی را در بازی ببینید؟",
       "summary_source": "❗️ А что, если?.. А что, если однажды в игре появятся скины для кредитницы и карточек? Как вам такая идея? Имеет ли место быть подобному нововведению? 💬 А на какие предметы вы бы хотели увидеть скины в игре? ﻿🦾 Delta News",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "❗️ اگر چه؟..",
       "title_source": "❗️ А что, если?..",
       "verified": false
     },
@@ -1990,7 +1990,7 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "G.T.I. گزارشی در مورد تخلفات امنیتی ارائه کرد G.T.I جدید. گزارش منتشر شده است. در مورد نقض امنیتی در دلتا فورس از 30 نوامبر تا 6 دسامبر.",
       "summary_source": "G.T.I. представила отчёт о нарушениях безопасности Опубликован новый отчёт G.T.I. о нарушениях безопасности в Delta Force за период с 30 ноября по 6 декабря.",
       "title_en": "",
       "title_fa": "",
@@ -2006,7 +2006,7 @@
       "image": "assets/img/news/tg-delta_force6-126.webp",
       "image_credit": "Delta_force6",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -2020,10 +2020,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "عوامل دلتا فورس در DFI 2026 ظاهر شدند عوامل دلتا فورس فراتر از بازی رفتند و در زندگی واقعی در DFI 2026 ظاهر شدند.",
       "summary_source": "Оперативники Delta Force появились на DFI 2026 Оперативники Delta Force вышли за пределы игры и появились в реальной жизни на DFI 2026. На мероприятии можно было увидеть героев игры — каждый из них мог бы стать частью вашего отряда.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "عوامل دلتا فورس در DFI 2026 ظاهر می شوند",
       "title_source": "Оперативники Delta Force появились на DFI 2026",
       "verified": false
     },
@@ -2036,7 +2036,7 @@
       "image": "assets/img/news/tg-delta_force6-125.webp",
       "image_credit": "Delta_force6",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -2050,10 +2050,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "تست دانش دلتا فورس: آیا جعبه ربات ها را فریب می دهد؟ دلتا فورس یک مسابقه بازی راه اندازی کرده است: یک شکلک جدید با جعبه می تواند یک عامل را برای ربات ها، از جمله رئیس، در حالت \"عملیات\" نامرئی کند - درست است...",
       "summary_source": "Проверка на знание Delta Force: коробка обманывает ботов? В Delta Force запустили игровой квиз: новая эмоция с коробкой способна сделать оперативника невидимым для ботов, включая боссов, в режиме «Операции» — правда это или ложь?",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "تست دانش دلتا فورس: آیا جعبه ربات ها را فریب می دهد؟",
       "title_source": "Проверка на знание Delta Force: коробка обманывает ботов?",
       "verified": false
     },
@@ -2066,7 +2066,7 @@
       "image": null,
       "image_credit": null,
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -2080,10 +2080,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "🥰 تصور کنید که خیلی خوش شانس هستید! 💬 این وضعیت را در یک کلمه توصیف کنید 🦾 دلتا نیوز",
       "summary_source": "🥰 Представьте, если и вам так повезёт! 💬 Опишите эту ситуацию одним словом ﻿🦾 Delta News",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "🥰 تصور کنید که خیلی خوش شانس هستید!",
       "title_source": "🥰 Представьте, если и вам так повезёт!",
       "verified": false
     },
@@ -2096,7 +2096,7 @@
       "image": "assets/img/news/tg-deltaforcemobile-1131.webp",
       "image_credit": "deltaforcemobile",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -2110,10 +2110,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "🛡 جدیدترین G.T.I. گزارش در مورد نقض امنیتی (30 نوامبر - 6 دسامبر) از قبل در اینجا است. از شما اپراتورها برای حمایت مداوم شما در عادلانه نگه داشتن دلتا فورس برای همه متشکریم. گزارش کامل: #DeltaForceMobile",
       "summary_source": "🛡 Последний отчёт G.T.I. о нарушениях безопасности (30 ноя – 6 дек) уже здесь. Спасибо, Операторы, за вашу постоянную поддержку в сохранении честности Delta Force для всех. Полный отчёт: #DeltaForceMobile",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "🛡 جدیدترین G.T.I. گزارش دهید",
       "title_source": "🛡 Последний отчёт G.T.I.",
       "verified": false
     }
