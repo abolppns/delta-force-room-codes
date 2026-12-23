@@ -103,8 +103,8 @@ const historyIndex = readJson("data/history/index.json");
 const HISTORY_DAYS = historyIndex.months.flatMap(
   (m) => readJson(`data/history/${m}.json`).days);
 const OFFICIAL_NEWS = readJson("data/news-feed.json").items.length;
-const TG_APPROVED = readJson("data/telegram-news.json").items
-  .filter((i) => i.status === "approved").length;
+const TG_PUBLISHED = readJson("data/telegram-news.json").items
+  .filter((i) => i.status === "approved" || i.status === "draft").length;
 const faDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
 
 let failures = 0;
@@ -527,10 +527,10 @@ try {
     count: document.getElementById("tg-count")?.textContent || "",
     cards: document.querySelectorAll("#tg-news .tg-card, #tg-news article").length,
   }));
-  check("news: telegram tab shows approved only (runtime count)",
-    (tg.count.includes(faDigits(TG_APPROVED)) || tg.count.includes(String(TG_APPROVED))) &&
-    tg.cards === Math.min(TG_APPROVED, 8),
-    `${tg.count} approved=${TG_APPROVED} cards=${tg.cards}`);
+  check("news: telegram tab shows approved + fresh drafts (runtime count)",
+    (tg.count.includes(faDigits(TG_PUBLISHED)) || tg.count.includes(String(TG_PUBLISHED))) &&
+    tg.cards === Math.min(TG_PUBLISHED, 8),
+    `${tg.count} published=${TG_PUBLISHED} cards=${tg.cards}`);
   const ext = await page.evaluate(() => [...document.querySelectorAll("#news a")].every((a) => a.href.startsWith("https://")));
   check("news: links point to Steam (https)", ext);
 

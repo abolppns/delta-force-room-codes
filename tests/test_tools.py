@@ -202,7 +202,7 @@ class TestToolsPage(unittest.TestCase):
         self.assertEqual(fa["title"]["tools"], "ابزارها")
 
     def test_sw_shell_and_cache(self):
-        self.assertIn('var CACHE = "dft-v55";', self.sw)
+        self.assertIn('var CACHE = "dft-v56";', self.sw)
         self.assertIn('"./tools.html"', self.sw)
         self.assertIn('"./assets/js/tools.js"', self.sw)
 

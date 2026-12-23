@@ -238,3 +238,7 @@ Room codes are checked every 5 minutes around the midnight UTC rotation (23:00-0
 ## Robotic text cleanup (2026-12-23)
 
 Removed or shortened robotic explanatory texts across pages (counts, checked dates, repeated guide-price notes); trust and safety labels kept pending owner review.
+
+## CI fix (2026-12-23)
+
+Removed the empty i18n entries left by the robotic-text cleanup (and the marker-count lines that referenced them), restored the source notes that cleanup had overwritten, stopped the auto-update service-worker handler from reloading the page on first install, and pointed the XSS render test at the first non-security news item. Service-worker cache `dft-v56`.

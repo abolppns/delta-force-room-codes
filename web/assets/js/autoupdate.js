@@ -31,8 +31,9 @@
       if(!reg)return;setInterval(function(){reg.update().catch(function(){});},3600000);
     }).catch(function(){});
     var refreshing=false;
+    var hadController=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener("controllerchange",function(){
-      if(refreshing)return;refreshing=true;location.reload();
+      if(!hadController||refreshing)return;refreshing=true;location.reload();
     });
   }
 })();

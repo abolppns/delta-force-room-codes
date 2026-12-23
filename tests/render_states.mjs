@@ -299,7 +299,8 @@ try {
     const newsPath = path.join(dataDir, "news-feed.json");
     const newsOrig = fs.readFileSync(newsPath, "utf-8");
     const data = JSON.parse(newsOrig);
-    data.items[0].url = "javascript:alert(1)";
+    const tampered = data.items.find((i) => i.kind !== "security") || data.items[0];
+    tampered.url = "javascript:alert(1)";
     fs.writeFileSync(newsPath, JSON.stringify(data));
     const { page, ctx } = await freshPage();
     await page.goto(base + "news.html", { waitUntil: "networkidle0" });
