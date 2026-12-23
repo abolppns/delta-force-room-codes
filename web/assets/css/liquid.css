@@ -43,3 +43,5 @@ body>#gl{position:fixed}
 .glass-select-item:hover{background:var(--surface-2)}
 .glass-select-item.sel{background:linear-gradient(160deg,#99f6e4,#00c896);color:#00130d}
 .glass-select-item[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+
+html.lite #gl{display:none}html.lite *{backdrop-filter:none!important;animation:none!important}

@@ -746,10 +746,8 @@
     var now = new Date();
     var next = new Date(Date.UTC(
       now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 0));
-    var secs = Math.max(0, Math.floor((next - now) / 1000));
-    return { h: Math.floor(secs / 3600),
-             m: Math.floor((secs % 3600) / 60), s: secs % 60,
-             totalSeconds: secs };
+    var mins = Math.max(0, Math.round((next - now) / 60000));
+    return { h: Math.floor(mins / 60), m: mins % 60 };
   }
 
   /* One locale-aware number formatter (Fixes 8): fa renders Persian
@@ -1468,3 +1466,24 @@
     DFT.ready = setLang(storedLang());
   });
 })();
+
+  /* Section 3: font size, install, weak-internet light mode */
+  function initSection3(){
+    var fs=parseFloat(localStorage.getItem("dft-font")||"1")||1;
+    document.documentElement.style.fontSize=(16*fs)+"px";
+    if(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||""))){
+      document.documentElement.classList.add("lite");
+      document.querySelectorAll("img[loading]").forEach(function(i){i.loading="lazy";});
+    }
+    var host=document.getElementById("theme-toggle");
+    if(!host||document.getElementById("font-toggle"))return;
+    var b=document.createElement("button");b.id="font-toggle";b.type="button";b.className="icon-btn";b.textContent="A+";b.setAttribute("aria-label","Font size");
+    b.onclick=function(){fs=fs>=1.25?0.9:fs+0.125;localStorage.setItem("dft-font",fs);document.documentElement.style.fontSize=(16*fs)+"px";};
+    host.parentNode.insertBefore(b,host.nextSibling);
+    var deferred=null;
+    window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;
+      var ib=document.createElement("button");ib.type="button";ib.className="icon-btn";ib.textContent="⬇";ib.setAttribute("aria-label","Install app");
+      ib.onclick=function(){if(deferred){deferred.prompt();deferred=null;ib.remove();}};
+      host.parentNode.insertBefore(ib,b.nextSibling);});
+  }
+  document.addEventListener("DOMContentLoaded",initSection3);

@@ -64,7 +64,7 @@ The mobile bottom bar holds the five most-used sections: **Home, Map, Raid, Load
 | Area | What you get |
 |---|---|
 | **Home dashboard** | Auto-rotating six-map hero with today's code and one-tap copy, image quick-access cards, a "today's intelligence" section with data-trust badges, popular maps, and an assistant card; floating glass theme on every page, light and dark |
-| **Door codes** | Six daily codes published only on 2-of-3 source agreement; per-code freshness badges, stale/conflict warnings, last-fetch time, auto-refresh, live rotation countdown with day progress, copy-all and share (share sheet or clipboard), opt-in new-code browser notification while a codes/home tab is open (no push server — nothing fires while the site is fully closed), searchable past-days history with per-day copy, and code-room guides for all six maps |
+| **Door codes** | Six daily codes published only on 2-of-3 source agreement; per-code freshness badges, stale/conflict warnings, last-fetch time, auto-refresh, 7-day history, and code-room guides for all six maps |
 | **Operations maps** | Six maps (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with 1,327 interactive markers, clustering, category filters, search, clear zoom/floor/fullscreen controls that stay fully visible on phones, and deep links to markers |
 | **Warfare** | 14 map pages with verified data and honest labels where data is incomplete |
 | **Map rotation** | Maps active right now, a 24-hour table with a "now" marker, next-change countdown, and timezone selection |
@@ -242,3 +242,8 @@ Removed or shortened robotic explanatory texts across pages (counts, checked dat
 ## CI fix (2026-12-23)
 
 Removed the empty i18n entries left by the robotic-text cleanup (and the marker-count lines that referenced them), restored the source notes that cleanup had overwritten, stopped the auto-update service-worker handler from reloading the page on first install, and pointed the XSS render test at the first non-security news item. Service-worker cache `dft-v56`.
+
+
+## Appearance section (2026-12-23)
+
+Mini-app uses the black/turquoise liquid-glass theme; font-size toggle, install button when the browser offers it, weak-internet lite mode (no WebGL/blur), auto day/night via system theme, lazy images and fuller offline shell. Warfare posters stay unassigned until map names are confirmed — never guessed.

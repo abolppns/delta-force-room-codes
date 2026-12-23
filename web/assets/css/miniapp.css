@@ -1,20 +1,20 @@
 /* Delta Watch — Telegram mini app styles (moved out of miniapp.html in
    v48 so the page CSP needs no 'unsafe-inline'). */
 :root{
-  --bg:var(--tg-theme-bg-color,#0b1220);--card:var(--tg-theme-secondary-bg-color,rgba(30,41,59,.72));
-  --text:var(--tg-theme-text-color,#f8fafc);--hint:var(--tg-theme-hint-color,#94a3b8);
-  --btn:var(--tg-theme-button-color,#d97706);--btn-text:var(--tg-theme-button-text-color,#fff);
-  --accent:#f59e0b;--ok:#34d399;--warn-bg:#451a03;--warn-text:#fcd34d;--bad:#fca5a5;
-  --border:rgba(148,163,184,.25);--fs:16px;--radius:16px;
+  --bg:#000;--card:rgba(4,24,19,.72);
+  --text:#eafff6;--hint:#a7d8c8;
+  --btn:#00c896;--btn-text:#00130d;
+  --accent:#f5a524;--ok:#34d399;--warn-bg:#451a03;--warn-text:#fcd34d;--bad:#fca5a5;
+  --border:rgba(94,234,212,.28);--fs:16px;--radius:16px;
 }
 html[data-scheme="light"]{--bg:var(--tg-theme-bg-color,#f6f1e7);--card:var(--tg-theme-secondary-bg-color,rgba(255,255,255,.78));--text:var(--tg-theme-text-color,#1c1917);--hint:var(--tg-theme-hint-color,#57534e);--border:rgba(120,113,108,.3);--accent:#b45309}
 *{box-sizing:border-box}
-body{margin:0;padding:calc(14px + var(--tg-safe-top,0px)) 14px calc(110px + var(--tg-safe-bottom,0px));font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(600px 300px at 80% -50px,rgba(245,158,11,.18),transparent),var(--bg);color:var(--text);font-size:var(--fs);line-height:1.7}
+body{margin:0;padding:calc(14px + var(--tg-safe-top,0px)) 14px calc(110px + var(--tg-safe-bottom,0px));font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(600px 300px at 80% -50px,rgba(0,200,150,.18),transparent),var(--bg);color:var(--text);font-size:var(--fs);line-height:1.7}
 h1{font-size:1.35em;margin:2px 0}h2{font-size:1.12em;margin:20px 0 10px;border-inline-start:4px solid var(--accent);padding-inline-start:8px}
 .sub,.muted{color:var(--hint);font-size:.85em;margin:2px 0 10px}
 .glass{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 header.glass{padding:14px;display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ea580c);display:grid;place-items:center;font-size:26px;font-weight:900;color:#1c1005;flex:none}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#00c896,#14b8a6);display:grid;place-items:center;font-size:26px;font-weight:900;color:#1c1005;flex:none}
 .live{margin-inline-start:auto;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:1px 12px;font-size:.8em;font-weight:700}
 .warn{display:none;background:var(--warn-bg);color:var(--warn-text);border-radius:12px;padding:10px 12px;font-size:.85em;margin:12px 0}
 .warn.show{display:block}
