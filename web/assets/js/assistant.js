@@ -4707,10 +4707,11 @@ function loadAssistantData(fetchFeed, onData) {
   }
   var core = ASSISTANT_DATASETS.filter(function (e) { return e.core; });
   var extras = ASSISTANT_DATASETS.filter(function (e) { return !e.core; });
+  /* Extras start immediately in parallel with core (Section 4):
+     core still gates readiness, but full data arrives sooner. */
+  var extraJobs = extras.map(loadOne);
   var corePromise = Promise.all(core.map(loadOne)).then(function () {
-    /* Extras in parallel, plus code history (index -> latest month),
-       all graceful: failures leave the key null. */
-    var jobs = extras.map(loadOne);
+    var jobs = extraJobs.slice();
     jobs.push(Promise.resolve()
       .then(function () { return fetchFeed("history/index"); })
       .then(function (res) {

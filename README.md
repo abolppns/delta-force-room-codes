@@ -243,7 +243,6 @@ Removed or shortened robotic explanatory texts across pages (counts, checked dat
 
 Removed the empty i18n entries left by the robotic-text cleanup (and the marker-count lines that referenced them), restored the source notes that cleanup had overwritten, stopped the auto-update service-worker handler from reloading the page on first install, and pointed the XSS render test at the first non-security news item. Service-worker cache `dft-v56`.
 
+## Search & assistant (2026-12-23)
 
-## Appearance section (2026-12-23)
-
-Mini-app uses the black/turquoise liquid-glass theme; font-size toggle, install button when the browser offers it, weak-internet lite mode (no WebGL/blur), auto day/night via system theme, lazy images and fuller offline shell. Warfare posters stay unassigned until map names are confirmed — never guessed.
+Live search suggestions while typing (ranked prefix-first), Persian/English voice search where the browser supports it, and parallel assistant dataset loading for faster answers.

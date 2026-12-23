@@ -86,6 +86,20 @@
         total += 1;
       }
     });
+    /* Rank exact-prefix matches first so typing suggestions surface
+       the intended item immediately. */
+    GROUP_ORDER.forEach(function (type) {
+      groups[type].sort(function (a, b) {
+        function rank(e) {
+          var names = [e.n.en, e.n.fa].concat(e.a || []);
+          for (var i = 0; i < names.length; i++) {
+            if (norm(names[i]).indexOf(q) === 0) return 0;
+          }
+          return 1;
+        }
+        return rank(a) - rank(b);
+      });
+    });
     if (total === 0) {
       // stateBox cannot substitute {q}, so build this empty state
       // by hand with the query in the text.
@@ -153,6 +167,7 @@
     return (params.get("q") || "").trim();
   }
 
+  var cachedIndex = null;
   function load() {
     var input = document.getElementById("search-input");
     var query = queryParam();
@@ -165,8 +180,51 @@
         container.appendChild(DFT.stateBox("error", "home.error_title", "home.error_body", true));
         return;
       }
-      renderResults(result.data, query);
+      cachedIndex = result.data;
+      renderResults(cachedIndex, input ? input.value.trim() : query);
     });
+    if (input && !input.dataset.liveBound) {
+      input.dataset.liveBound = "1";
+      var timer = null;
+      input.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          var q = input.value.trim();
+          try {
+            history.replaceState(null, "",
+              q ? "search.html?q=" + encodeURIComponent(q) : "search.html");
+          } catch (e) { /* file:// */ }
+          if (cachedIndex) renderResults(cachedIndex, q);
+        }, 120);
+      });
+    }
+    var voiceBtn = document.getElementById("voice-search");
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (voiceBtn) {
+      if (!SR) { voiceBtn.hidden = true; }
+      else if (!voiceBtn.dataset.bound) {
+        voiceBtn.dataset.bound = "1";
+        voiceBtn.addEventListener("click", function () {
+          var rec = new SR();
+          rec.lang = DFT.lang === "fa" ? "fa-IR" : "en-US";
+          rec.interimResults = false;
+          voiceBtn.setAttribute("aria-pressed", "true");
+          rec.onresult = function (ev) {
+            var text = ev.results[0][0].transcript;
+            if (input) {
+              input.value = text;
+              input.dispatchEvent(new Event("input", { bubbles: true }));
+            }
+          };
+          rec.onend = rec.onerror = function () {
+            voiceBtn.setAttribute("aria-pressed", "false");
+          };
+          try { rec.start(); } catch (e) {
+            voiceBtn.setAttribute("aria-pressed", "false");
+          }
+        });
+      }
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function () {
