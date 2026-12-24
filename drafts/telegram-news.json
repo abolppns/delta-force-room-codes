@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-24T13:46:10.896811Z",
+      "fetched_at": "2026-12-24T19:57:55.454313Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-24T13:46:12.499014Z",
+      "fetched_at": "2026-12-24T19:57:57.241532Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-24T13:46:13.902436Z",
+      "fetched_at": "2026-12-24T19:57:58.503727Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-24T13:46:16.138915Z",
+      "fetched_at": "2026-12-24T19:58:00.477416Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-24T13:46:18.171300Z",
+      "fetched_at": "2026-12-24T19:58:02.335624Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-24T13:46:20.136610Z",
+      "fetched_at": "2026-12-24T19:58:04.282690Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,14 +64,74 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 80,
+    "draft": 82,
     "event": 14,
-    "general": 67,
+    "general": 69,
     "guide": 3,
     "update": 20
   },
-  "generated_at": "2026-12-24T13:46:27.307833Z",
+  "generated_at": "2026-12-24T19:58:15.811000Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2026-12-24T16:43:39Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2089",
+      "image": "assets/img/news/tg-deltaforce_ru-2089.webp",
+      "image_credit": "deltaforce_ru",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2089"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "❗️ Дорожная карта на январь 2027 года Разработчики подготовили праздничную программу, которая проводит нас через конец декабря и первые недели января.",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "❗️ Дорожная карта на январь 2027 года",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-24T15:00:34Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force6-149",
+      "image": "assets/img/news/tg-delta_force6-149.webp",
+      "image_credit": "Delta_force6",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/149"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "Санта появился в Delta Force В официальном аккаунте Delta Force опубликовали праздничный тизер с загадочной подписью: «Что творит Санта?» Подробностей о происходящем пока не раскрыли.",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "Санта появился в Delta Force",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-24T07:40:03Z",
@@ -2248,7 +2308,7 @@
     },
     {
       "category": "general",
-      "date": "2026-12-09T04:04:01Z",
+      "date": "2026-12-09T04:03:52Z",
       "disagreements": [],
       "extra_detail": "توضیحات مود جدیدی که به‌زودی به بازی اضافه میشه هزینه ورودی ۵۵۰ هزاره که بین ۳ نفر تقسیم میشه بازی انفرادی امکان پذیره اما هزینه ورودی کامل باید توسط بازیکن پرداخت شود و پس از مرگ آیتمی از دست نخواهید داد دشمنان را شکست دهید و آیتم های روی نقشه را غارت کنید تا رتبه تیم خود را افزایش دهید مهره های شطرنج قرمز قابل جمع آوری وزیر رخ شوالیه و غیره را فراموش نکنید که فقط در این حالت قابل غارت هستند.",
       "id": "tg-deltaforcevam-1771",
@@ -2259,6 +2319,13 @@
       "sample": false,
       "source_lang": "en",
       "sources": [
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1771"
+        },
         {
           "channel": "DeltaForceVam",
           "name_en": "Persian channel",
@@ -2305,10 +2372,10 @@
       "status": "approved",
       "summary_en": "Channel report: a card-holder skin is being added to the game; the post gives no details or release date.",
       "summary_fa": "گزارش کانال: بازی در حال اضافه کردن اسکین کارت‌هولدر است؛ جزئیات و تاریخ انتشار در پست اعلام نشده است.",
-      "summary_source": "مپ جدید اوپریشن در سال جدید به بازی میاد که توی اون جناه جدید والکری وجود داره 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop…",
+      "summary_source": "بازی درحال اضافه کردن اسکین کارت هولدر به بازیه 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop 🎥YouTube💬@DeltaForce_Vam…",
       "title_en": "Card-holder skin coming to the game",
       "title_fa": "اسکین کارت‌هولدر در راه بازی",
-      "title_source": "مپ جدید اوپریشن در سال جدید به بازی میاد که توی اون جناه جدید والکری وجود داره",
+      "title_source": "بازی درحال اضافه کردن اسکین کارت هولدر به بازیه",
       "verified": false
     },
     {
@@ -2360,13 +2427,6 @@
           "name_fa": "کانال موبایل بازی",
           "official": false,
           "url": "https://t.me/deltaforcemobile/1133"
-        },
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/129"
         },
         {
           "channel": "Delta_force6",
