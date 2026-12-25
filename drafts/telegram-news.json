@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-25T19:48:27.772395Z",
+      "fetched_at": "2026-12-25T23:57:04.985501Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-25T19:48:28.616494Z",
+      "fetched_at": "2026-12-25T23:57:05.927597Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-25T19:48:31.228041Z",
+      "fetched_at": "2026-12-25T23:57:07.941260Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-25T19:48:32.554319Z",
+      "fetched_at": "2026-12-25T23:57:09.782109Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-25T19:48:34.625322Z",
+      "fetched_at": "2026-12-25T23:57:11.835034Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-25T19:48:36.468065Z",
+      "fetched_at": "2026-12-25T23:57:13.867526Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 4,
     "update": 20
   },
-  "generated_at": "2026-12-25T19:48:57.345748Z",
+  "generated_at": "2026-12-25T23:57:20.606126Z",
   "items": [
     {
       "category": "general",
@@ -81,7 +81,7 @@
       "image": "assets/img/news/tg-deltaforcemobile-1154.webp",
       "image_credit": "deltaforcemobile",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -111,7 +111,7 @@
       "image": "assets/img/news/tg-deltaforcemobile-1153.webp",
       "image_credit": "deltaforcemobile",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -141,7 +141,7 @@
       "image": "assets/img/news/tg-delta_force6-150.webp",
       "image_credit": "Delta_force6",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -178,7 +178,7 @@
       "image": null,
       "image_credit": null,
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
