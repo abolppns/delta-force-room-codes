@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-24T19:57:55.454313Z",
+      "fetched_at": "2026-12-25T00:11:47.652738Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-24T19:57:57.241532Z",
+      "fetched_at": "2026-12-25T00:11:48.508057Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-24T19:57:58.503727Z",
+      "fetched_at": "2026-12-25T00:11:50.566126Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-24T19:58:00.477416Z",
+      "fetched_at": "2026-12-25T00:11:52.522660Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-24T19:58:02.335624Z",
+      "fetched_at": "2026-12-25T00:11:54.506276Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-24T19:58:04.282690Z",
+      "fetched_at": "2026-12-25T00:11:56.383476Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 0,
     "update": 12
   },
-  "generated_at": "2026-12-24T19:58:15.832634Z",
+  "generated_at": "2026-12-25T00:12:04.176125Z",
   "items": [
     {
       "category": "general",
