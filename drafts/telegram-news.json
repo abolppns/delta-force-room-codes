@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-25T00:11:47.652738Z",
+      "fetched_at": "2026-12-25T05:54:56.223499Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-25T00:11:48.508057Z",
+      "fetched_at": "2026-12-25T05:54:57.282977Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-25T00:11:50.566126Z",
+      "fetched_at": "2026-12-25T05:54:59.008289Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-25T00:11:52.522660Z",
+      "fetched_at": "2026-12-25T05:55:01.067470Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-25T00:11:54.506276Z",
+      "fetched_at": "2026-12-25T05:55:03.045365Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-25T00:11:56.383476Z",
+      "fetched_at": "2026-12-25T05:55:04.952670Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,14 +64,44 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 82,
+    "draft": 83,
     "event": 14,
-    "general": 69,
+    "general": 70,
     "guide": 3,
     "update": 20
   },
-  "generated_at": "2026-12-25T00:12:04.149899Z",
+  "generated_at": "2026-12-25T05:55:23.323289Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2026-12-25T04:00:19Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcemobile-1152",
+      "image": "assets/img/news/tg-deltaforcemobile-1152.webp",
+      "image_credit": "deltaforcemobile",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1152"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "2027 را با دلتا فورس ملاقات کنید! 🎆 برای سورپرایزهای تعطیلات، جوایز سال نو و شکار آجر قرمز آماده شوید! لیست کامل رویدادها را در زیر بررسی کنید، Operatives! 👇 #DeltaForceMobile",
+      "summary_source": "Встречайте 2027 год с Delta Force! 🎆 Готовьтесь к праздничным сюрпризам, новогодним наградам и охоте за Red Bricks! Ознакомьтесь с полным списком событий ниже, Оперативники! 👇 #DeltaForceMobile",
+      "title_en": "",
+      "title_fa": "2027 را با دلتا فورس ملاقات کنید!",
+      "title_source": "Встречайте 2027 год с Delta Force!",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-24T16:43:39Z",
@@ -81,7 +111,7 @@
       "image": "assets/img/news/tg-deltaforce_ru-2089.webp",
       "image_credit": "deltaforce_ru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -95,10 +125,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "❗️ نقشه راه ژانویه 2027 توسعه دهندگان برنامه ای برای تعطیلات آماده کرده اند که ما را تا پایان دسامبر و هفته های اول ژانویه طی می کند.",
       "summary_source": "❗️ Дорожная карта на январь 2027 года Разработчики подготовили праздничную программу, которая проводит нас через конец декабря и первые недели января.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "❗️ نقشه راه ژانویه 2027",
       "title_source": "❗️ Дорожная карта на январь 2027 года",
       "verified": false
     },
@@ -111,7 +141,7 @@
       "image": "assets/img/news/tg-delta_force6-149.webp",
       "image_credit": "Delta_force6",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -125,10 +155,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "بابانوئل در دلتا فورس ظاهر شد اکانت رسمی دلتا فورس تیزر تعطیلات خود را با عنوان مرموز منتشر کرد: \"بابانوئل چه می کند؟\" هنوز جزئیاتی در مورد آنچه اتفاق می افتد فاش نشده است.",
       "summary_source": "Санта появился в Delta Force В официальном аккаунте Delta Force опубликовали праздничный тизер с загадочной подписью: «Что творит Санта?» Подробностей о происходящем пока не раскрыли.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "بابانوئل در دلتا فورس ظاهر شد",
       "title_source": "Санта появился в Delta Force",
       "verified": false
     },
@@ -192,7 +222,7 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "❗❗❗❗❗ اپراتورها، توجه! 😵 به روز رسانی دیگری در 24 دسامبر منتشر می شود. گیم پلی قطع نمی شود - در صورت لزوم، به سادگی بازی را مجدداً راه اندازی کنید.",
       "summary_source": "❗❗❗❗❗ Оперативники, внимание! 😵 24 декабря выходит очередное обновление. Игровой процесс не прервётся — при необходимости просто перезапустите игру.",
       "title_en": "",
       "title_fa": "",
@@ -927,7 +957,7 @@
       "image": "assets/img/news/tg-deltaforcegameofficial-3914.webp",
       "image_credit": "deltaforcegameofficial",
       "important": true,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -944,7 +974,7 @@
       "summary_fa": "❗❗❗❗❗ اپراتورها، توجه! 🎄 آپدیت دیگری در 17 دسامبر منتشر می شود. گیم پلی قطع نمی شود - در صورت لزوم، به سادگی بازی را مجدداً راه اندازی کنید.",
       "summary_source": "👀 Зимние события и новые режимы В сегодняшнем обновлении Delta Force — событие «Под зимним деревом», праздничное «С новой добычей!» и «Припасы Таджа» в «Операциях».",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "👀 رویدادهای زمستانی و حالت های جدید",
       "title_source": "👀 Зимние события и новые режимы",
       "verified": false
     },
