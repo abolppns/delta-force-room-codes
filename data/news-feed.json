@@ -4,7 +4,7 @@
     "items": 20,
     "updates": 3
   },
-  "generated_at": "2026-12-23T19:16:49.548161Z",
+  "generated_at": "2026-12-25T06:57:50.300957Z",
   "items": [
     {
       "date": "2026-12-23T12:00:30Z",
@@ -12,9 +12,9 @@
       "id": "1852363463755065",
       "kind": "event",
       "summary": "Hello, Operators: We'll be rolling out an update on 12/24 with no downtime. Gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main contents of this update are as follows: Operations Events ● Firework's Fuse Event Time: 12/25–12/31 Event Details: During the event, try your luck at Zero Dam. If you run into Taj as he's preparing for the New Year's Eve celebration, he'll hand you something he…",
-      "summary_fa": "",
+      "summary_fa": "سلام، اپراتورها: ما یک به روز رسانی را در تاریخ 12/24 بدون هیچ زمان قطعی ارائه خواهیم کرد. گیم پلی و خواستگاری در طول به روز رسانی تحت تأثیر قرار نمی گیرند. اگر بعد از آپدیت با مشکلی مواجه شدید، لطفاً بازی را مجدداً راه اندازی کنید تا تکمیل شود",
       "title": "New Year's Fireworks Prep Underway, Ahsarah Essence Skin Draw Live!",
-      "title_fa": "",
+      "title_fa": "آماده‌سازی آتش‌بازی سال نو در حال انجام است، قرعه‌کشی پوست Ahsarah Essence Live!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463755065"
     },
     {
@@ -227,11 +227,11 @@
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643341010"
     }
   ],
-  "last_success_at": "2026-12-23T19:16:49.548161Z",
+  "last_success_at": "2026-12-25T06:57:50.300957Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-23T19:16:49.834949Z",
+      "fetched_at": "2026-12-25T06:57:50.700961Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
