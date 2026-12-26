@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-26T05:46:46.893853Z",
+      "fetched_at": "2026-12-26T12:55:49.920350Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-26T05:46:47.840023Z",
+      "fetched_at": "2026-12-26T12:55:51.271374Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-26T05:46:49.520376Z",
+      "fetched_at": "2026-12-26T12:55:52.939549Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-26T05:46:51.501682Z",
+      "fetched_at": "2026-12-26T12:55:55.029186Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-26T05:46:53.529115Z",
+      "fetched_at": "2026-12-26T12:55:56.937801Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-26T05:46:55.460881Z",
+      "fetched_at": "2026-12-26T12:55:59.194114Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,14 +64,104 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 87,
-    "event": 14,
+    "draft": 90,
+    "event": 16,
     "general": 73,
     "guide": 4,
-    "update": 20
+    "update": 21
   },
-  "generated_at": "2026-12-26T05:47:00.588870Z",
+  "generated_at": "2026-12-26T12:56:12.693007Z",
   "items": [
+    {
+      "category": "update",
+      "date": "2026-12-26T11:53:22Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcevam-1798",
+      "image": "assets/img/news/tg-deltaforcevam-1798.webp",
+      "image_credit": "DeltaForceVam",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "fa",
+      "sources": [
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1798"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "دورود چند وقته بن ها زیاده شده و یکی از علت هایی که تست کردیم این بوده وقتی داخل مچی رفیقتون یا یار رندوم بن میشه حتما ریپورتش بدید وگرنه این بن ها بعدش میاد سراغ اک خودتون و اینم تست شده یه اکانتی داخل مچ بن شد یکی…",
+      "summary_source": "دورود چند وقته بن ها زیاده شده و یکی از علت هایی که تست کردیم این بوده وقتی داخل مچی رفیقتون یا یار رندوم بن میشه حتما ریپورتش بدید وگرنه این بن ها بعدش میاد سراغ اک خودتون و اینم تست شده یه اکانتی داخل مچ بن شد یکی…",
+      "title_en": "",
+      "title_fa": "دورود چند وقته بن ها زیاده شده و یکی از علت هایی که تست کردیم این بوده",
+      "title_source": "دورود چند وقته بن ها زیاده شده و یکی از علت هایی که تست کردیم این بوده",
+      "verified": false
+    },
+    {
+      "category": "event",
+      "date": "2026-12-26T07:00:34Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force6-152",
+      "image": "assets/img/news/tg-delta_force6-152.webp",
+      "image_credit": "Delta_force6",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/152"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "رویداد \"زمستان دنج\" در دلتا فورس آغاز شده است. رویداد \"زمستان دنج\" با جوایز جشن در دلتا فورس در حال برگزاری است. جزئیات در مورد نحوه شرکت در این پست گنجانده نشده است.",
+      "summary_source": "В Delta Force стартовало событие «Уютная зима» В Delta Force проходит событие «Уютная зима» с праздничными наградами. Подробности о том, как принять участие, в опубликованном сообщении не указаны.",
+      "title_en": "",
+      "title_fa": "رویداد \"زمستان دنج\" در دلتا فورس آغاز شده است",
+      "title_source": "В Delta Force стартовало событие «Уютная зима»",
+      "verified": false
+    },
+    {
+      "category": "event",
+      "date": "2026-12-26T06:40:23Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcevam-1797",
+      "image": null,
+      "image_credit": null,
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "fa",
+      "sources": [
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1797"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "دوستان به دلیل نبودن محتوا از این به بعد هر هفته پنجشنبه و جمعه چالش داریم با جوایز نقدی ❤️",
+      "summary_source": "دوستان به دلیل نبودن محتوا از این به بعد هر هفته پنجشنبه و جمعه چالش داریم با جوایز نقدی ❤️",
+      "title_en": "",
+      "title_fa": "دوستان به دلیل نبودن محتوا از این به بعد هر هفته پنجشنبه و جمعه چالش داریم با جوایز نقدی…",
+      "title_source": "دوستان به دلیل نبودن محتوا از این به بعد هر هفته پنجشنبه و جمعه چالش داریم با جوایز نقدی…",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-25T16:01:04Z",
@@ -297,6 +387,36 @@
       "verified": false
     },
     {
+      "category": "update",
+      "date": "2026-12-24T11:00:35Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcegameofficial-3935",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3935.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/148"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "❗❗❗❗❗ اپراتورها، توجه! 😵 به روز رسانی دیگری در 24 دسامبر منتشر می شود. گیم پلی قطع نمی شود - در صورت لزوم، به سادگی بازی را مجدداً راه اندازی کنید.",
+      "summary_source": "Delta Force обновят 24 декабря 24 декабря в Delta Force выйдет очередное обновление. Игровой процесс не будут прерывать, но при необходимости игру нужно будет перезапустить.",
+      "title_en": "",
+      "title_fa": "دلتا فورس در 24 دسامبر به روز می شود",
+      "title_source": "Delta Force обновят 24 декабря",
+      "verified": false
+    },
+    {
       "category": "general",
       "date": "2026-12-24T07:40:03Z",
       "disagreements": [],
@@ -325,43 +445,6 @@
       "title_fa": "کسی بلو بانک ثبت نام نکرده بیاد پیویم با معرفم ثبت نام کنه ۳۰۰ تومن میزنم براش🙂",
       "title_source": "کسی بلو بانک ثبت نام نکرده بیاد پیویم با معرفم ثبت نام کنه ۳۰۰ تومن میزنم براش🙂",
       "verified": false
-    },
-    {
-      "category": "update",
-      "date": "2026-12-24T07:01:13Z",
-      "disagreements": [],
-      "extra_detail": "Delta Force обновят 24 декабря 24 декабря в Delta Force выйдет очередное обновление. Игровой процесс не будут прерывать, но при необходимости игру нужно будет перезапустить. В режиме «Операции» появится событие «Фитиль фейерверка». Также пройдёт розыгрыш обликов серии «Эссенция Ах-Сарах». В обновление войдут оптимизация и исправления ошибок.",
-      "id": "tg-deltaforcegameofficial-3935",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3935.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3935"
-        },
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/148"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "❗❗❗❗❗ اپراتورها، توجه! 😵 به روز رسانی دیگری در 24 دسامبر منتشر می شود. گیم پلی قطع نمی شود - در صورت لزوم، به سادگی بازی را مجدداً راه اندازی کنید.",
-      "summary_source": "❗❗❗❗❗ Оперативники, внимание! 😵 24 декабря выходит очередное обновление. Игровой процесс не прервётся — при необходимости просто перезапустите игру.",
-      "title_en": "",
-      "title_fa": "",
-      "title_source": "❗❗❗❗❗",
-      "verified": true
     },
     {
       "category": "general",
@@ -517,7 +600,7 @@
       "category": "general",
       "date": "2026-12-22T09:03:29Z",
       "disagreements": [],
-      "extra_detail": "🤭 В это Рождество Санта приготовил не только подарки! Смотрите трансляции Delta Force на Twitch в течение 90 минут и получите все пять наград, включая карту вызова «Весёлый кризис»! 🗓 Период события: с 25 декабря, 03:00, до 28 декабря, 02:59 МСК. 🫥 Официальный сайт 👥 Поиск пати • 🔫 Сборки оружия 📱 DF в Steam •📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "extra_detail": "Искра каждого матча — частичка вашего собственного сияния! ✨ Ваши итоги 2026 года в Delta Force уже доступны! Вспомните самые яркие моменты, узнайте, каким был ваш игровой год, и получите эксклюзивные внутриигровые награды.",
       "id": "tg-deltaforcegameofficial-3913",
       "image": "assets/img/news/tg-deltaforcegameofficial-3913.webp",
       "image_credit": "deltaforcegameofficial",
@@ -602,6 +685,13 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3940"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3941"
         }
       ],
       "status": "draft",
@@ -734,6 +824,57 @@
       "verified": false
     },
     {
+      "category": "general",
+      "date": "2026-12-20T16:05:34Z",
+      "disagreements": [],
+      "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 14 по 20 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 447 10-летних банов ⛔ 101 банов ПДП ⛔ 9,953 заблокированных устройств ⛔ 1,322 попытка читерства остановлено ⛔ 5,847 игроков отключены принудительно Мобильная версия: ⛔ 177…",
+      "id": "tg-deltaforcegameofficial-3869",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3922"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3923"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3924"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3925"
+        }
+      ],
+      "status": "rejected",
+      "summary_en": "Момент, когда дыхание замедляется 😄 📣 Автор: sheepdogx_df 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "summary_fa": "",
+      "summary_source": "🎬 Выпуск 70 — лучшие моменты недели! Эффектные перестрелки, неожиданные ситуации и яркие игровые моменты — всё это в новой подборке!",
+      "title_en": "Момент, когда дыхание замедляется 😄",
+      "title_fa": "",
+      "title_source": "🎬 Выпуск 70 — лучшие моменты недели!",
+      "verified": true
+    },
+    {
       "category": "update",
       "date": "2026-12-20T09:44:12Z",
       "disagreements": [],
@@ -769,71 +910,6 @@
       "title_fa": "❗️ کلکسیون های جدید",
       "title_source": "❗️ Новые коллекционные предметы",
       "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-20T09:01:45Z",
-      "disagreements": [],
-      "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 14 по 20 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 447 10-летних банов ⛔ 101 банов ПДП ⛔ 9,953 заблокированных устройств ⛔ 1,322 попытка читерства остановлено ⛔ 5,847 игроков отключены принудительно Мобильная версия: ⛔ 177…",
-      "id": "tg-deltaforcegameofficial-3869",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3869.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3920"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3921"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3922"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3923"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3924"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3925"
-        }
-      ],
-      "status": "rejected",
-      "summary_en": "Момент, когда дыхание замедляется 😄 📣 Автор: sheepdogx_df 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "summary_fa": "",
-      "summary_source": "Эти маленькие рожки! 🥹 Нам срочно нужны такие в игре. Буря получила небольшой сюрприз к зимним праздникам! 🛷 А кто встретит нас у новогодней ёлки на Дамбе Зеро?",
-      "title_en": "Момент, когда дыхание замедляется 😄",
-      "title_fa": "",
-      "title_source": "Эти маленькие рожки!",
-      "verified": true
     },
     {
       "category": "general",
@@ -2114,7 +2190,7 @@
       "category": "update",
       "date": "2026-12-11T18:50:04Z",
       "disagreements": [],
-      "extra_detail": "В Delta Force стартует событие «Уютная зима» 11 декабря в Delta Force начнётся праздничное событие «Уютная зима». За участие можно будет получить бесплатные билеты для розыгрыша легендарных обликов оружия. В середине сезона также запланированы изменения игрового баланса.",
+      "extra_detail": "",
       "id": "tg-delta_force_newsru-26",
       "image": "assets/img/news/tg-delta_force_newsru-26.webp",
       "image_credit": "delta_force_newsru",
@@ -2129,13 +2205,6 @@
           "name_fa": "کانال روسی دلتا",
           "official": false,
           "url": "https://t.me/delta_force_newsru/26"
-        },
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/132"
         }
       ],
       "status": "rejected",
@@ -2479,7 +2548,7 @@
     },
     {
       "category": "general",
-      "date": "2026-12-09T04:03:52Z",
+      "date": "2026-12-09T04:04:07Z",
       "disagreements": [],
       "extra_detail": "توضیحات مود جدیدی که به‌زودی به بازی اضافه میشه هزینه ورودی ۵۵۰ هزاره که بین ۳ نفر تقسیم میشه بازی انفرادی امکان پذیره اما هزینه ورودی کامل باید توسط بازیکن پرداخت شود و پس از مرگ آیتمی از دست نخواهید داد دشمنان را شکست دهید و آیتم های روی نقشه را غارت کنید تا رتبه تیم خود را افزایش دهید مهره های شطرنج قرمز قابل جمع آوری وزیر رخ شوالیه و غیره را فراموش نکنید که فقط در این حالت قابل غارت هستند.",
       "id": "tg-deltaforcevam-1771",
@@ -2488,22 +2557,8 @@
       "important": false,
       "needs_translation": false,
       "sample": false,
-      "source_lang": "en",
+      "source_lang": "fa",
       "sources": [
-        {
-          "channel": "DeltaForceVam",
-          "name_en": "Persian channel",
-          "name_fa": "کانال فارسی دلتا",
-          "official": false,
-          "url": "https://t.me/DeltaForceVam/1771"
-        },
-        {
-          "channel": "DeltaForceVam",
-          "name_en": "Persian channel",
-          "name_fa": "کانال فارسی دلتا",
-          "official": false,
-          "url": "https://t.me/DeltaForceVam/1773"
-        },
         {
           "channel": "DeltaForceVam",
           "name_en": "Persian channel",
@@ -2543,10 +2598,10 @@
       "status": "approved",
       "summary_en": "Channel report: a card-holder skin is being added to the game; the post gives no details or release date.",
       "summary_fa": "گزارش کانال: بازی در حال اضافه کردن اسکین کارت‌هولدر است؛ جزئیات و تاریخ انتشار در پست اعلام نشده است.",
-      "summary_source": "بازی درحال اضافه کردن اسکین کارت هولدر به بازیه 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop 🎥YouTube💬@DeltaForce_Vam…",
+      "summary_source": "مود قایم موشک در سیزن آینده به مپ A3 اضافه میشه اینجوری که شما یا تبدیل به یک سری اشیای داخل بازی میشید و ایمپاستر بازی باید شمارو پیدا کنن 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️…",
       "title_en": "Card-holder skin coming to the game",
       "title_fa": "اسکین کارت‌هولدر در راه بازی",
-      "title_source": "بازی درحال اضافه کردن اسکین کارت هولدر به بازیه",
+      "title_source": "مود قایم موشک در سیزن آینده به مپ A3 اضافه میشه اینجوری که شما یا تبدیل به یک سری اشیای…",
       "verified": false
     },
     {
