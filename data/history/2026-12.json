@@ -305,6 +305,24 @@
         "dfloadout"
       ],
       "status": "verified"
+    },
+    {
+      "agreement": 2,
+      "codes": {
+        "AZ3": "0250",
+        "Brakkesh": "8485",
+        "Layali Grove": "4039",
+        "Space City": "2326",
+        "Tide Prison": "0197",
+        "Zero Dam": "2428"
+      },
+      "date": "2026-12-26",
+      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "sources": [
+        "deltaforcetools",
+        "dfloadout"
+      ],
+      "status": "verified"
     }
   ],
   "month": "2026-12",
