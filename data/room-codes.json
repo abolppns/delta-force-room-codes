@@ -1,107 +1,107 @@
 {
   "codes": [
     {
-      "code": "2428",
-      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "code": "9067",
+      "fetched_at": "2026-12-27T02:21:33.137395Z",
       "map": "Zero Dam",
       "sources": [
         "deltaforcetools",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-26",
+      "valid_from": "2026-12-27",
       "valid_until": null
     },
     {
-      "code": "4039",
-      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "code": "7114",
+      "fetched_at": "2026-12-27T02:21:33.137395Z",
       "map": "Layali Grove",
       "sources": [
         "deltaforcetools",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-26",
+      "valid_from": "2026-12-27",
       "valid_until": null
     },
     {
-      "code": "8485",
-      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "code": "6555",
+      "fetched_at": "2026-12-27T02:21:33.137395Z",
       "map": "Brakkesh",
       "sources": [
         "deltaforcetools",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-26",
+      "valid_from": "2026-12-27",
       "valid_until": null
     },
     {
-      "code": "2326",
-      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "code": "3564",
+      "fetched_at": "2026-12-27T02:21:33.137395Z",
       "map": "Space City",
       "sources": [
         "deltaforcetools",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-26",
+      "valid_from": "2026-12-27",
       "valid_until": null
     },
     {
-      "code": "0197",
-      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "code": "6911",
+      "fetched_at": "2026-12-27T02:21:33.137395Z",
       "map": "Tide Prison",
       "sources": [
         "deltaforcetools",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-26",
+      "valid_from": "2026-12-27",
       "valid_until": null
     },
     {
-      "code": "0250",
-      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "code": "9051",
+      "fetched_at": "2026-12-27T02:21:33.137395Z",
       "map": "AZ3",
       "sources": [
         "deltaforcetools",
         "dfloadout"
       ],
       "status": "verified",
-      "valid_from": "2026-12-26",
+      "valid_from": "2026-12-27",
       "valid_until": null
     }
   ],
-  "generated_at": "2026-12-26T01:55:53.337178Z",
-  "last_success_at": "2026-12-26T01:55:53.337178Z",
+  "generated_at": "2026-12-27T02:21:33.137395Z",
+  "last_success_at": "2026-12-27T02:21:33.137395Z",
   "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC). Never treat a reset hour as fact.",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-26T01:55:56.958725Z",
+      "fetched_at": "2026-12-27T02:21:35.472018Z",
       "id": "deltaforcetools",
-      "source_date": "2026-12-26",
+      "source_date": "2026-12-27",
       "status": "ok",
       "url": "https://deltaforcetools.gg/"
     },
     {
-      "fetched_at": "2026-12-26T01:55:53.337178Z",
+      "fetched_at": "2026-12-27T02:21:33.137395Z",
       "id": "aimsector",
       "status": "failed",
       "url": "https://www.aimsector.com/games/deltaforce/daily-door-codes"
     },
     {
-      "fetched_at": "2026-12-26T01:55:59.331616Z",
+      "fetched_at": "2026-12-27T02:21:37.919640Z",
       "id": "dfloadout",
-      "source_date": "2026-12-26",
+      "source_date": "2026-12-27",
       "status": "ok",
       "url": "https://dfloadout.gg/en/mat-khau-hang-ngay"
     },
     {
-      "fetched_at": "2026-12-26T01:56:10.017181Z",
+      "fetched_at": "2026-12-27T02:21:41.690836Z",
       "id": "deltaforcecodes",
-      "source_date": "2026-12-26",
+      "source_date": "2026-12-27",
       "status": "ok",
       "url": "https://deltaforce.codes/"
     }
