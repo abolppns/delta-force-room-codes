@@ -308,13 +308,27 @@ try {
   check("drawer: grouped, daily open, rest collapsed, fits first screen",
     grouped.groups === 5 && grouped.expanded[0] === "true" &&
     grouped.expanded.slice(1).every((e) => e === "false") &&
-    grouped.total === 31 && grouped.unique === 30 && grouped.fits,
+    grouped.total === 45 && grouped.unique === 44 && grouped.fits,
     JSON.stringify(grouped));
   await new Promise((r) => setTimeout(r, 400)); // drawer slide-in
   await page.click('#drawer .drawer-group-toggle[aria-controls="drawer-group-nav-maps"]');
-  const mapsVisible = await page.evaluate(() =>
+  // Symmetric modes: Operations (6) and Warfare (14) rows expand
+  // only their own maps; opening one closes the other.
+  const modeRows = await page.evaluate(() =>
+    [...document.querySelectorAll("#drawer .drawer-mode-toggle")]
+      .map((b) => b.textContent.trim()));
+  await page.click('#drawer .drawer-mode-toggle[aria-controls="drawer-mode-nav-operations"]');
+  const opsVisible = await page.evaluate(() =>
     document.querySelector('#drawer a[href="ops-zero-dam.html"]').offsetParent !== null);
-  check("drawer: expanding Maps reveals its links", mapsVisible);
+  await page.click('#drawer .drawer-mode-toggle[aria-controls="drawer-mode-nav-warfare"]');
+  const warfareState = await page.evaluate(() => ({
+    cracked: document.querySelector('#drawer a[href="warfare-cracked.html"]').offsetParent !== null,
+    opsHidden: document.querySelector('#drawer a[href="ops-zero-dam.html"]').offsetParent === null,
+  }));
+  check("drawer: expanding Maps reveals symmetric Operations/Warfare modes",
+    modeRows.length === 2 && opsVisible && warfareState.cracked &&
+    warfareState.opsHidden,
+    JSON.stringify({ modeRows, opsVisible, warfareState }));
   await page.keyboard.press("Escape");
   await page.waitForFunction(
     () => !document.getElementById("drawer").classList.contains("open"),
@@ -1312,14 +1326,15 @@ try {
   await page.goto(base + "warfare.html", { waitUntil: "networkidle0" });
   const wf = await page.evaluate(() => ({
     cards: document.querySelectorAll(".wf-card").length,
+    cardImgs: document.querySelectorAll(".wf-card img.wf-card-img").length,
     incomplete: document.body.textContent.includes("اطلاعات ناقص") ||
       document.body.textContent.includes("هنوز کامل نیست") ||
       document.body.textContent.includes("Incomplete"),
     scrollW: document.documentElement.scrollWidth,
     innerW: window.innerWidth,
   }));
-  check("warfare hub: 14 typographic cards, honest incomplete label",
-    wf.cards === 14 && wf.incomplete, JSON.stringify(wf));
+  check("warfare hub: 14 cards with map images, honest incomplete label",
+    wf.cards === 14 && wf.cardImgs === 14 && wf.incomplete, JSON.stringify(wf));
   check("warfare hub: no horizontal overflow at 390px", wf.scrollW === wf.innerW, `scrollW=${wf.scrollW}`);
   await page.goto(base + "warfare-zenith-port.html", { waitUntil: "networkidle0" });
   const wfMap = await page.evaluate(() => ({
@@ -1328,9 +1343,12 @@ try {
       document.body.textContent.includes("هنوز کامل نیست") ||
       document.body.textContent.includes("Incomplete"),
     imgs: document.querySelectorAll("main img").length,
+    banner: document.querySelector("main img.wf-banner-img")?.getAttribute("src") || "",
+    credit: document.querySelector('main a[href="https://liquipedia.net/deltaforce/Zenith_Port"]') !== null,
   }));
-  check("warfare map: Zenith Port skeleton, no invented image",
-    wfMap.h1.includes("Zenith Port") && wfMap.incomplete && wfMap.imgs === 0,
+  check("warfare map: Zenith Port image with Liquipedia credit, data still incomplete",
+    wfMap.h1.includes("Zenith Port") && wfMap.incomplete && wfMap.imgs === 1 &&
+    wfMap.banner.includes("warfare-zenith-port-banner.webp") && wfMap.credit,
     JSON.stringify(wfMap));
 
   // Screenshots for the Phase 5 record (reviewed by the coordinator).

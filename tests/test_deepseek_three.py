@@ -57,7 +57,7 @@ class DeepseekThreeTest(unittest.TestCase):
                 self.assertTrue(data["home"][key].strip())
 
     def test_cache_pin(self):
-        self.assertIn('var CACHE = "dft-v62";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v63";', read("web/sw.js"))
 
 
 if __name__ == "__main__":

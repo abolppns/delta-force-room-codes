@@ -1,7 +1,7 @@
 {
   "section": "warfare",
-  "status": "incomplete-posters-partially-supplied",
-  "generated_note": "Names/order supplied in the task. 19 posters supplied by Spider 2026-12-12: only the burning Roman colosseum poster is confidently assigned (Coliseum); the other 18 stay unassigned in unassigned_posters until Spider maps them. No other map fact is asserted; unknowns stay null.",
+  "status": "map-images-complete-data-incomplete",
+  "generated_note": "Names/order supplied in the task. 19 posters supplied by Spider 2026-12-12: only the burning Roman colosseum poster is confidently assigned (Coliseum); the other 18 stay unassigned in unassigned_posters until Spider maps them. On 2026-12-27 the 13 remaining maps received their Liquipedia map image (stored locally as a WebP banner, credited with a link on each map page); Coliseum keeps Spider's landscape poster. No other map fact is asserted; unknowns stay null.",
   "known_from_current_site": {
     "source": "github-push/public/web/i18n/{fa,en}.json wiki.modes_warfare_* , wiki.modes_note, wiki.season_body (read-only inspection)",
     "summary_en": "The current home page describes Warfare as land, sea and air combat with tanks and helicopters in massive battles, and notes player counts differ by platform: 64 on PC, 24v24 on mobile, 48 in the App Store description. The same text introduces Zenith Port as the new Warfare map in Season 12. For the other 13 maps, no data or image was found in the current files.",
@@ -14,8 +14,8 @@
       "name_en": "Zenith Port",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-zenith-port-banner.webp",
+      "image_note": "Liquipedia map image for Zenith Port, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -25,8 +25,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-zenith-port-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Zenith_Port",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -48,8 +57,8 @@
       "name_en": "Ascension",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-ascension-banner.webp",
+      "image_note": "Liquipedia map image for Ascension, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -59,8 +68,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-ascension-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Ascension",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -82,8 +100,8 @@
       "name_en": "Trench Lines",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-trench-lines-banner.webp",
+      "image_note": "Liquipedia map image for Trench Lines, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -93,8 +111,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-trench-lines-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Trench_Lines",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -116,8 +143,8 @@
       "name_en": "Threshold",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-threshold-banner.webp",
+      "image_note": "Liquipedia map image for Threshold, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -127,8 +154,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-threshold-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Threshold",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -150,8 +186,8 @@
       "name_en": "Shafted",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-shafted-banner.webp",
+      "image_note": "Liquipedia map image for Shafted, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -161,8 +197,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-shafted-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Shafted",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -184,8 +229,8 @@
       "name_en": "The Mog",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-the-mog-banner.webp",
+      "image_note": "Liquipedia map image for The Mog, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -195,8 +240,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-the-mog-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/The_Mog",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -260,8 +314,8 @@
       "name_en": "Monument",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-monument-banner.webp",
+      "image_note": "Liquipedia map image for Monument, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -271,8 +325,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-monument-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Monument",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -294,8 +357,8 @@
       "name_en": "Cyclone",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-cyclone-banner.webp",
+      "image_note": "Liquipedia map image for Cyclone, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -305,8 +368,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-cyclone-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Cyclone",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -328,8 +400,8 @@
       "name_en": "Fault",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-fault-banner.webp",
+      "image_note": "Liquipedia map image for Fault, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -339,8 +411,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-fault-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Fault",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -362,8 +443,8 @@
       "name_en": "Trainwreck",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-trainwreck-banner.webp",
+      "image_note": "Liquipedia map image for Trainwreck, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -373,8 +454,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-trainwreck-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Trainwreck",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -396,8 +486,8 @@
       "name_en": "Knife Edge",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-knife-edge-banner.webp",
+      "image_note": "Liquipedia map image for Knife Edge, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -407,8 +497,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-knife-edge-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Knife_Edge",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -430,8 +529,8 @@
       "name_en": "Aftershock",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-aftershock-banner.webp",
+      "image_note": "Liquipedia map image for Aftershock, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -441,8 +540,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-aftershock-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Aftershock",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",
@@ -464,8 +572,8 @@
       "name_en": "Cracked",
       "name_fa": null,
       "status": "incomplete",
-      "image": null,
-      "image_note": "No legitimate existing asset found; typographic/pattern card only.",
+      "image": "assets/img/maps/warfare-cracked-banner.webp",
+      "image_note": "Liquipedia map image for Cracked, downloaded once 2026-12-27, stored locally as an 800x450 WebP banner crop; credited with a link on the map page.",
       "overview": {
         "fa": null,
         "en": null
@@ -475,8 +583,17 @@
       "spawns": [],
       "vehicles": null,
       "vehicles_note": "null = unknown, not 'none'.",
-      "gallery": [],
-      "sources": [],
+      "gallery": [
+        "assets/img/maps/warfare-cracked-banner.webp"
+      ],
+      "sources": [
+        {
+          "type": "liquipedia-map-image",
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/deltaforce/Cracked",
+          "date": "2026-12-27"
+        }
+      ],
       "needed_from_spider": [
         "The map-select screen, with the map name readable; for the page banner.",
         "The full top-down map (tactical map or large minimap) at match start; both sides if they see different maps.",

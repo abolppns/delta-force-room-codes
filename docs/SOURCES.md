@@ -604,6 +604,36 @@ settings causes zero third-party requests:
 No data source, image, font or script outside this list was added;
 door codes are never model-generated in any layer.
 
+## 13. Warfare map images — Liquipedia (2026-12-27)
+
+The 13 Warfare maps that had only a typographic card now use their
+map image from Liquipedia's Delta Force wiki. Each image was
+downloaded once on 2026-12-27, stored locally as an 800x450 WebP
+banner crop under `web/assets/img/maps/warfare-<map>-banner.webp`
+(never hotlinked), and is credited with a link to its Liquipedia
+map page on the map page itself. Coliseum keeps Spider's own
+landscape poster (§11), which shows the same scene wider. Map data
+beyond the images (modes, objectives, spawns, vehicles) is still
+unasserted, and the 18 unassigned posters stay unassigned.
+
+Source pages:
+
+- Zenith Port: https://liquipedia.net/deltaforce/Zenith_Port
+- Ascension: https://liquipedia.net/deltaforce/Ascension
+- Trench Lines: https://liquipedia.net/deltaforce/Trench_Lines
+- Threshold: https://liquipedia.net/deltaforce/Threshold
+- Shafted: https://liquipedia.net/deltaforce/Shafted
+- The Mog: https://liquipedia.net/deltaforce/The_Mog
+- Monument: https://liquipedia.net/deltaforce/Monument
+- Cyclone: https://liquipedia.net/deltaforce/Cyclone
+- Fault: https://liquipedia.net/deltaforce/Fault
+- Trainwreck: https://liquipedia.net/deltaforce/Trainwreck
+- Knife Edge: https://liquipedia.net/deltaforce/Knife_Edge
+- Aftershock: https://liquipedia.net/deltaforce/Aftershock
+- Cracked: https://liquipedia.net/deltaforce/Cracked
+- Portal: https://liquipedia.net/deltaforce/Portal:Maps
+
+
 ## Appendix — draft permission requests (send from Spider's email)
 
 ### A. deltaforcetools.gg — `biz@deltaforcetools.gg`

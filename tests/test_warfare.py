@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Warfare section (big-move 2026-12-12): hub + 14 map pages.
 
-Honest skeleton only — typographic cards, «در حال تکمیل» everywhere,
-no invented map data or images. Data file keeps every unknown null
-until Spider's screenshots land (docs/warfare-screenshots-fa.md).
+Honest skeleton — «در حال تکمیل» everywhere, no invented map data.
+Since 2026-12-27 every map shows its map image: 13 from Liquipedia
+(stored locally, credited with a link per map page), Coliseum keeps
+Spider's poster. Data file keeps every other unknown null until
+Spider's screenshots land (docs/warfare-screenshots-fa.md).
 """
 
 import json
@@ -30,19 +32,31 @@ class TestWarfarePages(unittest.TestCase):
             self.assertIn(f'href="warfare-{slug}.html"', hub, slug)
         self.assertIn("در حال تکمیل", hub)
         self.assertIn('id="wf-map-search"', hub)
+        # Every card carries its local map image; none is typographic.
+        self.assertEqual(hub.count('class="wf-card-img"'), 14)
+        self.assertNotIn("warfare.no_image", hub)
+        for slug in MAPS:
+            self.assertIn(f"assets/img/maps/warfare-{slug}-banner.webp",
+                          hub, slug)
+            self.assertTrue(
+                (WEB / f"assets/img/maps/warfare-{slug}-banner.webp")
+                .exists(), slug)
 
     def test_map_pages_honest_no_invented_data(self):
         for slug in MAPS:
             html = (WEB / f"warfare-{slug}.html").read_text(encoding="utf-8")
             self.assertIn("در حال تکمیل", html, slug)
             self.assertIn('href="warfare.html"', html, slug)
-            # No invented image: only Coliseum has a (Spider-supplied,
-            # confidently assigned) poster; the rest stay typographic.
+            # Every map page shows its own local banner image.
+            # Coliseum keeps Spider's poster; the other 13 credit
+            # Liquipedia with a link to the map's Liquipedia page.
             main = html.split("<main", 1)[1]
-            if slug == "coliseum":
-                self.assertIn("warfare-coliseum-banner.webp", main)
-            else:
-                self.assertNotIn("<img", main, slug)
+            self.assertIn(f"warfare-{slug}-banner.webp", main, slug)
+            self.assertNotIn("warfare.no_image", main, slug)
+            if slug != "coliseum":
+                self.assertIn("https://liquipedia.net/deltaforce/",
+                              main, slug)
+                self.assertIn("warfare.image_credit", main, slug)
             self.assertIn("assets/css/warfare.css", html, slug)
             self.assertIn("assets/js/warfare.js", html, slug)
 
@@ -63,16 +77,20 @@ class TestWarfarePages(unittest.TestCase):
         for m in data["maps"]:
             self.assertEqual(m["status"], "incomplete", m["id"])
             self.assertIsNone(m["name_fa"], m["id"])
-            if m["id"] == "coliseum":
-                self.assertEqual(
-                    m["image"],
-                    "assets/img/maps/warfare-coliseum-banner.webp")
-            else:
-                self.assertIsNone(m["image"], m["id"])
+            self.assertEqual(
+                m["image"],
+                f"assets/img/maps/warfare-{m['id']}-banner.webp",
+                m["id"])
+            self.assertTrue((WEB / m["image"]).exists(), m["id"])
             self.assertIsNone(m["vehicles"], m["id"])  # unknown, not none
             self.assertEqual(m["modes"], [], m["id"])
+            self.assertTrue(m["sources"], m["id"])
             if m["id"] != "coliseum":
-                self.assertEqual(m["sources"], [], m["id"])
+                self.assertEqual(m["sources"][0]["name"], "Liquipedia",
+                                 m["id"])
+                self.assertTrue(
+                    m["sources"][0]["url"].startswith(
+                        "https://liquipedia.net/deltaforce/"), m["id"])
         # 18 unassigned posters await Spider mapping — never guessed.
         un = data["unassigned_posters"]
         self.assertEqual(len(un), 18)
@@ -100,11 +118,15 @@ class TestWarfarePages(unittest.TestCase):
 
     def test_sw_precache_and_cache_bump(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('var CACHE = "dft-v62";', sw)
+        self.assertIn('var CACHE = "dft-v63";', sw)
         self.assertIn('"./warfare.html"', sw)
         for slug in MAPS:
             self.assertIn(f'"./warfare-{slug}.html"', sw, slug)
         self.assertIn('"./assets/css/warfare.css"', sw)
+        for slug in MAPS:
+            self.assertIn(
+                f'"./assets/img/maps/warfare-{slug}-banner.webp"',
+                sw, slug)
         self.assertIn('"./assets/js/warfare.js"', sw)
         self.assertIn('"./assets/js/assistant-config.js"', sw)
 

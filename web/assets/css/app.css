@@ -189,6 +189,27 @@ html[dir="ltr"] .drawer-group-label { letter-spacing: 0.14em; text-transform: up
 html[dir="rtl"] .drawer-group-toggle[aria-expanded="false"] .drawer-chevron { transform: rotate(-45deg); }
 html[dir="rtl"] .drawer-group-toggle[aria-expanded="true"] .drawer-chevron { transform: rotate(135deg); }
 .drawer-group-body[hidden] { display: none; }
+/* Symmetric map modes (approved sample 2026-12-27): Operations and
+   Warfare are the same shape — one row each, count beside the label,
+   its maps expanding underneath; the open row is highlighted. */
+.drawer-mode-toggle {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 48px; padding: 0 12px;
+  background: none; border: none; cursor: pointer;
+  border-inline-start: 3px solid transparent;
+  color: var(--text); font: inherit;
+  font-size: var(--text-base, 16px); font-weight: 700;
+  text-align: start;
+}
+.drawer-mode-toggle.is-open {
+  background: var(--surface-2);
+  border-inline-start-color: var(--accent);
+}
+.drawer-mode-toggle .drawer-chevron { border-color: var(--accent-text); }
+.drawer-mode-toggle[aria-expanded="true"] .drawer-chevron { transform: rotate(-135deg); }
+html[dir="rtl"] .drawer-mode-toggle[aria-expanded="false"] .drawer-chevron { transform: rotate(-45deg); }
+html[dir="rtl"] .drawer-mode-toggle[aria-expanded="true"] .drawer-chevron { transform: rotate(135deg); }
+.drawer-mode-body[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .drawer-chevron { transition: none; }
 }

@@ -4,7 +4,7 @@
     "disclaimer_title": "Unofficial fan project",
     "how_body": "A door code appears here only when at least two independent sources agree on it, and it is also checked against the game's official page. Builds come from public community pages and official news from Steam. No account is needed, and nothing about you is tracked.",
     "how_title": "How it updates",
-    "images_body": "We designed the map and interface icons ourselves. Weapons do not have photos yet, and the keycard images come from the th.gl guide, credited next to them.",
+    "images_body": "We designed the map and interface icons ourselves. Weapons do not have photos yet, and the keycard images come from the th.gl guide and the Warfare map images from Liquipedia, each credited next to it.",
     "images_title": "Images",
     "license_body": "All rights reserved — this site is not open source. You are welcome to use it for personal reference, but copying, republishing, or reusing its code, design, text, or translations without prior written permission is not allowed. Game names and assets and third-party content belong to their owners.",
     "license_title": "License",
@@ -781,7 +781,6 @@
       "wire_fence": "Wire Fence",
       "zipline": "Zipline"
     },
-    "no_loot_markers": "Loot markers for this map are not in the source data yet; only key locations are marked.",
     "no_results": "No matches",
     "plan": "Floor plan",
     "points": "points",
@@ -793,7 +792,8 @@
     "tiles_note": "You need a connection to view the map; its images load online.",
     "title": "Zero Dam Map — Delta Force",
     "undo": "Undo",
-    "valuable_only": "★ Valuable only"
+    "valuable_only": "★ Valuable only",
+    "no_loot_markers": "Loot markers for this map are not in the source data yet; only key locations are marked."
   },
   "maps": {
     "az3": "AZ3",
@@ -900,7 +900,7 @@
     "menu": "Menu",
     "missions": "Missions",
     "news": "News",
-    "operations": "Ops maps",
+    "operations": "Operations",
     "operators": "Operators",
     "pages": "Pages",
     "primary": "Primary",
@@ -915,7 +915,9 @@
     "settings": "Settings",
     "daily": "Daily",
     "maps": "Maps",
-    "codes_today": "Today's codes"
+    "codes_today": "Today's codes",
+    "all_operations": "All Operations maps",
+    "all_warfare": "All Warfare maps"
   },
   "news": {
     "categories": {
@@ -1390,7 +1392,7 @@
     "hub_sub": "Warfare's large-scale battle maps. Some maps' information is not complete yet, and wherever we don't know something, we say so.",
     "hub_title": "Warfare",
     "incomplete": "Incomplete information",
-    "known_body": "Warfare is land, sea, and air combat with tanks and helicopters in massive battles, and player counts differ by platform: 64 on PC, 24v24 on mobile, and 48 in the App Store description. Zenith Port is the new Warfare map in Season 12. For the other 13 maps, we don't have information or photos yet.",
+    "known_body": "Warfare is land, sea, and air combat with tanks and helicopters in massive battles, and player counts differ by platform: 64 on PC, 24v24 on mobile, and 48 in the App Store description. Zenith Port is the new Warfare map in Season 12. All 14 maps have an image now, but the other maps' information is not complete yet.",
     "known_title": "What we know about Warfare",
     "maps_title": "The fourteen maps",
     "modes": "Modes & objectives",
@@ -1435,7 +1437,22 @@
     "search_ph": "e.g. Cyclone…",
     "spawns": "Spawns & deployment",
     "vehicles": "Vehicles",
-    "zenith_note": "This map was introduced as the new Warfare map in Season 12; beyond that, we don't have more information about it yet."
+    "zenith_note": "This map was introduced as the new Warfare map in Season 12; beyond that, we don't have more information about it yet.",
+    "alt_zenith_port": "A tank firing beside a tilted skyscraper",
+    "alt_ascension": "A mountain base with an antenna on the peak",
+    "alt_trench_lines": "Trenches and a wind turbine on the battlefield",
+    "alt_threshold": "A tall golden monument in a ruined city",
+    "alt_shafted": "An industrial silo and interior scaffolding",
+    "alt_the_mog": "A soldier rappelling down in the city",
+    "alt_monument": "Desert combat in front of a pyramid",
+    "alt_cyclone": "Coastal storage tanks by the sea",
+    "alt_fault": "A town below cliffs with a jet overhead",
+    "alt_trainwreck": "A collapsed bridge and derailed train",
+    "alt_knife_edge": "Construction cranes over an unfinished building",
+    "alt_aftershock": "A tilted, burning tower",
+    "alt_cracked": "A ruined town street",
+    "image_credit": "Map image from Liquipedia",
+    "empty_gallery_more": "Apart from the image above, we don't have another photo of this map yet, and we won't use a fake image or another map's photo."
   },
   "weapons": {
     "all_title": "All weapons",

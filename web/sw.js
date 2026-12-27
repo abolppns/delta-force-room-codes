@@ -89,11 +89,13 @@
    version never stores the previous deploy's bytes (GitHub Pages
    serves max-age=600), and every offline miss answers an honest
    504 instead of an undefined response. */
-/* dft-v61 (2026-12-27): home v4 operations center, discovery
+/* dft-v62 (2026-12-27): home v4 operations center, discovery
    chain, daily discovery and my-operation checklist. */
-/* dft-v62 (2026-12-27): map loot filter fix on top of the
-   deepseek-three changes. */
-var CACHE = "dft-v62";
+/* dft-v62 (2026-12-27): map loot filter fix and symmetric
+   Operations/Warfare map menu on top of deepseek-three. */
+/* dft-v63 (2026-12-27): Warfare map images for all 14 maps
+   (Liquipedia, stored locally, credited per map page). */
+var CACHE = "dft-v63";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -172,6 +174,19 @@ var SHELL = [
   "./assets/css/news.css",
   "./assets/css/warfare.css",
   "./assets/img/maps/warfare-coliseum-banner.webp",
+  "./assets/img/maps/warfare-zenith-port-banner.webp",
+  "./assets/img/maps/warfare-ascension-banner.webp",
+  "./assets/img/maps/warfare-trench-lines-banner.webp",
+  "./assets/img/maps/warfare-threshold-banner.webp",
+  "./assets/img/maps/warfare-shafted-banner.webp",
+  "./assets/img/maps/warfare-the-mog-banner.webp",
+  "./assets/img/maps/warfare-monument-banner.webp",
+  "./assets/img/maps/warfare-cyclone-banner.webp",
+  "./assets/img/maps/warfare-fault-banner.webp",
+  "./assets/img/maps/warfare-trainwreck-banner.webp",
+  "./assets/img/maps/warfare-knife-edge-banner.webp",
+  "./assets/img/maps/warfare-aftershock-banner.webp",
+  "./assets/img/maps/warfare-cracked-banner.webp",
   "./assets/js/analytics-config.js",
   "./assets/js/analytics.js",
   "./assets/js/app.js",

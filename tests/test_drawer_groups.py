@@ -65,8 +65,27 @@ class DrawerGroupsTest(unittest.TestCase):
     def test_daily_group_open_by_default(self):
         self.assertIn('{ key: "nav.daily", open: true', self.js)
 
+    def test_symmetric_map_modes(self):
+        # Operations and Warfare share one shape: a mode row each,
+        # expanding only its own maps, opening one closes the other.
+        for token in ("WARFARE_MAPS", "drawer-mode-toggle",
+                      "drawer-mode-body", "nav.all_operations",
+                      "nav.all_warfare"):
+            self.assertIn(token, self.js)
+        block = self.js.split("var WARFARE_MAPS = [", 1)[1].split("];", 1)[0]
+        hrefs = re.findall(r'"(warfare-[a-z-]+\.html)"', block)
+        self.assertEqual(len(hrefs), 14)
+        self.assertEqual(len(hrefs), len(set(hrefs)))
+        for lang in ("fa", "en"):
+            nav = json.loads(read(f"web/i18n/{lang}.json"))["nav"]
+            for key in ("operations", "warfare", "all_operations",
+                        "all_warfare"):
+                self.assertTrue(nav[key].strip(), f"{lang} nav.{key}")
+        self.assertIn(".drawer-mode-body[hidden]", self.css)
+        self.assertIn(".drawer-mode-toggle.is-open", self.css)
+
     def test_cache_pin(self):
-        self.assertIn('var CACHE = "dft-v62";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v63";', read("web/sw.js"))
 
 
 if __name__ == "__main__":

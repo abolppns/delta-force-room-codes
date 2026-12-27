@@ -1116,6 +1116,26 @@
        phone screen. Every destination stays, exactly once; the
        static per-page markup remains the source of the links. The
        group holding the current page starts open. */
+    /* Warfare map pages, in hub order (data/warfare-maps.json). The
+       static drawer markup only carries the Warfare hub link, so
+       the 14 map links are built here to give Warfare the same
+       shape as Operations in the menu. */
+    var WARFARE_MAPS = [
+      ["warfare-zenith-port.html", "Zenith Port"],
+      ["warfare-ascension.html", "Ascension"],
+      ["warfare-trench-lines.html", "Trench Lines"],
+      ["warfare-threshold.html", "Threshold"],
+      ["warfare-shafted.html", "Shafted"],
+      ["warfare-the-mog.html", "The Mog"],
+      ["warfare-coliseum.html", "Coliseum"],
+      ["warfare-monument.html", "Monument"],
+      ["warfare-cyclone.html", "Cyclone"],
+      ["warfare-fault.html", "Fault"],
+      ["warfare-trainwreck.html", "Trainwreck"],
+      ["warfare-knife-edge.html", "Knife Edge"],
+      ["warfare-aftershock.html", "Aftershock"],
+      ["warfare-cracked.html", "Cracked"]
+    ];
     var DRAWER_GROUPS = [
       { key: "nav.daily", open: true, hrefs: ["index.html", "codes.html",
         "rotation.html", "missions.html", "news.html", "history.html"] },
@@ -1178,9 +1198,97 @@
         var group = drawerGroup(spec.key, !!spec.open || hasCurrent);
         links.forEach(function (a) {
           placed[(a.getAttribute("href") || "").split("/").pop()] = true;
-          group._body.appendChild(a);
         });
-        group._count.textContent = String(links.length);
+        if (spec.key === "nav.maps") {
+          /* Symmetric modes (approved sample 2026-12-27): only two
+             rows, Operations and Warfare, each expanding its own
+             maps; opening one closes the other. The hub pages stay
+             reachable as the first link inside each list. */
+          var modes = [];
+          var modeRow = function (labelKey, hubHref, hubKey, mapLinks) {
+            var row = el("div", "drawer-mode");
+            var toggle = el("button", "drawer-mode-toggle");
+            toggle.type = "button";
+            var label = el("span", "drawer-mode-label");
+            label.setAttribute("data-i18n", labelKey);
+            label.textContent = t(labelKey);
+            toggle.appendChild(label);
+            var count = el("span", "drawer-count");
+            count.textContent = String(mapLinks.length);
+            toggle.appendChild(count);
+            var chev = el("span", "drawer-chevron");
+            chev.setAttribute("aria-hidden", "true");
+            toggle.appendChild(chev);
+            var body = el("div", "drawer-mode-body");
+            body.id = "drawer-mode-" + labelKey.replace(/\W/g, "-");
+            toggle.setAttribute("aria-controls", body.id);
+            var hub = byHref[hubHref];
+            if (hub && mapLinks.some(function (a) {
+              return a.getAttribute("aria-current") === "page";
+            })) {
+              /* The static markup marks the hub current on map
+                 pages; the map link itself is the current page. */
+              hub.removeAttribute("aria-current");
+            }
+            if (hub) {
+              hub.setAttribute("data-i18n", hubKey);
+              hub.textContent = t(hubKey);
+              body.appendChild(hub);
+            }
+            mapLinks.forEach(function (a) { body.appendChild(a); });
+            var startsOpen = mapLinks.concat(hub ? [hub] : []).some(
+              function (a) {
+                return a.getAttribute("aria-current") === "page";
+              });
+            body.hidden = !startsOpen;
+            toggle.setAttribute("aria-expanded",
+              startsOpen ? "true" : "false");
+            toggle.classList.toggle("is-open", startsOpen);
+            toggle.addEventListener("click", function () {
+              var nowOpen = body.hidden;
+              modes.forEach(function (m) {
+                m.body.hidden = true;
+                m.toggle.setAttribute("aria-expanded", "false");
+                m.toggle.classList.remove("is-open");
+              });
+              body.hidden = !nowOpen;
+              toggle.setAttribute("aria-expanded",
+                nowOpen ? "true" : "false");
+              toggle.classList.toggle("is-open", nowOpen);
+            });
+            row.appendChild(toggle);
+            row.appendChild(body);
+            modes.push({ toggle: toggle, body: body });
+            return row;
+          };
+          var opsLinks = spec.hrefs.slice(1, 7).map(function (h) {
+            return byHref[h];
+          }).filter(Boolean);
+          var warfareLinks = WARFARE_MAPS.map(function (pair) {
+            var a = el("a", "nav-link nav-sub", pair[1]);
+            a.href = pair[0];
+            a.setAttribute("dir", "ltr");
+            if (currentPage === pair[0]) {
+              a.setAttribute("aria-current", "page");
+            }
+            return a;
+          });
+          group._body.appendChild(modeRow("nav.operations",
+            "operations.html", "nav.all_operations", opsLinks));
+          group._body.appendChild(modeRow("nav.warfare",
+            "warfare.html", "nav.all_warfare", warfareLinks));
+          var anyCurrent = warfareLinks.some(function (a) {
+            return a.getAttribute("aria-current") === "page";
+          });
+          if (anyCurrent && group._body.hidden) {
+            group._body.hidden = false;
+            group._toggle.setAttribute("aria-expanded", "true");
+          }
+          group._count.textContent = "";
+        } else {
+          links.forEach(function (a) { group._body.appendChild(a); });
+          group._count.textContent = String(links.length);
+        }
         frag.appendChild(group);
       });
       /* Anything not in a group (About) keeps its own row; nothing

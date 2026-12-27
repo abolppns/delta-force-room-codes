@@ -57,7 +57,7 @@ No install, no account — under a minute to what you need:
 4. **Ask the assistant** — for example "What is today's Space City code?" or "What gear should I take to Zero Dam?" Answers come from site data with map links.
 5. **Install it on your phone** — it is a web app; use "Add to Home Screen" in your browser and it keeps working offline with the latest data.
 
-The mobile bottom bar holds the five most-used sections: **Home, Door codes, Operations maps, Loadout, Assistant**, so today's codes are one tap from every page. Everything else lives in the drawer menu and global search — nothing was removed. The drawer pins **Today's codes** above its groups and is grouped by the job you came to do (**Daily** open first, then **Maps**, **Database**, **Tools** and **Settings**, each collapsible with a destination count), so the whole menu fits the first phone screen instead of one long scroll; the group holding the current page opens automatically. On the home page, the discovery chain works for all six Operations maps (code → map/code room → exact keycard on that map, with honest unconfirmed-location steps where the site data has no code-room marker), and "My operation" opens with a ready draft from today's rotating map instead of an empty form. Persian (RTL) is the default; one tap switches to English (LTR) without losing your place.
+The mobile bottom bar holds the five most-used sections: **Home, Door codes, Operations maps, Loadout, Assistant**, so today's codes are one tap from every page. Everything else lives in the drawer menu and global search — nothing was removed. The drawer pins **Today's codes** above its groups and is grouped by the job you came to do (**Daily** open first, then **Maps**, **Database**, **Tools** and **Settings**, each collapsible with a destination count), so the whole menu fits the first phone screen instead of one long scroll; the group holding the current page opens automatically. Inside Maps, **Operations** (6) and **Warfare** (14) have the same shape: tap a mode to expand only its maps, tap a map to open it, and opening one mode closes the other. On the home page, the discovery chain works for all six Operations maps (code → map/code room → exact keycard on that map, with honest unconfirmed-location steps where the site data has no code-room marker), and "My operation" opens with a ready draft from today's rotating map instead of an empty form. Persian (RTL) is the default; one tap switches to English (LTR) without losing your place.
 
 ## Features at a glance
 
@@ -65,8 +65,8 @@ The mobile bottom bar holds the five most-used sections: **Home, Door codes, Ope
 |---|---|
 | **Home dashboard** | Compact cinematic hero with today's code and one-tap copy, live operations center (active/next rotation, reset countdown), a five-step discovery chain from code to map, keycard, gear and operator, "what changed today", daily/random discovery, a no-account "my operation" checklist saved on the phone, archive counts, quick access and popular maps; floating glass theme on every page, light and dark |
 | **Door codes** | Six daily codes published only on 2-of-3 source agreement; per-code freshness badges, stale/conflict warnings, last-fetch time, auto-refresh, 7-day history, and code-room guides for all six maps |
-| **Operations maps** | Six maps (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with 1,327 interactive markers, clustering, category filters with real per-category counts (valuable-only includes safes and premium containers; maps whose source data has no loot markers say so), search, clear zoom/floor/fullscreen controls that stay fully visible on phones, and deep links to markers |
-| **Warfare** | 14 map pages with verified data and honest labels where data is incomplete |
+| **Operations maps** | Six maps (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with 1,327 interactive markers, clustering, category filters, search, clear zoom/floor/fullscreen controls that stay fully visible on phones, and deep links to markers |
+| **Warfare** | 14 map pages, each with its map image (Liquipedia, credited on the page; Coliseum keeps its own poster) and honest labels where data is incomplete |
 | **Map rotation** | Maps active right now, a 24-hour table with a "now" marker, next-change countdown, and timezone selection |
 | **Keycards & operators** | All 100 keycards with their rooms and locked-room guide cards; all 18 operators with portraits, four abilities each, and verbatim in-game descriptions in English and Persian |
 | **Databases** | 70 weapons with stats, ammo, gear, consumables, crafting, collectibles, fishing, Black Site, and a reference-price market |
@@ -191,7 +191,7 @@ Awaiting in-game data or a reliable source — honestly empty or labeled until t
 - Locked-room entrance photos and exact in-building routes for all six maps.
 - Precise keycard coordinates for the other five maps; 14 Zero Dam keycards have coordinates today.
 - Missing markers on low-marker maps, plus extraction names and conditions.
-- Unlabeled Warfare map photos.
+- Warfare map data beyond the map images (modes, objectives, spawns, vehicles).
 - A live, reliable source for builds and market prices.
 
 Changes per release are recorded in [`CHANGELOG.md`](CHANGELOG.md).

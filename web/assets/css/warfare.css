@@ -48,13 +48,13 @@
   .wf-card, .wf-banner { transition: none; animation: none; }
 }
 
-.wf-card-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-.wf-banner-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block;
+.wf-card-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.wf-banner-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block;
   border: 1px solid var(--border); clip-path: var(--clip-card); }
 .wf-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; }
 .wf-gallery figure { margin: 0; background: var(--surface); border: 1px solid var(--border);
   clip-path: var(--clip-card); padding: 10px; }
-.wf-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.wf-gallery img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .wf-gallery figcaption { color: var(--text-muted); font-size: var(--text-sm); padding-top: 8px; }
 
 /* Small-phone safety (friend audit, 2026-12-15): search field and
