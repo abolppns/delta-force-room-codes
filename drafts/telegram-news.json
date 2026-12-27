@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-26T21:45:05.285490Z",
+      "fetched_at": "2026-12-27T01:28:28.393314Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-26T21:45:06.275277Z",
+      "fetched_at": "2026-12-27T01:28:29.411520Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-26T21:45:08.073700Z",
+      "fetched_at": "2026-12-27T01:28:31.226079Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-26T21:45:10.167277Z",
+      "fetched_at": "2026-12-27T01:28:33.228886Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-26T21:45:12.082183Z",
+      "fetched_at": "2026-12-27T01:28:35.207066Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-26T21:45:14.116241Z",
+      "fetched_at": "2026-12-27T01:28:37.178696Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 4,
     "update": 21
   },
-  "generated_at": "2026-12-26T21:45:28.943662Z",
+  "generated_at": "2026-12-27T01:28:43.825632Z",
   "items": [
     {
       "category": "general",
@@ -81,7 +81,7 @@
       "image": null,
       "image_credit": null,
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -575,7 +575,7 @@
       "image": "assets/img/news/tg-deltaforcegameofficial-3930.webp",
       "image_credit": "deltaforcegameofficial",
       "important": true,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
