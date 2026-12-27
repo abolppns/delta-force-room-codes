@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/app.css">
   <link rel="stylesheet" href="assets/css/liquid.css">
+<link rel="stylesheet" href="assets/css/home-v4.css">
 <title>Game wiki — Delta Watch</title>
 </head>
 <body>
@@ -109,6 +110,53 @@
       <button class="hero-poster" type="button" data-index="4" aria-pressed="false" aria-label="Show Brakkesh"><img src="assets/img/maps/brakkesh-banner.webp" alt="" loading="lazy" width="92" height="138" decoding="async"></button>
       <button class="hero-poster" type="button" data-index="5" aria-pressed="false" aria-label="Show AZ3"><img src="assets/img/maps/az3-banner.webp" alt="" loading="lazy" width="92" height="138" decoding="async"></button>
   </div></div>
+</section>
+
+<section class="home-v4" aria-label="Live operations">
+  <div class="v4-grid v4-grid-2">
+    <article class="v4-card" id="v4-ops">
+      <h2 data-i18n="home.v4_ops_title">Live operations center</h2>
+      <p data-i18n="home.v4_ops_sub">Active maps, the next rotation and the next code reset, right here.</p>
+      <div id="v4-ops-body" aria-live="polite"></div>
+    </article>
+    <article class="v4-card" id="v4-changed">
+      <h2 data-i18n="home.v4_changed_title">What changed today?</h2>
+      <ul class="v4-list" id="v4-changed-list" aria-live="polite"></ul>
+    </article>
+  </div>
+  <div class="sec-head"><span class="sec-idx" aria-hidden="true">01</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.v4_chain_title">Discovery chain</h2></div>
+  <article class="v4-card">
+    <p data-i18n="home.v4_chain_sub">Start from today's code and walk to the map, keycard, gear and operator.</p>
+    <ol class="v4-chain" id="v4-chain-list"></ol>
+  </article>
+  <div class="v4-grid v4-grid-2">
+    <article class="v4-card" id="v4-discovery">
+      <h2 data-i18n="home.v4_discovery_title">Discovery of the day</h2>
+      <div id="v4-discovery-body" aria-live="polite"></div>
+    </article>
+    <article class="v4-card" id="v4-continue">
+      <h2 data-i18n="home.v4_continue_title">Continue</h2>
+      <div id="v4-continue-body"></div>
+    </article>
+  </div>
+  <div class="sec-head"><span class="sec-idx" aria-hidden="true">02</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.v4_op_title">My operation</h2></div>
+  <article class="v4-card" id="v4-my-operation">
+    <p data-i18n="home.v4_op_sub">No account needed; your choices stay on this phone only.</p>
+    <div class="v4-form">
+      <div class="v4-field"><label for="v4-op-map" data-i18n="home.v4_op_map">Map</label><select id="v4-op-map"></select></div>
+      <div class="v4-field"><label for="v4-op-operator" data-i18n="home.v4_op_operator">Operator</label><select id="v4-op-operator"></select></div>
+      <div class="v4-field"><label for="v4-op-weapon" data-i18n="home.v4_op_weapon">Weapon</label><select id="v4-op-weapon"></select></div>
+      <div class="v4-field"><label for="v4-op-gear" data-i18n="home.v4_op_gear">Gear</label><select id="v4-op-gear"></select></div>
+      <div class="v4-field"><label for="v4-op-keycard" data-i18n="home.v4_op_keycard">Keycard</label><select id="v4-op-keycard"></select></div>
+    </div>
+    <div class="v4-actions">
+      <button class="btn btn-primary" id="v4-op-save" type="button" data-i18n="home.v4_op_save">Build checklist</button>
+      <button class="btn btn-ghost" id="v4-op-clear" type="button" data-i18n="home.v4_op_clear">Clear</button>
+    </div>
+    <div class="v4-check" id="v4-op-checklist"></div>
+  </article>
+  <div class="sec-head"><span class="sec-idx" aria-hidden="true">03</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.v4_counts_title">Operations archive</h2></div>
+  <div class="v4-counts" id="v4-counts"></div>
 </section>
 
 <section class="dashboard" aria-label="Dashboard">
@@ -294,6 +342,7 @@
 <script src="assets/js/codes-shared.js"></script>
 <script src="assets/js/wiki.js"></script>
 <script src="assets/js/rotation.js"></script>
+<script src="assets/js/home-v4.js"></script>
   <script src="assets/js/liquid.js" defer></script>
 <script src="assets/js/autoupdate.js" defer></script>
 </body>

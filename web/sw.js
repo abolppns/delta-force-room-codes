@@ -89,7 +89,9 @@
    version never stores the previous deploy's bytes (GitHub Pages
    serves max-age=600), and every offline miss answers an honest
    504 instead of an undefined response. */
-var CACHE = "dft-v57";
+/* dft-v58 (2026-12-27): home v4 operations center, discovery
+   chain, daily discovery and my-operation checklist. */
+var CACHE = "dft-v58";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";
@@ -161,6 +163,7 @@ var SHELL = [
   "./assets/css/tokens.css",
   "./assets/css/app.css",
   "./assets/css/liquid.css",
+  "./assets/css/home-v4.css",
   "./assets/js/liquid.js",
   "./assets/js/autoupdate.js",
   "./assets/css/assistant.css",
@@ -189,6 +192,7 @@ var SHELL = [
   "./assets/js/about.js",
   "./assets/js/hub.js",
   "./assets/js/wiki.js",
+  "./assets/js/home-v4.js",
   "./assets/js/ops.js",
   "./assets/js/market.js",
   "./assets/js/map-engine.js",

@@ -51,7 +51,7 @@
 
 No install, no account — under a minute to what you need:
 
-1. **Get today's code** — the home hero auto-rotates through all six maps with today's door code on it; tap to copy. The codes page lists all six with freshness badges.
+1. **Get today's code** — the compact home hero shows today's door code with one-tap copy, and the live operations center under it shows active maps, the next rotation and the code-reset countdown. The codes page lists all six with freshness badges.
 2. **See what's active now** — the tools hub (the **Raid** tab) opens with live rotation timers, what's next, and today's codes; the rotation page adds a 24-hour table, and timezone defaults to Tehran and is selectable.
 3. **Plan before you raid** — from the tools hub, draw a suggested route on the map and download it as an image, calculate loot profit, compare builds, and build your squad.
 4. **Ask the assistant** — for example "What is today's Space City code?" or "What gear should I take to Zero Dam?" Answers come from site data with map links.
@@ -63,7 +63,7 @@ The mobile bottom bar holds the five most-used sections: **Home, Map, Raid, Load
 
 | Area | What you get |
 |---|---|
-| **Home dashboard** | Auto-rotating six-map hero with today's code and one-tap copy, image quick-access cards, a "today's intelligence" section with data-trust badges, popular maps, and an assistant card; floating glass theme on every page, light and dark |
+| **Home dashboard** | Compact cinematic hero with today's code and one-tap copy, live operations center (active/next rotation, reset countdown), a five-step discovery chain from code to map, keycard, gear and operator, "what changed today", daily/random discovery, a no-account "my operation" checklist saved on the phone, archive counts, quick access and popular maps; floating glass theme on every page, light and dark |
 | **Door codes** | Six daily codes published only on 2-of-3 source agreement; per-code freshness badges, stale/conflict warnings, last-fetch time, auto-refresh, 7-day history, and code-room guides for all six maps |
 | **Operations maps** | Six maps (Zero Dam, Layali Grove, Space City, Tide Prison, Brakkesh, AZ3) with 1,327 interactive markers, clustering, category filters, search, clear zoom/floor/fullscreen controls that stay fully visible on phones, and deep links to markers |
 | **Warfare** | 14 map pages with verified data and honest labels where data is incomplete |

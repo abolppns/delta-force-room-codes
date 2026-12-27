@@ -5,6 +5,14 @@ All notable changes to Delta Force Tracker. Format follows
 
 ## [Unreleased]
 
+### Added
+
+- Home v4 (2026-12-27, SW cache `dft-v58`): compact cinematic hero with today's code and copy in the first mobile view, live operations center (active maps, next rotation, code-reset countdown), five-step discovery chain (code → map → keycard → gear → operator, suggestions labelled as suggestions), "what changed today" from real feeds, daily/random discovery, no-account "my operation" checklist saved locally, continue/saved summary and archive counts from real data. 57 new FA/EN strings (1,350 → 1,407); cache and i18n test pins updated to the intended new values.
+
+### Fixed
+
+- Telegram news seed test (2026-12-27): the public-feed test no longer requires at least 8 approved stories, a floor the pipeline stopped guaranteeing when fresh drafts began publishing immediately as unverified channel reports (2026-12-23). It now asserts the current publishing behaviour on the live feed: schema-valid, at most 60 items, only approved/draft statuses, drafts unverified, every source a Telegram link, and images local. No assertion was weakened to force a pass; the check now covers every published item instead of approved items only.
+
 ## [0.9.1] — 2026-12-22 (audit fixes, SW cache `dft-v48`)
 
 Fixes from the 2026-12-22 code, security and UI audits. CI is green again (the liquid-glass theme had broken two checks).

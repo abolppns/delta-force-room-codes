@@ -1,0 +1,99 @@
+/* Delta Watch home v4 (2026-12-27): compact cinematic hero,
+   live operations center, discovery chain, daily discovery and
+   "my operation". Identity stays black + turquoise liquid glass;
+   amber is only for code numerals and live status. */
+.hero-slider { height: min(430px, 78svh); min-height: 372px; }
+.hero-in { bottom: 118px; }
+.hero-title { font-size: 2rem; }
+.hero-codebadge .num { font-size: 1.5rem; }
+@media (min-width: 720px) {
+  .hero-slider { height: 470px; }
+  .hero-title { font-size: 2.6rem; }
+  .hero-in { bottom: 132px; }
+}
+@media (max-height: 680px) {
+  .hero-slider { min-height: 340px; }
+  .hero-in { bottom: 104px; }
+  .hero-title { font-size: 1.7rem; }
+  .hero-sub { margin: 4px 0 8px; }
+}
+.bottom-nav {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02)),
+    color-mix(in srgb, var(--surface) 96%, transparent);
+}
+.home-v4 { max-width: 1060px; margin: 0 auto; padding: 14px 16px 0; }
+.v4-grid { display: grid; gap: 12px; }
+@media (min-width: 720px) { .v4-grid-2 { grid-template-columns: 1fr 1fr; } }
+.v4-card {
+  border: 1px solid var(--glass-line); border-radius: 20px;
+  padding: 16px; color: var(--text);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.02) 45%),
+    color-mix(in srgb, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: var(--glass-shadow);
+}
+.v4-card h2 { margin: 0 0 6px; font-size: var(--text-lg); }
+.v4-card p { margin: 0 0 10px; color: var(--text-muted); line-height: 1.8; }
+.v4-live { color: var(--accent-2); font-weight: 800; }
+.v4-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.v4-op {
+  border: 1px solid var(--glass-line); border-radius: 16px; padding: 12px;
+  background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+  min-width: 0;
+}
+.v4-op b { display: block; margin-bottom: 4px; overflow-wrap: anywhere; }
+.v4-op span { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.7; }
+.v4-chain { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.v4-step {
+  display: flex; gap: 12px; align-items: flex-start;
+  border: 1px solid var(--glass-line); border-radius: 16px; padding: 12px;
+  background: color-mix(in srgb, var(--surface-2) 66%, transparent);
+  color: var(--text); text-decoration: none;
+}
+.v4-step:hover, .v4-step:focus-visible { border-color: var(--accent); }
+.v4-num {
+  flex: 0 0 34px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800;
+  background: var(--accent); color: var(--on-accent);
+}
+.v4-step b { display: block; overflow-wrap: anywhere; }
+.v4-step span { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.7; }
+.v4-list { margin: 0; padding-inline-start: 20px; line-height: 2; color: var(--text-muted); }
+.v4-list b { color: var(--text); }
+.v4-discovery { display: flex; gap: 14px; align-items: flex-start; }
+.v4-discovery img {
+  width: 92px; height: 92px; flex: 0 0 92px; object-fit: cover;
+  border-radius: 16px; border: 1px solid var(--glass-line);
+}
+.v4-discovery .v4-grow { min-width: 0; flex: 1; }
+.v4-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.v4-form { display: grid; gap: 10px; }
+@media (min-width: 720px) { .v4-form { grid-template-columns: 1fr 1fr; } }
+.v4-field { display: grid; gap: 6px; min-width: 0; }
+.v4-field label { font-weight: 700; font-size: var(--text-sm); }
+.v4-field select {
+  width: 100%; min-height: 48px; border-radius: 14px; padding: 8px 12px;
+  border: 1px solid var(--glass-line); background: var(--surface-2);
+  color: var(--text); font: inherit;
+}
+.v4-check { display: grid; gap: 8px; margin-top: 12px; }
+.v4-check label {
+  display: flex; gap: 10px; align-items: flex-start; line-height: 1.8;
+  border: 1px solid var(--glass-line); border-radius: 14px; padding: 10px 12px;
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+.v4-check input { width: 22px; height: 22px; flex: 0 0 22px; margin-top: 3px; }
+.v4-counts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 720px) { .v4-counts { grid-template-columns: repeat(4, 1fr); } }
+.v4-count {
+  text-align: center; border: 1px solid var(--glass-line);
+  border-radius: 16px; padding: 14px 8px; color: var(--text);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--surface-2) 66%, transparent);
+}
+.v4-count b { display: block; font-size: 1.6rem; color: var(--accent-text); }
+.v4-count span { color: var(--text-muted); font-size: var(--text-sm); }
+@media (prefers-reduced-motion: reduce) {
+  .v4-step, .v4-card { transition: none; }
+}

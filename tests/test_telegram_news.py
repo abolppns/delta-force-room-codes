@@ -170,15 +170,26 @@ class TestFailSafe(unittest.TestCase):
                              '{"keep": true}\n')
 
     def test_seed_data_validates(self):
+        # The public feed no longer requires a minimum number of
+        # approved stories: since 2026-12-23 fresh drafts publish
+        # immediately as unverified «گزارش کانال» items, rejected
+        # stories never publish, and the feed is capped at
+        # PUBLIC_MAX_ITEMS. Assert that publishing behaviour on the
+        # live seed data instead of the old approved-count floor,
+        # which the correct pipeline no longer guarantees.
         from scripts.core import validate
         doc = json.loads((ROOT / "data" / "telegram-news.json")
                          .read_text(encoding="utf-8"))
         validate.check_or_raise(doc, tn.SCHEMA_FILE)
-        approved = [i for i in doc["items"] if i["status"] == "approved"]
-        self.assertGreaterEqual(len(approved), 8)
-        for i in approved:
-            self.assertTrue(i["sources"][0]["url"].startswith(
-                "https://t.me/"))
+        items = doc["items"]
+        self.assertLessEqual(len(items), tn.PUBLIC_MAX_ITEMS)
+        for i in items:
+            self.assertIn(i["status"], ("approved", "draft"))
+            if i["status"] == "draft":
+                self.assertFalse(i["verified"])
+            self.assertTrue(i["sources"])
+            for s in i["sources"]:
+                self.assertTrue(s["url"].startswith("https://t.me/"))
             if i["image"]:
                 self.assertFalse(i["image"].startswith("http"))
 
