@@ -1108,6 +1108,107 @@
         squadAnchor.parentNode.insertBefore(sl, squadAnchor.nextSibling);
       }
     }
+    /* Grouped drawer (2026-12-27): the flat 30-link drawer needed a
+       long scroll to reach the end. Links are regrouped here, in the
+       one shared core, by the job the player came to do — daily
+       checks first and open, then maps, the database, tools and
+       settings, each collapsible so the whole menu fits the first
+       phone screen. Every destination stays, exactly once; the
+       static per-page markup remains the source of the links. The
+       group holding the current page starts open. */
+    var DRAWER_GROUPS = [
+      { key: "nav.daily", open: true, hrefs: ["index.html", "codes.html",
+        "rotation.html", "missions.html", "news.html", "history.html"] },
+      { key: "nav.maps", hrefs: ["operations.html", "ops-zero-dam.html",
+        "ops-layali-grove.html", "ops-space-city.html",
+        "ops-tide-prison.html", "ops-brakkesh.html", "ops-az3.html",
+        "warfare.html"] },
+      { key: "nav.database", hrefs: ["operators.html", "weapons.html",
+        "builds.html", "gear.html", "ammo-chart.html",
+        "collectibles.html", "crafting.html", "consumables.html",
+        "fishing.html", "blacksite.html", "market.html"] },
+      { key: "nav.tools", hrefs: ["tools.html", "squad.html",
+        "assistant.html", "search.html"] }
+    ];
+    function drawerGroup(key, open) {
+      var group = el("div", "drawer-group drawer-collapsible");
+      var toggle = el("button", "drawer-group-toggle");
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      var label = el("span", "drawer-group-label");
+      label.setAttribute("data-i18n", key);
+      label.textContent = t(key);
+      toggle.appendChild(label);
+      var count = el("span", "drawer-count");
+      toggle.appendChild(count);
+      var chev = el("span", "drawer-chevron");
+      chev.setAttribute("aria-hidden", "true");
+      toggle.appendChild(chev);
+      var body = el("div", "drawer-group-body");
+      body.id = "drawer-group-" + key.replace(/\W/g, "-");
+      toggle.setAttribute("aria-controls", body.id);
+      body.hidden = !open;
+      toggle.addEventListener("click", function () {
+        var nowOpen = body.hidden;
+        body.hidden = !nowOpen;
+        toggle.setAttribute("aria-expanded", nowOpen ? "true" : "false");
+      });
+      group.appendChild(toggle);
+      group.appendChild(body);
+      group._body = body;
+      group._count = count;
+      group._toggle = toggle;
+      return group;
+    }
+    if (drawer && !drawer.querySelector(".drawer-collapsible")) {
+      var inner = drawer.querySelector(".drawer-inner") || drawer;
+      var byHref = {};
+      drawer.querySelectorAll("a.nav-link").forEach(function (a) {
+        byHref[(a.getAttribute("href") || "").split("/").pop()] = a;
+      });
+      var placed = {};
+      var frag = document.createDocumentFragment();
+      DRAWER_GROUPS.forEach(function (spec) {
+        var links = spec.hrefs.map(function (h) { return byHref[h]; })
+          .filter(Boolean);
+        if (!links.length) return;
+        var hasCurrent = links.some(function (a) {
+          return a.getAttribute("aria-current") === "page";
+        });
+        var group = drawerGroup(spec.key, !!spec.open || hasCurrent);
+        links.forEach(function (a) {
+          placed[(a.getAttribute("href") || "").split("/").pop()] = true;
+          group._body.appendChild(a);
+        });
+        group._count.textContent = String(links.length);
+        frag.appendChild(group);
+      });
+      /* Anything not in a group (About) keeps its own row; nothing
+         is dropped if a page markup ever gains a new link. */
+      Object.keys(byHref).forEach(function (h) {
+        if (placed[h]) return;
+        var row = el("div", "drawer-group drawer-single");
+        row.appendChild(byHref[h]);
+        frag.appendChild(row);
+      });
+      /* Settings (music + text size) becomes the last collapsible
+         group; its id stays on the body so the font-size control
+         appended later still lands inside it. */
+      var settings = document.getElementById("drawer-settings");
+      if (settings) {
+        var sGroup = drawerGroup("nav.settings", false);
+        settings.querySelectorAll("button").forEach(function (b) {
+          sGroup._body.appendChild(b);
+        });
+        sGroup._body.id = "drawer-settings";
+        sGroup._toggle.setAttribute("aria-controls", "drawer-settings");
+        sGroup._count.textContent = "";
+        frag.appendChild(sGroup);
+        settings.remove();
+      }
+      inner.textContent = "";
+      inner.appendChild(frag);
+    }
     if (navBtn && drawer) {
       navBtn.insertBefore(icon("icon-menu"), navBtn.firstChild);
       var lastFocus = null;
@@ -1116,7 +1217,7 @@
         drawer.classList.add("open");
         if (backdrop) { backdrop.hidden = false; void backdrop.offsetWidth; backdrop.classList.add("show"); }
         navBtn.setAttribute("aria-expanded", "true");
-        var first = drawer.querySelector("a.nav-link");
+        var first = drawer.querySelector(".drawer-group-toggle, a.nav-link");
         if (first) first.focus();
       };
       var closeDrawer = function () {
@@ -1142,7 +1243,9 @@
         }
         if (e.key === "Tab" && drawer.classList.contains("open")) {
           // Focus trap (#42.3): wrap Tab inside the open drawer.
-          var focusables = drawer.querySelectorAll("a[href], button:not([disabled])");
+          var focusables = Array.prototype.filter.call(
+            drawer.querySelectorAll("a[href], button:not([disabled])"),
+            function (n) { return n.offsetParent !== null; });
           if (!focusables.length) return;
           var firstEl = focusables[0];
           var lastEl = focusables[focusables.length - 1];
@@ -1230,8 +1333,17 @@
   function markCurrent(file) {
     document.querySelectorAll(".drawer a.nav-link").forEach(function (a) {
       var href = (a.getAttribute("href") || "").split("/").pop();
-      if (href === file) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
+      if (href === file) {
+        a.setAttribute("aria-current", "page");
+        /* Soft nav keeps the drawer alive: open the group that now
+           holds the current page so it is never hidden. */
+        var body = a.closest(".drawer-group-body");
+        if (body && body.hidden) {
+          body.hidden = false;
+          var tg = body.parentNode.querySelector(".drawer-group-toggle");
+          if (tg) tg.setAttribute("aria-expanded", "true");
+        }
+      } else a.removeAttribute("aria-current");
     });
     var GROUPS = {
       "operations.html": ["ops-zero-dam.html", "ops-layali-grove.html",

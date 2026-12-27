@@ -2,6 +2,12 @@
 (function(){
   "use strict";
   var lastCodes=null,lastNews=null,reloaded=false;
+  /* Same data base as the shared core: deployed at the site root
+     it is data/, in local development under web/ it is ../data/.
+     Hard-coding data/ 404ed every poll in local development. */
+  var BASE=(window.DFT&&DFT.DATA_BASE)||"data/";
+  /* News poll target is telegram-news.json: data/news.json never
+     existed, so the news half of auto-update 404ed on every poll. */
   function stamp(d){return d&&(d.generated_at||d.updated_at||d.fetched_at||JSON.stringify(d).length);}
   function toast(msg){
     var el=document.createElement("div");el.textContent=msg;
@@ -21,8 +27,8 @@
   }
   function poll(){
     if(document.hidden)return;
-    check("data/room-codes.json",lastCodes,function(s){lastCodes=s;},"کدهای تازه رسیدند، صفحه به‌روز می‌شود…");
-    check("data/news.json",lastNews,function(s){lastNews=s;},"خبر تازه رسید، صفحه به‌روز می‌شود…");
+    check(BASE+"room-codes.json",lastCodes,function(s){lastCodes=s;},"کدهای تازه رسیدند، صفحه به‌روز می‌شود…");
+    check(BASE+"telegram-news.json",lastNews,function(s){lastNews=s;},"خبر تازه رسید، صفحه به‌روز می‌شود…");
   }
   setTimeout(poll,15000);setInterval(poll,60000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)poll();});

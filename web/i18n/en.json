@@ -904,7 +904,9 @@
     "tools": "Tools",
     "warfare": "Warfare",
     "weapons": "Weapons",
-    "settings": "Settings"
+    "settings": "Settings",
+    "daily": "Daily",
+    "maps": "Maps"
   },
   "news": {
     "categories": {

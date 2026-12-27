@@ -57,7 +57,7 @@ No install, no account — under a minute to what you need:
 4. **Ask the assistant** — for example "What is today's Space City code?" or "What gear should I take to Zero Dam?" Answers come from site data with map links.
 5. **Install it on your phone** — it is a web app; use "Add to Home Screen" in your browser and it keeps working offline with the latest data.
 
-The mobile bottom bar holds the five most-used sections: **Home, Operations maps, Raid tools, Loadout, Assistant**. Everything else lives in the drawer menu and global search — nothing was removed. Persian (RTL) is the default; one tap switches to English (LTR) without losing your place.
+The mobile bottom bar holds the five most-used sections: **Home, Operations maps, Raid tools, Loadout, Assistant**. Everything else lives in the drawer menu and global search — nothing was removed. The drawer is grouped by the job you came to do (**Daily** open first, then **Maps**, **Database**, **Tools** and **Settings**, each collapsible with a destination count), so the whole menu fits the first phone screen instead of one long scroll; the group holding the current page opens automatically. Persian (RTL) is the default; one tap switches to English (LTR) without losing your place.
 
 ## Features at a glance
 

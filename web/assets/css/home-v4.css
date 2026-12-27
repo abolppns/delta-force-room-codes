@@ -111,8 +111,9 @@
 .hero-actions { margin-top: 12px; }
 .v4-ops-groups { grid-template-columns: 1fr 1fr; }
 .home-about-game { margin: 18px 0 8px; }
-.drawer-settings .drawer-control {
-  width: 100%; justify-content: flex-start; margin-top: 8px;
+#drawer-settings .drawer-control {
+  width: calc(100% - 24px); justify-content: flex-start;
+  margin: 4px 12px;
 }
 .brand-name { overflow: visible; text-overflow: clip; }
 .is-hash-target {

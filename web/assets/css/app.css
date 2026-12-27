@@ -159,6 +159,39 @@ html[dir="ltr"] .drawer-heading { letter-spacing: 0.14em; }
   box-shadow: inset 0 -2px 0 var(--accent);
 }
 .nav-sub { padding-inline-start: 28px; }
+/* Grouped drawer (2026-12-27): collapsible groups by player job —
+   daily first and open, then maps, database, tools, settings — so
+   the whole menu fits the first phone screen instead of one long
+   scroll. Glass identity kept: translucent surface, accent label. */
+.drawer-group-toggle {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 48px; padding: 0 12px;
+  background: none; border: none; cursor: pointer;
+  color: var(--accent-text); font: inherit;
+  font-size: var(--text-sm); font-weight: 700; text-align: start;
+}
+html[dir="ltr"] .drawer-group-label { letter-spacing: 0.14em; text-transform: uppercase; }
+.drawer-count {
+  min-width: 22px; padding: 1px 6px; border-radius: 999px;
+  background: var(--surface-2); color: var(--text-muted);
+  font-size: 12px; font-weight: 700; text-align: center;
+}
+.drawer-count:empty { display: none; }
+.drawer-chevron {
+  margin-inline-start: auto; width: 9px; height: 9px; flex: none;
+  border-inline-end: 2px solid var(--accent-text);
+  border-bottom: 2px solid var(--accent-text);
+  /* Closed points down (expand), open points up; the corner
+     mirrors in RTL because border-inline-end flips side. */
+  transform: rotate(45deg); transition: transform var(--motion-fast);
+}
+.drawer-group-toggle[aria-expanded="true"] .drawer-chevron { transform: rotate(-135deg); }
+html[dir="rtl"] .drawer-group-toggle[aria-expanded="false"] .drawer-chevron { transform: rotate(-45deg); }
+html[dir="rtl"] .drawer-group-toggle[aria-expanded="true"] .drawer-chevron { transform: rotate(135deg); }
+.drawer-group-body[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .drawer-chevron { transition: none; }
+}
 .nav-disabled { opacity: 0.65; }
 .nav-disabled .coming-soon { font-weight: 400; font-size: var(--text-sm); }
 

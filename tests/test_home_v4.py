@@ -33,7 +33,7 @@ class TestHomeV4(unittest.TestCase):
         self.assertIn("assets/js/home-v4.js", self.index)
         self.assertIn('"./assets/css/home-v4.css"', self.sw)
         self.assertIn('"./assets/js/home-v4.js"', self.sw)
-        self.assertIn('var CACHE = "dft-v59";', self.sw)
+        self.assertIn('var CACHE = "dft-v60";', self.sw)
 
     def test_real_feeds_no_innerhtml(self):
         for feed in ("room-codes", "rotation", "operators",

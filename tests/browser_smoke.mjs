@@ -158,7 +158,7 @@ try {
     else if (u.includes("cdn.th.gl")) r.respond({status:200,contentType:"image/webp",body:Buffer.from("UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA","base64")});
     else r.continue();
   });
-  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text() + " @ " + (m.location()?.url || "?")); });
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("requestfailed", (r) => errors.push("request failed: " + r.url()));
 
@@ -285,6 +285,32 @@ try {
   check("drawer: opens, aria-expanded=true, backdrop shown", drawerOpen.expanded === "true" && drawerOpen.backdropHidden === false, JSON.stringify(drawerOpen));
   check("drawer: Operations + map + Warfare hub links present", drawerOpen.opsLink && drawerOpen.mapLink && drawerOpen.warfareLink, JSON.stringify(drawerOpen));
   check("drawer: Search link present (Fixes7)", drawerOpen.searchLink, JSON.stringify(drawerOpen));
+  // Grouped drawer (2026-12-27): daily open first, the rest
+  // collapsed, every destination exactly once, whole menu fits
+  // the first screen; expanding a group reveals its links.
+  const grouped = await page.evaluate(() => {
+    const drawer = document.getElementById("drawer");
+    const toggles = [...drawer.querySelectorAll(".drawer-group-toggle")];
+    const links = [...drawer.querySelectorAll("a.nav-link")];
+    return {
+      groups: toggles.length,
+      expanded: toggles.map((t) => t.getAttribute("aria-expanded")),
+      total: links.length,
+      unique: new Set(links.map((a) => a.getAttribute("href"))).size,
+      visible: links.filter((a) => a.offsetParent !== null).length,
+      fits: drawer.scrollHeight <= drawer.clientHeight + 1,
+    };
+  });
+  check("drawer: grouped, daily open, rest collapsed, fits first screen",
+    grouped.groups === 5 && grouped.expanded[0] === "true" &&
+    grouped.expanded.slice(1).every((e) => e === "false") &&
+    grouped.total === 30 && grouped.unique === 30 && grouped.fits,
+    JSON.stringify(grouped));
+  await new Promise((r) => setTimeout(r, 400)); // drawer slide-in
+  await page.click('#drawer .drawer-group-toggle[aria-controls="drawer-group-nav-maps"]');
+  const mapsVisible = await page.evaluate(() =>
+    document.querySelector('#drawer a[href="ops-zero-dam.html"]').offsetParent !== null);
+  check("drawer: expanding Maps reveals its links", mapsVisible);
   await page.keyboard.press("Escape");
   await page.waitForFunction(
     () => !document.getElementById("drawer").classList.contains("open"),
@@ -299,7 +325,7 @@ try {
   await page.waitForFunction(
     () => document.getElementById("drawer").classList.contains("open"),
     { timeout: 5000 });
-  await page.click("#drawer-backdrop");
+  await page.mouse.click(16, 400); // exposed backdrop strip
   await page.waitForFunction(
     () => !document.getElementById("drawer").classList.contains("open"),
     { timeout: 5000 });
@@ -977,6 +1003,9 @@ try {
     JSON.stringify(musicOff));
   await page.click("#nav-toggle");
   await new Promise((r) => setTimeout(r, 300));
+  // Music lives in the drawer's collapsed Settings group now.
+  await page.click('#drawer .drawer-group-toggle[aria-controls="drawer-settings"]');
+  await new Promise((r) => setTimeout(r, 200));
   await page.click("#music-toggle");
   await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
   const musicOn = await page.evaluate(() => {
@@ -1083,6 +1112,9 @@ try {
   await page.setOfflineMode(true);
   await page.click("#nav-toggle");
   await new Promise((r) => setTimeout(r, 300));
+  // Music lives in the drawer's collapsed Settings group now.
+  await page.click('#drawer .drawer-group-toggle[aria-controls="drawer-settings"]');
+  await new Promise((r) => setTimeout(r, 200));
   await page.click("#music-toggle");
   await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
   const musicOffline = await page.evaluate(() => ({
@@ -1091,7 +1123,7 @@ try {
   }));
   check("music offline: bar shows the offline note, local audio element",
     musicOffline.audio && /آفلاین|offline/i.test(musicOffline.note), musicOffline.note.slice(0, 80));
-  await page.click("#drawer-backdrop");
+  await page.mouse.click(16, 400); // exposed backdrop strip
   await new Promise((r) => setTimeout(r, 300));
   await page.click("#music-bar .music-close");
   await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
