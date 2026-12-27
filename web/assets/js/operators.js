@@ -193,6 +193,7 @@
 
   function operatorCard(op) {
     var card = DFT.el("article", "card");
+    card.id = "operator-" + op.slug;
     var row = DFT.el("div", "weapon-row");
 
     var thumb = DFT.el("div", "weapon-thumb");
@@ -275,6 +276,7 @@
       shownCount += DFT.LIST_PAGE_SIZE;
       render();
     });
+    DFT.focusHashTarget();
   }
 
   function load() {

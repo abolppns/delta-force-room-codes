@@ -955,6 +955,26 @@
 
   /* ---------- shell init ---------- */
 
+  /* Header stays quiet: music and text size live in the drawer
+     settings group, so the brand name never has to truncate. */
+  function moveHeaderControlsToDrawer() {
+    var drawer = document.getElementById("drawer");
+    var music = document.getElementById("music-toggle");
+    if (!drawer || !music || document.getElementById("drawer-settings")) return;
+    var group = el("div", "drawer-group drawer-settings");
+    group.id = "drawer-settings";
+    var heading = el("p", "drawer-heading", t("nav.settings"));
+    heading.setAttribute("data-i18n", "nav.settings");
+    group.appendChild(heading);
+    music.classList.add("drawer-control");
+    var label = el("span", null, t("music.toggle_label"));
+    label.setAttribute("data-i18n", "music.toggle_label");
+    music.appendChild(label);
+    group.appendChild(music);
+    var inner = drawer.querySelector(".drawer-inner") || drawer;
+    inner.appendChild(group);
+  }
+
   function initShell() {
     var themeBtn = document.getElementById("theme-toggle");
     if (themeBtn) {
@@ -967,6 +987,7 @@
         setLang(lang === "fa" ? "en" : "fa");
       });
     }
+    moveHeaderControlsToDrawer();
     initMusic();
     // Bottom navigation for phones (Fixes 7): a fixed bar with the
     // five approved destinations, built here so every page gets it
@@ -979,7 +1000,7 @@
     var BOTTOM_NAV = [
       { href: "index.html", icon: "icon-home", key: "nav.home",
         match: ["index.html"] },
-      { href: "operations.html", icon: "icon-globe", key: "nav.map",
+      { href: "operations.html", icon: "icon-globe", key: "nav.operations",
         match: ["ops-zero-dam.html", "ops-layali-grove.html",
                 "ops-space-city.html", "ops-tide-prison.html",
                 "ops-brakkesh.html", "ops-az3.html", "operations.html",
@@ -1455,6 +1476,17 @@
     LIST_PAGE_SIZE: LIST_PAGE_SIZE,
     renderShowMore: renderShowMore,
     cardDetails: cardDetails,
+    focusHashTarget: function () {
+      if (!window.location.hash) return;
+      var target = document.getElementById(
+        decodeURIComponent(window.location.hash.slice(1)));
+      if (!target) return;
+      target.querySelectorAll("details").forEach(function (d) {
+        d.open = true;
+      });
+      target.classList.add("is-hash-target");
+      target.scrollIntoView({ block: "center" });
+    },
     initShell: initShell,
     get lang() { return lang; },
     DATA_BASE: DATA_BASE
@@ -1476,15 +1508,18 @@
       document.documentElement.classList.add("lite");
       document.querySelectorAll("img[loading]").forEach(function(i){i.loading="lazy";});
     }
-    var host=document.getElementById("theme-toggle");
+    var host=document.getElementById("drawer-settings")||document.getElementById("theme-toggle");
     if(!host||document.getElementById("font-toggle"))return;
-    var b=document.createElement("button");b.id="font-toggle";b.type="button";b.className="icon-btn";b.textContent="A+";b.setAttribute("aria-label","Font size");
+    var b=document.createElement("button");b.id="font-toggle";b.type="button";b.className="icon-btn drawer-control";
+    b.textContent="A+ ";
+    var fl=document.createElement("span");fl.setAttribute("data-i18n","common.font_size");fl.textContent=(window.DFT&&DFT.t)?DFT.t("common.font_size"):"Text size";b.appendChild(fl);
+    b.setAttribute("aria-label","Text size");
     b.onclick=function(){fs=fs>=1.25?0.9:fs+0.125;localStorage.setItem("dft-font",fs);document.documentElement.style.fontSize=(16*fs)+"px";};
-    host.parentNode.insertBefore(b,host.nextSibling);
+    host.appendChild(b);
     var deferred=null;
     window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;
       var ib=document.createElement("button");ib.type="button";ib.className="icon-btn";ib.textContent="⬇";ib.setAttribute("aria-label","Install app");
       ib.onclick=function(){if(deferred){deferred.prompt();deferred=null;ib.remove();}};
-      host.parentNode.insertBefore(ib,b.nextSibling);});
+      host.appendChild(ib);});
   }
   document.addEventListener("DOMContentLoaded",initSection3);

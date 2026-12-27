@@ -190,6 +190,7 @@
 
   function weaponCard(weapon, isNew) {
     var card = DFT.el("article", "card");
+    if (!isNew) card.id = "weapon-" + weapon.slug;
     var row = DFT.el("div", "weapon-row");
 
     var thumb = DFT.el("div", "weapon-thumb");
@@ -398,6 +399,9 @@
     var allBox = document.getElementById("weapons");
     allBox.textContent = "";
     var shown = (data.weapons || []).filter(matches);
+    var hashSlug = window.location.hash.replace("#weapon-", "");
+    var hashIdx = shown.findIndex(function (w) { return w.slug === hashSlug; });
+    if (hashIdx >= shownCount) shownCount = hashIdx + 1;
     if (shown.length === 0) {
       allBox.appendChild(DFT.stateBox("empty", "weapons.empty_title", "weapons.empty_body", false));
     } else {
@@ -410,6 +414,7 @@
       shownCount += DFT.LIST_PAGE_SIZE;
       render();
     });
+    DFT.focusHashTarget();
   }
 
   function load() {

@@ -104,6 +104,7 @@
   function keycardCard(card) {
     var name = loc(card.name);
     var article = DFT.el("article", "card");
+    article.id = "keycard-" + card.slug;
 
     var imgPath = safeImagePath(card.image);
     if (imgPath) {
@@ -177,6 +178,7 @@
     } else {
       shown.forEach(function (c) { box.appendChild(keycardCard(c)); });
     }
+    DFT.focusHashTarget();
   }
 
   function renderBanner() {

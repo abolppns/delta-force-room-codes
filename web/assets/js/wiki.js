@@ -18,9 +18,11 @@
   /* Slide order matches the static markup in index.html. `map` is
      the feed's map name; `key` is the i18n name; `href` the hub. */
   var MAPS = [
-    { map: "Zero Dam", key: "zero_dam", href: "ops-zero-dam.html" },
+    { map: "Zero Dam", key: "zero_dam", href: "ops-zero-dam.html",
+      focus: "-776416,318866" },
     { map: "Layali Grove", key: "layali", href: "ops-layali-grove.html" },
-    { map: "Space City", key: "space_city", href: "ops-space-city.html" },
+    { map: "Space City", key: "space_city", href: "ops-space-city.html",
+      focus: "-469376,647843" },
     { map: "Tide Prison", key: "tide_prison", href: "ops-tide-prison.html" },
     { map: "Brakkesh", key: "brakkesh", href: "ops-brakkesh.html" },
     { map: "AZ3", key: "az3", href: "ops-az3.html" }
@@ -44,6 +46,8 @@
     var codeEl = document.getElementById("hero-code");
     var copyBtn = document.getElementById("hero-copy");
     var mapLink = document.getElementById("hero-map-link");
+    var doorEl = document.getElementById("hero-door");
+    var sourceEl = document.getElementById("hero-source");
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     var codes = {};       // feed map name -> code string
     var entries = {};     // feed map name -> full feed entry
@@ -83,7 +87,20 @@
             : DFT.t("home." + fresh + "_badge"));
       badge.classList.toggle("is-stale", fresh === "stale");
       copyBtn.disabled = !code;
-      mapLink.href = MAPS[idx].href;
+      mapLink.href = MAPS[idx].href +
+        (MAPS[idx].focus ? "?focus=" + MAPS[idx].focus : "");
+      setText(doorEl, DFT.t(MAPS[idx].focus
+        ? "home.hero_door" : "home.hero_door_map",
+        { map: DFT.t("maps." + MAPS[idx].key) }));
+      var checked = entry && (entry.fetched_at ||
+        (feedData && (feedData.updated_at || feedData.generated_at)));
+      setText(sourceEl, entry && (entry.source || (entry.sources || []).length) && checked
+        ? DFT.t("home.hero_source", {
+            source: entry.source || entry.sources.join(" + "),
+            time: new Date(checked).toLocaleString(
+              DFT.lang === "fa" ? "fa-IR" : "en-GB",
+              { timeZone: "Asia/Tehran" }) })
+        : DFT.t("home.hero_source_unknown"));
       posters.forEach(function (poster, i) {
         var name = DFT.t("maps." + MAPS[i].key);
         if (name) poster.setAttribute("aria-label",

@@ -97,3 +97,38 @@
 @media (prefers-reduced-motion: reduce) {
   .v4-step, .v4-card { transition: none; }
 }
+
+/* Home cleanup: the code is the largest thing in the first view;
+   map name, door line and source/check time support it. */
+.hero-title { font-size: 1.55rem; }
+.hero-codebadge .num { font-size: 2.65rem; line-height: 1; }
+.hero-door, .hero-source {
+  margin: 6px 0 0; color: #fff; line-height: 1.7;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.85);
+}
+.hero-door { font-size: var(--text-base); font-weight: 700; }
+.hero-source { font-size: var(--text-sm); opacity: 0.92; }
+.hero-actions { margin-top: 12px; }
+.v4-ops-groups { grid-template-columns: 1fr 1fr; }
+.home-about-game { margin: 18px 0 8px; }
+.drawer-settings .drawer-control {
+  width: 100%; justify-content: flex-start; margin-top: 8px;
+}
+.brand-name { overflow: visible; text-overflow: clip; }
+.is-hash-target {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (min-width: 720px) {
+  .hero-title { font-size: 2.1rem; }
+  .hero-codebadge .num { font-size: 3.4rem; }
+  .v4-ops-groups { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-height: 680px) {
+  .hero-title { font-size: 1.35rem; }
+  .hero-codebadge .num { font-size: 2.25rem; }
+  .hero-door, .hero-source { margin-top: 3px; line-height: 1.5; }
+}
+.hero-slider { height: min(540px, 88svh); min-height: 500px; }
+.hero-in { bottom: 118px; }
+@media (min-width: 720px) { .hero-slider { height: 560px; } .hero-in { bottom: 140px; } }

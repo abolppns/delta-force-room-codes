@@ -51,13 +51,13 @@
 
 No install, no account — under a minute to what you need:
 
-1. **Get today's code** — the compact home hero shows today's door code with one-tap copy, and the live operations center under it shows active maps, the next rotation and the code-reset countdown. The codes page lists all six with freshness badges.
+1. **Get today's code** — the compact home hero shows today's door code larger than the map name, with one-tap copy, which code rooms it opens, and its source and check time. Under it, the live operations center separates permanent, rotating and weekend maps and shows the next rotation and code-reset countdown. The discovery chain links the Zero Dam code to its marked code room and an exact keycard on that map; operator, keycard and weapon cards link to the exact item. Game background information lives under About the game, so the home page stays a daily tool without duplicated dashboard blocks.
 2. **See what's active now** — the tools hub (the **Raid** tab) opens with live rotation timers, what's next, and today's codes; the rotation page adds a 24-hour table, and timezone defaults to Tehran and is selectable.
 3. **Plan before you raid** — from the tools hub, draw a suggested route on the map and download it as an image, calculate loot profit, compare builds, and build your squad.
 4. **Ask the assistant** — for example "What is today's Space City code?" or "What gear should I take to Zero Dam?" Answers come from site data with map links.
 5. **Install it on your phone** — it is a web app; use "Add to Home Screen" in your browser and it keeps working offline with the latest data.
 
-The mobile bottom bar holds the five most-used sections: **Home, Map, Raid, Loadout, Assistant**. Everything else lives in the drawer menu and global search — nothing was removed. Persian (RTL) is the default; one tap switches to English (LTR) without losing your place.
+The mobile bottom bar holds the five most-used sections: **Home, Operations maps, Raid tools, Loadout, Assistant**. Everything else lives in the drawer menu and global search — nothing was removed. Persian (RTL) is the default; one tap switches to English (LTR) without losing your place.
 
 ## Features at a glance
 

@@ -46,7 +46,7 @@ try {
     const a = document.querySelector("#music-bar audio");
     return !!(a && !a.paused);
   });
-  if (!already) await page.click("#music-toggle");
+  if (!already) { await page.click("#nav-toggle"); await new Promise((r) => setTimeout(r, 300)); await page.click("#music-toggle"); }
   await page.waitForFunction(() => {
     const a = document.querySelector("#music-bar audio");
     return a && !a.paused;

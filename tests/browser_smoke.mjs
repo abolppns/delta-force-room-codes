@@ -188,7 +188,7 @@ try {
     h1: document.querySelector("h1").textContent,
     body: document.querySelector("main").textContent,
     codesHref: document.querySelector('main a[href="codes.html"]')?.getAttribute("href") || "",
-    opsHref: document.querySelector('main a[href="operations.html"]')?.getAttribute("href") || "",
+    opsHref: document.querySelector('a[href="operations.html"]')?.getAttribute("href") || "",
     scrollW: document.documentElement.scrollWidth,
     innerW: window.innerWidth,
     title: document.title,
@@ -203,27 +203,29 @@ try {
     searchCardMargin: (() => { const search = document.querySelector(".home-search-bar"); const head = document.querySelector("#home-codes")?.previousElementSibling; if (!search || !head) return "0px"; return Math.round(head.getBoundingClientRect().top - search.getBoundingClientRect().bottom) + "px"; })(),
   }));
   check("wiki: dir=rtl, lang=fa", wiki.dir === "rtl" && wiki.lang === "fa", `${wiki.dir}/${wiki.lang}`);
-  check("wiki: Persian heading", wiki.h1.includes("ویکی"), wiki.h1);
-  check("wiki: Season 12 Aurora named", wiki.body.includes("Aurora") || wiki.body.includes("آرورا"), wiki.body.slice(0, 80));
+  check("home: Persian daily-code heading", wiki.h1.includes("کد درهای امروز"), wiki.h1);
+  check("home: no game-wiki block, About-the-game link present", !wiki.body.includes("Aurora"), wiki.body.slice(0, 80));
   // The page is Persian by default, so the platform/requirement
   // strings are the Persian ones (استیم, پلی‌استیشن, ۸ گیگابایت).
-  check("wiki: platforms listed (Steam, PS5, Xbox)", (wiki.body.includes("استیم") || wiki.body.includes("Steam")) && (wiki.body.includes("پلی‌استیشن") || wiki.body.includes("PlayStation 5")) && (wiki.body.includes("ایکس‌باکس") || wiki.body.includes("Xbox")), wiki.body.slice(0, 120));
-  check("wiki: PC requirements (8 GB RAM, 88 GB)", (wiki.body.includes("۸ گیگابایت رم") || wiki.body.includes("8 GB RAM")) && (wiki.body.includes("۸۸ گیگابایت") || wiki.body.includes("88 GB")), wiki.body.slice(0, 120));
+  check("home: platforms moved off home", !wiki.body.includes("PlayStation 5"), wiki.body.slice(0, 120));
+  check("home: PC requirements moved off home", !wiki.body.includes("88 GB"), wiki.body.slice(0, 120));
   check("wiki: codes one tap from home", wiki.codesHref === "codes.html", wiki.codesHref);
   check("wiki: Operations hub linked", wiki.opsHref === "operations.html", wiki.opsHref);
   check("wiki: no horizontal overflow at 390px", wiki.scrollW === wiki.innerW, `scrollW=${wiki.scrollW}`);
   // Fixes 8: per-page tab title + og tags, skip link, accordions,
   // home card spacing.
-  check("wiki: tab title is the page title (fa)", wiki.title === "ویکی بازی — دیده‌بان دلتا", wiki.title);
-  check("wiki: og tags present", wiki.ogTitle === "Game wiki — Delta Watch" && wiki.ogDesc.includes("wiki") && wiki.ogType === "website" && wiki.twitterCard === "summary_large_image" && wiki.ogImage === "https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png", wiki.ogImage);
+  check("wiki: tab title is the page title (fa)", wiki.title === "کد درهای امروز — دیده‌بان دلتا", wiki.title);
+  check("wiki: og tags present", wiki.ogTitle === "Today's door codes — Delta Watch" && wiki.ogDesc.includes("door codes") && wiki.ogType === "website" && wiki.twitterCard === "summary_large_image" && wiki.ogImage === "https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png", wiki.ogImage);
   check("wiki: skip link first in body, main has id", wiki.skipLink === "A|skip-link|#main" && wiki.mainId === "main", `${wiki.skipLink} main#${wiki.mainId}`);
-  check("wiki: 5 accordions, all closed", wiki.detailsOpen.length === 5 && wiki.detailsOpen.every((o) => o === false), JSON.stringify(wiki.detailsOpen));
+  check("home: wiki accordions moved off home", wiki.detailsOpen.length === 0, JSON.stringify(wiki.detailsOpen));
   check("wiki: gap between home search card and codes section", parseInt(wiki.searchCardMargin, 10) >= 16, wiki.searchCardMargin);
-  // Fixes 8: the first accordion opens on click.
-  await page.click("main details.wiki-details summary");
+  // Game background now lives on About; its first accordion opens.
+  await page.goto(base + "about.html#game", { waitUntil: "networkidle0" });
+  await page.click("#game details.wiki-details summary");
   await new Promise((r) => setTimeout(r, 300));
-  const accOpen = await page.evaluate(() => document.querySelector("main details.wiki-details").open);
-  check("wiki: accordion opens on click", accOpen === true, String(accOpen));
+  const accOpen = await page.evaluate(() => document.querySelector("#game details.wiki-details").open);
+  check("about game: accordion opens on click", accOpen === true, String(accOpen));
+  await page.goto(base + "index.html", { waitUntil: "networkidle0" });
 
   // --- Fixes7: the home page renders today's codes itself (same
   // feed, same renderer as the codes page) with the same status line
@@ -403,7 +405,7 @@ try {
     chip: document.querySelector("#statusbar .chip").textContent,
     title: document.title,
   }));
-  check("lang toggle: English heading", en.h1 === "Today's door codes", en.h1);
+  check("lang toggle: English heading", en.h1 === "Today's Delta Force door codes", en.h1);
   check("lang toggle: freshness chip in English",
     /Today's code|Old — not today's code|Fresh fetch failed/.test(en.chip), en.chip);
   check("lang toggle: tab title switches to English", en.title === "Door codes — Delta Watch", en.title);
@@ -973,6 +975,8 @@ try {
   check("music: toggle present, off by default, no bar/audio",
     musicOff.toggle && musicOff.pressed === "false" && !musicOff.bar && !musicOff.audio && musicOff.stored !== "on",
     JSON.stringify(musicOff));
+  await page.click("#nav-toggle");
+  await new Promise((r) => setTimeout(r, 300));
   await page.click("#music-toggle");
   await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
   const musicOn = await page.evaluate(() => {
@@ -1077,6 +1081,8 @@ try {
   // Offline: enabling shows the offline note (the track itself plays
   // from the service-worker cache after its first online play).
   await page.setOfflineMode(true);
+  await page.click("#nav-toggle");
+  await new Promise((r) => setTimeout(r, 300));
   await page.click("#music-toggle");
   await page.waitForFunction(() => document.getElementById("music-bar"), { timeout: 5000 });
   const musicOffline = await page.evaluate(() => ({
@@ -1085,6 +1091,8 @@ try {
   }));
   check("music offline: bar shows the offline note, local audio element",
     musicOffline.audio && /آفلاین|offline/i.test(musicOffline.note), musicOffline.note.slice(0, 80));
+  await page.click("#drawer-backdrop");
+  await new Promise((r) => setTimeout(r, 300));
   await page.click("#music-bar .music-close");
   await page.waitForFunction(() => !document.getElementById("music-bar"), { timeout: 5000 });
   await page.setOfflineMode(false);

@@ -140,6 +140,7 @@
 
   function gearCard(item) {
     var card = DFT.el("article", "card");
+    card.id = "gear-" + item.slug;
     var row = DFT.el("div", "weapon-row");
     var thumb = DFT.el("div", "weapon-thumb");
     thumb.appendChild(DFT.icon(SLOT_ICONS[item.slot] || "icon-info"));
@@ -200,6 +201,9 @@
     renderStatus(lastResult);
     var data = lastResult.data;
     var shown = (data.gear || []).filter(matches);
+    var hashSlug = window.location.hash.replace("#gear-", "");
+    var hashIdx = shown.findIndex(function (g) { return g.slug === hashSlug; });
+    if (hashIdx >= shownCount) shownCount = hashIdx + 1;
     var count = document.getElementById("count");
     count.textContent = DFT.t("gear.count", { n: fmt(shown.length) });
     var box = document.getElementById("gear");
@@ -214,6 +218,7 @@
       shownCount += DFT.LIST_PAGE_SIZE;
       render();
     });
+    DFT.focusHashTarget();
   }
 
   function load() {

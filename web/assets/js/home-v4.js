@@ -53,37 +53,40 @@
   }
 
   /* ---------- live operations center ---------- */
+  function variantLabel(entry) {
+    var variant = DFT.t("rotation.variant_" +
+      String(entry.variant || "").toLowerCase());
+    return mapName(entry.map) +
+      (variant.indexOf("rotation.") === 0 ? "" : " (" + variant + ")");
+  }
+  function opsBox(labelKey, entries, emptyKey) {
+    var box = el("div", "v4-op");
+    box.appendChild(el("span", "v4-live", t(labelKey)));
+    box.appendChild(el("b", null, entries.length
+      ? entries.map(variantLabel).join(" · ")
+      : t(emptyKey || "v4_loading")));
+    return box;
+  }
   function renderOps() {
     var host = document.getElementById("v4-ops-body");
     if (!host) return;
     host.textContent = "";
-    var grid = el("div", "v4-ops");
-    var activeText = "…", nextText = "…", rotMs = null;
+    var grid = el("div", "v4-ops v4-ops-groups");
+    var rotMs = null;
     if (state.rotation && DFT.rotation) {
       var st = DFT.rotation.stateAt(state.rotation, new Date());
-      var seen = {};
-      var active = (st.permanent || []).map(function (m) { return m.map; })
-        .concat(st.activeRotating.map(function (m) { return m.map; }))
-        .concat(st.weekendActive.map(function (m) { return m.map; }))
-        .filter(function (name) {
-          if (seen[name]) return false;
-          seen[name] = true; return true;
-        });
-      activeText = active.map(mapName).join(" · ") || "—";
-      nextText = st.nextRotating.map(function (m) {
-        return mapName(m.map);
-      }).join(" · ") || "—";
+      grid.appendChild(opsBox("v4_permanent", st.permanent || []));
+      grid.appendChild(opsBox("v4_rotating_now", st.activeRotating || []));
+      grid.appendChild(opsBox("v4_weekend", st.weekendActive || [],
+        "v4_weekend_closed"));
+      var next = opsBox("v4_next_rotation", st.nextRotating || []);
       rotMs = st.countdownMs;
+      next.appendChild(el("span", null,
+        rotMs == null ? "" : t("v4_in", { time: fmtCountdown(rotMs) })));
+      grid.appendChild(next);
+    } else {
+      grid.appendChild(opsBox("v4_active_now", []));
     }
-    var a = el("div", "v4-op");
-    a.appendChild(el("span", "v4-live", t("v4_active_now")));
-    a.appendChild(el("b", null, activeText));
-    var b = el("div", "v4-op");
-    b.appendChild(el("span", null, t("v4_next_rotation")));
-    b.appendChild(el("b", null, nextText));
-    b.appendChild(el("span", null,
-      rotMs == null ? "" : t("v4_in", { time: fmtCountdown(rotMs) })));
-    grid.appendChild(a); grid.appendChild(b);
     host.appendChild(grid);
     var note = el("p", null, t("v4_code_reset", {
       time: fmtCountdown(nextMidnightUTC() - Date.now()) }));
@@ -101,29 +104,20 @@
     var card = state.keycards.filter(function (c) {
       return c.map === "zero-dam";
     })[0];
-    var gearItem = state.gear.filter(function (g) {
-      return g.slot === "helmet";
-    })[0] || state.gear[0];
-    var gizmo = state.operators.filter(function (o) {
-      return o.slug === "gizmo";
-    })[0] || state.operators[0];
     var steps = [
       { href: "codes.html", title: t("v4_chain_code", {
           map: mapName("Zero Dam"),
           code: zero ? zero.code : "----" }),
         sub: t("v4_chain_code_sub") },
-      { href: "ops-zero-dam.html", title: t("v4_chain_map", {
-          map: mapName("Zero Dam") }),
+      { href: "ops-zero-dam.html?focus=-776416,318866",
+        title: t("v4_chain_map", { map: mapName("Zero Dam") }),
         sub: t("v4_chain_map_sub") },
-      { href: "keycards.html", title: t("v4_chain_keycard", {
+      { href: card ? "ops-zero-dam.html#keycard-" + card.slug
+          : "ops-zero-dam.html",
+        title: t("v4_chain_keycard", {
           name: card ? langName(card.name) : "—" }),
-        sub: t("v4_chain_keycard_sub") },
-      { href: "gear.html", title: t("v4_chain_gear", {
-          name: gearItem ? langName(gearItem.name) : "—" }),
-        sub: t("v4_chain_suggestion") },
-      { href: "operators.html", title: t("v4_chain_operator", {
-          name: gizmo ? langName(gizmo.name) : "—" }),
-        sub: t("v4_chain_suggestion") }
+        sub: t("v4_chain_keycard_sub", {
+          area: card ? langName(card.area) : "—" }) }
     ];
     steps.forEach(function (step, i) {
       var li = el("li");
@@ -181,16 +175,16 @@
       pool.push({ kind: t("v4_kind_operator"), name: langName(o.name),
         sub: DFT.t("operators.classes." + o.class) || o.class || "",
         img: "assets/img/operators/" + o.slug + ".webp",
-        href: "operators.html" });
+        href: "operators.html#operator-" + o.slug });
     });
     state.keycards.forEach(function (c) {
       pool.push({ kind: t("v4_kind_keycard"), name: langName(c.name),
         sub: langName(c.area), img: c.image || "",
-        href: "keycards.html" });
+        href: "ops-" + c.map + ".html#keycard-" + c.slug });
     });
     state.weapons.forEach(function (w) {
       pool.push({ kind: t("v4_kind_weapon"), name: w.name || "",
-        sub: w.class || "", img: "", href: "weapons.html" });
+        sub: w.class || "", img: "", href: "weapons.html#weapon-" + w.slug });
     });
     return pool;
   }
@@ -372,7 +366,7 @@
       { n: MAPS.length, label: t("v4_count_maps"),
         href: "operations.html" },
       { n: state.keycards.length, label: t("v4_count_keycards"),
-        href: "keycards.html" },
+        href: "operations.html" },
       { n: state.weapons.length, label: t("v4_count_weapons"),
         href: "weapons.html" }
     ].forEach(function (item) {

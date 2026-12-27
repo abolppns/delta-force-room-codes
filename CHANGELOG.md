@@ -5,6 +5,10 @@ All notable changes to Delta Force Tracker. Format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Home cleanup (2026-12-27, SW cache `dft-v59`): removed the duplicated dashboard, rotation, main-section and game-wiki blocks from the home page and moved game background information to About the game (`about.html#game`); home title/meta now describe the daily door-code tool. The hero code is larger than the map name and shows which code rooms it opens plus source and Tehran check time from the real feed. Music and text-size controls moved from the header into the drawer settings so the brand name is not truncated. The operations center separates permanent, rotating, weekend and next-rotation maps with variants. The discovery chain is now three sourced steps (Zero Dam code → marked code room → exact keycard on that map); the unsourced gear/operator sample steps were removed. Operator posters, daily discovery and item cards link to exact item anchors, and destination pages open and highlight the linked card. Bottom navigation now says Operations maps / Raid tools, and raw menu fallback text was fixed. 11 new FA/EN strings (1,407 → 1,418); cache and i18n test pins updated to the intended new values.
+
 ### Added
 
 - Home v4 (2026-12-27, SW cache `dft-v58`): compact cinematic hero with today's code and copy in the first mobile view, live operations center (active maps, next rotation, code-reset countdown), five-step discovery chain (code → map → keycard → gear → operator, suggestions labelled as suggestions), "what changed today" from real feeds, daily/random discovery, no-account "my operation" checklist saved locally, continue/saved summary and archive counts from real data. 57 new FA/EN strings (1,350 → 1,407); cache and i18n test pins updated to the intended new values.

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Delta Watch — the game wiki: platforms, download size, system requirements, modes and today's door codes.">
-<meta property="og:title" content="Game wiki — Delta Watch">
-<meta property="og:description" content="Delta Watch — the game wiki: platforms, download size, system requirements, modes and today's door codes.">
+<meta name="description" content="Delta Watch — today's Delta Force door codes with one-tap copy, live map rotation, keycards, operators and weapons. Free, unofficial, no account.">
+<meta property="og:title" content="Today's door codes — Delta Watch">
+<meta property="og:description" content="Delta Watch — today's Delta Force door codes with one-tap copy, live map rotation, keycards, operators and weapons. Free, unofficial, no account.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://abolppns.github.io/delta-force-room-codes/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="assets/css/app.css">
   <link rel="stylesheet" href="assets/css/liquid.css">
 <link rel="stylesheet" href="assets/css/home-v4.css">
-<title>Game wiki — Delta Watch</title>
+<title>Today's door codes — Delta Watch</title>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="nav.skip_link">Skip to content</a>
@@ -45,11 +45,11 @@
       <a class="nav-link" href="codes.html" data-i18n="nav.codes">Door codes</a>
       <a class="nav-link" href="rotation.html" data-i18n="nav.rotation">Map rotation</a>
       <a class="nav-link" href="squad.html" data-i18n="nav.squad">My squad</a>
-      <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">دستیار دلتا</a>
+      <a class="nav-link" href="assistant.html" data-i18n="nav.assistant">Assistant</a>
       <a class="nav-link" href="search.html" data-i18n="nav.search">Search</a>
     </div>
     <div class="drawer-group">
-      <a class="nav-link" href="operations.html" data-i18n="nav.operations">Operations</a>
+      <a class="nav-link" href="operations.html" data-i18n="nav.operations">Ops maps</a>
       <a class="nav-link nav-sub" href="ops-zero-dam.html" data-i18n="maps.zero_dam">Zero Dam</a>
       <a class="nav-link nav-sub" href="ops-layali-grove.html" data-i18n="maps.layali">Layali Grove</a>
       <a class="nav-link nav-sub" href="ops-space-city.html" data-i18n="maps.space_city">Space City</a>
@@ -83,7 +83,7 @@
 </nav>
 
 <section class="hero-slider" id="hero-slider" data-i18n-aria="home.hero_region" aria-label="Operations maps">
-  <h1 class="visually-hidden" data-i18n="wiki.title">Delta Force — game wiki</h1>
+  <h1 class="visually-hidden" data-i18n="home.title">Today's Delta Force door codes</h1>
   <div class="hero-slide on" data-map="Zero Dam"><img src="assets/img/maps/zero-dam-banner.webp" alt="" fetchpriority="high" width="960" height="540" decoding="async"></div>
   <div class="hero-slide" data-map="Layali Grove"><img src="assets/img/maps/layali-grove-banner.webp" alt="" loading="lazy" width="960" height="540" decoding="async"></div>
   <div class="hero-slide" data-map="Space City"><img src="assets/img/maps/space-city-banner.webp" alt="" loading="lazy" width="960" height="540" decoding="async"></div>
@@ -96,7 +96,8 @@
       <span class="num" id="hero-code" dir="ltr">----</span>
     </button>
     <h2 class="hero-title"><span id="hero-title">Zero Dam</span><span class="en" id="hero-title-en" dir="ltr">ZERO DAM</span></h2>
-    <p class="hero-sub" data-i18n="home.hero_sub">Today's door code for this map — tap the badge to copy it.</p>
+    <p class="hero-door" id="hero-door"></p>
+    <p class="hero-source" id="hero-source"></p>
     <div class="hero-actions">
       <button class="btn btn-primary" id="hero-copy" type="button" disabled data-i18n="home.copy_code">Copy code</button>
       <a class="btn btn-ghost" id="hero-map-link" href="ops-zero-dam.html" data-i18n="home.hero_map_link">Open map</a>
@@ -126,7 +127,7 @@
   </div>
   <div class="sec-head"><span class="sec-idx" aria-hidden="true">01</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.v4_chain_title">Discovery chain</h2></div>
   <article class="v4-card">
-    <p data-i18n="home.v4_chain_sub">Start from today's code and walk to the map, keycard, gear and operator.</p>
+    <p data-i18n="home.v4_chain_sub">Start from today's code and walk to the map and a keycard on that same map.</p>
     <ol class="v4-chain" id="v4-chain-list"></ol>
   </article>
   <div class="v4-grid v4-grid-2">
@@ -159,32 +160,6 @@
   <div class="v4-counts" id="v4-counts"></div>
 </section>
 
-<section class="dashboard" aria-label="Dashboard">
-  <div class="sec-head"><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.quick_title">Quick access</h2></div>
-  <div class="dash-grid">
-    <a class="dash-card" href="codes.html"><span class="dash-ph"><img src="assets/img/keycards/kc-az3-master.webp" alt="" loading="lazy" width="480" height="270" decoding="async"></span><span class="dash-tx"><b data-i18n="nav.codes">Door codes</b><span data-i18n="home.quick_codes_sub">Daily codes for six maps</span></span></a>
-    <a class="dash-card" href="operations.html"><span class="dash-ph"><img src="assets/img/maps/layali-grove-banner.webp" alt="" loading="lazy" width="480" height="270" decoding="async"></span><span class="dash-tx"><b data-i18n="home.quick_maps">Tactical maps</b><span data-i18n="home.quick_maps_sub">Key points and rooms</span></span></a>
-    <a class="dash-card" href="builds.html"><span class="dash-ph"><img src="assets/img/operators/d-wolf.webp" alt="" loading="lazy" width="480" height="270" decoding="async"></span><span class="dash-tx"><b data-i18n="nav.loadout">Loadout</b><span data-i18n="home.quick_loadout_sub">Builds and suggested kits</span></span></a>
-    <a class="dash-card" href="assistant.html"><span class="dash-ph"><img src="assets/img/operators/luna.webp" alt="" loading="lazy" width="480" height="270" decoding="async"></span><span class="dash-tx"><b data-i18n="home.quick_assistant">AI assistant</b><span data-i18n="home.quick_assistant_sub">Raid planner</span></span></a>
-  </div>
-  <div class="sec-head"><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.today_title">Today's intelligence</h2><a class="sec-all" href="news.html" data-i18n="home.view_all">View all</a></div>
-  <div class="dash-rows">
-    <a class="dash-row" href="codes.html"><span><b data-i18n="nav.codes">Door codes</b><span data-i18n="home.today_codes_sub">Six maps, verified across sources</span></span><span class="dash-tag" data-i18n="home.tag_verified">Verified</span></a>
-    <a class="dash-row" href="rotation.html"><span><b data-i18n="nav.rotation">Map rotation</b><span data-i18n="home.today_rotation_sub">Active maps and change countdown</span></span><span class="dash-tag" data-i18n="home.tag_live">Live</span></a>
-    <a class="dash-row" href="news.html"><span><b data-i18n="home.today_news">Game updates</b><span data-i18n="home.today_news_sub">Latest verified news</span></span><span class="dash-tag" data-i18n="home.tag_fresh">Fresh</span></a>
-  </div>
-  <div class="sec-head"><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.popular_maps">Popular maps</h2></div>
-  <div class="dash-grid dash-maps">
-    <a class="dash-card" href="ops-zero-dam.html"><span class="dash-ph"><img src="assets/img/maps/zero-dam-banner.webp" alt="" loading="lazy" width="480" height="270" decoding="async"></span><span class="dash-tx"><b data-i18n="maps.zero_dam">Zero Dam</b><span data-i18n="home.popular_zero">Operations · 581 markers</span></span></a>
-    <a class="dash-card" href="ops-space-city.html"><span class="dash-ph"><img src="assets/img/maps/space-city-banner.webp" alt="" loading="lazy" width="480" height="270" decoding="async"></span><span class="dash-tx"><b data-i18n="maps.space_city">Space City</b><span data-i18n="home.popular_space">Operations · 416 markers</span></span></a>
-  </div>
-  <article class="dash-ai">
-    <h2 data-i18n="home.ai_title">AI assistant</h2>
-    <p data-i18n="home.ai_body">Ask the assistant to help pick a map, gear or raid route.</p>
-    <a class="btn btn-primary" href="assistant.html" data-i18n="home.ai_link">Open assistant</a>
-  </article>
-</section>
-
 <main id="main">
   <article class="card home-search-bar">
     <h2 data-i18n="search.title">Search</h2>
@@ -195,7 +170,7 @@
     </form>
   </article>
 
-  <div class="sec-head"><span class="sec-idx" aria-hidden="true">01</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="wiki.codes_title">Today's door codes</h2><span class="sec-sub" data-i18n="home.codes_sub">Six Operations maps</span><a class="sec-all" href="codes.html" data-i18n="home.view_all">View all</a></div>
+  <div class="sec-head"><span class="sec-idx" aria-hidden="true">04</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="wiki.codes_title">Today's door codes</h2><span class="sec-sub" data-i18n="home.codes_sub">Six Operations maps</span><a class="sec-all" href="codes.html" data-i18n="home.view_all">View all</a></div>
   <article class="card" id="home-codes">
     <div id="home-offline-bar" class="offline-bar" role="status"></div>
     <div id="home-statusbar" class="statusbar" aria-live="polite"></div>
@@ -210,123 +185,18 @@
     </div>
   </article>
 
-  <article class="card home-rotation" id="home-rotation">
-    <h2 data-i18n="rotation.home_title">Which map is active now?</h2>
-    <div id="home-rotation-body" aria-live="polite"></div>
-    <p class="home-rotation-actions"><a class="btn btn-ghost" href="rotation.html" data-i18n="rotation.home_link">See the full schedule</a></p>
-  </article>
 
-  <div class="sec-head"><span class="sec-idx" aria-hidden="true">02</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="nav.operators">Operators</h2><span class="sec-sub" data-i18n="home.operators_count">18 operators</span><a class="sec-all" href="operators.html" data-i18n="home.view_all">View all</a></div>
+  <div class="sec-head"><span class="sec-idx" aria-hidden="true">05</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="nav.operators">Operators</h2><span class="sec-sub" data-i18n="home.operators_count">18 operators</span><a class="sec-all" href="operators.html" data-i18n="home.view_all">View all</a></div>
   <div class="poster-row">
-    <a class="poster" href="operators.html"><span class="poster-ph"><img src="assets/img/operators/martelo.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Martelo</span></span><span class="poster-m" data-i18n="operators.classes.assault">assault</span></a>
-    <a class="poster" href="operators.html"><span class="poster-ph"><img src="assets/img/operators/luna.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Luna</span></span><span class="poster-m" data-i18n="operators.classes.recon">recon</span></a>
-    <a class="poster" href="operators.html"><span class="poster-ph"><img src="assets/img/operators/d-wolf.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">D-Wolf</span></span><span class="poster-m" data-i18n="operators.classes.assault">assault</span></a>
-    <a class="poster" href="operators.html"><span class="poster-ph"><img src="assets/img/operators/hackclaw.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Hackclaw</span></span><span class="poster-m" data-i18n="operators.classes.recon">recon</span></a>
-    <a class="poster" href="operators.html"><span class="poster-ph"><img src="assets/img/operators/gizmo.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Gizmo</span></span><span class="poster-m" data-i18n="operators.classes.engineer">engineer</span></a>
-    <a class="poster" href="operators.html"><span class="poster-ph"><img src="assets/img/operators/vyron.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Vyron</span></span><span class="poster-m" data-i18n="operators.classes.assault">assault</span></a>
+    <a class="poster" href="operators.html#operator-martelo"><span class="poster-ph"><img src="assets/img/operators/martelo.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Martelo</span></span><span class="poster-m" data-i18n="operators.classes.assault">assault</span></a>
+    <a class="poster" href="operators.html#operator-luna"><span class="poster-ph"><img src="assets/img/operators/luna.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Luna</span></span><span class="poster-m" data-i18n="operators.classes.recon">recon</span></a>
+    <a class="poster" href="operators.html#operator-d-wolf"><span class="poster-ph"><img src="assets/img/operators/d-wolf.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">D-Wolf</span></span><span class="poster-m" data-i18n="operators.classes.assault">assault</span></a>
+    <a class="poster" href="operators.html#operator-hackclaw"><span class="poster-ph"><img src="assets/img/operators/hackclaw.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Hackclaw</span></span><span class="poster-m" data-i18n="operators.classes.recon">recon</span></a>
+    <a class="poster" href="operators.html#operator-gizmo"><span class="poster-ph"><img src="assets/img/operators/gizmo.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Gizmo</span></span><span class="poster-m" data-i18n="operators.classes.engineer">engineer</span></a>
+    <a class="poster" href="operators.html#operator-vyron"><span class="poster-ph"><img src="assets/img/operators/vyron.webp" alt="" loading="lazy" width="264" height="396" decoding="async"><span class="poster-t" dir="ltr">Vyron</span></span><span class="poster-m" data-i18n="operators.classes.assault">assault</span></a>
   </div>
 
-  <div class="sec-head"><span class="sec-idx" aria-hidden="true">03</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.sections_title">Main sections</h2></div>
-  <div class="tile-grid">
-    <a class="tile" href="operations.html"><img src="assets/img/maps/zero-dam-banner.webp" alt="" loading="lazy" width="960" height="540" decoding="async"><span class="tile-m" data-i18n="home.tile_maps">6 maps</span><span class="tile-t" data-i18n="nav.operations">nav.operations</span></a>
-    <a class="tile" href="operations.html"><img src="assets/img/maps/brakkesh-banner.webp" alt="" loading="lazy" width="960" height="540" decoding="async"><span class="tile-m" data-i18n="home.tile_keycards">100 keycards</span><span class="tile-t" data-i18n="nav.keycards">nav.keycards</span></a>
-    <a class="tile" href="weapons.html"><img src="assets/img/maps/tide-prison-banner.webp" alt="" loading="lazy" width="960" height="540" decoding="async"><span class="tile-m" data-i18n="home.tile_weapons">70 weapons</span><span class="tile-t" data-i18n="nav.weapons">nav.weapons</span></a>
-    <a class="tile" href="builds.html"><img src="assets/img/maps/az3-banner.webp" alt="" loading="lazy" width="960" height="540" decoding="async"><span class="tile-m" data-i18n="home.tile_builds">Loadout codes</span><span class="tile-t" data-i18n="nav.builds">nav.builds</span></a>
-  </div>
-
-  <div class="home-note">
-    <h2 class="section-title spaced" data-i18n="wiki.season_title">Current season</h2>
-    <p data-i18n="wiki.season_body">Season 12: Aurora — live since 10 Nov 2026. New Assault Operator Martelo, Brakkesh 2.0 rework, new Warfare map Zenith Port, Firing Range 2.0, and the Delta Force × Phantom Blade Zero collaboration (27 Nov–31 Dec 2026).</p>
-  </div>
-
-  <p class="page-note" data-i18n="wiki.subtitle">What the game is, where to play it, and what you need before you install it. Checked against official pages on 10 Dec 2026.</p>
-
-  <h2 class="section-title spaced" data-i18n="wiki.what_title">What Delta Force is</h2>
-  <p data-i18n="wiki.what_body">A free-to-play, operator-based tactical first-person shooter by Team Jade and TiMi Studio Group, built in Unreal Engine 5. Play as elite Operators, customize an ever-expanding arsenal, and deploy across multiple modes — with cross-platform play across PC, mobile and console.</p>
-
-  <details class="wiki-details">
-  <summary class="section-title spaced" data-i18n="wiki.platforms_title">Platforms</summary>
-  <ul>
-      <li data-i18n="wiki.platforms_pc">Windows PC — Steam, Epic Games Store, official client, Google Play Games. Open beta Dec 2024; global launch 21 Apr 2025.</li>
-      <li data-i18n="wiki.platforms_ios">iOS (iPhone / iPad) — App Store, since 21 Apr 2025.</li>
-      <li data-i18n="wiki.platforms_android">Android — Google Play (Level Infinite global; Garena publishes a separate version for Southeast Asia), since 21 Apr 2025.</li>
-      <li data-i18n="wiki.platforms_ps5">PlayStation 5 — PlayStation Store (PS5 Pro Enhanced), since 19 Aug 2025.</li>
-      <li data-i18n="wiki.platforms_xbox">Xbox Series X|S — Microsoft Store (also Xbox Cloud Gaming), since 19 Aug 2025.</li>
-  </ul>
-  <p data-i18n="wiki.platforms_no">No version for PS4, Xbox One, macOS or Linux.</p>
-
-  </details>
-
-  <details class="wiki-details">
-  <summary class="section-title spaced" data-i18n="wiki.size_title">Download size</summary>
-  <ul>
-      <li data-i18n="wiki.size_pc">PC (Steam listing): 88 GB of free space.</li>
-      <li data-i18n="wiki.size_ios">iOS: 1.4 GB from the App Store, plus more resources downloaded in game after first launch.</li>
-      <li data-i18n="wiki.size_android">Android: about 1.3 GB from the store, plus in-game downloads. (Reported by a secondary source — not confirmed on Google Play.)</li>
-  </ul>
-  <p data-i18n="wiki.size_pc_note">That is the store listing, not the real folder size — players report the live install running larger.</p>
-  <p data-i18n="wiki.size_console">Console sizes are not published on an official page we could read — we don't guess them.</p>
-
-  </details>
-
-  <details class="wiki-details">
-  <summary class="section-title spaced" data-i18n="wiki.req_title">System requirements (PC, from Steam)</summary>
-  <p data-i18n="wiki.req_64bit">Requires a 64-bit processor and operating system</p>
-  <h3 data-i18n="wiki.req_min_title">Minimum</h3>
-  <ul>
-      <li data-i18n="wiki.req_min_os">OS: Windows 10 64-bit</li>
-      <li data-i18n="wiki.req_min_cpu">Processor: Intel Core i3-4150 / AMD FX-6300</li>
-      <li data-i18n="wiki.req_min_ram">Memory: 8 GB RAM</li>
-      <li data-i18n="wiki.req_min_gpu">Graphics: Nvidia GeForce GTX 660 / AMD HD 7870 / Intel Arc A380</li>
-      <li data-i18n="wiki.req_min_dx">DirectX: version 12</li>
-      <li data-i18n="wiki.req_min_net">Network: broadband internet connection</li>
-      <li data-i18n="wiki.req_min_storage">Storage: 88 GB available space</li>
-  </ul>
-  <h3 data-i18n="wiki.req_rec_title">Recommended</h3>
-  <ul>
-      <li data-i18n="wiki.req_rec_os">OS: Windows 10 64-bit</li>
-      <li data-i18n="wiki.req_rec_cpu">Processor: Intel Core i5-6500 / AMD Ryzen 5 1500x</li>
-      <li data-i18n="wiki.req_rec_ram">Memory: 16 GB RAM</li>
-      <li data-i18n="wiki.req_rec_gpu">Graphics: Nvidia GeForce GTX 1060 5G / AMD RX5500 XT / Intel Arc A580</li>
-      <li data-i18n="wiki.req_rec_dx">DirectX: version 12</li>
-      <li data-i18n="wiki.req_rec_storage">Storage: 88 GB available space</li>
-  </ul>
-  <p data-i18n="wiki.req_note">Older pages still quote 12 GB RAM and 50–60 GB storage — those are the pre-2026 listing. The current listing is 8 GB / 88 GB.</p>
-
-  </details>
-
-  <details class="wiki-details">
-  <summary class="section-title spaced" data-i18n="wiki.mobile_title">Mobile requirements (iOS, from the App Store)</summary>
-  <p data-i18n="wiki.mobile_min">Minimum: iOS 12 or later, 2 GB RAM or more, A10 processor or better (iPhone 7 or newer, iPad 6 or newer).</p>
-  <p data-i18n="wiki.mobile_rec">Recommended: iOS 14 or later, 4 GB RAM or more, A13 processor or better (iPhone 11 or newer, iPad 9 or newer).</p>
-  <p data-i18n="wiki.mobile_note">The store compatibility line says iOS 13 or later. Android requirements are not confirmed on an official page, so we don't list them.</p>
-
-  </details>
-
-  <details class="wiki-details">
-  <summary class="section-title spaced" data-i18n="wiki.modes_title">Game modes</summary>
-  <div class="cards cols-3">
-    <article class="card">
-      <h3 data-i18n="wiki.modes_ops_title">Operations — extraction shooter</h3>
-      <p data-i18n="wiki.modes_ops_body">Join the G.T.I. as an elite Operator, loot, decipher entry codes, fight bosses, and extract. No pay to win — you play to win.</p>
-    </article>
-    <article class="card">
-      <h3 data-i18n="wiki.modes_warfare_title">Warfare — large-scale PvP</h3>
-      <p data-i18n="wiki.modes_warfare_body">Land, sea and air combat with tanks and helicopters, in massive battles.</p>
-    </article>
-    <article class="card">
-      <h3 data-i18n="wiki.modes_bhd_title">Black Hawk Down — co-op campaign</h3>
-      <p data-i18n="wiki.modes_bhd_body">A free co-op campaign DLC (PC and consoles).</p>
-    </article>
-  </div>
-  <p class="foot-note" data-i18n="wiki.modes_note">Player counts differ by platform: the PC Warfare figure is 64 players, while mobile Warfare is 24v24. The App Store description says 48 players. We state the PC figure here and note the mobile one.</p>
-
-  </details>
-
-  <h2 class="section-title spaced" data-i18n="wiki.free_title">Free to play</h2>
-  <p data-i18n="wiki.free_body">Free on every platform, with in-app purchases (Delta Coins).</p>
-
-  <p><a class="btn btn-ghost" href="operations.html" data-i18n="wiki.ops_link">Explore the Operations maps</a></p>
+  <p class="home-about-game"><a class="btn btn-ghost" href="about.html#game" data-i18n="home.about_game">About the game</a></p>
 </main>
 
 <footer class="site-footer">

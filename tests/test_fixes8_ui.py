@@ -71,7 +71,7 @@ WEB = ROOT / "web"
 # filename -> (fa title, en title). Values reuse the site's own
 # labels: nav.* for the section pages, maps.* for the map hubs.
 TITLE_PAGES = {
-    "index.html": ("ویکی بازی", "Game wiki"),
+    "index.html": ("کد درهای امروز", "Today's door codes"),
     "codes.html": ("کد درها", "Door codes"),
     "search.html": ("جستجو", "Search"),
     "operations.html": ("عملیات", "Operations"),
@@ -215,8 +215,8 @@ class TestPageTitles(unittest.TestCase):
         # title.tools). Phase 4 squad page added 87 (squad.* 85 +
         # nav.squad + title.squad). v48 audit fixes added 3
         # (tools.hub_timer_ms/_hms/_aria); the total is the current count.
-        self.assertEqual(len(en_keys), 1407, f"en key count {len(en_keys)}")
-        self.assertEqual(len(fa_keys), 1407, f"fa key count {len(fa_keys)}")
+        self.assertEqual(len(en_keys), 1418, f"en key count {len(en_keys)}")
+        self.assertEqual(len(fa_keys), 1418, f"fa key count {len(fa_keys)}")
         for page, key in TITLE_KEYS.items():
             self.assertIn(key, en_keys, f"missing in en: {key}")
             self.assertIn(key, fa_keys, f"missing in fa: {key}")
@@ -365,9 +365,10 @@ class TestHomeLayout(unittest.TestCase):
         self.assertIn("margin-top: var(--space-4)", css)
 
     def test_wiki_accordions(self):
-        html = (WEB / "index.html").read_text(encoding="utf-8")
+        html = (WEB / "about.html").read_text(encoding="utf-8")
+        self.assertIn('id="game"', html)
         self.assertEqual(html.count("<details"), 5,
-                         "home must have exactly 5 wiki accordions")
+                         "about-the-game must have exactly 5 wiki accordions")
         for title_key, content_keys in WIKI_ACCORDIONS:
             # The section title is now the <summary>, not an <h2>.
             m = re.search(

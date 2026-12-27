@@ -187,8 +187,10 @@ class TestRotationUI(unittest.TestCase):
         self.assertEqual(csp(self.page), csp(codes))
 
     def test_home_widget(self):
-        for token in ('id="home-rotation"', 'id="home-rotation-body"',
-                      'data-i18n="rotation.home_title"',
+        # The duplicated home rotation widget was removed; the live
+        # operations center is the single home rotation surface.
+        self.assertNotIn('id="home-rotation"', self.index)
+        for token in ('id="v4-ops"', 'id="v4-ops-body"',
                       'href="rotation.html"',
                       'src="assets/js/rotation.js"'):
             self.assertIn(token, self.index, token)
@@ -230,7 +232,7 @@ class TestRotationUI(unittest.TestCase):
         sw = read("web/sw.js")
         self.assertIn('"./rotation.html"', sw)
         self.assertIn('"./assets/js/rotation.js"', sw)
-        self.assertIn('var CACHE = "dft-v58"', sw)
+        self.assertIn('var CACHE = "dft-v59"', sw)
         # Rotation schedule precached layout-aware (no ../ escape
         # above the live subpath), like the search index.
         self.assertIn('"./data/rotation.json"', sw)

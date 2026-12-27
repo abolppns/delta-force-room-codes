@@ -91,15 +91,15 @@ class TestHeroSlider(unittest.TestCase):
 class TestHomeSections(unittest.TestCase):
     def test_numbered_heads_posters_tiles(self):
         html = read("web/index.html")
-        for idx in ("01", "02", "03"):
+        for idx in ("01", "02", "03", "04", "05"):
             self.assertIn(f'class="sec-idx" aria-hidden="true">{idx}<', html)
         self.assertIn('class="poster-row"', html)
-        self.assertIn('class="tile-grid"', html)
+        self.assertNotIn('class="tile-grid"', html)  # duplicated main-sections removed
         # Existing features stay: codes, copy-all, search, accordions.
         for token in ('id="home-codes-list"', 'id="home-copy-all"',
                       'action="search.html"'):
             self.assertIn(token, html, token)
-        self.assertEqual(html.count("<details"), 5)
+        self.assertEqual(html.count("<details"), 0)  # wiki accordions moved to About
 
     def test_new_i18n_keys_both_languages(self):
         for lang in ("en", "fa"):
@@ -114,7 +114,7 @@ class TestHomeSections(unittest.TestCase):
 class TestServiceWorkerBump(unittest.TestCase):
     def test_cache_v10_and_banners_precached(self):
         sw = read("web/sw.js")
-        self.assertIn('var CACHE = "dft-v58";', sw)
+        self.assertIn('var CACHE = "dft-v59";', sw)
         for slug in ("zero-dam", "layali-grove", "space-city",
                      "tide-prison", "brakkesh", "az3"):
             self.assertIn(f"./assets/img/maps/{slug}-banner.webp", sw)
