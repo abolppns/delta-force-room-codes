@@ -66,7 +66,7 @@ class DrawerGroupsTest(unittest.TestCase):
         self.assertIn('{ key: "nav.daily", open: true', self.js)
 
     def test_cache_pin(self):
-        self.assertIn('var CACHE = "dft-v60";', read("web/sw.js"))
+        self.assertIn('var CACHE = "dft-v62";', read("web/sw.js"))
 
 
 if __name__ == "__main__":

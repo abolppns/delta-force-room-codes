@@ -128,6 +128,7 @@
   <div class="sec-head"><span class="sec-idx" aria-hidden="true">01</span><span class="sec-bar" aria-hidden="true"></span><h2 data-i18n="home.v4_chain_title">Discovery chain</h2></div>
   <article class="v4-card">
     <p data-i18n="home.v4_chain_sub">Start from today's code and walk to the map and a keycard on that same map.</p>
+    <div class="v4-chain-maps" id="v4-chain-maps" role="group" aria-label="Map"></div>
     <ol class="v4-chain" id="v4-chain-list"></ol>
   </article>
   <div class="v4-grid v4-grid-2">
@@ -150,7 +151,9 @@
       <div class="v4-field"><label for="v4-op-gear" data-i18n="home.v4_op_gear">Gear</label><select id="v4-op-gear"></select></div>
       <div class="v4-field"><label for="v4-op-keycard" data-i18n="home.v4_op_keycard">Keycard</label><select id="v4-op-keycard"></select></div>
     </div>
+    <p class="v4-draft-note" id="v4-op-draft-note" aria-live="polite"></p>
     <div class="v4-actions">
+      <button class="btn btn-primary" id="v4-op-draft-start" type="button" data-i18n="home.v4_op_draft_start">Start with this</button>
       <button class="btn btn-primary" id="v4-op-save" type="button" data-i18n="home.v4_op_save">Build checklist</button>
       <button class="btn btn-ghost" id="v4-op-clear" type="button" data-i18n="home.v4_op_clear">Clear</button>
     </div>

@@ -600,7 +600,14 @@
     "v4_permanent": "Permanent",
     "v4_rotating_now": "Rotating now",
     "v4_weekend": "Weekend",
-    "v4_weekend_closed": "Closed now"
+    "v4_weekend_closed": "Closed now",
+    "v4_chain_code_missing": "Today's code for this map is not confirmed yet; the codes page shows its status.",
+    "v4_chain_map_unconfirmed": "This map's code-room spot is not confirmed yet; its confirmed keycards are next.",
+    "v4_chain_keycard_none": "No confirmed keycard for this map yet",
+    "v4_chain_keycard_none_sub": "An honest gap; it will appear here once the data is confirmed.",
+    "v4_op_draft_note": "A ready draft from today's rotating map: {map}. Change anything, then start with one tap.",
+    "v4_op_draft_start": "Start with this",
+    "v4_continue_draft": "Today's operation draft for {map} is ready; start it with one tap in My operation."
   },
   "hub": {
     "areas_az3": "Core Reactor, Pressurized Water Reactor, Transport Warehouse, Spent Fuel Processing Plant, Stellarator Research Institute, Old Academy of Sciences",
@@ -774,6 +781,7 @@
       "wire_fence": "Wire Fence",
       "zipline": "Zipline"
     },
+    "no_loot_markers": "Loot markers for this map are not in the source data yet; only key locations are marked.",
     "no_results": "No matches",
     "plan": "Floor plan",
     "points": "points",
@@ -906,7 +914,8 @@
     "weapons": "Weapons",
     "settings": "Settings",
     "daily": "Daily",
-    "maps": "Maps"
+    "maps": "Maps",
+    "codes_today": "Today's codes"
   },
   "news": {
     "categories": {

@@ -133,3 +133,16 @@
 .hero-slider { height: min(540px, 88svh); min-height: 500px; }
 .hero-in { bottom: 118px; }
 @media (min-width: 720px) { .hero-slider { height: 560px; } .hero-in { bottom: 140px; } }
+
+/* Chain map picker + draft note (2026-12-27) */
+.v4-chain-maps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.v4-chain-chip {
+  min-height: 44px; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--glass-line); background: var(--surface-2);
+  color: var(--text-muted); font: inherit; font-weight: 700; cursor: pointer;
+}
+.v4-chain-chip.is-active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.v4-chain-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.v4-draft-note { margin-top: 12px; }
+.v4-draft-note:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .v4-chain-chip { transition: none; } }

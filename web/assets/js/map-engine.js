@@ -213,11 +213,23 @@
     return n;
   }
 
+  /* Chip counts are the group's real size on this floor, never the
+     valuable-only subset: with valuable-only on, every loot chip
+     read "(0)" even though the map holds dozens of loot markers
+     (Spider's screenshots, 2026-12-27), so the categories looked
+     empty and miscategorized. */
   function groupCount(floor, group) {
     var n = 0;
     MARKERS.forEach(function (r) {
-      if (r[4] === floor && r[3] === group &&
-        (!valuableOnly || VALUABLE.has(r[0]))) n++;
+      if (r[4] === floor && r[3] === group) n++;
+    });
+    return n;
+  }
+
+  function groupValuableCount(floor, group) {
+    var n = 0;
+    MARKERS.forEach(function (r) {
+      if (r[4] === floor && r[3] === group && VALUABLE.has(r[0])) n++;
     });
     return n;
   }
@@ -244,6 +256,17 @@
       chip.appendChild(DFT.el("span", "ct",
         "(" + fmtNum(groupCount(currentFloor, g)) + ")"));
       chip.addEventListener("click", function () {
+        /* Tapping a category that valuable-only is hiding entirely
+           (every loot group) is an explicit "show me these": drop
+           the valuable-only filter and keep the group on, instead
+           of toggling an already-invisible group off. */
+        if (valuableOnly && groupOn[g] &&
+            groupCount(currentFloor, g) > 0 &&
+            groupValuableCount(currentFloor, g) === 0) {
+          valuableOnly = false;
+          applyValuable();
+          return;
+        }
         groupOn[g] = !groupOn[g];
         syncMarkerLayers();
         buildCategoryChips();
@@ -932,6 +955,23 @@
     }
     setFloor("ground");
     applyValuable(); // valuable-only starts ON unless guarded above
+    /* Four maps (Layali Grove, Tide Prison, Brakkesh, AZ3) have no
+       loot-container markers in the source data at all — only
+       locations. Say so plainly under the map instead of leaving
+       the player to wonder where the loot filters went; never
+       invent marker positions the source does not give. */
+    var hasLoot = MARKERS.some(function (r) {
+      return r[3].indexOf("loot_") === 0;
+    });
+    if (!hasLoot && !document.querySelector(".map-loot-note")) {
+      var note = DFT.el("p", "foot-note map-loot-note",
+        DFT.t("map.no_loot_markers"));
+      note.setAttribute("data-i18n", "map.no_loot_markers");
+      var wrapEl = document.querySelector(".map-wrap");
+      if (wrapEl && wrapEl.parentNode) {
+        wrapEl.parentNode.insertBefore(note, wrapEl.nextSibling);
+      }
+    }
     /* Focus deep link (locked-room guides + assistant, Phase 3):
        ?focus=<lat>,<lng> with optional &floor=<floor id>. The
        coordinates must be finite and inside the map bounds and

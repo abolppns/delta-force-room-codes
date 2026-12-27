@@ -89,9 +89,11 @@
    version never stores the previous deploy's bytes (GitHub Pages
    serves max-age=600), and every offline miss answers an honest
    504 instead of an undefined response. */
-/* dft-v60 (2026-12-27): home v4 operations center, discovery
+/* dft-v61 (2026-12-27): home v4 operations center, discovery
    chain, daily discovery and my-operation checklist. */
-var CACHE = "dft-v60";
+/* dft-v62 (2026-12-27): map loot filter fix on top of the
+   deepseek-three changes. */
+var CACHE = "dft-v62";
 /* Unversioned on purpose: preserved across shell bumps (activate
    keeps it), so downloaded music survives every update. */
 var AUDIO_CACHE = "dft-audio";

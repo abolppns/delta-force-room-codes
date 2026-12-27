@@ -243,7 +243,7 @@ class TestBottomNav(unittest.TestCase):
         self.assertIn("has-bottom-nav", js)
         for href, key in (("index.html", "nav.home"),
                           ("operations.html", "nav.operations"),
-                          ("tools.html", "nav.raid"),
+                          ("codes.html", "nav.codes"),
                           ("builds.html", "nav.loadout"),
                           ("assistant.html", "nav.assistant")):
             self.assertIn(f'href: "{href}"', js, href)
@@ -311,7 +311,7 @@ class TestI18nAndServiceWorker(unittest.TestCase):
 
     def test_service_worker_precache(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "dft-v60"', sw)
+        self.assertIn('CACHE = "dft-v62"', sw)
         for entry in ('"./search.html"', '"./assets/js/search.js"',
                       '"./assets/js/codes-shared.js"',
                       '"../data/search-index.json"'):

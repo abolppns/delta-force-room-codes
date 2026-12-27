@@ -58,8 +58,14 @@ MAPS = {
 
 # Marker types the engine highlights with the valuable-only filter
 # (same set the Zero Dam map used).
+# Safes, hidden stashes and premium/large containers are valuable
+# loot by name; without them valuable-only hid every loot marker
+# and the loot filter chips all read "(0)" (2026-12-27).
 VALUABLE = ["boss", "code_room", "decoding_station",
-            "high_value", "keycard_room", "mandel_brick"]
+            "high_value", "keycard_room", "mandel_brick",
+            "c_safe", "c_small_safe", "c_hidden_stash",
+            "c_premium_suitcase", "c_premium_storage_box",
+            "c_large_weapon_crate"]
 
 # Expected totals from version.json at build time (Dec 2026) — the
 # script trusts version.json over these; they are only printed for

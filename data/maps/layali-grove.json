@@ -782,6 +782,12 @@
   "decoding_station",
   "high_value",
   "keycard_room",
-  "mandel_brick"
+  "mandel_brick",
+  "c_safe",
+  "c_small_safe",
+  "c_hidden_stash",
+  "c_premium_suitcase",
+  "c_premium_storage_box",
+  "c_large_weapon_crate"
  ]
 }

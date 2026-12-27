@@ -1672,3 +1672,10 @@ summary.section-title { min-block-size: 44px; cursor: pointer; }
 .tools-input { border-radius: 18px; }
 
 .chart-row{display:flex;gap:8px;align-items:center;margin:6px 0}.chart-bar{display:block;height:18px;background:var(--accent,#00c896);border-radius:9px;color:#00130d;font-size:12px;padding:0 8px;min-width:36px}.chart-label{min-width:90px;font-size:12px}
+
+/* Pinned today's-codes row above drawer groups (2026-12-27) */
+.drawer-pinned { padding: 4px 0 8px; }
+.drawer-pinned-codes {
+  color: var(--accent-text); font-weight: 800;
+  background: var(--surface-2); border-radius: 12px; margin: 0 8px;
+}

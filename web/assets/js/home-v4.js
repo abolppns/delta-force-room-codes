@@ -11,17 +11,19 @@
   var DFT = window.DFT;
   if (!DFT) return;
 
+  /* marker: first code_room marker in data/maps/<slug>.json, or
+     null where the site data has none (honest gap, never guessed). */
   var MAPS = [
-    { map: "Zero Dam", key: "zero_dam", href: "ops-zero-dam.html", slug: "zero-dam" },
-    { map: "Layali Grove", key: "layali", href: "ops-layali-grove.html", slug: "layali-grove" },
-    { map: "Space City", key: "space_city", href: "ops-space-city.html", slug: "space-city" },
-    { map: "Tide Prison", key: "tide_prison", href: "ops-tide-prison.html", slug: "tide-prison" },
-    { map: "Brakkesh", key: "brakkesh", href: "ops-brakkesh.html", slug: "brakkesh" },
-    { map: "AZ3", key: "az3", href: "ops-az3.html", slug: "az3" }
+    { map: "Zero Dam", key: "zero_dam", href: "ops-zero-dam.html", slug: "zero-dam", marker: "-776416,318866" },
+    { map: "Layali Grove", key: "layali", href: "ops-layali-grove.html", slug: "layali-grove", marker: null },
+    { map: "Space City", key: "space_city", href: "ops-space-city.html", slug: "space-city", marker: "-469376,647843" },
+    { map: "Tide Prison", key: "tide_prison", href: "ops-tide-prison.html", slug: "tide-prison", marker: null },
+    { map: "Brakkesh", key: "brakkesh", href: "ops-brakkesh.html", slug: "brakkesh", marker: null },
+    { map: "AZ3", key: "az3", href: "ops-az3.html", slug: "az3", marker: null }
   ];
   var OP_KEY = "dft-my-operation";
   var state = { codes: null, rotation: null, operators: [], keycards: [],
-    weapons: [], gear: [], news: null, discoveryIdx: 0 };
+    weapons: [], gear: [], news: null, discoveryIdx: 0, chainMap: "Zero Dam" };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -94,32 +96,55 @@
     host.appendChild(note);
   }
 
-  /* ---------- discovery chain ---------- */
+  /* ---------- discovery chain (every map, from data) ---------- */
+  function chainFor(m) {
+    var code = (state.codes && state.codes.codes || []).filter(
+      function (c) { return c.map === m.map; })[0];
+    var card = state.keycards.filter(function (c) {
+      return c.map === m.slug &&
+        langName(c.name).indexOf("?") === -1 &&
+        langName(c.name).indexOf("؟") === -1;
+    })[0];
+    return [
+      { href: "codes.html", title: t("v4_chain_code", {
+          map: mapName(m.map), code: code ? code.code : "----" }),
+        sub: code ? t("v4_chain_code_sub") : t("v4_chain_code_missing") },
+      { href: m.marker ? m.href + "?focus=" + m.marker : m.href + "#map",
+        title: t("v4_chain_map", { map: mapName(m.map) }),
+        sub: m.marker ? t("v4_chain_map_sub")
+                      : t("v4_chain_map_unconfirmed") },
+      card
+        ? { href: m.href + "#keycard-" + card.slug,
+            title: t("v4_chain_keycard", { name: langName(card.name) }),
+            sub: t("v4_chain_keycard_sub", { area: langName(card.area) }) }
+        : { href: m.href, title: t("v4_chain_keycard_none"),
+            sub: t("v4_chain_keycard_none_sub") }
+    ];
+  }
   function renderChain() {
     var host = document.getElementById("v4-chain-list");
+    var picker = document.getElementById("v4-chain-maps");
     if (!host) return;
+    if (picker) {
+      picker.textContent = "";
+      MAPS.forEach(function (m) {
+        var chip = el("button", "v4-chain-chip", mapName(m.map));
+        chip.type = "button";
+        chip.setAttribute("aria-pressed",
+          m.map === state.chainMap ? "true" : "false");
+        if (m.map === state.chainMap) chip.classList.add("is-active");
+        chip.addEventListener("click", function () {
+          state.chainMap = m.map;
+          renderChain();
+        });
+        picker.appendChild(chip);
+      });
+    }
     host.textContent = "";
-    var zero = (state.codes && state.codes.codes || []).filter(
-      function (c) { return c.map === "Zero Dam"; })[0];
-    var card = state.keycards.filter(function (c) {
-      return c.map === "zero-dam";
-    })[0];
-    var steps = [
-      { href: "codes.html", title: t("v4_chain_code", {
-          map: mapName("Zero Dam"),
-          code: zero ? zero.code : "----" }),
-        sub: t("v4_chain_code_sub") },
-      { href: "ops-zero-dam.html?focus=-776416,318866",
-        title: t("v4_chain_map", { map: mapName("Zero Dam") }),
-        sub: t("v4_chain_map_sub") },
-      { href: card ? "ops-zero-dam.html#keycard-" + card.slug
-          : "ops-zero-dam.html",
-        title: t("v4_chain_keycard", {
-          name: card ? langName(card.name) : "—" }),
-        sub: t("v4_chain_keycard_sub", {
-          area: card ? langName(card.area) : "—" }) }
-    ];
-    steps.forEach(function (step, i) {
+    var m = MAPS.filter(function (x) {
+      return x.map === state.chainMap;
+    })[0] || MAPS[0];
+    chainFor(m).forEach(function (step, i) {
       var li = el("li");
       var a = el("a", "v4-step");
       a.href = step.href;
@@ -274,6 +299,30 @@
       host.appendChild(label);
     });
   }
+  function draftOperation() {
+    /* Prefilled draft from today's rotating map (else a permanent
+       map, else Zero Dam) so the empty state is a starting point,
+       never three zeroes. Nothing is saved until the player taps
+       "start with this". */
+    var map = "Zero Dam";
+    if (state.rotation && DFT.rotation) {
+      var st = DFT.rotation.stateAt(state.rotation, new Date());
+      var pick = (st.activeRotating || [])[0] ||
+        (st.permanent || [])[0] || (st.weekendActive || [])[0];
+      if (pick && pick.map) map = pick.map;
+    }
+    var m = MAPS.filter(function (x) { return x.map === map; })[0] || MAPS[0];
+    var card = state.keycards.filter(function (c) {
+      return c.map === m.slug &&
+        langName(c.name).indexOf("?") === -1 &&
+        langName(c.name).indexOf("؟") === -1;
+    })[0];
+    return { map: mapName(m.map), mapEn: m.map,
+      operator: state.operators.length ? langName(state.operators[0].name) : "",
+      weapon: state.weapons.length ? state.weapons[0].name : "",
+      gear: state.gear.length ? langName(state.gear[0].name) : "",
+      keycard: card ? langName(card.name) : "", checked: [] };
+  }
   function renderMyOperation() {
     var op = loadOp();
     fillSelect("v4-op-map", MAPS.map(function (m) {
@@ -293,18 +342,42 @@
         state.keycards.map(function (c) {
           return { value: langName(c.name), label: langName(c.name) };
         })), op.keycard);
+    var note = document.getElementById("v4-op-draft-note");
+    var startBtn = document.getElementById("v4-op-draft-start");
     if (!op.map) {
-      function cur(id) {
-        var n = document.getElementById(id);
-        return n ? n.value : "";
-      }
-      op = { map: cur("v4-op-map"), operator: cur("v4-op-operator"),
-        weapon: cur("v4-op-weapon"), gear: cur("v4-op-gear"),
-        keycard: cur("v4-op-keycard"), checked: [] };
+      op = draftOperation();
+      /* Reflect the draft in the selects so one tap saves exactly
+         what the player sees. */
+      [["v4-op-map", op.map], ["v4-op-operator", op.operator],
+       ["v4-op-weapon", op.weapon], ["v4-op-gear", op.gear],
+       ["v4-op-keycard", op.keycard]].forEach(function (pair) {
+        var n = document.getElementById(pair[0]);
+        if (n && pair[1]) n.value = pair[1];
+      });
+      if (note) note.textContent = t("v4_op_draft_note",
+        { map: op.map });
+      if (startBtn) startBtn.hidden = false;
+    } else {
+      if (note) note.textContent = "";
+      if (startBtn) startBtn.hidden = true;
     }
     renderChecklist(op);
   }
   function bindMyOperation() {
+    var start = document.getElementById("v4-op-draft-start");
+    if (start) start.addEventListener("click", function () {
+      function val(id) {
+        var n = document.getElementById(id);
+        return n ? n.value : "";
+      }
+      var op = { map: val("v4-op-map"), operator: val("v4-op-operator"),
+        weapon: val("v4-op-weapon"), gear: val("v4-op-gear"),
+        keycard: val("v4-op-keycard"), checked: [] };
+      saveOp(op);
+      renderMyOperation();
+      renderContinue();
+      if (DFT.showToast) DFT.showToast(t("v4_op_saved"));
+    });
     var save = document.getElementById("v4-op-save");
     var clear = document.getElementById("v4-op-clear");
     if (save) save.addEventListener("click", function () {
@@ -339,14 +412,21 @@
     if (!host) return;
     host.textContent = "";
     var op = loadOp();
+    var favs = storedCount("dft-favorites");
+    var builds = storedCount("dft-build-favorites");
     var list = el("ul", "v4-list");
-    list.appendChild(el("li", null, op.map
-      ? t("v4_continue_op", { map: op.map })
-      : t("v4_continue_no_op")));
-    list.appendChild(el("li", null, t("v4_continue_favorites", {
-      n: DFT.fmtNum(storedCount("dft-favorites")) })));
-    list.appendChild(el("li", null, t("v4_continue_builds", {
-      n: DFT.fmtNum(storedCount("dft-build-favorites")) })));
+    if (!op.map && !favs && !builds) {
+      var draft = draftOperation();
+      list.appendChild(el("li", null, t("v4_continue_draft",
+        { map: draft.map })));
+    } else {
+      if (op.map) list.appendChild(el("li", null,
+        t("v4_continue_op", { map: op.map })));
+      if (favs) list.appendChild(el("li", null,
+        t("v4_continue_favorites", { n: DFT.fmtNum(favs) })));
+      if (builds) list.appendChild(el("li", null,
+        t("v4_continue_builds", { n: DFT.fmtNum(builds) })));
+    }
     host.appendChild(list);
     var actions = el("div", "v4-actions");
     var squad = el("a", "btn btn-ghost", t("v4_open_squad"));

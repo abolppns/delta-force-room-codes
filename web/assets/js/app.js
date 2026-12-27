@@ -1000,13 +1000,13 @@
     var BOTTOM_NAV = [
       { href: "index.html", icon: "icon-home", key: "nav.home",
         match: ["index.html"] },
+      { href: "codes.html", icon: "icon-clock", key: "nav.codes",
+        match: ["codes.html"] },
       { href: "operations.html", icon: "icon-globe", key: "nav.operations",
         match: ["ops-zero-dam.html", "ops-layali-grove.html",
                 "ops-space-city.html", "ops-tide-prison.html",
                 "ops-brakkesh.html", "ops-az3.html", "operations.html",
-                "map.html", "rotation.html", "codes.html", "keycards.html"] },
-      { href: "tools.html", icon: "icon-wrench", key: "nav.raid",
-        match: ["tools.html", "squad.html", "missions.html"] },
+                "map.html", "rotation.html", "keycards.html"] },
       { href: "builds.html", icon: "icon-gear-backpack", key: "nav.loadout",
         match: ["builds.html", "weapons.html", "gear.html"] },
       { href: "assistant.html", icon: "icon-spark", key: "nav.assistant",
@@ -1206,7 +1206,20 @@
         frag.appendChild(sGroup);
         settings.remove();
       }
+      /* Today's codes pinned above the groups: one step from any
+         page, whatever group is open or closed. It repeats the
+         daily group's codes destination on purpose. */
+      var pinned = el("div", "drawer-group drawer-pinned");
+      var pinnedLink = el("a", "nav-link drawer-pinned-codes", null);
+      pinnedLink.href = "codes.html";
+      pinnedLink.setAttribute("data-i18n", "nav.codes_today");
+      pinnedLink.textContent = t("nav.codes_today");
+      if (currentPage === "codes.html") {
+        pinnedLink.setAttribute("aria-current", "page");
+      }
+      pinned.appendChild(pinnedLink);
       inner.textContent = "";
+      inner.appendChild(pinned);
       inner.appendChild(frag);
     }
     if (navBtn && drawer) {
@@ -1217,7 +1230,7 @@
         drawer.classList.add("open");
         if (backdrop) { backdrop.hidden = false; void backdrop.offsetWidth; backdrop.classList.add("show"); }
         navBtn.setAttribute("aria-expanded", "true");
-        var first = drawer.querySelector(".drawer-group-toggle, a.nav-link");
+        var first = drawer.querySelector(".drawer-group-toggle") || drawer.querySelector("a.nav-link");
         if (first) first.focus();
       };
       var closeDrawer = function () {
@@ -1349,8 +1362,7 @@
       "operations.html": ["ops-zero-dam.html", "ops-layali-grove.html",
         "ops-space-city.html", "ops-tide-prison.html", "ops-brakkesh.html",
         "ops-az3.html", "operations.html", "map.html", "rotation.html",
-        "codes.html", "keycards.html"],
-      "tools.html": ["tools.html", "squad.html", "missions.html"],
+        "keycards.html"],
       "builds.html": ["builds.html", "weapons.html", "gear.html"]
     };
     document.querySelectorAll(".bottom-nav-link").forEach(function (a) {

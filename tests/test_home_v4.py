@@ -33,7 +33,7 @@ class TestHomeV4(unittest.TestCase):
         self.assertIn("assets/js/home-v4.js", self.index)
         self.assertIn('"./assets/css/home-v4.css"', self.sw)
         self.assertIn('"./assets/js/home-v4.js"', self.sw)
-        self.assertIn('var CACHE = "dft-v60";', self.sw)
+        self.assertIn('var CACHE = "dft-v62";', self.sw)
 
     def test_real_feeds_no_innerhtml(self):
         for feed in ("room-codes", "rotation", "operators",
@@ -52,7 +52,7 @@ class TestHomeV4(unittest.TestCase):
         v4_fa = {k for k in fa if k.startswith("v4_")}
         v4_en = {k for k in en if k.startswith("v4_")}
         self.assertEqual(v4_fa, v4_en)
-        self.assertEqual(len(v4_fa), 61)
+        self.assertEqual(len(v4_fa), 68)
 
     def test_compact_hero_and_opaque_nav(self):
         self.assertIn("min-height: 372px", self.css)

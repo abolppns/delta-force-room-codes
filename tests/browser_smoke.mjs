@@ -221,6 +221,10 @@ try {
   check("wiki: gap between home search card and codes section", parseInt(wiki.searchCardMargin, 10) >= 16, wiki.searchCardMargin);
   // Game background now lives on About; its first accordion opens.
   await page.goto(base + "about.html#game", { waitUntil: "networkidle0" });
+  await page.evaluate(() => document.querySelector(
+    "#game details.wiki-details summary")
+    .scrollIntoView({ block: "center" }));
+  await new Promise((r) => setTimeout(r, 300));
   await page.click("#game details.wiki-details summary");
   await new Promise((r) => setTimeout(r, 300));
   const accOpen = await page.evaluate(() => document.querySelector("#game details.wiki-details").open);
@@ -304,7 +308,7 @@ try {
   check("drawer: grouped, daily open, rest collapsed, fits first screen",
     grouped.groups === 5 && grouped.expanded[0] === "true" &&
     grouped.expanded.slice(1).every((e) => e === "false") &&
-    grouped.total === 30 && grouped.unique === 30 && grouped.fits,
+    grouped.total === 31 && grouped.unique === 30 && grouped.fits,
     JSON.stringify(grouped));
   await new Promise((r) => setTimeout(r, 400)); // drawer slide-in
   await page.click('#drawer .drawer-group-toggle[aria-controls="drawer-group-nav-maps"]');
@@ -1134,7 +1138,7 @@ try {
   await page.goto(base + "codes.html", { waitUntil: "networkidle0" });
   const navCodes = await page.evaluate(() =>
     document.querySelector('.bottom-nav-link[aria-current="page"]')?.getAttribute("href") || "");
-  check("bottom nav: aria-current is Map on Codes", navCodes === "operations.html", navCodes);
+  check("bottom nav: aria-current is Codes on Codes", navCodes === "codes.html", navCodes);
   await page.goto(base + "ops-zero-dam.html", { waitUntil: "networkidle0" });
   const navMap = await page.evaluate(() =>
     document.querySelector('.bottom-nav-link[aria-current="page"]')?.getAttribute("href") || "");
@@ -1204,8 +1208,8 @@ try {
 
   // Valuable-only defaults ON (map UI fixes) and low zoom clusters
   // markers into numeric badges: badge counts must sum to the real
-  // marker counts — 68 valuable on the ground floor, 457 all ground
-  // markers with valuable-only off, back to 68 when re-enabled.
+  // marker counts — 117 valuable on the ground floor, 457 all ground
+  // markers with valuable-only off, back to 117 when re-enabled.
   // Single-marker cluster cells show the real marker, not a "1"
   // badge (friend-audit map fix), so count those icons too.
   const badgeSum = () => page.evaluate(() =>
@@ -1223,7 +1227,7 @@ try {
     document.getElementById("valBtn").classList.contains("on"));
   if (!valOn) { await page.click("#valBtn"); await new Promise((r) => setTimeout(r, 800)); }
   const valSum = await badgeSum();
-  check("map: valuable-only on, cluster badges sum to 68", valSum === 68, `got ${valSum}`);
+  check("map: valuable-only on, cluster badges sum to 117", valSum === 117, `got ${valSum}`);
   await page.click("#valBtn");
   await new Promise((r) => setTimeout(r, 800));
   const allSum = await badgeSum();
@@ -1231,7 +1235,7 @@ try {
   await page.click("#valBtn");
   await new Promise((r) => setTimeout(r, 800));
   const valSum2 = await badgeSum();
-  check("map: valuable-only back on, cluster badges sum to 68", valSum2 === 68, `got ${valSum2}`);
+  check("map: valuable-only back on, cluster badges sum to 117", valSum2 === 117, `got ${valSum2}`);
 
   // Route mode: two map clicks -> two waypoints + distance shown.
   // Click points are on the clear right strip of the map: the
