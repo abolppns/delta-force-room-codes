@@ -43,6 +43,28 @@ const data = {
      "brakkesh", "az3"].map((slug) => [slug, read(`data/maps/${slug}.json`)])),
 };
 const fa = read("web/i18n/fa.json"), en = read("web/i18n/en.json");
+/* CI #89: the live telegram-news seed rotates — the approved Garena
+   item aged out in an automated update and the Garena cases went red
+   even though the engine was right. Pin the two approved items the
+   news cases ask about as fixtures (real former seed items, source
+   links included) so the battery tests the engine, not the seed's
+   retention window. */
+data.news.items = (data.news.items || []).concat([
+  { id: "fixture-garena", status: "approved", category: "update",
+    date: "2026-12-12T08:04:53Z", verified: true, important: true,
+    title_fa: "ادغام سرورها با Garena از ۱۴ دسامبر",
+    title_en: "Server merge with Garena from 14 December",
+    summary_fa: "ادغام سرورهای حالت عملیات با Garena مرحله‌ای انجام می‌شود.",
+    summary_en: "Operations servers merge with Garena in stages.",
+    sources: [{ url: "https://t.me/deltaforcegameofficial/3899" }] },
+  { id: "fixture-cozy-winter", status: "approved", category: "event",
+    date: "2026-12-14T10:02:18Z", verified: true, important: false,
+    title_fa: "رویداد زمستانی «زمستان دنج» از ۱۱ دسامبر تا ۳ ژانویه",
+    title_en: "Winter event “Cozy Winter”, 11 December to 3 January",
+    summary_fa: "رویدادهای جشن و حالت‌های موقت بازی برگزار می‌شود.",
+    summary_en: "Festival events and limited-time modes run.",
+    sources: [{ url: "https://t.me/deltaforcegameofficial/3906" }] },
+]);
 const look = (o, k) => {
   const v = k.split(".").reduce((c, p) => c && c[p], o);
   return v === undefined ? k : v;
