@@ -1,10 +1,18 @@
 {
   "counts": {
-    "events": 11,
+    "events": 10,
     "items": 20,
     "updates": 3
   },
   "items": [
+    {
+      "date": "2026-12-28T09:24:15Z",
+      "feed": "Community Announcements",
+      "kind": "security",
+      "summary": "Hello Operators, The Delta Force security team is committed to maintaining a fair gaming experience, and will impose appropriate restrictions on those found to be cheating or in breach of our terms of service. As developers, we understand the importance of ensuring a safe and fun environment for Delta Force players. As such, we adopt a zero-tolerance policy towards anyone found to be in violation of our game rules.This includes, but is not limited to, the use of plug-ins, illegal software, inappropriate behaviour, malicious use of exploits or bugs, etc.Once such behaviour is discovered, we…",
+      "title": "G.T.I. Security | Notice of penalties for violations",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463770804"
+    },
     {
       "date": "2026-12-23T12:00:30Z",
       "feed": "Community Announcements",
@@ -156,17 +164,9 @@
       "summary": "Dear Operators, We plan to launch a non-stop update for PC, mobile, and console versions on November 10, opening the new season \"Aurora\"! The expected update cadence for the PC version is as follows: At 00:30 UTC+0 on November 10, Operations and Warfare ranked matches will be off-season and temporarily closed. At 01:59 UTC+0 on November 10, the Operations entrance and matchmaking mode will be closed, and the Market and Auction House functions will be disabled. At 02:00 UTC+0 on November 10, the PC update will be available. Tip: If you encounter any issues after the update, try restarting the…",
       "title": "Major Update: Season Aurora Is Coming!",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643349128"
-    },
-    {
-      "date": "2026-11-05T12:00:52Z",
-      "feed": "Community Announcements",
-      "kind": "event",
-      "summary": "Dear Operators, We'll be rolling out the Halloween Update on 11/5 with no downtime. Gameplay and matchmaking will not be affected. If you encounter any issues after the update, please restart the game to complete the update. If your game client is out of date, you'll need to update to the latest version to log in. The main content of this update includes: Event in Both Modes ● Season Reservation Event Time: 11/3 - 11/12 Details: Log in during the event to claim Armament Vouchers and the rare Haavk Guard appearance for the ASh-12. ● Home Stretch Event Time: 11/06 - 11/10 00:29:59 Details:…",
-      "title": "Make your season reservation and claim rewards!",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643341010"
     }
   ],
   "source": "Steam News API, official Delta Force announcements (app 2507950)",
   "status": "verified",
-  "updated_at": "2026-12-25T06:57:50.300957Z"
+  "updated_at": "2026-12-28T12:21:33.271083Z"
 }
