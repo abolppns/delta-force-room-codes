@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-29T10:51:52.357346Z",
+      "fetched_at": "2026-12-29T18:47:35.199399Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-29T10:51:53.131430Z",
+      "fetched_at": "2026-12-29T18:47:36.349294Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-29T10:51:55.002269Z",
+      "fetched_at": "2026-12-29T18:47:38.280322Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-29T10:51:57.083163Z",
+      "fetched_at": "2026-12-29T18:47:40.375686Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-29T10:51:59.188706Z",
+      "fetched_at": "2026-12-29T18:47:42.433698Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-29T10:52:00.982777Z",
+      "fetched_at": "2026-12-29T18:47:44.228228Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 4,
     "update": 21
   },
-  "generated_at": "2026-12-29T10:52:14.470238Z",
+  "generated_at": "2026-12-29T18:47:55.825227Z",
   "items": [
     {
       "category": "general",
@@ -81,7 +81,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-34.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -95,10 +95,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "👀 ماندل آجر قرمز، به نظر می رسد، باز خواهد گشت. شما می توانید آن را در مسابقات از 1 ژانویه تا 14 ژانویه دریافت کنید. ✏ اخبار دلتا فورس",
       "summary_source": "👀 Красный Манделбрик, похоже, вернётся Получить его в матчах можно будет с 1 по 14 января. ✏Новости Delta Force",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "👀 ماندلبریک قرمز به نظر می رسد که او برمی گردد",
       "title_source": "👀 Красный Манделбрик, похоже, вернётся",
       "verified": false
     },
@@ -106,12 +106,12 @@
       "category": "general",
       "date": "2026-12-29T04:57:24Z",
       "disagreements": [],
-      "extra_detail": "",
+      "extra_detail": "Красный Манделбрик возвращается С 1 по 14 января Красный Манделбрик снова можно будет получить в матчах Delta Force. Собирайте отряд и отправляйтесь за первой крупной добычей 2027 года.",
       "id": "tg-deltaforce_ru-2094",
       "image": "assets/img/news/tg-deltaforce_ru-2094.webp",
       "image_credit": "deltaforce_ru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -121,14 +121,28 @@
           "name_fa": "کانال روسی اخبار",
           "official": false,
           "url": "https://t.me/deltaforce_ru/2094"
+        },
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/34"
+        },
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/154"
         }
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "❗️ ماندل آجر قرمز بازگشته است. می توانید آن را در مسابقات از 1 ژانویه تا 14 ژانویه دریافت کنید. تیم خود را جمع کنید و اولین بار بزرگ خود در سال 2027 را به خانه بیاورید! 🦾 دلتا نیوز • 💎 خرید ارز",
       "summary_source": "❗️ Красный Манделбрик возвращается Получить его можно в матчах с 1 по 14 января. Собирайте отряд и принесите домой свою первую крупную добычу 2027 года! ﻿🦾 Delta News • 💎 Купить валюту",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "❗️ ماندل آجر قرمز بازگشته است",
       "title_source": "❗️ Красный Манделбрик возвращается",
       "verified": false
     },
@@ -169,10 +183,10 @@
       ],
       "status": "draft",
       "summary_en": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop…",
-      "summary_fa": "",
+      "summary_fa": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه 🔹🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹 👯‍♂️ گروه 💬 @DeItaForceGap 🛒 خرید 💬 @VamTeamShop…",
       "summary_source": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop…",
       "title_en": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه",
-      "title_fa": "",
+      "title_fa": "قراره توی سیزن بعد از کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه",
       "title_source": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه",
       "verified": false
     },
@@ -492,14 +506,14 @@
     },
     {
       "category": "general",
-      "date": "2026-12-25T09:02:43Z",
+      "date": "2026-12-25T13:01:36Z",
       "disagreements": [],
-      "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 21 по 27 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 824 10-летних банов ⛔ 114 банов ПДП ⛔ 5,520 заблокированных устройств ⛔ 1,614 попытка читерства остановлено ⛔ 6,820 игроков отключены принудительно Мобильная версия: ⛔ 138…",
+      "extra_detail": "Новогодняя охота за Red Brick К встрече 2027 года в Delta Force анонсировали праздничные события. Игроков ждут новогодние награды и охота за Red Brick. ✏Новости Delta Force",
       "id": "tg-deltaforcegameofficial-3937",
       "image": "assets/img/news/tg-deltaforcegameofficial-3937.webp",
       "image_credit": "deltaforcegameofficial",
       "important": true,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -508,93 +522,37 @@
           "name_en": "Official channel",
           "name_fa": "کانال رسمی بازی",
           "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3937"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
           "url": "https://t.me/deltaforcegameofficial/3938"
         },
         {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3939"
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/32"
         },
         {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3940"
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/150"
         },
         {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3941"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3943"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3946"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3947"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3948"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3949"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3950"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3951"
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/153"
         }
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
-      "summary_source": "🎆 Пора зажигать новогодние огни! Оперативники, ищите Таджа на Дамбе Зеро, получайте праздничные фейерверки и запускайте их прямо во время рейда! А в новогоднюю ночь вас ждёт ещё более грандиозное зрелище!",
+      "summary_fa": "🎆 سال 2027 را با دلتا فورس جشن بگیرید! شگفتی های تعطیلات، جوایز سال نو و شکار آجر قرمز در انتظار شما هستند! اپراتورها، لیست کامل رویدادهای بالا را بررسی کنید!",
+      "summary_source": "🎆 Встречайте 2027 год вместе с Delta Force! Вас ждут праздничные сюрпризы, новогодние награды и охота за Red Brick! Оперативники, знакомьтесь с полным списком событий выше!",
       "title_en": "",
-      "title_fa": "",
-      "title_source": "🎆 Пора зажигать новогодние огни!",
+      "title_fa": "🎆 سال 2027 را با دلتا فورس جشن بگیرید!",
+      "title_source": "🎆 Встречайте 2027 год вместе с Delta Force!",
       "verified": true
     },
     {
@@ -753,6 +711,82 @@
       "title_fa": "دلتا فورس در 24 دسامبر به روز می شود",
       "title_source": "Delta Force обновят 24 декабря",
       "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-24T10:05:09Z",
+      "disagreements": [
+        {
+          "field": "numbers",
+          "values": {
+            "deltaforcegameofficial": [
+              "00",
+              "02",
+              "03",
+              "12",
+              "25",
+              "28",
+              "59",
+              "90"
+            ],
+            "deltaforcemobile": [
+              "0",
+              "00",
+              "23",
+              "25",
+              "27",
+              "59",
+              "90"
+            ]
+          }
+        }
+      ],
+      "extra_detail": "🤭 В это Рождество Санта приготовил не только подарки! Смотрите трансляции Delta Force на Twitch в течение 90 минут и получите все пять наград, включая карту вызова «Весёлый кризис»! 🗓 Период события: с 25 декабря, 03:00, до 28 декабря, 02:59 МСК. 🫥 Официальный сайт 👥 Поиск пати • 🔫 Сборки оружия 📱 DF в Steam •📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "id": "tg-deltaforcegameofficial-3930",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3930.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3936"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3937"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3939"
+        },
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1153"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "- آیا شما اسلحه می فروشید؟ - نه، من فقط نشان می دهم. — زیبا... 👀 🫥 وب سایت 📱 DF در استیم 📱 DF برای موبایل #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "summary_source": "«Уютная зима» — как принять участие в событии и получить праздничные награды! 🛷 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "title_en": "",
+      "title_fa": "- آیا شما اسلحه می فروشید؟",
+      "title_source": "«Уютная зима» — как принять участие в событии и получить праздничные награды!",
+      "verified": true
     },
     {
       "category": "general",
@@ -916,57 +950,6 @@
       "title_en": "Момент, когда дыхание замедляется 😄",
       "title_fa": "",
       "title_source": "Что творит Санта?",
-      "verified": true
-    },
-    {
-      "category": "general",
-      "date": "2026-12-22T16:02:20Z",
-      "disagreements": [],
-      "extra_detail": "Свет мой, зеркальце, скажи, какой дуэт на свете всех опаснее? 🪞 🏆 Artyom и Ru1B, представляющие регион Японии и Южной Кореи, завоевали чемпионский титул Кубка H1000 с отрывом всего в ОДНО очко! Пять регионов. Десять команд. $50 000 на кону. Спасибо всем участникам за отличную игру! 🥰 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "id": "tg-deltaforcegameofficial-3930",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3930.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3930"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3931"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3933"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3936"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "- آیا شما اسلحه می فروشید؟ - نه، من فقط نشان می دهم. — زیبا... 👀 🫥 وب سایت 📱 DF در استیم 📱 DF برای موبایل #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "summary_source": "— Оружие продаёте? — Нет, просто показываю. — Красивое… 👀 🫥 Сайт 📱 DF в Steam 📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "title_en": "",
-      "title_fa": "- آیا شما اسلحه می فروشید؟",
-      "title_source": "— Оружие продаёте?",
       "verified": true
     },
     {
