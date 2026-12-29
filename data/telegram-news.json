@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-29T02:23:10.998880Z",
+      "fetched_at": "2026-12-29T10:51:52.357346Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-29T02:23:11.936456Z",
+      "fetched_at": "2026-12-29T10:51:53.131430Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,17 +21,17 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-29T02:23:13.883587Z",
+      "fetched_at": "2026-12-29T10:51:55.002269Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
-      "posts": 18,
+      "posts": 19,
       "status": "ok",
       "url": "https://t.me/delta_force_newsru",
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-29T02:23:15.920729Z",
+      "fetched_at": "2026-12-29T10:51:57.083163Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-29T02:23:17.911681Z",
+      "fetched_at": "2026-12-29T10:51:59.188706Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-29T02:23:19.801668Z",
+      "fetched_at": "2026-12-29T10:52:00.982777Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -66,12 +66,72 @@
     "code": 0,
     "draft": 59,
     "event": 8,
-    "general": 41,
+    "general": 42,
     "guide": 1,
-    "update": 10
+    "update": 9
   },
-  "generated_at": "2026-12-29T02:23:29.302027Z",
+  "generated_at": "2026-12-29T10:52:14.502136Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2026-12-29T06:27:45Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force_newsru-34",
+      "image": "assets/img/news/tg-delta_force_newsru-34.webp",
+      "image_credit": "delta_force_newsru",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/34"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "👀 Красный Манделбрик, похоже, вернётся Получить его в матчах можно будет с 1 по 14 января. ✏Новости Delta Force",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "👀 Красный Манделбрик, похоже, вернётся",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-29T04:57:24Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2094",
+      "image": "assets/img/news/tg-deltaforce_ru-2094.webp",
+      "image_credit": "deltaforce_ru",
+      "important": false,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2094"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "❗️ Красный Манделбрик возвращается Получить его можно в матчах с 1 по 14 января. Собирайте отряд и принесите домой свою первую крупную добычу 2027 года! ﻿🦾 Delta News • 💎 Купить валюту",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "❗️ Красный Манделбрик возвращается",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-28T11:58:08Z",
@@ -98,6 +158,13 @@
           "name_fa": "کانال فارسی دلتا",
           "official": false,
           "url": "https://t.me/DeltaForceVam/1801"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1803"
         }
       ],
       "status": "draft",
@@ -512,6 +579,13 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3950"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3951"
         }
       ],
       "status": "draft",
@@ -2048,66 +2122,6 @@
       "title_en": "",
       "title_fa": "👀 من اشتباه کردم، اما کجا؟",
       "title_source": "👀 Ошибся, но где?",
-      "verified": false
-    },
-    {
-      "category": "update",
-      "date": "2026-12-13T05:02:50Z",
-      "disagreements": [],
-      "extra_detail": "",
-      "id": "tg-deltaforcevam-1781",
-      "image": "assets/img/news/tg-deltaforcevam-1781.webp",
-      "image_credit": "DeltaForceVam",
-      "important": false,
-      "needs_translation": false,
-      "sample": false,
-      "source_lang": "fa",
-      "sources": [
-        {
-          "channel": "DeltaForceVam",
-          "name_en": "Persian channel",
-          "name_fa": "کانال فارسی دلتا",
-          "official": false,
-          "url": "https://t.me/DeltaForceVam/1781"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "ادغام سرور های گلوبال با گارنا با مپ های درجه سختی سخت (Hard) آغاز می‌شود و طبق برنامه زیر ادامه خواهد یافت: - ۱۴ دسامبر: مپ های هارد در نسخه موبایل. - ۱۸ دسامبر: مپ های هارد در نسخه PC ادغام مپ ها با درجه سختی نرمال، چه در موبایل و چه در کامپیوتر، برای اواخر ماه دسامبر برنامه‌ریزی شده با این حال،…",
-      "summary_source": "ادغام سرور های گلوبال با گارنا با مپ های درجه سختی سخت (Hard) آغاز می‌شود و طبق برنامه زیر ادامه خواهد یافت: - ۱۴ دسامبر: مپ های هارد در نسخه موبایل.",
-      "title_en": "",
-      "title_fa": "ادغام سرور های گلوبال با گارنا با مپ های درجه سختی سخت (Hard) آغاز می‌شود و طبق برنامه…",
-      "title_source": "ادغام سرور های گلوبال با گارنا با مپ های درجه سختی سخت (Hard) آغاز می‌شود و طبق برنامه…",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-13T04:55:40Z",
-      "disagreements": [],
-      "extra_detail": "",
-      "id": "tg-deltaforce_ru-2074",
-      "image": "assets/img/news/tg-deltaforce_ru-2074.webp",
-      "image_credit": "deltaforce_ru",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforce_ru",
-          "name_en": "Russian news channel",
-          "name_fa": "کانال روسی اخبار",
-          "official": false,
-          "url": "https://t.me/deltaforce_ru/2074"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "❗️ حالت جدید موقتی بود همانطور که انتظار می رفت، این حالت در قالب تست به بازیکنان چینی اضافه شد تا آن را تست کرده و تنظیمات لازم را انجام دهد.",
-      "summary_source": "❗️ Новый режим оказался временным Как и ожидалось, данный режим добавили китайским игрокам в тестовом формате, чтобы протестировать его и внести необходимые корректировки.",
-      "title_en": "",
-      "title_fa": "❗️رژیم جدید موقتی بود",
-      "title_source": "❗️ Новый режим оказался временным",
       "verified": false
     }
   ],
