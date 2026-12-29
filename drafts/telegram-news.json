@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-28T18:58:10.904256Z",
+      "fetched_at": "2026-12-29T02:23:10.998880Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-28T18:58:12.083916Z",
+      "fetched_at": "2026-12-29T02:23:11.936456Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-28T18:58:14.151423Z",
+      "fetched_at": "2026-12-29T02:23:13.883587Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-28T18:58:15.737808Z",
+      "fetched_at": "2026-12-29T02:23:15.920729Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-28T18:58:17.857748Z",
+      "fetched_at": "2026-12-29T02:23:17.911681Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-28T18:58:20.087739Z",
+      "fetched_at": "2026-12-29T02:23:19.801668Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,13 +64,13 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 96,
+    "draft": 97,
     "event": 16,
-    "general": 79,
+    "general": 80,
     "guide": 4,
     "update": 21
   },
-  "generated_at": "2026-12-28T18:58:29.143725Z",
+  "generated_at": "2026-12-29T02:23:29.277360Z",
   "items": [
     {
       "category": "general",
@@ -422,6 +422,106 @@
       "title_fa": "شکار سال نو برای آجر قرمز",
       "title_source": "Новогодняя охота за Red Brick",
       "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-25T09:02:43Z",
+      "disagreements": [],
+      "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 21 по 27 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 824 10-летних банов ⛔ 114 банов ПДП ⛔ 5,520 заблокированных устройств ⛔ 1,614 попытка читерства остановлено ⛔ 6,820 игроков отключены принудительно Мобильная версия: ⛔ 138…",
+      "id": "tg-deltaforcegameofficial-3937",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3937.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3937"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3938"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3939"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3940"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3941"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3943"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3946"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3947"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3948"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3949"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3950"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "",
+      "summary_source": "🎆 Пора зажигать новогодние огни! Оперативники, ищите Таджа на Дамбе Зеро, получайте праздничные фейерверки и запускайте их прямо во время рейда! А в новогоднюю ночь вас ждёт ещё более грандиозное зрелище!",
+      "title_en": "",
+      "title_fa": "",
+      "title_source": "🎆 Пора зажигать новогодние огни!",
+      "verified": true
     },
     {
       "category": "guide",
