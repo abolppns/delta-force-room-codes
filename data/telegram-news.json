@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-29T18:47:35.199399Z",
+      "fetched_at": "2026-12-30T00:34:46.912698Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-29T18:47:36.349294Z",
+      "fetched_at": "2026-12-30T00:34:47.659295Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-29T18:47:38.280322Z",
+      "fetched_at": "2026-12-30T00:34:49.769355Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-29T18:47:40.375686Z",
+      "fetched_at": "2026-12-30T00:34:51.547070Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-29T18:47:42.433698Z",
+      "fetched_at": "2026-12-30T00:34:53.587474Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-29T18:47:44.228228Z",
+      "fetched_at": "2026-12-30T00:34:55.623371Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 1,
     "update": 9
   },
-  "generated_at": "2026-12-29T18:47:55.852841Z",
+  "generated_at": "2026-12-30T00:35:06.360777Z",
   "items": [
     {
       "category": "general",
@@ -111,7 +111,7 @@
       "image": "assets/img/news/tg-deltaforce_ru-2094.webp",
       "image_credit": "deltaforce_ru",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -402,6 +402,113 @@
     },
     {
       "category": "general",
+      "date": "2026-12-25T18:05:41Z",
+      "disagreements": [],
+      "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 21 по 27 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 824 10-летних банов ⛔ 114 банов ПДП ⛔ 5,520 заблокированных устройств ⛔ 1,614 попытка читерства остановлено ⛔ 6,820 игроков отключены принудительно Мобильная версия: ⛔ 138…",
+      "id": "tg-deltaforcegameofficial-3940",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3940.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3940"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3941"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3943"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3946"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3947"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3948"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3949"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3950"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3951"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3952"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3953"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3954"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "شب قبل از کریسمس... درخت آراسته بود. درست مثل مهمان مخفی ما. وب سایت رسمی",
+      "summary_source": "В ночь перед Рождеством… Ёлка нарядилась. Как и наш гость под прикрытием. 🎄 🫥 Официальный сайт 👥 Поиск пати • 🔫 Сборки оружия 📱 DF в Steam •📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "title_en": "",
+      "title_fa": "شب قبل از کریسمس...",
+      "title_source": "В ночь перед Рождеством…",
+      "verified": false
+    },
+    {
+      "category": "general",
       "date": "2026-12-25T16:01:04Z",
       "disagreements": [],
       "extra_detail": "",
@@ -513,7 +620,7 @@
       "image": "assets/img/news/tg-deltaforcegameofficial-3937.webp",
       "image_credit": "deltaforcegameofficial",
       "important": true,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -2075,36 +2182,6 @@
       "title_en": "",
       "title_fa": "🤑 از کجا می توان آنلاین وام دریافت کرد - منتخبی از شرکت های ثبت شده بانک مرکزی",
       "title_source": "🤑 Где взять заём онлайн — подборка компаний из реестра ЦБ",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-13T11:37:46Z",
-      "disagreements": [],
-      "extra_detail": "",
-      "id": "tg-deltaforce_ru-2075",
-      "image": null,
-      "image_credit": null,
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforce_ru",
-          "name_en": "Russian news channel",
-          "name_fa": "کانال روسی اخبار",
-          "official": false,
-          "url": "https://t.me/deltaforce_ru/2075"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "👀 من اشتباه کردم، اما کجا؟ 🦾 دلتا نیوز • 💎 خرید ارز",
-      "summary_source": "👀 Ошибся, но где? ﻿🦾 Delta News • 💎 Купить валюту",
-      "title_en": "",
-      "title_fa": "👀 من اشتباه کردم، اما کجا؟",
-      "title_source": "👀 Ошибся, но где?",
       "verified": false
     }
   ],
