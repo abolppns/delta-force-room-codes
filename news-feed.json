@@ -1,10 +1,18 @@
 {
   "counts": {
-    "events": 10,
+    "events": 9,
     "items": 20,
-    "updates": 3
+    "updates": 4
   },
   "items": [
+    {
+      "date": "2026-12-30T13:00:48Z",
+      "feed": "Community Announcements",
+      "kind": "update",
+      "summary": "Hello, Operators: As 2026 draws to a close, we want to thank you for spending the year with us. You fought side by side, shared your stories in the community, and gave us honest feedback. Your support made this a great year for Delta Force. We can't wait to take on new challenges and make more memories together in 2027! We're rolling out our last update of 2026 on December 31 to ring in the New Year. There will be no downtime, and gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, try restarting the game to complete the update. If…",
+      "title": "New Year Update | Midnight Fireworks and the Return of Red MandelBricks",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463778042"
+    },
     {
       "date": "2026-12-28T09:24:15Z",
       "feed": "Community Announcements",
@@ -156,17 +164,9 @@
       "summary": "Dear Operators, We're rolling out a no-downtime update for PC, mobile, and console on November 10 to launch our brand-new season: Aurora! After the update is complete, jump into the game to explore all the new \"Aurora\" season modes and content, and grab some incredible rewards! If you run into any issues after updating, try restarting the game to finish things up. Full details on this season's update are below. Dive in! Events in All Modes ● Collab Legendary GiftEvent Time: 11/10 - 12/3 Event Details: The Phantom Blade Zero collab is here in full force! Complete active missions to win the…",
       "title": "Version Update | New Season \"Aurora\" Massive Events & Rewards & Store Updates",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643352219"
-    },
-    {
-      "date": "2026-11-07T12:00:03Z",
-      "feed": "Community Announcements",
-      "kind": "event",
-      "summary": "Dear Operators, We plan to launch a non-stop update for PC, mobile, and console versions on November 10, opening the new season \"Aurora\"! The expected update cadence for the PC version is as follows: At 00:30 UTC+0 on November 10, Operations and Warfare ranked matches will be off-season and temporarily closed. At 01:59 UTC+0 on November 10, the Operations entrance and matchmaking mode will be closed, and the Market and Auction House functions will be disabled. At 02:00 UTC+0 on November 10, the PC update will be available. Tip: If you encounter any issues after the update, try restarting the…",
-      "title": "Major Update: Season Aurora Is Coming!",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643349128"
     }
   ],
   "source": "Steam News API, official Delta Force announcements (app 2507950)",
   "status": "verified",
-  "updated_at": "2026-12-28T12:21:33.271083Z"
+  "updated_at": "2026-12-30T17:58:07.110439Z"
 }
