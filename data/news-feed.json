@@ -4,7 +4,7 @@
     "items": 20,
     "updates": 4
   },
-  "generated_at": "2026-12-30T17:58:07.110439Z",
+  "generated_at": "2026-12-30T23:58:36.572514Z",
   "items": [
     {
       "date": "2026-12-30T13:00:48Z",
@@ -12,9 +12,9 @@
       "id": "1852363463778042",
       "kind": "update",
       "summary": "Hello, Operators: As 2026 draws to a close, we want to thank you for spending the year with us. You fought side by side, shared your stories in the community, and gave us honest feedback. Your support made this a great year for Delta Force. We can't wait to take on new challenges and make more memories together in 2027! We're rolling out our last update of 2026 on December 31 to ring in the New Year. There will be no downtime, and gameplay and matchmaking will not be affected during the update. If you encounter any issues after the update, try restarting the game to complete the update. If…",
-      "summary_fa": "",
+      "summary_fa": "سلام، اپراتورها: با نزدیک شدن به پایان سال 2026، می خواهیم از شما برای گذراندن سال با ما تشکر کنیم. شما دوش به دوش جنگیدید، داستان های خود را در جامعه به اشتراک گذاشتید و بازخورد صادقانه ای به ما دادید. حمایت شما این را به یک y عالی تبدیل کرد",
       "title": "New Year Update | Midnight Fireworks and the Return of Red MandelBricks",
-      "title_fa": "",
+      "title_fa": "به روز رسانی سال نو | آتش بازی نیمه شب و بازگشت آجرهای قرمز ماندل",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463778042"
     },
     {
@@ -227,11 +227,11 @@
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643352219"
     }
   ],
-  "last_success_at": "2026-12-30T17:58:07.110439Z",
+  "last_success_at": "2026-12-30T23:58:36.572514Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-30T17:58:07.654690Z",
+      "fetched_at": "2026-12-30T23:58:36.875988Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
