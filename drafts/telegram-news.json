@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-31T10:44:39.795574Z",
+      "fetched_at": "2026-12-31T18:41:33.681438Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-31T10:44:40.850175Z",
+      "fetched_at": "2026-12-31T18:41:34.818065Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-31T10:44:42.682287Z",
+      "fetched_at": "2026-12-31T18:41:36.756551Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-31T10:44:44.706461Z",
+      "fetched_at": "2026-12-31T18:41:38.679219Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-31T10:44:46.665826Z",
+      "fetched_at": "2026-12-31T18:41:40.686680Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,11 +51,11 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-31T10:44:48.590842Z",
+      "fetched_at": "2026-12-31T18:41:42.691612Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
-      "posts": 17,
+      "posts": 9,
       "status": "ok",
       "url": "https://t.me/DeltaForceVam",
       "username": "DeltaForceVam"
@@ -64,14 +64,44 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 116,
+    "draft": 117,
     "event": 21,
-    "general": 90,
+    "general": 91,
     "guide": 4,
     "update": 25
   },
-  "generated_at": "2026-12-31T10:45:16.940020Z",
+  "generated_at": "2026-12-31T18:41:49.318205Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2026-12-31T15:02:07Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2097",
+      "image": null,
+      "image_credit": null,
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2097"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "🎄 دوستان! با تمام قلبمان، از طرف کل جامعه مان، می خواهیم سال نوی پیش رو، و برای برخی، سال نو را که از قبل رسیده است، به شما تبریک بگوییم!",
+      "summary_source": "🎄 Друзья! От всей души, от имени всего нашего сообщества, хотим поздравить вас с наступающим, а для кого-то - уже наступившим Новым годом!",
+      "title_en": "",
+      "title_fa": "🎄 دوستان!",
+      "title_source": "🎄 Друзья!",
+      "verified": false
+    },
     {
       "category": "update",
       "date": "2026-12-31T07:04:21Z",
@@ -111,7 +141,7 @@
       "image": "assets/img/news/tg-delta_force6-155.webp",
       "image_credit": "Delta_force6",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -141,7 +171,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-40.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -171,7 +201,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-39.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -201,7 +231,7 @@
       "image": "assets/img/news/tg-deltaforcemobile-1160.webp",
       "image_credit": "deltaforcemobile",
       "important": false,
-      "needs_translation": false,
+      "needs_translation": true,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -316,7 +346,7 @@
       "category": "update",
       "date": "2026-12-30T15:28:33Z",
       "disagreements": [],
-      "extra_detail": "",
+      "extra_detail": "✨ Скин Билли на Лютоволка вернётся 1 января Его можно будет получить бесплатно за активности во время события или забрать за билеты и коины. Если пропустили Билли в первый раз, будет ещё один шанс. ✏Новости Delta Force",
       "id": "tg-deltaforce_ru-2096",
       "image": "assets/img/news/tg-deltaforce_ru-2096.webp",
       "image_credit": "deltaforce_ru",
@@ -331,6 +361,20 @@
           "name_fa": "کانال روسی اخبار",
           "official": false,
           "url": "https://t.me/deltaforce_ru/2096"
+        },
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/37"
+        },
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/157"
         }
       ],
       "status": "draft",
@@ -473,7 +517,7 @@
       "category": "event",
       "date": "2026-12-30T03:28:35Z",
       "disagreements": [],
-      "extra_detail": "",
+      "extra_detail": "В Delta Force возвращается коллаборация с «Пилой» Набор по мотивам «Пилы» снова доступен в Delta Force. В него входят легендарное оружие ближнего боя, тематический облик оружия и другие награды. Забрать набор можно с 1 января по 14 февраля.",
       "id": "tg-delta_force_newsru-35",
       "image": "assets/img/news/tg-delta_force_newsru-35.webp",
       "image_credit": "delta_force_newsru",
@@ -488,6 +532,13 @@
           "name_fa": "کانال روسی دلتا",
           "official": false,
           "url": "https://t.me/delta_force_newsru/35"
+        },
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/156"
         }
       ],
       "status": "draft",
@@ -568,9 +619,9 @@
     },
     {
       "category": "general",
-      "date": "2026-12-28T11:58:08Z",
+      "date": "2026-12-28T11:58:14Z",
       "disagreements": [],
-      "extra_detail": "اگه اکانت برای فروش دارید هر رنج قیمتی برای ثبت داخل چنل به ایدی زیر پیام بدید تا براتون بزاریم ✅ @Edi_vam ✔️ Channel 💬 @DeltaForceVam 🛒 Shop 💬 @VamTeamShop",
+      "extra_detail": "شاتای بیشتر از خانومی ترجمه ابیلی هاش ترجمه سه قدرت داخل تصویر: 1. (Queen) نارنجک‌انداز شناسایی (Recon Grenade Launcher) یک تجهیزات شناسایی مخصوص نیروهای عملیاتی که برای کمک به شناسایی دشمن و ایجاد برتری اطلاعاتی در میدان نبرد طراحی شده است. 2. (Soldier) دوربین قابل‌نصب (Deployable Camera) دوربینی قابل‌استقرار که می‌توان آن را در محیط‌های مختلف قرار داد.",
       "id": "tg-deltaforcevam-1799",
       "image": "assets/img/news/tg-deltaforcevam-1799.webp",
       "image_credit": "DeltaForceVam",
@@ -584,7 +635,7 @@
           "name_en": "Persian channel",
           "name_fa": "کانال فارسی دلتا",
           "official": false,
-          "url": "https://t.me/DeltaForceVam/1799"
+          "url": "https://t.me/DeltaForceVam/1801"
         },
         {
           "channel": "DeltaForceVam",
@@ -592,25 +643,74 @@
           "name_fa": "کانال فارسی دلتا",
           "official": false,
           "url": "https://t.me/DeltaForceVam/1803"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1804"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1805"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1806"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1807"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1810"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1811"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1816"
         }
       ],
       "status": "draft",
       "summary_en": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop…",
       "summary_fa": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه 🔹🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹🔹 👯‍♂️ گروه 💬 @DeItaForceGap 🛒 خرید 💬 @VamTeamShop…",
-      "summary_source": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop…",
+      "summary_source": "دلتا فورس میخواد به دلیل سال نو جدید چینی توی سیزن بعدی ۲۶۰۰ دلتا تیکت و کلی ایونت بیاره 🔹🔹🔹🔹🔹🔹🔹🔹 🅰️🅰️🅰️ 🅰️🅰️🅰️🅰️ 🔹🔹🔹🔹🔹🔹🔹🔹 🔤 #DeltaForce ✔️Channel 💬 @DeltaForceVam 👯‍♂️ Group 💬 @DeItaForceGap 🛒 Shop 💬 @VamTeamShop…",
       "title_en": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه",
       "title_fa": "قراره توی سیزن بعد از کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه",
-      "title_source": "قراره توی سیزن بعد کالکشن روم آپدیت بده و بخش کلکسیون عروسک و ماهی اضافه بشه",
+      "title_source": "دلتا فورس میخواد به دلیل سال نو جدید چینی توی سیزن بعدی ۲۶۰۰ دلتا تیکت و کلی ایونت بیاره",
       "verified": false
     },
     {
       "category": "general",
       "date": "2026-12-28T05:10:10Z",
       "disagreements": [],
-      "extra_detail": "",
+      "extra_detail": "Встретить 2027 год вместе с отрядом можно на Zero Dam — там пройдёт New Year's Fireworks Show. Разные часовые пояса, одно небо. 🎆 Время шоу — в глобальном расписании ниже. #DeltaForceMobile",
       "id": "tg-deltaforcemobile-1155",
-      "image": null,
-      "image_credit": null,
+      "image": "assets/img/news/tg-deltaforcemobile-1155.webp",
+      "image_credit": "deltaforcemobile",
       "important": false,
       "needs_translation": true,
       "sample": false,
@@ -622,6 +722,20 @@
           "name_fa": "کانال موبایل بازی",
           "official": false,
           "url": "https://t.me/deltaforcemobile/1155"
+        },
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1161"
+        },
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1162"
         }
       ],
       "status": "draft",
@@ -665,7 +779,7 @@
     },
     {
       "category": "general",
-      "date": "2026-12-27T13:01:22Z",
+      "date": "2026-12-27T16:03:31Z",
       "disagreements": [],
       "extra_detail": "😛😛😛😛😛😛 Оперативники, честная и справедливая игра остаётся приоритетом для нашей команды разработки. За прошлую неделю (с 21 по 27 декабря) служба безопасности приняла следующие меры в отношении нарушителей: ПК-версия: ⛔ 824 10-летних банов ⛔ 114 банов ПДП ⛔ 5,520 заблокированных устройств ⛔ 1,614 попытка читерства остановлено ⛔ 6,820 игроков отключены принудительно Мобильная версия: ⛔ 138…",
       "id": "tg-deltaforcegameofficial-3940",
@@ -676,13 +790,6 @@
       "sample": false,
       "source_lang": "ru",
       "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3946"
-        },
         {
           "channel": "deltaforcegameofficial",
           "name_en": "Official channel",
@@ -759,15 +866,29 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3962"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3963"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3964"
         }
       ],
       "status": "draft",
       "summary_en": "",
       "summary_fa": "شب قبل از کریسمس... درخت آراسته بود. درست مثل مهمان مخفی ما. وب سایت رسمی",
-      "summary_source": "🎄 Оперативники, время новогодней викторины! В этом году мы украсили ёлку не только праздничными игрушками, но и спрятали среди них несколько MandelBrick.",
+      "summary_source": "🔴 Выпуск 71 — лучшие моменты недели! Новый год всё ближе, а на полях сражений не утихает жара! Встречайте свежую подборку зрелищных перестрелок и ярких игровых моментов.",
       "title_en": "",
       "title_fa": "شب قبل از کریسمس...",
-      "title_source": "🎄 Оперативники, время новогодней викторины!",
+      "title_source": "🔴 Выпуск 71 — лучшие моменты недели!",
       "verified": true
     },
     {
@@ -799,6 +920,43 @@
       "title_fa": "❗️ در مورد پوست گاومیش ماندل آجر چطور؟",
       "title_source": "❗️ Что насчёт Манделбрик скина на бизон?",
       "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2026-12-26T15:05:39Z",
+      "disagreements": [],
+      "extra_detail": "🎄 Оперативники, время новогодней викторины! В этом году мы украсили ёлку не только праздничными игрушками, но и спрятали среди них несколько MandelBrick. Посмотрим, насколько вы внимательны! 👀 🔍 Сколько MandelBrick вам удалось найти? Оставляйте свои ответы в комментариях! 🎁 Среди участников с правильными ответами выберем победителей, которые получат внутриигровые награды.",
+      "id": "tg-deltaforcegameofficial-3930",
+      "image": "assets/img/news/tg-deltaforcegameofficial-3930.webp",
+      "image_credit": "deltaforcegameofficial",
+      "important": true,
+      "needs_translation": true,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3943"
+        },
+        {
+          "channel": "deltaforcegameofficial",
+          "name_en": "Official channel",
+          "name_fa": "کانال رسمی بازی",
+          "official": true,
+          "url": "https://t.me/deltaforcegameofficial/3946"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "- آیا شما اسلحه می فروشید؟ - نه، من فقط نشان می دهم. — زیبا... 👀 🫥 وب سایت 📱 DF در استیم 📱 DF برای موبایل #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "summary_source": "ПОЧЕМУ У ТЕБЯ В СЕЙФЕ КОСМОГОРОД? 🫥 Официальный сайт 👥 Поиск пати • 🔫 Сборки оружия 📱 DF в Steam •📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
+      "title_en": "",
+      "title_fa": "- آیا شما اسلحه می فروشید؟",
+      "title_source": "ПОЧЕМУ У ТЕБЯ В СЕЙФЕ КОСМОГОРОД?",
+      "verified": true
     },
     {
       "category": "general",
@@ -889,43 +1047,6 @@
       "title_fa": "دورود چند وقته بن ها زیاده شده و یکی از علت هایی که تست کردیم این بوده",
       "title_source": "دورود چند وقته بن ها زیاده شده و یکی از علت هایی که تست کردیم این بوده",
       "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-26T09:03:02Z",
-      "disagreements": [],
-      "extra_detail": "ПОЧЕМУ У ТЕБЯ В СЕЙФЕ КОСМОГОРОД? 🫥 Официальный сайт 👥 Поиск пати • 🔫 Сборки оружия 📱 DF в Steam •📱 DF для мобильных #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "id": "tg-deltaforcegameofficial-3930",
-      "image": "assets/img/news/tg-deltaforcegameofficial-3930.webp",
-      "image_credit": "deltaforcegameofficial",
-      "important": true,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3941"
-        },
-        {
-          "channel": "deltaforcegameofficial",
-          "name_en": "Official channel",
-          "name_fa": "کانال رسمی بازی",
-          "official": true,
-          "url": "https://t.me/deltaforcegameofficial/3943"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "- آیا شما اسلحه می فروشید؟ - نه، من فقط نشان می دهم. — زیبا... 👀 🫥 وب سایت 📱 DF در استیم 📱 DF برای موبایل #DeltaForce #DeltaForceMobile #DeltaForceSeason12",
-      "summary_source": "Искра каждого матча — частичка вашего собственного сияния! ✨ Ваши итоги 2026 года в Delta Force уже доступны! Вспомните самые яркие моменты, узнайте, каким был ваш игровой год, и получите эксклюзивные внутриигровые…",
-      "title_en": "",
-      "title_fa": "- آیا شما اسلحه می فروشید؟",
-      "title_source": "Искра каждого матча — частичка вашего собственного сияния!",
-      "verified": true
     },
     {
       "category": "event",
