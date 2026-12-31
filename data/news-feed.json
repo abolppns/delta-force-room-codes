@@ -1,11 +1,22 @@
 {
   "counts": {
-    "events": 9,
+    "events": 8,
     "items": 20,
     "updates": 4
   },
-  "generated_at": "2026-12-30T23:58:36.572514Z",
+  "generated_at": "2026-12-31T07:15:14.932470Z",
   "items": [
+    {
+      "date": "2026-12-31T03:30:32Z",
+      "feed": "Community Announcements",
+      "id": "1852363463780507",
+      "kind": "news",
+      "summary": "Taj has been messing with explosives all week. For once, it's for a good reason.On December 31, he's lighting up Zero Dam for a one-time, ~5-minute New Year's show. Here's your cheat sheet so you're not staring at an empty sky wondering if you got stood up.1. Check the scheduleThe show runs on EST (UTC-5). Find your time zone on the chart below so you catch the right minute:(Quick note: early previews run during the first few minutes of any Zero Dam match starting at 6:00 PM EST — don't panic, that's just Taj testing the fireworks. The main show kicks off at 12:00 AM EST.) 2. Go to the right…",
+      "summary_fa": "",
+      "title": "Don't Miss the New Year's Fireworks at Zero Dam",
+      "title_fa": "",
+      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463780507"
+    },
     {
       "date": "2026-12-30T13:00:48Z",
       "feed": "Community Announcements",
@@ -214,24 +225,13 @@
       "title": "November 12 Update | Balance Adjustments and Bug Fixes",
       "title_fa": "به روز رسانی 12 نوامبر | تنظیمات تعادل و رفع اشکال",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144182636"
-    },
-    {
-      "date": "2026-11-08T12:00:16Z",
-      "feed": "Community Announcements",
-      "id": "1848664643352219",
-      "kind": "event",
-      "summary": "Dear Operators, We're rolling out a no-downtime update for PC, mobile, and console on November 10 to launch our brand-new season: Aurora! After the update is complete, jump into the game to explore all the new \"Aurora\" season modes and content, and grab some incredible rewards! If you run into any issues after updating, try restarting the game to finish things up. Full details on this season's update are below. Dive in! Events in All Modes ● Collab Legendary GiftEvent Time: 11/10 - 12/3 Event Details: The Phantom Blade Zero collab is here in full force! Complete active missions to win the…",
-      "summary_fa": "اپراتورهای عزیز، ما در 10 نوامبر یک به‌روزرسانی بدون توقف را برای رایانه‌های شخصی، موبایل و کنسول ارائه می‌کنیم تا فصل کاملاً جدید خود را راه‌اندازی کنیم: Aurora! پس از تکمیل آپدیت، به بازی بپرید تا همه چیزهای جدید \"Aurora\" را کشف کنید",
-      "title": "Version Update | New Season \"Aurora\" Massive Events & Rewards & Store Updates",
-      "title_fa": "به روز رسانی نسخه | رویدادها و جوایز عظیم و به‌روزرسانی‌های فروشگاه فصل جدید «آرورا».",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643352219"
     }
   ],
-  "last_success_at": "2026-12-30T23:58:36.572514Z",
+  "last_success_at": "2026-12-31T07:15:14.932470Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-30T23:58:36.875988Z",
+      "fetched_at": "2026-12-31T07:15:15.212279Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
