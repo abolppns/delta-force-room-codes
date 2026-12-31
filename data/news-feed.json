@@ -4,7 +4,7 @@
     "items": 20,
     "updates": 4
   },
-  "generated_at": "2026-12-31T07:15:14.932470Z",
+  "generated_at": "2026-12-31T15:42:15.812794Z",
   "items": [
     {
       "date": "2026-12-31T03:30:32Z",
@@ -12,9 +12,9 @@
       "id": "1852363463780507",
       "kind": "news",
       "summary": "Taj has been messing with explosives all week. For once, it's for a good reason.On December 31, he's lighting up Zero Dam for a one-time, ~5-minute New Year's show. Here's your cheat sheet so you're not staring at an empty sky wondering if you got stood up.1. Check the scheduleThe show runs on EST (UTC-5). Find your time zone on the chart below so you catch the right minute:(Quick note: early previews run during the first few minutes of any Zero Dam match starting at 6:00 PM EST — don't panic, that's just Taj testing the fireworks. The main show kicks off at 12:00 AM EST.) 2. Go to the right…",
-      "summary_fa": "",
+      "summary_fa": "تاج تمام هفته با مواد منفجره درگیر بوده است. برای یک بار هم که شده، دلیل خوبی دارد. در 31 دسامبر، او Zero Dam را برای یک برنامه 5 دقیقه ای سال نو روشن می کند. در اینجا برگه تقلب شما است تا به یک emp خیره نشوید",
       "title": "Don't Miss the New Year's Fireworks at Zero Dam",
-      "title_fa": "",
+      "title_fa": "آتش بازی سال نو را در سد صفر از دست ندهید",
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463780507"
     },
     {
@@ -227,11 +227,11 @@
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849192144182636"
     }
   ],
-  "last_success_at": "2026-12-31T07:15:14.932470Z",
+  "last_success_at": "2026-12-31T15:42:15.812794Z",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2026-12-31T07:15:15.212279Z",
+      "fetched_at": "2026-12-31T15:42:16.136842Z",
       "id": "steam-news",
       "status": "ok",
       "url": "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2507950&count=50&maxlength=1000"
