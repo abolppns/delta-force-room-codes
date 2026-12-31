@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2026-12-30T22:03:28.584559Z",
+      "fetched_at": "2026-12-31T02:37:31.431436Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2026-12-30T22:03:29.757352Z",
+      "fetched_at": "2026-12-31T02:37:32.177625Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2026-12-30T22:03:31.644850Z",
+      "fetched_at": "2026-12-31T02:37:34.035822Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2026-12-30T22:03:33.699009Z",
+      "fetched_at": "2026-12-31T02:37:36.106237Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2026-12-30T22:03:35.726209Z",
+      "fetched_at": "2026-12-31T02:37:38.030376Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2026-12-30T22:03:37.688043Z",
+      "fetched_at": "2026-12-31T02:37:40.016913Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -70,7 +70,7 @@
     "guide": 4,
     "update": 23
   },
-  "generated_at": "2026-12-30T22:03:53.402369Z",
+  "generated_at": "2026-12-31T02:38:12.504738Z",
   "items": [
     {
       "category": "general",
@@ -81,7 +81,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-38.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -95,10 +95,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "👀 ممکن است نقشه جدیدی در دلتا فورس ظاهر شود. اطلاعات مربوط به نقشه Valkyr در بخش چینی ظاهر شده است. ✏اخبار دلتا فورس",
       "summary_source": "👀 В Delta Force может появиться новая карта В китайском сегменте появилась информация о карте «Валькир». ✏Новости Delta Force",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "👀 ممکن است نقشه جدیدی در دلتا فورس ظاهر شود",
       "title_source": "👀 В Delta Force может появиться новая карта",
       "verified": false
     },
@@ -111,7 +111,7 @@
       "image": "assets/img/news/tg-deltaforcemobile-1159.webp",
       "image_credit": "deltaforcemobile",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -125,10 +125,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "مجموعه SAW collab برگشت - کمی صدا ایجاد کنید. داخل بسته: اسلحه SAW Legendary Collab Melee Weapon، پوسته اسلحه گرم و موارد دیگر. از 1 ژانویه تا 14 فوریه در دسترس است. شما آن صدا را از دست دادید.",
       "summary_source": "Вернулся коллаб-набор SAW — наделай шума. Внутри набора: The SAW Legendary Collab Melee Weapon, тематический облик огнестрельного оружия и не только. Доступен 1 января — 14 февраля. Ты этот звук пропустил.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "مجموعه SAW collab برگشت - کمی صدا ایجاد کنید.",
       "title_source": "Вернулся коллаб-набор SAW — наделай шума.",
       "verified": false
     },
@@ -141,7 +141,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-37.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -155,10 +155,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "✨ پوسته Billy Direwolf در 1 ژانویه بازخواهد گشت. می توان آن را به صورت رایگان برای فعالیت در طول رویداد دریافت کرد یا برای بلیط و سکه برداشت. اگر بار اول بیلی را از دست دادید، فرصت دیگری وجود خواهد داشت. ✏اخبار دلتا فورس",
       "summary_source": "✨ Скин Билли на Лютоволка вернётся 1 января Его можно будет получить бесплатно за активности во время события или забрать за билеты и коины. Если пропустили Билли в первый раз, будет ещё один шанс. ✏Новости Delta Force",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "✨ Billy the Direwolf skin در 1 ژانویه بازخواهد گشت",
       "title_source": "✨ Скин Билли на Лютоволка вернётся 1 января",
       "verified": false
     },
@@ -171,7 +171,7 @@
       "image": "assets/img/news/tg-deltaforce_ru-2096.webp",
       "image_credit": "deltaforce_ru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -185,10 +185,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "❗️ بیلی نیز به بازی بازگردانده خواهد شد! پوسته Direwolf دوباره در تاریخ 1 ژانویه در بازی ظاهر می شود. می توان آن را برای بلیط و سکه تهیه کرد. *در یادداشت پچ هیچ اشاره ای به رویدادی که هنگام ظاهر شدن پوست برای اولین بار رخ داده است، نشده است.",
       "summary_source": "❗️ Билли также будет возвращен в игру! Скин на Лютоволка вновь появится в игре 1 января. Его можно будет получить за билеты и коины. *В патчноуте нет упоминания о событии, которое проходило при первом появлении скина.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "❗️ بیلی نیز به بازی بازگردانده خواهد شد!",
       "title_source": "❗️ Билли также будет возвращен в игру!",
       "verified": false
     },
@@ -201,7 +201,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-36.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -222,10 +222,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "☄️ شکار آجر قرمز باز می گردد از اول ژانویه، دلتا فورس یک بار دیگر می تواند یک تیم جمع کند و به دنبال طعمه های بزرگ برود. ✏اخبار دلتا فورس",
       "summary_source": "☄️ Охота за Red Brick возвращается С 1 января в Delta Force снова можно будет собрать отряд и отправиться за крупной добычей. ✏Новости Delta Force",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "☄️ شکار آجر قرمز بازگشته است",
       "title_source": "☄️ Охота за Red Brick возвращается",
       "verified": false
     },
@@ -238,7 +238,7 @@
       "image": "assets/img/news/tg-deltaforcegameofficial-3958.webp",
       "image_credit": "deltaforcegameofficial",
       "important": true,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -252,10 +252,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "دلت برای اون صدا تنگ شده بود اما دشمنان شما نیستند. 💀 با بازگشت مجموعه همکاری Saw سر و صدا کنید! این شامل سلاح‌های غوغاهای افسانه‌ای، پوسته‌های اسلحه‌های مضمون و جوایز دیگر می‌شود.",
       "summary_source": "Вы скучали по этому звуку. А ваши враги — нет. 💀 Пошумите как следует с возвращением набора коллаборации с «Пилой»! В него входят легендарное оружие ближнего боя, тематический облик оружия и другие награды.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "دلت برای اون صدا تنگ شده بود",
       "title_source": "Вы скучали по этому звуку.",
       "verified": true
     },
@@ -268,7 +268,7 @@
       "image": "assets/img/news/tg-deltaforcemobile-1157.webp",
       "image_credit": "deltaforcemobile",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -282,10 +282,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "2026 رو به پایان است. مبارزه Delta Force Game با تقلب به همین جا ختم نمی شود. 🛡 بازی دلتا فورس در روزهای پایانی سال نظم را حفظ می کند تا همه عوامل عادلانه بازی کنند.",
       "summary_source": "2026 год подходит к концу. Борьба Delta Force Game с читерством не заканчивается. 🛡 Delta Force Game следит за порядком в последние дни года, чтобы все оперативники играли честно.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "2026 رو به پایان است.",
       "title_source": "2026 год подходит к концу.",
       "verified": false
     },
@@ -298,7 +298,7 @@
       "image": "assets/img/news/tg-deltaforce_ru-2095.webp",
       "image_credit": "deltaforce_ru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -312,10 +312,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "❗️ The Saw Collaboration Returns با بازگشت Saw Collaboration Pack که شامل سلاح های غوغایی نمادین از همکاری Saw، پوسته های اسلحه گرم و...",
       "summary_source": "❗️ Возвращение коллаборации \"Пила\" Устройте шум с возвращающимся набором коллаборации с «Пилой» - в него входят легендарное холодное оружие из коллаборации с «Пилой», тематический внешний вид огнестрельного оружия и…",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "❗️ بازگشت همکاری \"اره\".",
       "title_source": "❗️ Возвращение коллаборации \"Пила\"",
       "verified": false
     },
@@ -328,7 +328,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-35.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -342,10 +342,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "👀 مجموعه SAW به دلتا فورس بازخواهد گشت آیا اولین بار همکاری را از دست داده اید؟ این مجموعه دوباره از اول ژانویه تا 14 فوریه در دسترس خواهد بود.",
       "summary_source": "👀 Набор SAW вернётся в Delta Force Пропустили коллаборацию в первый раз? Набор снова будет доступен с 1 января по 14 февраля.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "👀 مجموعه SAW به دلتا فورس باز خواهد گشت",
       "title_source": "👀 Набор SAW вернётся в Delta Force",
       "verified": false
     },
@@ -710,7 +710,7 @@
       "image": null,
       "image_credit": null,
       "important": true,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -724,10 +724,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "🔪 AWM - یک شات. یک تکه. اپراتورها سه گزینه برای مونتاژ تفنگ تک تیرانداز AWM برای شما آماده کرده اند.",
       "summary_source": "🔪 AWM — один выстрел. Один фраг. Оперативники, подготовили для вас три варианта сборки снайперской винтовки AWM.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "🔪 AWM - یک شات.",
       "title_source": "🔪 AWM — один выстрел.",
       "verified": true
     },
@@ -2022,7 +2022,7 @@
       "image": "assets/img/news/tg-delta_force6-138.webp",
       "image_credit": "Delta_force6",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -2036,10 +2036,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "جشنواره زمستانی گرم در دلتا فورس آغاز می شود. مراسم جشن در 18 دسامبر آغاز می شود: درختان سیب برکت در سراسر اخسراخ ظاهر می شوند.",
       "summary_source": "В Delta Force стартует Фестиваль тёплой зимы Праздничное событие начнётся 18 декабря: по всему Ахсараху появятся Яблони благословения.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "جشنواره زمستانی گرم در دلتا فورس آغاز می شود",
       "title_source": "В Delta Force стартует Фестиваль тёплой зимы",
       "verified": false
     },
