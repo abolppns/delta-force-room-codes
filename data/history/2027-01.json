@@ -1,0 +1,24 @@
+{
+  "days": [
+    {
+      "agreement": 2,
+      "codes": {
+        "AZ3": "6205",
+        "Brakkesh": "0141",
+        "Layali Grove": "7752",
+        "Space City": "2678",
+        "Tide Prison": "0758",
+        "Zero Dam": "7190"
+      },
+      "date": "2027-01-01",
+      "fetched_at": "2027-01-01T03:36:55.759763Z",
+      "sources": [
+        "deltaforcetools",
+        "dfloadout"
+      ],
+      "status": "verified"
+    }
+  ],
+  "month": "2027-01",
+  "schema_version": 1
+}
