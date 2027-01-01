@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2027-01-01T00:28:03.811040Z",
+      "fetched_at": "2027-01-01T08:11:25.596753Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2027-01-01T00:28:04.660423Z",
+      "fetched_at": "2027-01-01T08:11:26.542600Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2027-01-01T00:28:06.601543Z",
+      "fetched_at": "2027-01-01T08:11:28.594153Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2027-01-01T00:28:08.465548Z",
+      "fetched_at": "2027-01-01T08:11:30.429682Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2027-01-01T00:28:10.437197Z",
+      "fetched_at": "2027-01-01T08:11:32.348745Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,11 +51,11 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2027-01-01T00:28:12.452086Z",
+      "fetched_at": "2027-01-01T08:11:34.337117Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
-      "posts": 9,
+      "posts": 10,
       "status": "ok",
       "url": "https://t.me/DeltaForceVam",
       "username": "DeltaForceVam"
@@ -65,13 +65,103 @@
     "approved": 0,
     "code": 0,
     "draft": 60,
-    "event": 9,
-    "general": 39,
+    "event": 10,
+    "general": 38,
     "guide": 1,
     "update": 11
   },
-  "generated_at": "2027-01-01T00:28:15.177200Z",
+  "generated_at": "2027-01-01T08:11:51.157401Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2027-01-01T06:11:37Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforce_ru-2098",
+      "image": null,
+      "image_credit": null,
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforce_ru",
+          "name_en": "Russian news channel",
+          "name_fa": "کانال روسی اخبار",
+          "official": false,
+          "url": "https://t.me/deltaforce_ru/2098"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "😪 نمایش سال نو چقدر زیبا بود در سد شب 🦾 دلتا نیوز • 💎 خرید ارز",
+      "summary_source": "😪 Как же красиво выглядело новогоднее шоу на ночной дамбе ﻿🦾 Delta News • 💎 Купить валюту",
+      "title_en": "",
+      "title_fa": "😪 چقدر نمایش سال نو در سد شب زیبا به نظر می رسید",
+      "title_source": "😪 Как же красиво выглядело новогоднее шоу на ночной дамбе",
+      "verified": false
+    },
+    {
+      "category": "general",
+      "date": "2027-01-01T04:00:02Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-deltaforcemobile-1163",
+      "image": "assets/img/news/tg-deltaforcemobile-1163.webp",
+      "image_credit": "deltaforcemobile",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "deltaforcemobile",
+          "name_en": "Mobile channel",
+          "name_fa": "کانال موبایل بازی",
+          "official": false,
+          "url": "https://t.me/deltaforcemobile/1163"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "همکاری Delta Force x SAW از اول ژانویه تا 14 فوریه همراه با پوسته نمادین D-Wolf بازمی‌گردد. شما برای جلسه برنامه ریزی نکردید او برنامه ریزی کرد. #DeltaForceMobile",
+      "summary_source": "С 1 января по 14 февраля возвращается коллаборация Delta Force × SAW — вместе с легендарным образом D-Wolf. Ты не планировал встречу. Он — планировал. #DeltaForceMobile",
+      "title_en": "",
+      "title_fa": "از 1 ژانویه تا 14 فوریه، همکاری Delta Force × SAW به همراه…",
+      "title_source": "С 1 января по 14 февраля возвращается коллаборация Delta Force × SAW — вместе с…",
+      "verified": false
+    },
+    {
+      "category": "event",
+      "date": "2027-01-01T02:23:26Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force_newsru-41",
+      "image": "assets/img/news/tg-delta_force_newsru-41.webp",
+      "image_credit": "delta_force_newsru",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/41"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "👀 دارت ها به بازی برگشتند رویداد دارتس در دلتا فورس بازگشته است. حتی اگر آخرین بار آن را از دست داده اید، می توانید آن را بررسی کنید. ✏اخبار دلتا فورس",
+      "summary_source": "👀 Дротики снова в игре В Delta Force снова доступен ивент с дротиками. Можно заглянуть, даже если в прошлый раз вы его пропустили. ✏Новости Delta Force",
+      "title_en": "",
+      "title_fa": "👀 دارت به بازی بازگشته است",
+      "title_source": "👀 Дротики снова в игре",
+      "verified": false
+    },
     {
       "category": "general",
       "date": "2026-12-31T15:02:07Z",
@@ -106,7 +196,7 @@
       "category": "update",
       "date": "2026-12-31T07:04:21Z",
       "disagreements": [],
-      "extra_detail": "",
+      "extra_detail": "В Delta Force выйдет последнее обновление года 31 декабря в Delta Force появится финальное обновление 2026 года. Игровой процесс не прервётся — если возникнут проблемы, достаточно перезапустить игру. На Дамбе Зеро запустят новогодние фейерверки, а в событии «Уютная зима» можно будет получить награды за вход.",
       "id": "tg-deltaforcegameofficial-3961",
       "image": "assets/img/news/tg-deltaforcegameofficial-3961.webp",
       "image_credit": "deltaforcegameofficial",
@@ -121,6 +211,13 @@
           "name_fa": "کانال رسمی بازی",
           "official": true,
           "url": "https://t.me/deltaforcegameofficial/3961"
+        },
+        {
+          "channel": "Delta_force6",
+          "name_en": "Delta_force6 channel",
+          "name_fa": "کانال Delta_force6",
+          "official": false,
+          "url": "https://t.me/Delta_force6/158"
         }
       ],
       "status": "draft",
@@ -692,6 +789,13 @@
           "name_fa": "کانال فارسی دلتا",
           "official": false,
           "url": "https://t.me/DeltaForceVam/1816"
+        },
+        {
+          "channel": "DeltaForceVam",
+          "name_en": "Persian channel",
+          "name_fa": "کانال فارسی دلتا",
+          "official": false,
+          "url": "https://t.me/DeltaForceVam/1821"
         }
       ],
       "status": "draft",
@@ -2039,117 +2143,6 @@
       "title_en": "",
       "title_fa": "👀 رویدادهای زمستانی و حالت های جدید",
       "title_source": "👀 Зимние события и новые режимы",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-17T15:20:48Z",
-      "disagreements": [],
-      "extra_detail": "🎁 Дропы Twitch на Streamer Rumble уже здесь! Смотрите 60 минут, чтобы разблокировать аватар Feast Mode 17–18 декабря и M1911 – Winter Tale 19 декабря! 📅 17–19 декабря | 11:00–23:59 PST ежедневно Подключайтесь и забирайте награды! #DeltaForceMobile",
-      "id": "tg-deltaforcemobile-1145",
-      "image": "assets/img/news/tg-deltaforcemobile-1145.webp",
-      "image_credit": "deltaforcemobile",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforcemobile",
-          "name_en": "Mobile channel",
-          "name_fa": "کانال موبایل بازی",
-          "official": false,
-          "url": "https://t.me/deltaforcemobile/1145"
-        },
-        {
-          "channel": "deltaforcemobile",
-          "name_en": "Mobile channel",
-          "name_fa": "کانال موبایل بازی",
-          "official": false,
-          "url": "https://t.me/deltaforcemobile/1148"
-        },
-        {
-          "channel": "deltaforcemobile",
-          "name_en": "Mobile channel",
-          "name_fa": "کانال موبایل بازی",
-          "official": false,
-          "url": "https://t.me/deltaforcemobile/1149"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "نبرد استریمر 💰 شش کاپیتان. چهار دور. تا 50000 دلار در خطر است. تماشا کنید که استریمرهای مورد علاقه خود با هم تیمی های خود معامله می کنند و برای عنوان قهرمانی مبارزه می کنند. 17 دسامبر | پیش نویس بازیکن 19 دسامبر",
-      "summary_source": "Схватка стримеров 💰 Шесть капитанов. Четыре раунда. На кону до $50,000. Смотри, как твои любимые стримеры торгуются за тиммейтов и сражаются за титул. 17 дек. | Драфт игроков 19 дек.",
-      "title_en": "",
-      "title_fa": "نمایش استریمر 💰",
-      "title_source": "Схватка стримеров 💰",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-17T15:00:40Z",
-      "disagreements": [],
-      "extra_detail": "",
-      "id": "tg-delta_force6-139",
-      "image": "assets/img/news/tg-delta_force6-139.webp",
-      "image_credit": "Delta_force6",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/139"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "ایده ای برای پوسته های لوکس در دلتا فورس چه می شد اگر پوسته های لوکس کیل باکس مخصوص به خود را داشتند؟ آنها را می توان در پالت های رنگی مختلف طراحی کرد - درست مانند خود سلاح ها.",
-      "summary_source": "Идея для делюкс-скинов в Delta Force Что, если бы у делюкс-скинов появились собственные киллбоксы? Их можно было бы оформлять в разных цветовых палитрах — как и само оружие.",
-      "title_en": "",
-      "title_fa": "ایده ای برای پوست های لوکس در دلتا فورس",
-      "title_source": "Идея для делюкс-скинов в Delta Force",
-      "verified": false
-    },
-    {
-      "category": "general",
-      "date": "2026-12-17T12:19:43Z",
-      "disagreements": [],
-      "extra_detail": "AZ3 «Сверхкритическая» откроется 18 декабря С 18 декабря после обновления в Delta Force станет доступна карта AZ3 «Сверхкритическая». Период доступа продлится до года. Для допуска к сложной операции нужно достичь 30-го уровня в режиме «Операция» и заплатить 600 000 единиц сплава «Техник». Карта поддерживает режим «Патруль „Полярис“».",
-      "id": "tg-deltaforce_ru-2079",
-      "image": "assets/img/news/tg-deltaforce_ru-2079.webp",
-      "image_credit": "deltaforce_ru",
-      "important": false,
-      "needs_translation": true,
-      "sample": false,
-      "source_lang": "ru",
-      "sources": [
-        {
-          "channel": "deltaforce_ru",
-          "name_en": "Russian news channel",
-          "name_fa": "کانال روسی اخبار",
-          "official": false,
-          "url": "https://t.me/deltaforce_ru/2079"
-        },
-        {
-          "channel": "Delta_force6",
-          "name_en": "Delta_force6 channel",
-          "name_fa": "کانال Delta_force6",
-          "official": false,
-          "url": "https://t.me/Delta_force6/141"
-        }
-      ],
-      "status": "draft",
-      "summary_en": "",
-      "summary_fa": "❗️ نقشه AZ3 - \"فوق بحرانی\" فردا • \"عفونت در حال گسترش است! فوراً منطقه خطر را ترک کنید!\" • عملیات پیچیده پس از رسیدن به سطح 30 در حالت \"عملیات\" در دسترس خواهد بود.",
-      "summary_source": "❗️ Карта AZ3 - «Сверхкритическая» уже завтра • «Заражение распространяется! Немедленно покиньте опасную зону!» • Сложная операция станет доступна после достижения 30-го уровня в режиме «Операция».",
-      "title_en": "",
-      "title_fa": "❗️ نقشه AZ3 - \"Supercritical\" فردا",
-      "title_source": "❗️ Карта AZ3 - «Сверхкритическая» уже завтра",
       "verified": false
     }
   ],
