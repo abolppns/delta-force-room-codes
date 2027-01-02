@@ -1,7 +1,7 @@
 {
   "channels": [
     {
-      "fetched_at": "2027-01-01T22:42:59.865593Z",
+      "fetched_at": "2027-01-02T03:26:16.213101Z",
       "name_en": "Official channel",
       "name_fa": "کانال رسمی بازی",
       "official": true,
@@ -11,7 +11,7 @@
       "username": "deltaforcegameofficial"
     },
     {
-      "fetched_at": "2027-01-01T22:43:00.870957Z",
+      "fetched_at": "2027-01-02T03:26:16.953120Z",
       "name_en": "Russian news channel",
       "name_fa": "کانال روسی اخبار",
       "official": false,
@@ -21,7 +21,7 @@
       "username": "deltaforce_ru"
     },
     {
-      "fetched_at": "2027-01-01T22:43:02.750260Z",
+      "fetched_at": "2027-01-02T03:26:19.009027Z",
       "name_en": "Delta RU channel",
       "name_fa": "کانال روسی دلتا",
       "official": false,
@@ -31,7 +31,7 @@
       "username": "delta_force_newsru"
     },
     {
-      "fetched_at": "2027-01-01T22:43:04.751862Z",
+      "fetched_at": "2027-01-02T03:26:20.821811Z",
       "name_en": "Mobile channel",
       "name_fa": "کانال موبایل بازی",
       "official": false,
@@ -41,7 +41,7 @@
       "username": "deltaforcemobile"
     },
     {
-      "fetched_at": "2027-01-01T22:43:06.713933Z",
+      "fetched_at": "2027-01-02T03:26:22.820073Z",
       "name_en": "Delta_force6 channel",
       "name_fa": "کانال Delta_force6",
       "official": false,
@@ -51,7 +51,7 @@
       "username": "Delta_force6"
     },
     {
-      "fetched_at": "2027-01-01T22:43:08.684468Z",
+      "fetched_at": "2027-01-02T03:26:24.787738Z",
       "name_en": "Persian channel",
       "name_fa": "کانال فارسی دلتا",
       "official": false,
@@ -64,14 +64,74 @@
   "counts": {
     "approved": 24,
     "code": 0,
-    "draft": 124,
+    "draft": 126,
     "event": 24,
-    "general": 95,
+    "general": 96,
     "guide": 4,
-    "update": 25
+    "update": 26
   },
-  "generated_at": "2027-01-01T22:43:14.594941Z",
+  "generated_at": "2027-01-02T03:26:53.148361Z",
   "items": [
+    {
+      "category": "general",
+      "date": "2027-01-02T03:08:49Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force_newsru-46",
+      "image": "assets/img/news/tg-delta_force_newsru-46.webp",
+      "image_credit": "delta_force_newsru",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/46"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "👑 رجینا به زودی در دلتا فورس ظاهر می شود اپراتور جدید به عنوان ملکه معرفی شد: \"همه فکر می کنند تا زمانی که ملکه ظاهر شود بازیکن هستند.\" ✏اخبار دلتا فورس",
+      "summary_source": "👑 Регина скоро появится в Delta Force Нового оператора представили как Королеву: «Все думают, что они игроки, пока не появляется Королева». ✏Новости Delta Force",
+      "title_en": "",
+      "title_fa": "👑 رجینا به زودی در دلتا فورس ظاهر خواهد شد",
+      "title_source": "👑 Регина скоро появится в Delta Force",
+      "verified": false
+    },
+    {
+      "category": "update",
+      "date": "2027-01-01T22:45:56Z",
+      "disagreements": [],
+      "extra_detail": "",
+      "id": "tg-delta_force_newsru-45",
+      "image": "assets/img/news/tg-delta_force_newsru-45.webp",
+      "image_credit": "delta_force_newsru",
+      "important": false,
+      "needs_translation": false,
+      "sample": false,
+      "source_lang": "ru",
+      "sources": [
+        {
+          "channel": "delta_force_newsru",
+          "name_en": "Delta RU channel",
+          "name_fa": "کانال روسی دلتا",
+          "official": false,
+          "url": "https://t.me/delta_force_newsru/45"
+        }
+      ],
+      "status": "draft",
+      "summary_en": "",
+      "summary_fa": "🚩 در Siege 13 تیم وجود دارد. شش تیم می توانند در مرکز نقشه با سختی بالا، هفت تیم دیگر در خارج در حالت عادی یا آسان باشند. سرور آزمایشی ممکن است در هفته آینده باز شود. ✏اخبار دلتا فورس",
+      "summary_source": "🚩 На «Осаде» может быть 13 команд Шесть команд могут оказаться в центре карты на высокой сложности, ещё семь — снаружи на обычной или лёгкой. Тестовый сервер может открыться в ближайшую неделю. ✏Новости Delta Force",
+      "title_en": "",
+      "title_fa": "🚩 در Siege 13 تیم وجود دارد",
+      "title_source": "🚩 На «Осаде» может быть 13 команд",
+      "verified": false
+    },
     {
       "category": "event",
       "date": "2027-01-01T16:04:03Z",
@@ -81,7 +141,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-44.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -95,10 +155,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "🥳 پنج جایزه در یک ساعت و نیم این رویداد در حال حاضر در جریان است: پخش های Delta Force را در Twitch با فعال کردن Drops تماشا کنید و پنج جایزه تعطیلات را در 90 دقیقه دریافت کنید.",
       "summary_source": "🥳 Пять наград за полтора часа Событие уже идёт: смотрите трансляции Delta Force на Twitch с включёнными Drops и за 90 минут получите пять праздничных наград.",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "🥳 پنج جایزه در یک ساعت و نیم",
       "title_source": "🥳 Пять наград за полтора часа",
       "verified": false
     },
@@ -111,7 +171,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-43.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -125,10 +185,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "✨ Direwolf در \"SAW\" بازگشته است امروز همکاری با \"SAW\" و ظاهر افسانه ای Direwolf به دلتا فورس بازگشته است. این رویداد تا 14 فوریه ادامه خواهد داشت. ✏اخبار دلتا فورس",
       "summary_source": "✨ Лютоволк снова в «ПИЛЕ» Сегодня в Delta Force возвращается коллаборация с «ПИЛОЙ» и легендарный облик Лютоволка. Событие продлится до 14 февраля. ✏Новости Delta Force",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "✨ The direwolf در \"SAW\" بازگشته است",
       "title_source": "✨ Лютоволк снова в «ПИЛЕ»",
       "verified": false
     },
@@ -141,7 +201,7 @@
       "image": "assets/img/news/tg-delta_force_newsru-42.webp",
       "image_credit": "delta_force_newsru",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -155,10 +215,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "⚡ دلتا فورس ممکن است یک پیشاهنگ جدید با نام مستعار \"استاد بزرگ\" داشته باشد ✏ اخبار دلتا فورس",
       "summary_source": "⚡ В Delta Force может появиться новый разведчик по прозвищу «Гроссмейстер» ✏Новости Delta Force",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "⚡ یک پیشاهنگ جدید با نام مستعار \"مستر بزرگ\" ممکن است در دلتا فورس ظاهر شود",
       "title_source": "⚡ В Delta Force может появиться новый разведчик по прозвищу «Гроссмейстер»",
       "verified": false
     },
@@ -171,7 +231,7 @@
       "image": "assets/img/news/tg-deltaforcemobile-1164.webp",
       "image_credit": "deltaforcemobile",
       "important": false,
-      "needs_translation": true,
+      "needs_translation": false,
       "sample": false,
       "source_lang": "ru",
       "sources": [
@@ -185,10 +245,10 @@
       ],
       "status": "draft",
       "summary_en": "",
-      "summary_fa": "",
+      "summary_fa": "آخرین گریه قبل از 2027 ... \"به بالا نگاه کن.\" 🎆 سال نو مبارک، عاملان! در اینجا یک سال دیگر با \"پیست اسکیت دیگر\" در تیم است. #DeltaForceMobile",
       "summary_source": "Последний клич перед 2027 годом… «Посмотрите вверх». 🎆 С Новым годом, оперативники! За ещё один год с «ещё одной каткой» в отряде. #DeltaForceMobile",
       "title_en": "",
-      "title_fa": "",
+      "title_fa": "آخرین گریه قبل از 2027 ...",
       "title_source": "Последний клич перед 2027 годом…",
       "verified": false
     },
