@@ -8,7 +8,7 @@
         "deltaforcetools",
         "dfloadout"
       ],
-      "status": "verified",
+      "status": "stale",
       "valid_from": "2027-01-01",
       "valid_until": null
     },
@@ -20,7 +20,7 @@
         "deltaforcetools",
         "dfloadout"
       ],
-      "status": "verified",
+      "status": "stale",
       "valid_from": "2027-01-01",
       "valid_until": null
     },
@@ -32,7 +32,7 @@
         "deltaforcetools",
         "dfloadout"
       ],
-      "status": "verified",
+      "status": "stale",
       "valid_from": "2027-01-01",
       "valid_until": null
     },
@@ -44,7 +44,7 @@
         "deltaforcetools",
         "dfloadout"
       ],
-      "status": "verified",
+      "status": "stale",
       "valid_from": "2027-01-01",
       "valid_until": null
     },
@@ -56,7 +56,7 @@
         "deltaforcetools",
         "dfloadout"
       ],
-      "status": "verified",
+      "status": "stale",
       "valid_from": "2027-01-01",
       "valid_until": null
     },
@@ -68,42 +68,41 @@
         "deltaforcetools",
         "dfloadout"
       ],
-      "status": "verified",
+      "status": "stale",
       "valid_from": "2027-01-01",
       "valid_until": null
     }
   ],
-  "generated_at": "2027-01-01T03:36:55.759763Z",
+  "generated_at": "2027-01-02T03:12:12.507422Z",
   "last_success_at": "2027-01-01T03:36:55.759763Z",
   "rotation_note": "Codes rotate daily; the exact reset time is not officially published (observed around midnight UTC). Never treat a reset hour as fact.",
   "schema_version": 1,
   "sources": [
     {
-      "fetched_at": "2027-01-01T03:36:58.969667Z",
+      "fetched_at": "2027-01-02T03:12:15.318453Z",
       "id": "deltaforcetools",
-      "source_date": "2027-01-01",
-      "status": "ok",
+      "status": "stale",
       "url": "https://deltaforcetools.gg/"
     },
     {
-      "fetched_at": "2027-01-01T03:36:55.759763Z",
+      "fetched_at": "2027-01-02T03:12:12.507422Z",
       "id": "aimsector",
       "status": "failed",
       "url": "https://www.aimsector.com/games/deltaforce/daily-door-codes"
     },
     {
-      "fetched_at": "2027-01-01T03:37:01.389350Z",
+      "fetched_at": "2027-01-02T03:12:17.764935Z",
       "id": "dfloadout",
-      "source_date": "2027-01-01",
+      "source_date": "2027-01-02",
       "status": "ok",
       "url": "https://dfloadout.gg/en/mat-khau-hang-ngay"
     },
     {
-      "fetched_at": "2027-01-01T03:37:09.606902Z",
+      "fetched_at": "2027-01-02T03:12:21.503104Z",
       "id": "deltaforcecodes",
       "status": "incomplete",
       "url": "https://deltaforce.codes/"
     }
   ],
-  "status": "verified"
+  "status": "stale"
 }
