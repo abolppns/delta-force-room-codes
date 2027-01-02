@@ -7,10 +7,10 @@
       "last_failure_at": null
     },
     "room-codes": {
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "issue_number": null,
       "last_error": "codes not rotated: valid_from 2027-01-01 is before today 2027-01-02 (UTC), status stale",
-      "last_failure_at": "2027-01-02T03:27:05.162889Z"
+      "last_failure_at": "2027-01-02T07:49:52.839558Z"
     },
     "weapons-feed": {
       "consecutive_failures": 0,
